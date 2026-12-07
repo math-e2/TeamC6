@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKLE – Nhiệm vụ 1: Sắp xếp số nguyên</title>
+<style>
+:root{
+  --forest:#24551f; --deep:#173e25; --mint:#dff6e9; --cream:#ffe59a;
+  --gold:#ffd45d; --orange:#e87800; --ink:#21164d; --white:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Verdana,Arial,sans-serif}
+body{background:#b9edf1;color:var(--ink)}
+.deck{height:100%;width:100%;position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 12% 10%,#c6f4a0 0 8%,transparent 28%),
+ radial-gradient(ellipse at 88% 20%,#a6e9f4 0 13%,transparent 36%),
+ linear-gradient(180deg,#79d9f3 0%,#d8f8ed 48%,#b2e9df 78%,#73d5e8 100%)}
+.sky{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse at 48% 8%,rgba(255,255,255,.9) 0 4%,transparent 12%),
+ radial-gradient(ellipse at 67% 15%,rgba(255,255,255,.8) 0 3%,transparent 11%),
+ radial-gradient(ellipse at 20% 25%,rgba(255,255,255,.65) 0 4%,transparent 13%)}
+.foliage{position:absolute;top:-55px;left:-40px;width:360px;height:230px;opacity:.9;
+ background:radial-gradient(ellipse at 20% 40%,#6cbd31 0 12%,transparent 13%),
+ radial-gradient(ellipse at 43% 20%,#9bd42e 0 14%,transparent 15%),
+ radial-gradient(ellipse at 65% 43%,#4a9d28 0 13%,transparent 14%),
+ radial-gradient(ellipse at 80% 12%,#a6d83b 0 13%,transparent 14%)}
+.mountain{position:absolute;right:7%;top:0;width:26%;height:35%;opacity:.55;
+ background:linear-gradient(135deg,transparent 40%,#e8ffff 41% 48%,#7bc8db 49% 60%,transparent 61%);
+ clip-path:polygon(0 100%,48% 0,100% 100%)}
+.river{position:absolute;bottom:-4%;left:0;width:100%;height:20%;opacity:.8;
+ background:repeating-linear-gradient(174deg,transparent 0 18px,rgba(255,255,255,.65) 19px 23px,transparent 24px 39px),
+ linear-gradient(180deg,#8ce7ec,#39c2df)}
+.bank{position:absolute;bottom:0;left:0;width:100%;height:15%;
+ background:linear-gradient(0deg,#d5a36a 0 18%,#8cbd42 19% 34%,transparent 35%);
+ clip-path:polygon(0 25%,13% 8%,27% 40%,40% 22%,55% 40%,70% 8%,85% 35%,100% 12%,100% 100%,0 100%)}
+.panel{position:absolute;inset:7% 10% 8% 4%;border:7px solid rgba(255,255,255,.94);
+ border-radius:58px;background:rgba(245,255,250,.79);box-shadow:0 8px 22px #366f6b35,inset 0 0 35px #fff9;backdrop-filter:blur(5px)}
+.side{position:absolute;right:0;top:0;height:100%;width:9%;min-width:76px;background:linear-gradient(90deg,#ffe1b4,#fff0d7);border-left:4px solid #ffffffa8;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:5}
+.side span{width:min(68px,75%);aspect-ratio:1;border-radius:15px;display:grid;place-items:center;color:white;font-size:clamp(24px,4vw,48px);font-weight:900;
+ background:linear-gradient(145deg,#ff9a00,#ff4d00);box-shadow:0 5px 0 #bd5c14,0 8px 14px #74401c35}
+.side span:nth-child(2){background:linear-gradient(145deg,#ff5549,#e40000);box-shadow:0 5px 0 #a9211b,0 8px 14px #74401c35}
+.side span:nth-child(3){background:linear-gradient(145deg,#ffad26,#f36b00)}
+.side span:nth-child(4){background:linear-gradient(145deg,#ffc22e,#f18a00)}
+.tag{position:absolute;top:1.4%;left:1.3%;z-index:8;background:#ffdf45;color:#c51608;font-weight:900;font-size:clamp(18px,2.7vw,34px);padding:5px 16px;box-shadow:3px 3px 0 #d8a51e}
+.mascot{position:absolute;z-index:4;left:1.5%;bottom:3%;font-size:clamp(65px,11vw,150px);filter:drop-shadow(4px 7px 4px #473b2d55);transform:rotate(-5deg);user-select:none}
+.content{position:absolute;z-index:3;inset:10% 11% 11% 8%;padding:2.2% 3.2%;display:flex;flex-direction:column;gap:2%;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(22px) scale(.985);transition:opacity .55s ease,transform .55s ease,visibility .55s}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+h1,h2,h3,p{margin:0}
+.kicker{font-weight:900;color:#d20c0c;font-size:clamp(22px,3vw,38px);margin-bottom:1.5%}
+.taskbox{background:rgba(255,255,255,.72);border-radius:28px;padding:2.5% 3%;box-shadow:inset 0 0 20px #fff}
+.taskbox h2{font-size:clamp(22px,2.5vw,34px);margin-bottom:1.3%}
+.taskbox p{font-size:clamp(18px,2.15vw,29px);line-height:1.55}
+.prompt{align-self:flex-end;width:43%;margin-top:auto;background:#98c67f;border-radius:18px;padding:2.2% 3%;font-size:clamp(15px,1.6vw,22px);line-height:1.8;color:#152b1b}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.banner{background:#214f1d;color:white;border-radius:17px;padding:1.6% 2%;font-size:clamp(18px,2.35vw,30px);line-height:1.4;margin-bottom:2.2%}
+.banner strong{font-weight:900}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2%;margin:1% 0}
+.info{background:#ffe59a;border-radius:15px;padding:2.2% 3%;color:#28613b;font-size:clamp(16px,1.8vw,24px);box-shadow:0 3px 0 #e7cf84}
+.info strong{display:block;color:#17603d}
+.numberline{margin:1% auto 0;width:85%;height:23%;min-height:105px;position:relative}
+.axis{position:absolute;left:2%;right:2%;top:48%;height:4px;background:#142c50;border-radius:4px}
+.axis:after{content:"";position:absolute;right:-2px;top:-8px;border-left:18px solid #142c50;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.tick{position:absolute;top:calc(48% - 8px);width:3px;height:17px;background:#142c50}
+.num{position:absolute;top:62%;transform:translateX(-50%);font-weight:bold;font-size:clamp(12px,1.5vw,20px);color:#14254a;text-shadow:0 1px white}
+.pin{position:absolute;top:0;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;font-weight:900;font-size:clamp(13px,1.5vw,20px);color:#172b50}
+.pin b{padding:4px 10px;border:2px solid currentColor;border-radius:9px;background:#fff9;box-shadow:0 3px 5px #0002}
+.pin i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:23px solid currentColor}
+.pin em{width:16px;height:16px;border-radius:50%;background:currentColor;border:2px solid white;margin-top:-1px}
+.pin.pink{color:#e83c80}.pin.purple{color:#8738c9}.pin.green{color:#60ae31}.pin.orange{color:#ed9a00}.pin.blue{color:#1478e8}.pin.red{color:#f0444d}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:1.5% 2%}
+.step{background:#fff;border:1px solid #d5e5da;border-radius:24px;padding:6% 7%;min-height:210px;box-shadow:0 6px 15px #244c3010}
+.step .n{font-size:clamp(18px,2.2vw,29px);font-weight:900;color:#df7600;margin-bottom:14%}
+.step h3{font-size:clamp(17px,2vw,27px);color:#182b22;margin-bottom:7%}
+.step p{font-size:clamp(15px,1.8vw,23px);line-height:1.45;color:#4a6257}
+.answer{background:#eef7f1;border-radius:22px;padding:2% 4%;text-align:center;width:56%;margin:1% auto 0;font-size:clamp(18px,2.2vw,29px);line-height:1.7;color:#17613f}
+.answer strong{font-size:1.1em}
+.check{width:68%;margin:2% auto;background:#214f1d;color:#fff;border-radius:22px;padding:2.5% 3%;font-size:clamp(17px,1.8vw,24px);line-height:1.9;box-shadow:0 8px 0 #173d19}
+.final{width:48%;margin:2% auto 0;background:#fff2c4;border-radius:22px;text-align:center;padding:2.3%;color:#9a4610;font-size:clamp(18px,2vw,26px);line-height:1.7;font-weight:bold}
+.controls{position:absolute;z-index:10;right:10.5%;bottom:2%;display:flex;gap:10px;align-items:center}
+.controls button{border:0;border-radius:30px;padding:11px 20px;background:#24551f;color:#fff;font: bold 15px Verdana;cursor:pointer;box-shadow:0 4px 0 #153c1b;transition:.2s}
+.controls button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.controls button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.counter{font-weight:bold;color:#1d4929;background:#ffffffb8;padding:8px 13px;border-radius:20px}
+.hint{position:absolute;z-index:9;left:50%;bottom:2.5%;transform:translateX(-50%);font-size:12px;color:#315a49;background:#ffffffa8;padding:7px 13px;border-radius:20px}
+@media(max-width:760px){
+ .panel{inset:8% 12% 8% 2%;border-radius:28px;border-width:4px}
+ .content{inset:11% 13% 12% 4%;padding:2%}
+ .side{width:10%;min-width:45px;gap:10px}.side span{border-radius:9px}
+ .mascot{left:0;bottom:1%;font-size:58px}
+ .prompt{width:58%}.cards{gap:8px}.steps{gap:8px;margin:1% 0}
+ .step{min-height:175px;padding:7% 5%;border-radius:15px}
+ .answer,.final{width:80%}.check{width:90%}
+ .controls{right:12%;bottom:1%}.controls button{padding:8px 12px;font-size:12px}
+ .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+ <div class="sky"></div><div class="foliage"></div><div class="mountain"></div><div class="river"></div><div class="bank"></div>
+ <div class="panel"></div>
+ <div class="tag">NHIỆM VỤ 1</div>
+ <div class="side"><span>U</span><span>D</span><span>S</span><span>C</span></div>
+ <div class="mascot" aria-hidden="true">🦖</div>
+
+ <main class="content">
+  <section class="slide active" data-title="Đề bài">
+   <div class="kicker">ĐỀ BÀI</div>
+   <div class="taskbox">
+    <h2>Cho các số nguyên: -8; 5; 0; -3; 7; -10.</h2>
+    <p>a) Sắp xếp các số theo thứ tự tăng dần.</p>
+    <p>b) Tìm số nguyên lớn nhất và nhỏ nhất.</p>
+   </div>
+   <div class="prompt reveal" data-reveal="0">
+    <strong>Cùng suy nghĩ nhé!</strong><br>
+    Đề bài cho những số nguyên nào?<br>
+    Đề bài yêu cầu sắp xếp theo thứ tự nào?<br>
+    Số nguyên âm nằm ở phía nào của số 0?<br>
+    Khi so sánh hai số âm cần chú ý gì?
+   </div>
+  </section>
+
+  <section class="slide" data-title="Dạng 1">
+   <div class="kicker">DẠNG 1</div>
+   <div class="banner reveal"><strong>Đề bài:</strong> Sắp xếp -8; 5; 0; -3; 7; -10 tăng dần; tìm số lớn nhất, nhỏ nhất.</div>
+   <div class="cards">
+    <div class="info reveal"><strong>1. Phân loại nhóm số</strong>Tách riêng số nguyên âm, số 0, số nguyên dương.</div>
+    <div class="info reveal"><strong>2. Dùng trục số</strong>Xác định vị trí trái – phải trên trục số.</div>
+   </div>
+   <div class="numberline reveal" aria-label="Trục số từ âm mười đến tám">
+    <div class="axis"></div>
+    <div id="ticks"></div>
+    <div class="pin pink" style="left:4%"><b>-10</b><i></i><em></em></div>
+    <div class="pin purple" style="left:15.1%"><b>-8</b><i></i><em></em></div>
+    <div class="pin green" style="left:37.3%"><b>-3</b><i></i><em></em></div>
+    <div class="pin orange" style="left:50.6%"><b>0</b><i></i><em></em></div>
+    <div class="pin blue" style="left:78.3%"><b>5</b><i></i><em></em></div>
+    <div class="pin red" style="left:89.4%"><b>7</b><i></i><em></em></div>
+   </div>
+   <div class="cards">
+    <div class="info reveal"><strong>3. So sánh số âm</strong>Trong các số âm, số có giá trị tuyệt đối lớn hơn thì nhỏ hơn.</div>
+    <div class="info reveal"><strong>4. Chiều sắp xếp</strong>Xếp theo chiều từ trái sang phải trên trục số.</div>
+   </div>
+  </section>
+
+  <section class="slide" data-title="Các bước giải">
+   <div class="banner reveal"><strong>Đề bài:</strong> Sắp xếp -8; 5; 0; -3; 7; -10 tăng dần; tìm số lớn nhất, nhỏ nhất.</div>
+   <div class="steps">
+    <div class="step reveal"><div class="n">BƯỚC 1</div><h3>Nhận diện</h3><p>Âm: -8, -3, -10.<br>Dương: 5, 7. Số 0.</p></div>
+    <div class="step reveal"><div class="n">BƯỚC 2</div><h3>So sánh số âm</h3><p style="text-align:center">-10 &lt; -8 &lt; -3.</p></div>
+    <div class="step reveal"><div class="n">BƯỚC 3</div><h3>So sánh số dương</h3><p style="text-align:center">5 &lt; 7.</p></div>
+   </div>
+   <div class="answer reveal"><strong>-10 &lt; -8 &lt; -3 &lt; 0 &lt; 5 &lt; 7</strong><br>Lớn nhất: 7. Nhỏ nhất: -10.</div>
+  </section>
+
+  <section class="slide" data-title="Kiểm tra">
+   <div class="check reveal">
+    <strong>TIÊU CHÍ KIỂM TRA</strong><br>
+    ✓ Đối chiếu thứ tự với vị trí trên trục số.<br>
+    ✓ Số nhỏ nhất nằm ngoài cùng bên trái.<br>
+    ✓ Số lớn nhất nằm ngoài cùng bên phải.<br>
+    ✓ Đủ 6 số đã cho, không bỏ sót.
+   </div>
+   <div class="final reveal">
+    <div style="font-size:.72em">KẾT LUẬN ĐÚNG</div>
+    -10 &lt; -8 &lt; -3 &lt; 0 &lt; 5 &lt; 7<br>
+    <span style="font-size:.83em">Nhỏ nhất: -10&nbsp; | &nbsp;Lớn nhất: 7</span>
+   </div>
+  </section>
+ </main>
+ <div class="controls">
+  <button id="prev" disabled>← Trước</button>
+  <span class="counter" id="counter">1 / 4</span>
+  <button id="next">Tiếp theo →</button>
+ </div>
+ <div class="hint">Nhấp chuột / nhấn → để hiện từng ý • ← để quay lại</div>
+</div>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let current = 0;
+let revealIndex = 0;
+
+function itemsIn(slide) {
+  return [...slide.querySelectorAll('.reveal')];
+}
+function updateControls() {
+  const items = itemsIn(slides[current]);
+  const nextButton = document.getElementById('next');
+  const prevButton = document.getElementById('prev');
+  const counter = document.getElementById('counter');
+  const shown = items.filter(el => el.classList.contains('show')).length;
+
+  counter.textContent = `${current + 1} / ${slides.length} · ${shown}/${items.length}`;
+  prevButton.disabled = current === 0 && shown === 0;
+  nextButton.disabled = current === slides.length - 1 && shown === items.length;
+  nextButton.textContent = shown < items.length ? 'Hiện tiếp ↓' :
+    (current === slides.length - 1 ? 'Hoàn thành ✓' : 'Phần tiếp theo →');
+}
+function enterSlide(n) {
+  slides[current].classList.remove('active');
+  current = Math.max(0, Math.min(slides.length - 1, n));
+  revealIndex = 0;
+  slides[current].classList.add('active');
+  itemsIn(slides[current]).forEach(el => el.classList.remove('show'));
+  updateControls();
+}
+function next() {
+  const items = itemsIn(slides[current]);
+  if (revealIndex < items.length) {
+    items[revealIndex].classList.add('show');
+    revealIndex++;
+    updateControls();
+    return;
+  }
+  if (current < slides.length - 1) enterSlide(current + 1);
+}
+function prev() {
+  const items = itemsIn(slides[current]);
+  if (revealIndex > 0) {
+    revealIndex--;
+    items[revealIndex].classList.remove('show');
+    updateControls();
+    return;
+  }
+  if (current > 0) {
+    enterSlide(current - 1);
+    const previousItems = itemsIn(slides[current]);
+    previousItems.forEach(el => el.classList.add('show'));
+    revealIndex = previousItems.length;
+    updateControls();
+  }
+}
+document.getElementById('next').addEventListener('click', next);
+document.getElementById('prev').addEventListener('click', prev);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+});
+document.querySelector('.deck').addEventListener('click', e => {
+  if (e.target.closest('button')) return;
+  next();
+});
+
+// Dựng các vạch và nhãn trên trục số.
+const tickHolder = document.getElementById('ticks');
+for (let v = -10; v <= 8; v++) {
+  const x = 4 + (v + 10) * (85.4 / 18);
+  const tick = document.createElement('div');
+  tick.className = 'tick';
+  tick.style.left = x + '%';
+  tickHolder.appendChild(tick);
+
+  const label = document.createElement('div');
+  label.className = 'num';
+  label.style.left = x + '%';
+  label.textContent = v;
+  tickHolder.appendChild(label);
+}
+updateControls();
+</script>
+</body>
+</html>
