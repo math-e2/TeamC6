@@ -1,54 +1,711 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SPARKLE Practice Room – Luyện tập cộng trừ số nguyên</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=STIX+Two+Text:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg-dark:#08140C;--banner:linear-gradient(155deg,rgba(18,34,21,.84),rgba(10,22,13,.93));--lemon:#E3DE62;--text:#0B1215;--muted:#334155;--green:#1B5E20;--green-dark:#134618;--olive:linear-gradient(135deg,#2E6F30,#1F5123);--white:rgba(255,255,255,.93);--card:rgba(255,255,255,.98);--border:rgba(15,35,20,.18);--ok:#14532D;--okbg:#DCFCE7;--err:#881337;--errbg:#FFE4E6}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{font-size:16px;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-family:'Be Vietnam Pro',sans-serif;color:var(--text);background:#08140C;line-height:1.55;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,#1d3822 0%,#0e2013 58%,#061009 100%)}body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%235a8a40' stroke-width='2' opacity='.5'%3E%3Cpath d='M-20 40 Q130 80 240 0 M-30 360 Q100 270 230 400 M620 20 Q470 90 360 0 M630 370 Q500 280 370 400'/%3E%3C/g%3E%3Cg fill='%2376a84c' opacity='.25'%3E%3Cellipse cx='65' cy='50' rx='45' ry='12' transform='rotate(25 65 50)'/%3E%3Cellipse cx='110' cy='75' rx='42' ry='11' transform='rotate(-22 110 75)'/%3E%3Cellipse cx='535' cy='65' rx='48' ry='12' transform='rotate(-25 535 65)'/%3E%3Cellipse cx='490' cy='105' rx='42' ry='11' transform='rotate(22 490 105)'/%3E%3Cellipse cx='70' cy='340' rx='48' ry='12' transform='rotate(-25 70 340)'/%3E%3Cellipse cx='530' cy='340' rx='48' ry='12' transform='rotate(25 530 340)'/%3E%3C/g%3E%3C/svg%3E");background-size:cover}
-button,input{font:inherit;touch-action:manipulation}button{cursor:pointer}.shell{max-width:1240px;margin:auto;display:flex;flex-direction:column;gap:15px}.banner{background:var(--banner);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.26);border-radius:22px;color:#fff;box-shadow:0 15px 35px #0005}.top{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pill{background:var(--lemon);color:#142618;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;letter-spacing:.04em}.title{font-size:clamp(17px,2.3vw,23px);font-weight:800}.stats{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.score{padding:8px 14px;border-radius:13px;background:#0a160da8;border:1px solid #e3de6290;color:#d5e2cf;font-size:14px;font-weight:700}.score strong{color:var(--lemon);font-size:17px}.iconbtn{min-height:44px;padding:8px 13px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:white;font-weight:700}.stepper{padding:12px 15px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.step{min-height:46px;padding:8px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff30;color:#d5e2cfaa;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700}.step.active{background:#e3de6230;border-color:var(--lemon);color:#fff}.step.done{background:#22c55e30;border-color:#4ade80;color:#dcfce7}.step.locked{opacity:.72}
-.milky{background:var(--white);backdrop-filter:blur(16px);border:1px solid #ffffffed;border-radius:24px;box-shadow:0 18px 42px #0005;padding:18px}.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}.card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:20px;display:flex;flex-direction:column;gap:15px;min-width:0}.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.qnum{background:var(--green);color:white;padding:7px 13px;border-radius:10px;font-size:13px;font-weight:800}.level{padding:6px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:700}.challenge{background:#fef3c7;border-color:#d97706;color:#92400e}.attempt{font-size:13px;color:var(--muted);font-weight:700}.problem{background:#fff;border:1px solid var(--border);border-radius:17px;padding:22px 18px;text-align:left;box-shadow:0 8px 20px #0a190e0d}.problem .instruction{color:var(--green-dark);font-size:14px;font-weight:800;margin-bottom:9px}.problem .prompt{font-size:clamp(19px,2vw,25px);font-weight:650;line-height:1.65}.math{font-family:'STIX Two Text',Cambria,serif;font-weight:700}.answerrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.answerrow label{font-weight:800;color:var(--green-dark)}.answer{flex:1;min-width:180px;min-height:54px;border:2px solid #475569;border-radius:13px;padding:10px 14px;font-size:20px;font-weight:750;color:#0b1215;background:white;outline:none}.answer:focus{border-color:var(--green);box-shadow:0 0 0 3px #1b5e2025}.answer:disabled{background:var(--okbg);border-color:#15803d;color:var(--ok)}.note{font-size:13px;color:#475569}.keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.key{min-height:48px;border:1px solid #cbd5e1;border-radius:11px;background:white;font-size:18px;font-weight:800;color:#0b1215}.key.op{background:#fef3c7;border-color:#d97706;color:#92400e}.key.del{background:#ffe4e6;border-color:#fda4af;color:#881337;font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.primary{flex:1;min-width:160px;min-height:52px;border:1px solid var(--green-dark);border-radius:13px;background:var(--olive);color:#fff;font-weight:800;padding:12px 18px;box-shadow:0 7px 15px #12301030}.secondary{min-height:52px;border:1px solid #64748b;border-radius:13px;background:#fff;color:#0b1215;font-weight:750;padding:10px 16px}.feedback{display:none;padding:12px 14px;border-radius:12px;font-weight:700}.feedback.good{display:block;background:var(--okbg);color:var(--ok)}.feedback.bad{display:block;background:var(--errbg);color:var(--err)}.side-title{font-weight:800;color:var(--green-dark);font-size:17px}.scratch-wrap{display:flex;flex-direction:column;gap:10px;flex:1}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools button{min-height:40px;padding:7px 12px;border-radius:10px;border:1px solid #94a3b8;background:#fff;font-weight:700}.tools button.selected{outline:3px solid #1b5e2040;border-color:#1b5e20}.canvasbox{border:1px solid #cbd5e1;border-radius:13px;background-color:#fff;background-image:radial-gradient(#cbd5e1 1px,transparent 1px);background-size:19px 19px;overflow:hidden;min-height:310px;flex:1}.canvasbox canvas{width:100%;height:100%;min-height:310px;display:block;touch-action:none}.tip{font-size:13px;color:#475569}.summary{display:none}.summary h2{color:var(--green-dark);margin:0 0 8px}.bigscore{font-size:clamp(32px,5vw,54px);font-weight:800;color:var(--green)}.summary-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.sumitem{padding:12px;background:#f8fafc;border:1px solid #dbe3e8;border-radius:12px}.footer{text-align:center;color:#e2eadc;font-size:12px;padding:4px}
-@media(max-width:960px){.grid{grid-template-columns:1fr}.stepper{grid-template-columns:repeat(3,1fr)}.card{padding:17px}.canvasbox,.canvasbox canvas{min-height:250px}}
-@media(max-width:560px){body{padding:10px}.milky{padding:10px;border-radius:18px}.top{padding:13px}.step{font-size:12px;min-height:42px}.problem{padding:17px 14px}.answer{min-width:100%;width:100%}.keypad{grid-template-columns:repeat(4,1fr)}.summary-list{grid-template-columns:1fr}}
-</style></head>
-<body><main class="shell">
-<header class="banner top"><div class="brand"><span class="pill">SPARKLE • PRACTICE ROOM</span><div class="title">Luyện tập cộng – trừ số nguyên</div></div><div class="stats"><div class="score">Điểm: <strong id="score">0,00</strong> / 10</div><div class="score">Tiến độ: <strong id="progress">0/6</strong></div><button class="iconbtn" id="soundBtn" type="button">🔊 Âm thanh: Bật</button></div></header>
-<nav class="banner stepper" id="stepper" aria-label="Tiến độ câu hỏi"></nav>
-<section class="milky" id="workspace"><div class="grid">
-<article class="card"><div class="qhead"><div><span class="qnum" id="qnum">CÂU 1 / 6</span> <span class="level" id="level">Cơ bản</span></div><span class="attempt" id="attempt">Lần thử: 0</span></div>
-<div class="problem"><div class="instruction">YÊU CẦU</div><div class="prompt" id="prompt"></div></div>
-<div class="answerrow"><label for="answer">Trả lời:</label><input class="answer" id="answer" autocomplete="off" autocapitalize="off" placeholder="Nhập đáp án của em…"></div>
-<div class="note" id="formatNote">Có thể dùng dấu phẩy hoặc dấu chấm phẩy để ngăn cách các số.</div>
-<div class="keypad" id="keypad"><button class="key" data-key="-">−</button><button class="key" data-key="0">0</button><button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button><button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button><button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button><button class="key op" data-key=", ">,</button><button class="key op" data-key="<">&lt;</button><button class="key op" data-key=">">&gt;</button><button class="key del" data-key="BACK">⌫ Xóa</button><button class="key del" data-key="CLEAR">Xóa hết</button></div>
-<div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="actions"><button class="primary" id="checkBtn">Kiểm tra kết quả</button><button class="secondary" id="nextBtn" disabled>Câu tiếp theo →</button></div>
-</article>
-<aside class="card"><div class="side-title">✏️ Bảng nháp cá nhân</div><div class="tip">Em có thể viết, vẽ hoặc phác thảo cách làm. Nét nháp được giữ riêng cho từng câu.</div><div class="tools"><button class="selected" data-color="#111827">● Đen</button><button data-color="#2563eb">● Xanh</button><button data-color="#dc2626">● Đỏ</button><button data-color="#16a34a">● Lục</button><button id="eraser">Tẩy</button><button id="clearCanvas">Xóa nháp</button></div><div class="canvasbox"><canvas id="scratch"></canvas></div><div class="tip">Bảng nháp hỗ trợ chuột, bút cảm ứng và Apple Pencil.</div></aside>
-</div></section>
-<section class="milky summary" id="summary"><h2>🎉 Hoàn thành bài luyện tập!</h2><div class="bigscore"><span id="finalScore">0,00</span> / 10</div><p id="summaryText">Em đã hoàn thành 6 câu hỏi.</p><div class="summary-list" id="summaryList"></div><div class="actions" style="margin-top:16px"><button class="primary" id="restartBtn">Làm lại bài luyện tập</button></div></section>
-<div class="footer">SPARK EDUCATION • SPARKLE TOÁN 6 • Practice Room V2</div></main>
-<script>
-const QUESTIONS=[
- {level:'Cơ bản',points:1.5,prompt:'Tính: <span class="math">(−18) + 25</span>.',note:'Nhập kết quả là một số nguyên.',answer:'7',type:'number'},
- {level:'Cơ bản',points:1.5,prompt:'Tính: <span class="math">35 + (−47)</span>.',note:'Nhập kết quả là một số nguyên.',answer:'-12',type:'number'},
- {level:'Cơ bản',points:1.5,prompt:'Tính: <span class="math">(−28) − (−15)</span>.',note:'Lưu ý: trừ một số nguyên âm tương đương với cộng số đối của số đó.',answer:'-13',type:'number'},
- {level:'Cơ bản',points:1.5,prompt:'Tính: <span class="math">42 − 67</span>.',note:'Nhập kết quả là một số nguyên.',answer:'-25',type:'number'},
- {level:'Thử thách',points:2,prompt:'Tính: <span class="math">(−15) + 28 − (−12) − 20</span>.',note:'Thực hiện lần lượt các phép cộng và trừ số nguyên. Nhập kết quả cuối cùng.',answer:'5',type:'number'},
- {level:'Thử thách',points:2,prompt:'Tính hợp lý: <span class="math">(−125) + 48 + 125 − 38</span>.',note:'Hãy quan sát các số đối nhau để nhóm các phép tính thuận tiện. Nhập kết quả cuối cùng.',answer:'10',type:'number'}
-];
-let index=0,attempts=Array(QUESTIONS.length).fill(0),earned=Array(QUESTIONS.length).fill(0),unlocked=Array(QUESTIONS.length).fill(false),done=Array(QUESTIONS.length).fill(false),sound=true,canvasColor='#111827',eraser=false,drawings={};
-const $=id=>document.getElementById(id);const fmt=n=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
-function renderStepper(){ $('stepper').innerHTML=QUESTIONS.map((q,i)=>`<div class="step ${i===index?'active':''} ${done[i]?'done':''} ${!unlocked[i]&&i!==0?'locked':''}">${done[i]?'✓':(!unlocked[i]&&i!==0?'🔒':`Câu ${i+1}`)} <small>${q.points.toLocaleString('vi-VN')}đ</small></div>`).join(''); }
-function render(){const q=QUESTIONS[index];$('qnum').textContent=`CÂU ${index+1} / ${QUESTIONS.length}`;$('level').textContent=q.level;$('level').className='level'+(q.level==='Thử thách'?' challenge':'');$('prompt').innerHTML=q.prompt;$('formatNote').textContent=q.note;$('attempt').textContent=`Lần thử: ${attempts[index]}`;$('answer').value='';$('answer').disabled=done[index];$('checkBtn').disabled=done[index];$('nextBtn').disabled=!done[index]||index===QUESTIONS.length-1;$('feedback').className='feedback';$('feedback').textContent='';$('score').textContent=fmt(earned.reduce((a,b)=>a+b,0));$('progress').textContent=`${done.filter(Boolean).length}/6`;renderStepper();restoreDrawing();}
-function normalizeList(s){return s.trim().replace(/[；;]/g,',').replace(/[，]/g,',').split(/[，,\s]+/).filter(Boolean).map(x=>x.replace('−','-'));}
-function isCorrect(q,value){let v=value.trim().replace('−','-');if(q.type==='sign')return v===q.answer;if(q.type==='number')return Number(v)===Number(q.answer)&&v!=='';let a=normalizeList(v);return a.length===q.answer.length&&a.every((x,i)=>Number(x)===Number(q.answer[i]));}
-function tone(ok){if(!sound)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?740:190;g.gain.value=.07;o.start();o.stop(c.currentTime+.14);o.onended=()=>c.close()}catch(e){}}
-function check(){if(done[index])return;let q=QUESTIONS[index],v=$('answer').value;if(!v.trim()){$('feedback').className='feedback bad';$('feedback').textContent='Em hãy nhập câu trả lời trước khi kiểm tra nhé.';return}attempts[index]++;$('attempt').textContent=`Lần thử: ${attempts[index]}`;if(isCorrect(q,v)){let rate=attempts[index]===1?1:attempts[index]===2?.8:attempts[index]===3?.6:.4;earned[index]=q.points*rate;done[index]=true;$('answer').disabled=true;$('checkBtn').disabled=true;$('nextBtn').disabled=index===QUESTIONS.length-1;$('feedback').className='feedback good';$('feedback').textContent=`Chính xác! Em nhận được ${fmt(earned[index])} điểm ở câu này. ${attempts[index]>1?'Hãy cố gắng chính xác ngay từ lần đầu nhé!':''}`;tone(true);$('score').textContent=fmt(earned.reduce((a,b)=>a+b,0));$('progress').textContent=`${done.filter(Boolean).length}/6`;renderStepper();saveDrawing();if(done.every(Boolean))setTimeout(finish,900)}else{$('feedback').className='feedback bad';$('feedback').textContent='Chưa chính xác. Em hãy xem lại cách làm và thử lại nhé!';tone(false);$('answer').focus();}}
-function finish(){ $('workspace').style.display='none';$('summary').style.display='block';let total=earned.reduce((a,b)=>a+b,0);$('finalScore').textContent=fmt(total);$('summaryText').textContent=`Em đã hoàn thành ${done.filter(Boolean).length} câu hỏi. Tổng điểm được ghi nhận theo số lần thử: ${fmt(total)}/10.`;$('summaryList').innerHTML=QUESTIONS.map((q,i)=>`<div class="sumitem"><strong>Câu ${i+1}</strong><br>${fmt(earned[i])} / ${fmt(q.points)} điểm · ${attempts[i]} lần thử</div>`).join('');try{window.parent.postMessage({type:'SPARKLE_COMPLETE',score:Number(total.toFixed(2)),summary:{title:'Luyện tập cộng – trừ số nguyên',completed:6,total:6,attempts,earned}},'*')}catch(e){}tone(true)}
-$('checkBtn').addEventListener('click',check);$('nextBtn').addEventListener('click',()=>{if(done[index]&&index<5){index++;render()}});$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check()});$('keypad').addEventListener('click',e=>{let b=e.target.closest('button[data-key]');if(!b)return;let k=b.dataset.key,el=$('answer');if(k==='BACK')el.value=el.value.slice(0,-1);else if(k==='CLEAR')el.value='';else{let a=el.selectionStart??el.value.length,bp=el.selectionEnd??el.value.length;el.value=el.value.slice(0,a)+k+el.value.slice(bp);el.focus();el.setSelectionRange(a+k.length,a+k.length)}});$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Âm thanh: Bật':'🔇 Âm thanh: Tắt'};
-// Canvas Retina + per-question scratch persistence
-const canvas=$('scratch'),ctx=canvas.getContext('2d');let drawing=false,last=null;function setupCanvas(){let r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);let old=canvas.toDataURL();canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=3;let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);if(old&&old!=='data:,')im.src=old;}function pos(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);last=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.strokeStyle=eraser?'#ffffff':canvasColor;ctx.lineWidth=eraser?22:3;ctx.lineTo(p.x,p.y);ctx.stroke();last=p});function stop(){if(drawing){drawing=false;saveDrawing()}}canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{canvasColor=b.dataset.color;eraser=false;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('selected',x===b))});$('eraser').onclick=()=>{eraser=true;document.querySelectorAll('[data-color]').forEach(x=>x.classList.remove('selected'))};$('clearCanvas').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);delete drawings[index]};function saveDrawing(){try{drawings[index]=canvas.toDataURL()}catch(e){}}function restoreDrawing(){ctx.clearRect(0,0,canvas.width,canvas.height);let src=drawings[index];if(src){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,canvas.width/(Math.min(devicePixelRatio||1,2)),canvas.height/(Math.min(devicePixelRatio||1,2)));im.src=src}}
-window.addEventListener('resize',()=>{let saved=canvas.toDataURL();setupCanvas();if(saved&&saved!=='data:,'){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,canvas.clientWidth,canvas.clientHeight);im.src=saved}});$('restartBtn').onclick=()=>{index=0;attempts.fill(0);earned.fill(0);done.fill(false);unlocked.fill(false);unlocked[0]=true;$('summary').style.display='none';$('workspace').style.display='block';render()};unlocked[0]=true;setupCanvas();render();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chữa Bài Sweet Crossing (Toán 6) • Phép Tính Số Nguyên & Quy Tắc Bỏ Ngoặc</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #ecfdf5 0%, #f1f5f9 55%, #fefce8 100%);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #print-sheet {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- =====================================================================
+       THANH ĐIỀU KHIỂN GIÁO VIÊN (TOP BAR)
+       ===================================================================== -->
+  <header class="no-print sticky top-0 z-30 bg-emerald-950 text-white border-b-4 border-amber-400 shadow-lg px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 font-black text-xl flex items-center justify-center shadow">
+          🍄
+        </span>
+        <div>
+          <h1 class="text-base sm:text-lg font-black leading-tight text-white">
+            Chữa Bài Sweet Crossing (Toán 6) • Số Nguyên &amp; Quy Tắc Bỏ Ngoặc
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-font-down" type="button" title="Thu nhỏ cỡ chữ"
+                class="px-3 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs font-extrabold transition">
+          A−
+        </button>
+        <button id="btn-font-up" type="button" title="Phóng to cỡ chữ máy chiếu"
+                class="px-3 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs font-extrabold transition">
+          A+
+        </button>
+        <button id="btn-tab-slide" type="button"
+                class="px-3.5 py-2 rounded-xl bg-amber-400 text-emerald-950 text-xs sm:text-sm font-black shadow transition">
+          🖥️ Chiếu từng câu
+        </button>
+        <button id="btn-tab-list" type="button"
+                class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition">
+          📋 12 câu &amp; Giải chi tiết
+        </button>
+        <button id="btn-tab-table" type="button"
+                class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition">
+          ⚡ Bảng tra cứu &amp; Công thức
+        </button>
+        <button id="btn-print" type="button"
+                class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow transition">
+          🖨️ In phiếu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       THANH CHỌN NHANH 12 CÂU HỎI (1 -> 12)
+       ===================================================================== -->
+  <nav id="pill-nav" aria-label="Chọn nhanh câu hỏi" class="no-print bg-white border-b border-slate-200 px-4 py-2.5 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+      <div id="question-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+      <div class="text-xs font-bold text-slate-500 hidden xl:block">
+        Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd> chuyển câu • <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">Space</kbd> bật/tắt đáp án &amp; lời giải
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CHẾ ĐỘ 1: TRÌNH CHIẾU TỪNG CÂU (SLIDE CHỮA BÀI TRÊN LỚP)
+       ===================================================================== -->
+  <main id="view-slide" class="no-print flex-1 max-w-6xl w-full mx-auto px-4 py-5 flex flex-col justify-between gap-4">
+    <div id="slide-card" class="bg-white rounded-3xl border-2 border-emerald-200 shadow-xl p-5 sm:p-8 flex flex-col gap-5 animate-card">
+      <!-- Huy hiệu câu & chuyên đề -->
+      <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="badge-q-num" class="px-4 py-1.5 rounded-full bg-emerald-700 text-white font-black text-sm sm:text-base shadow-sm">
+            🍄 CÂU 1 / 12
+          </span>
+          <span id="badge-topic" class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs sm:text-sm">
+            Quy tắc bỏ ngoặc
+          </span>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 font-extrabold text-xs sm:text-sm">
+          Sweet Crossing • Toán 6
+        </span>
+      </div>
+
+      <!-- Khung biểu thức đề bài -->
+      <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border-2 border-amber-300 shadow-inner">
+        <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300 mb-2">
+          Đề bài trên chiếc nấm:
+        </div>
+        <div id="q-prompt" class="font-black text-white leading-relaxed" style="font-size: 1.75rem;"></div>
+      </div>
+
+      <!-- Khung nhập kiểm tra thử đáp án của học sinh trên bảng -->
+      <form id="check-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200">
+        <label for="stu-try-input" class="text-xs sm:text-sm font-extrabold text-emerald-950 shrink-0">
+          ✍️ Kiểm tra nhanh đáp án HS trả lời:
+        </label>
+        <input id="stu-try-input" type="text" autocomplete="off" placeholder="Nhập số nguyên (VD: -3 hoặc 18)..."
+               class="flex-1 px-4 py-2.5 rounded-xl bg-white border-2 border-emerald-300 font-black text-base sm:text-lg text-slate-900 focus:outline-none focus:border-emerald-600" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-sm shadow transition shrink-0">
+          Kiểm tra
+        </button>
+      </form>
+
+      <div id="try-feedback" class="hidden rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-base border-2"></div>
+
+      <!-- Khung Đáp án & Hướng dẫn giải chi tiết -->
+      <div id="solution-box" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-5 sm:p-6 flex flex-col gap-3 animate-card">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="solution-ans-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-emerald-700 text-white font-black text-lg sm:text-xl shadow-sm">
+            ✅ ĐÁP ÁN ĐÚNG: -3
+          </span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+            Hướng dẫn giải chi tiết
+          </span>
+        </div>
+        <div id="solution-steps" class="text-slate-800 font-semibold leading-relaxed space-y-2 pt-1" style="font-size: 1.25rem;"></div>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng dưới cùng -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-md px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <button id="btn-prev" type="button"
+              class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-extrabold text-sm sm:text-base transition">
+        ⬅️ Câu trước
+      </button>
+
+      <div class="flex items-center gap-2.5 flex-wrap justify-center">
+        <button id="btn-reset-q" type="button"
+                class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">
+          ↺ Làm mới câu này
+        </button>
+        <button id="btn-toggle-sol" type="button"
+                class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-md border-2 border-amber-500 transition">
+          👁️ Hiện Đáp Án &amp; Lời Giải
+        </button>
+      </div>
+
+      <button id="btn-next" type="button"
+              class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow transition">
+        Câu tiếp theo ➡️
+      </button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       CHẾ ĐỘ 2: DANH SÁCH 12 CÂU & HƯỚNG DẪN GIẢI CHI TIẾT
+       ===================================================================== -->
+  <section id="view-list" class="no-print hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">I. Bộ 12 Câu Hỏi Cố Định Trong Ngân Hàng Game</h2>
+        <p class="text-xs sm:text-sm text-slate-600 font-semibold">Đầy đủ đề bài, đáp án và lời giải từng bước theo chuyên đề.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-filter-all" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">Tất cả (12)</button>
+        <button id="btn-filter-ngoac" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">Quy tắc bỏ ngoặc (7)</button>
+        <button id="btn-filter-songuyen" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">Phép tính số nguyên (5)</button>
+      </div>
+    </div>
+
+    <div id="full-cards-container" class="grid grid-cols-1 gap-4"></div>
+  </section>
+
+  <!-- =====================================================================
+       CHẾ ĐỘ 3: BẢNG TRA CỨU NHANH & CÔNG THỨC CÂU SINH TỰ ĐỘNG
+       ===================================================================== -->
+  <section id="view-table" class="no-print hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-5">
+    <!-- Bảng tra cứu nhanh 12 câu -->
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-md">
+      <h2 class="text-xl sm:text-2xl font-black text-emerald-950 mb-4">II. Bảng Tra Cứu Nhanh Đáp Án Cho Giáo Viên</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-emerald-900 text-white">
+              <th class="py-3 px-4 rounded-tl-xl text-center w-20">Câu</th>
+              <th class="py-3 px-4">Chủ đề</th>
+              <th class="py-3 px-4">Biểu thức đề bài</th>
+              <th class="py-3 px-4 text-center">Đáp án</th>
+              <th class="py-3 px-4 rounded-tr-xl text-center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="quick-table-body" class="divide-y divide-slate-200 font-semibold"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Công thức tổng quát cho các câu sinh tự động từ nấm thứ 13 -->
+    <div class="bg-white rounded-3xl border-2 border-amber-300 p-5 sm:p-6 shadow-md flex flex-col gap-4">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-amber-300 text-amber-950 font-black text-xs uppercase">Từ chiếc nấm thứ 13 trở đi</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">III. Công Thức Tổng Quát Cho Các Câu Hỏi Sinh Tự Động</h2>
+        <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">
+          Khi học sinh ăn hết 12 chiếc nấm đầu tiên, hệ thống <code>MathBank.randomQuestion()</code> sẽ tự động sinh câu hỏi mới theo 2 mẫu công thức sau (với các số tự nhiên <em>a ∈ [3; 16]</em>, <em>b ∈ [2; 12]</em>, <em>c ∈ [1; 9]</em>):
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-300 p-4 sm:p-5">
+          <div class="text-xs font-black uppercase text-emerald-800 mb-1">Dạng 1 (Lượt chẵn • Quy tắc bỏ ngoặc)</div>
+          <div class="text-lg sm:text-xl font-black text-slate-900 mb-2">Đề bài: −(a − b) + c = ?</div>
+          <div class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 font-extrabold text-emerald-900 text-sm sm:text-base">
+            Công thức đáp án nhanh: <span class="text-rose-700 font-black">−a + b + c</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5">
+          <div class="text-xs font-black uppercase text-amber-900 mb-1">Dạng 2 (Lượt lẻ • Cộng trừ số nguyên)</div>
+          <div class="text-lg sm:text-xl font-black text-slate-900 mb-2">Đề bài: (−a) + (b + c) − (−c) = ?</div>
+          <div class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 font-extrabold text-amber-950 text-sm sm:text-base">
+            Công thức đáp án nhanh: <span class="text-rose-700 font-black">−a + b + 2c</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BẢN IN TỔNG HỢP (CHỈ HIỆN KHI IN)
+       ===================================================================== -->
+  <section id="print-sheet" class="hidden p-6 max-w-4xl mx-auto text-black">
+    <h1 class="text-xl font-black text-center mb-1">BỘ CÂU HỎI &amp; ĐÁP ÁN CHỮA BÀI – SWEET CROSSING (TOÁN 6)</h1>
+    <p class="text-xs text-center text-gray-600 mb-4">Chuyên đề: Phép tính số nguyên &amp; Quy tắc bỏ dấu ngoặc</p>
+    <div id="print-content" class="space-y-3"></div>
+  </section>
+
+  <!-- =====================================================================
+       SCRIPT DỮ LIỆU 12 CÂU HỎI & LỜI GIẢI CHI TIẾT
+       ===================================================================== -->
+  <script>
+    const SWEET_QUESTIONS = [
+      {
+        id: 1,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Bỏ ngoặc và tính: −(15 − 8) + 4 = ?",
+        shortExpr: "−(15 − 8) + 4",
+        answer: -3,
+        steps: [
+          "<strong>Cách 1 (Bỏ ngoặc):</strong> Trước ngoặc có dấu <code>−</code> nên ta đổi dấu các số hạng trong ngoặc:<br/><code>−(15 − 8) + 4 = −15 + 8 + 4 = −15 + 12 = <strong>−3</strong></code>.",
+          "<strong>Cách 2 (Tính trong ngoặc trước):</strong><br/><code>−(15 − 8) + 4 = −7 + 4 = <strong>−3</strong></code>."
+        ]
+      },
+      {
+        id: 2,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Tính nhanh: (24 − 17) − (24 + 3) = ?",
+        shortExpr: "(24 − 17) − (24 + 3)",
+        answer: -20,
+        steps: [
+          "Bỏ dấu ngoặc và nhóm các số đối nhau:<br/><code>(24 − 17) − (24 + 3) = 24 − 17 − 24 − 3 = (24 − 24) + (−17 − 3) = 0 + (−20) = <strong>−20</strong></code>."
+        ]
+      },
+      {
+        id: 3,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Bỏ ngoặc và tính: 18 − (6 − 11 + 5) = ?",
+        shortExpr: "18 − (6 − 11 + 5)",
+        answer: 18,
+        steps: [
+          "Bỏ ngoặc có dấu <code>−</code> đằng trước (đổi dấu toàn bộ số hạng bên trong):<br/><code>18 − (6 − 11 + 5) = 18 − 6 + 11 − 5 = (18 + 11) − (6 + 5) = 29 − 11 = <strong>18</strong></code>.",
+          "<em>(Hoặc nhận xét trong ngoặc: 6 − 11 + 5 = 0 ⇒ 18 − 0 = <strong>18</strong>)</em>."
+        ]
+      },
+      {
+        id: 4,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Tính: −(−12 + 7) − (9 − 4) = ?",
+        shortExpr: "−(−12 + 7) − (9 − 4)",
+        answer: 0,
+        steps: [
+          "Áp dụng quy tắc bỏ ngoặc trước dấu <code>−</code>:<br/><code>−(−12 + 7) − (9 − 4) = 12 − 7 − 9 + 4 = (12 + 4) − (7 + 9) = 16 − 16 = <strong>0</strong></code>."
+        ]
+      },
+      {
+        id: 5,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Bỏ ngoặc rồi tính: (35 − 14) − (15 − 14) = ?",
+        shortExpr: "(35 − 14) − (15 − 14)",
+        answer: 20,
+        steps: [
+          "Bỏ ngoặc và nhóm các số hạng thuận lợi:<br/><code>(35 − 14) − (15 − 14) = 35 − 14 − 15 + 14 = (35 − 15) + (−14 + 14) = 20 + 0 = <strong>20</strong></code>."
+        ]
+      },
+      {
+        id: 6,
+        topic: "Phép tính số nguyên",
+        prompt: "Tính: (−8) + 15 − (−3) = ?",
+        shortExpr: "(−8) + 15 − (−3)",
+        answer: 10,
+        steps: [
+          "Đổi phép trừ số nguyên thành cộng với số đối: <code>−(−3) = +3</code>:<br/><code>(−8) + 15 − (−3) = −8 + 15 + 3 = −8 + 18 = <strong>10</strong></code>."
+        ]
+      },
+      {
+        id: 7,
+        topic: "Phép tính số nguyên",
+        prompt: "Tính: (−4) × 6 + 18 : (−3) = ?",
+        shortExpr: "(−4) × 6 + 18 : (−3)",
+        answer: -30,
+        steps: [
+          "Thực hiện nhân, chia trước; cộng, trừ sau (nhân/chia hai số nguyên khác dấu cho kết quả âm):<br/><code>(−4) × 6 + 18 : (−3) = −24 + (−6) = <strong>−30</strong></code>."
+        ]
+      },
+      {
+        id: 8,
+        topic: "Phép tính số nguyên",
+        prompt: "Tính: (−5) × (−7) − 12 = ?",
+        shortExpr: "(−5) × (−7) − 12",
+        answer: 23,
+        steps: [
+          "Nhân hai số nguyên cùng dấu âm cho kết quả dương: <code>(−5) × (−7) = 35</code>:<br/><code>(−5) × (−7) − 12 = 35 − 12 = <strong>23</strong></code>."
+        ]
+      },
+      {
+        id: 9,
+        topic: "Phép tính số nguyên",
+        prompt: "Tính: 25 − (−3) × (−4) = ?",
+        shortExpr: "25 − (−3) × (−4)",
+        answer: 13,
+        steps: [
+          "Thực hiện phép nhân trước: <code>(−3) × (−4) = 12</code>:<br/><code>25 − (−3) × (−4) = 25 − 12 = <strong>13</strong></code>."
+        ]
+      },
+      {
+        id: 10,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Tính: −(10 + 5 − 2) + (13 − 6) = ?",
+        shortExpr: "−(10 + 5 − 2) + (13 − 6)",
+        answer: -6,
+        steps: [
+          "Bỏ dấu ngoặc (ngoặc đầu có dấu <code>−</code> nên đổi dấu, ngoặc sau có dấu <code>+</code> nên giữ nguyên dấu):<br/><code>−(10 + 5 − 2) + (13 − 6) = −10 − 5 + 2 + 13 − 6 = (−10 − 5 − 6) + (2 + 13) = −21 + 15 = <strong>−6</strong></code>."
+        ]
+      },
+      {
+        id: 11,
+        topic: "Phép tính số nguyên",
+        prompt: "Tính: (−48) : 8 + (−9) × (−2) = ?",
+        shortExpr: "(−48) : 8 + (−9) × (−2)",
+        answer: 12,
+        steps: [
+          "Thực hiện phép chia và phép nhân trước:<br/>• <code>(−48) : 8 = −6</code> (chia hai số nguyên khác dấu)<br/>• <code>(−9) × (−2) = 18</code> (nhân hai số nguyên cùng dấu)",
+          "Cộng hai kết quả: <code>−6 + 18 = <strong>12</strong></code>."
+        ]
+      },
+      {
+        id: 12,
+        topic: "Quy tắc bỏ ngoặc",
+        prompt: "Bỏ ngoặc và tính: 30 − [12 − (−5 + 2)] = ?",
+        shortExpr: "30 − [12 − (−5 + 2)]",
+        answer: 15,
+        steps: [
+          "Bỏ ngoặc tròn trước rồi đến ngoặc vuông:<br/><code>30 − [12 − (−5 + 2)] = 30 − [12 + 5 − 2] = 30 − 12 − 5 + 2 = (30 + 2) − (12 + 5) = 32 − 17 = <strong>15</strong></code>."
+        ]
+      }
+    ];
+
+    const state = {
+      activeTab: "slide", // 'slide' | 'list' | 'table'
+      currentIndex: 0,
+      fontScale: 1,
+      revealed: SWEET_QUESTIONS.map(() => false),
+      listFilter: "all"
+    };
+
+    const el = {
+      pills: document.getElementById("question-pills"),
+      pillNav: document.getElementById("pill-nav"),
+      viewSlide: document.getElementById("view-slide"),
+      viewList: document.getElementById("view-list"),
+      viewTable: document.getElementById("view-table"),
+      slideCard: document.getElementById("slide-card"),
+      badgeQNum: document.getElementById("badge-q-num"),
+      badgeTopic: document.getElementById("badge-topic"),
+      qPrompt: document.getElementById("q-prompt"),
+      checkForm: document.getElementById("check-form"),
+      stuTryInput: document.getElementById("stu-try-input"),
+      tryFeedback: document.getElementById("try-feedback"),
+      solutionBox: document.getElementById("solution-box"),
+      solutionAnsBadge: document.getElementById("solution-ans-badge"),
+      solutionSteps: document.getElementById("solution-steps"),
+      btnPrev: document.getElementById("btn-prev"),
+      btnNext: document.getElementById("btn-next"),
+      btnResetQ: document.getElementById("btn-reset-q"),
+      btnToggleSol: document.getElementById("btn-toggle-sol"),
+      btnTabSlide: document.getElementById("btn-tab-slide"),
+      btnTabList: document.getElementById("btn-tab-list"),
+      btnTabTable: document.getElementById("btn-tab-table"),
+      btnFontUp: document.getElementById("btn-font-up"),
+      btnFontDown: document.getElementById("btn-font-down"),
+      btnPrint: document.getElementById("btn-print"),
+      fullCardsContainer: document.getElementById("full-cards-container"),
+      quickTableBody: document.getElementById("quick-table-body"),
+      printContent: document.getElementById("print-content")
+    };
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      el.viewSlide.classList.toggle("hidden", tab !== "slide");
+      el.pillNav.classList.toggle("hidden", tab !== "slide");
+      el.viewList.classList.toggle("hidden", tab !== "list");
+      el.viewTable.classList.toggle("hidden", tab !== "table");
+
+      const activeCls = "px-3.5 py-2 rounded-xl bg-amber-400 text-emerald-950 text-xs sm:text-sm font-black shadow transition";
+      const idleCls = "px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition";
+
+      el.btnTabSlide.className = tab === "slide" ? activeCls : idleCls;
+      el.btnTabList.className = tab === "list" ? activeCls : idleCls;
+      el.btnTabTable.className = tab === "table" ? activeCls : idleCls;
+
+      if (tab === "list") renderFullList();
+      if (tab === "table") renderQuickTable();
+    }
+
+    function renderPills() {
+      el.pills.innerHTML = SWEET_QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isDone = state.revealed[idx];
+        let cls = "w-9 h-9 rounded-xl font-black text-xs sm:text-sm border-2 transition flex items-center justify-center ";
+        if (isCurrent) {
+          cls += "bg-emerald-950 text-amber-300 border-amber-400 scale-105 shadow";
+        } else if (isDone) {
+          cls += "bg-emerald-100 text-emerald-900 border-emerald-500";
+        } else {
+          cls += "bg-slate-50 text-slate-700 border-slate-300 hover:bg-amber-50";
+        }
+        return `<button type="button" data-idx="${idx}" class="${cls}" title="Câu ${q.id}: ${q.topic}">${q.id}</button>`;
+      }).join("");
+
+      el.pills.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.dataset.idx);
+          renderSlide();
+        });
+      });
+    }
+
+    function applyFontScale() {
+      el.qPrompt.style.fontSize = `${(1.75 * state.fontScale).toFixed(2)}rem`;
+      el.solutionSteps.style.fontSize = `${(1.25 * state.fontScale).toFixed(2)}rem`;
+    }
+
+    function renderSlide() {
+      const idx = state.currentIndex;
+      const q = SWEET_QUESTIONS[idx];
+      const isShown = state.revealed[idx];
+
+      renderPills();
+
+      el.slideCard.classList.remove("animate-card");
+      void el.slideCard.offsetWidth;
+      el.slideCard.classList.add("animate-card");
+
+      el.badgeQNum.textContent = `🍄 CÂU ${q.id} / ${SWEET_QUESTIONS.length}`;
+      el.badgeTopic.textContent = q.topic;
+      el.qPrompt.textContent = q.prompt;
+
+      el.tryFeedback.classList.add("hidden");
+      el.stuTryInput.value = "";
+
+      if (isShown) {
+        el.solutionBox.classList.remove("hidden");
+        el.solutionAnsBadge.textContent = `✅ ĐÁP ÁN ĐÚNG: ${q.answer}`;
+        el.solutionSteps.innerHTML = q.steps.map((s) => `<div>${s}</div>`).join("");
+        el.btnToggleSol.textContent = "🙈 Ẩn Đáp Án & Lời Giải";
+        el.btnToggleSol.className = "px-6 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black text-sm sm:text-base shadow-md transition";
+      } else {
+        el.solutionBox.classList.add("hidden");
+        el.btnToggleSol.textContent = "👁️ Hiện Đáp Án & Lời Giải";
+        el.btnToggleSol.className = "px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-md border-2 border-amber-500 transition";
+      }
+
+      el.btnPrev.disabled = idx === 0;
+      el.btnNext.disabled = idx === SWEET_QUESTIONS.length - 1;
+      applyFontScale();
+    }
+
+    function renderFullList() {
+      const filtered = SWEET_QUESTIONS.filter((q) => {
+        if (state.listFilter === "ngoac") return q.topic === "Quy tắc bỏ ngoặc";
+        if (state.listFilter === "songuyen") return q.topic === "Phép tính số nguyên";
+        return true;
+      });
+
+      el.fullCardsContainer.innerHTML = filtered.map((q) => {
+        const realIdx = SWEET_QUESTIONS.findIndex((item) => item.id === q.id);
+        return `
+          <article class="bg-white rounded-2xl border-2 border-slate-200 p-5 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-black text-xs">Câu ${q.id}</span>
+                <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs">${q.topic}</span>
+              </div>
+              <button type="button" data-jump="${realIdx}" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold transition">
+                🖥️ Chiếu câu này
+              </button>
+            </div>
+            <div class="text-base sm:text-lg font-black text-slate-900">${q.prompt}</div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm sm:text-base text-slate-800 space-y-1.5">
+              <div class="font-black text-emerald-800">✅ Đáp án đúng: ${q.answer}</div>
+              ${q.steps.map((s) => `<div>${s}</div>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.fullCardsContainer.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.dataset.jump);
+          switchTab("slide");
+          renderSlide();
+        });
+      });
+    }
+
+    function renderQuickTable() {
+      el.quickTableBody.innerHTML = SWEET_QUESTIONS.map((q, idx) => `
+        <tr class="hover:bg-emerald-50/60 transition">
+          <td class="py-3 px-4 text-center font-black text-emerald-800">${q.id}</td>
+          <td class="py-3 px-4 text-slate-700">${q.topic}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${q.shortExpr}</td>
+          <td class="py-3 px-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-lg bg-amber-200 text-amber-950 font-black">${q.answer}</span>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button type="button" data-jump="${idx}" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold">
+              Chiếu bài
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      el.quickTableBody.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.dataset.jump);
+          switchTab("slide");
+          renderSlide();
+        });
+      });
+    }
+
+    function buildPrintSheet() {
+      el.printContent.innerHTML = SWEET_QUESTIONS.map((q) => `
+        <div class="border border-gray-300 rounded-lg p-3 break-inside-avoid">
+          <div class="text-xs font-bold text-gray-600">Câu ${q.id} (${q.topic})</div>
+          <div class="font-bold text-sm my-1">${q.prompt}</div>
+          <div class="text-xs bg-gray-100 p-2 rounded space-y-1">
+            <div><strong>Đáp án đúng: ${q.answer}</strong></div>
+            ${q.steps.map((s) => `<div>${s}</div>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       SỰ KIỆN TƯƠNG TÁC
+       ===================================================================== */
+    el.checkForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = el.stuTryInput.value.trim().replace(/−/g, "-").replace(/\s+/g, "");
+      el.tryFeedback.classList.remove("hidden");
+
+      if (!/^[+-]?\d+$/.test(raw)) {
+        el.tryFeedback.className = "rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-base border-2 bg-amber-50 border-amber-400 text-amber-900";
+        el.tryFeedback.textContent = "⚠️ Vui lòng nhập một số nguyên hợp lệ (ví dụ: -3 hoặc 18).";
+        return;
+      }
+
+      const val = parseInt(raw, 10);
+      const q = SWEET_QUESTIONS[state.currentIndex];
+      if (val === q.answer) {
+        state.revealed[state.currentIndex] = true;
+        renderSlide();
+        el.tryFeedback.classList.remove("hidden");
+        el.tryFeedback.className = "rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-base border-2 bg-emerald-100 border-emerald-500 text-emerald-950";
+        el.tryFeedback.textContent = `🎉 Chính xác! Kết quả bằng ${q.answer}.`;
+      } else {
+        el.tryFeedback.className = "rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-base border-2 bg-rose-50 border-rose-400 text-rose-900";
+        el.tryFeedback.textContent = `❌ Kết quả ${val} chưa đúng. Em hãy kiểm tra lại dấu và thứ tự thực hiện phép tính nhé!`;
+      }
+    });
+
+    el.btnToggleSol.addEventListener("click", () => {
+      state.revealed[state.currentIndex] = !state.revealed[state.currentIndex];
+      renderSlide();
+    });
+
+    el.btnResetQ.addEventListener("click", () => {
+      state.revealed[state.currentIndex] = false;
+      renderSlide();
+    });
+
+    el.btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderSlide();
+      }
+    });
+
+    el.btnNext.addEventListener("click", () => {
+      if (state.currentIndex < SWEET_QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        renderSlide();
+      }
+    });
+
+    el.btnFontUp.addEventListener("click", () => {
+      state.fontScale = Math.min(1.45, +(state.fontScale + 0.1).toFixed(2));
+      applyFontScale();
+    });
+
+    el.btnFontDown.addEventListener("click", () => {
+      state.fontScale = Math.max(0.85, +(state.fontScale - 0.1).toFixed(2));
+      applyFontScale();
+    });
+
+    el.btnTabSlide.addEventListener("click", () => switchTab("slide"));
+    el.btnTabList.addEventListener("click", () => switchTab("list"));
+    el.btnTabTable.addEventListener("click", () => switchTab("table"));
+
+    document.getElementById("btn-filter-all").addEventListener("click", () => {
+      state.listFilter = "all";
+      renderFullList();
+    });
+    document.getElementById("btn-filter-ngoac").addEventListener("click", () => {
+      state.listFilter = "ngoac";
+      renderFullList();
+    });
+    document.getElementById("btn-filter-songuyen").addEventListener("click", () => {
+      state.listFilter = "songuyen";
+      renderFullList();
+    });
+
+    el.btnPrint.addEventListener("click", () => {
+      buildPrintSheet();
+      window.print();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "slide") return;
+      if (document.activeElement === el.stuTryInput) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        if (state.currentIndex < SWEET_QUESTIONS.length - 1) {
+          state.currentIndex += 1;
+          renderSlide();
+        }
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderSlide();
+        }
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        state.revealed[state.currentIndex] = !state.revealed[state.currentIndex];
+        renderSlide();
+      }
+    });
+
+    // Khởi tạo màn hình trình chiếu ban đầu
+    renderSlide();
+  </script>
+</body>
+</html>
