@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài giảng Toán 6: So sánh hai phân số -3/5 và 9/(-15) (U - D - S - C - R)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #16100a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: Tahoma, Verdana, Geneva, sans-serif;
+    }
+
+    /* Khung sân khấu chuẩn 16:9 tự co giãn theo màn chiếu */
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      background-color: #ebd09e;
+    }
+
+    /* Nền vector giấy da cổ điển + cây + lá + 4 biển gỗ U-D-S-C */
+    #bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* 5 Nút U - D - S - C - R bên trái */
+    .wooden-btn {
+      position: absolute;
+      left: 0.4%;
+      width: 11.4%;
+      height: 13.6%;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 20;
+      background: transparent;
+      border: 3px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .wooden-btn:hover {
+      transform: scale(1.04) translateX(4px);
+      border-color: rgba(255, 248, 220, 0.65);
+    }
+
+    .wooden-btn.active {
+      border-color: #fff3b0;
+      box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.7), 0 8px 20px rgba(0, 0, 0, 0.4);
+      transform: scale(1.04) translateX(5px);
+    }
+
+    #btn-U { top: 11.2%; }
+    #btn-D { top: 27.6%; }
+    #btn-S { top: 44.0%; }
+    #btn-C { top: 60.4%; }
+    #btn-R {
+      top: 76.8%;
+      background: linear-gradient(180deg, #f8d89c 0%, #dfab63 100%);
+      border: 3.5px solid #5c2e0e;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+    }
+
+    .badge-r {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f59e0b, #b45309);
+      border: 3px solid #78350f;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5), 0 3px 6px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 700;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Thanh công cụ tự ẩn sát mép trên */
+    #top-hover-zone {
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 4%;
+      height: 44px;
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-top: 6px;
+    }
+
+    #top-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 48, 56, 0.92);
+      backdrop-filter: blur(4px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 232, 179, 0.55);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #top-hover-zone:hover #top-toolbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tool-btn {
+      background: rgba(255, 248, 231, 0.16);
+      color: #fff8e7;
+      border: 1px solid rgba(255, 232, 179, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 248, 231, 0.32);
+    }
+
+    /* Vùng sân khấu nội dung chính */
+    #content-area {
+      position: absolute;
+      top: 22px;
+      left: 175px;
+      right: 42px;
+      bottom: 22px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .mode-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* Hiệu ứng xuất hiện mượt mà, giữ nguyên hiển thị */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .part-reveal {
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .part-reveal.shown {
+      opacity: 1;
+    }
+
+    /* Khung giấy vở kẻ ngang */
+    .paper-board {
+      flex: 1;
+      background-color: #fbf7f0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 46px,
+        #e5ded3 47px
+      );
+      border-radius: 22px;
+      border: 3px solid #d97706;
+      border-bottom: 14px solid #f97316;
+      box-shadow: 0 12px 30px rgba(68, 38, 12, 0.22);
+      padding: 16px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Phân số đứng chuẩn toán học */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      vertical-align: middle;
+      font-weight: 700;
+      margin: 0 3px;
+    }
+
+    .frac-bar {
+      width: 100%;
+      min-width: 30px;
+      height: 2.5px;
+      background: currentColor;
+      margin: 2px 0;
+      border-radius: 2px;
+    }
+
+    .frac.xs {
+      font-size: 11px;
+    }
+    .frac.xs .frac-bar {
+      min-width: 18px;
+      height: 1.6px;
+      margin: 1px 0;
+    }
+
+    .frac.sm {
+      font-size: 16px;
+    }
+    .frac.sm .frac-bar {
+      min-width: 24px;
+      height: 2px;
+      margin: 2px 0;
+    }
+
+    .frac.md {
+      font-size: 23px;
+    }
+    .frac.md .frac-bar {
+      min-width: 38px;
+      height: 2.8px;
+    }
+
+    .problem-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 29px;
+      font-weight: 700;
+      color: #1e293b;
+      flex-shrink: 0;
+    }
+
+    /* ==================== MỤC U ==================== */
+    .u-center-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .u-mouse-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .u-right-col {
+      width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .speech-pink {
+      position: relative;
+      background: #f4d2d2;
+      border-radius: 50%;
+      padding: 24px 28px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.32;
+      box-shadow: 0 4px 12px rgba(190, 24, 93, 0.12);
+    }
+
+    .speech-pink::after {
+      content: "";
+      position: absolute;
+      right: -16px;
+      top: 34%;
+      border-width: 11px 0 11px 22px;
+      border-style: solid;
+      border-color: transparent transparent transparent #f4d2d2;
+    }
+
+    .speech-ans {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 2px solid #e11d48;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 17.5px;
+      color: #9f1239;
+    }
+
+    .speech-yellow {
+      position: relative;
+      align-self: flex-start;
+      background: #fef08a;
+      border-radius: 50%;
+      padding: 18px 34px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.25;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.16);
+    }
+
+    .speech-yellow::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: 18%;
+      border-width: 10px 0 10px 22px;
+      border-style: solid;
+      border-color: transparent transparent transparent #fef08a;
+    }
+
+    /* ==================== MỤC D ==================== */
+    .d-compare-layout {
+      display: grid;
+      grid-template-columns: 375px 1fr;
+      gap: 16px;
+      flex: 1;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .d-steps-card {
+      background: #ffffff;
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.14);
+      min-width: 0;
+    }
+
+    .d-step-box {
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .d-step-box.s-pos {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+
+    .d-step-box.s-common {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .d-step-box.s-cmp {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .d-step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .d-step-math {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e293b;
+      padding-left: 4px;
+    }
+
+    .hand-sketch-sub {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 1.5px dashed rgba(220, 38, 38, 0.35);
+      font-family: "Comic Sans MS", "Segoe Script", Tahoma, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #dc2626;
+      letter-spacing: 0.3px;
+    }
+
+    .d-model-panel {
+      background: #ffffff;
+      border: 2.5px solid #2563eb;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+      min-width: 0;
+    }
+
+    .d-model-header {
+      font-size: 19px;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .model-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .model-bar-label {
+      width: 132px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .model-segments-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      flex: 1;
+      height: 54px;
+      border: 2.5px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+      min-width: 0;
+    }
+
+    .model-segments-15 {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      flex: 1;
+      height: 54px;
+      border: 2.5px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      position: relative;
+      min-width: 0;
+    }
+
+    .empty-unit-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f8fafc;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .empty-unit-hint.hidden {
+      opacity: 0;
+    }
+
+    .seg-cell {
+      border-right: 1.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      z-index: 2;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .seg-cell:last-child {
+      border-right: none;
+    }
+
+    .seg-cell.shaded-blue {
+      background: #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .seg-cell.shaded-amber {
+      background: #fde68a;
+      color: #92400e;
+    }
+
+    .d-rule-box {
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-left: 8px solid #15803d;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ==================== MỤC S ==================== */
+    .s-steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .s-step-card {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-left: 10px solid #7c3aed;
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 22px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .s-step-card.final {
+      background: #faf5ff;
+      border-color: #9333ea;
+    }
+
+    .s-tag {
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .think-blank-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      min-height: 62px;
+      padding: 4px 14px;
+      border-radius: 12px;
+      border: 2.5px dashed #a855f7;
+      background: #faf5ff;
+    }
+
+    .think-placeholder {
+      font-size: 20px;
+      font-weight: 700;
+      color: #c084fc;
+      letter-spacing: 2px;
+    }
+
+    .think-blank-box.answered {
+      border-style: solid;
+      border-color: #7c3aed;
+      background: #f3e8ff;
+    }
+
+    .think-blank-box.answered .think-placeholder {
+      display: none;
+    }
+
+    /* ==================== MỤC C ==================== */
+    .c-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .c-check-card {
+      background: #ffffff;
+      border: 2.5px solid #2563eb;
+      border-left: 10px solid #1d4ed8;
+      border-radius: 16px;
+      padding: 18px 26px;
+      font-size: 23px;
+      line-height: 1.45;
+      color: #1e293b;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.08);
+    }
+
+    .c-tag {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* ==================== MỤC R (CẬP NHẬT THEO YÊU CẦU MỚI) ==================== */
+    .r-heading {
+      text-align: center;
+      font-size: 33px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .r-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      flex: 1;
+    }
+
+    .r-card {
+      background: #ffffff;
+      border: 2.5px solid #d97706;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.1);
+    }
+
+    .r-card-title {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    .r-card-body {
+      font-size: 18.5px;
+      line-height: 1.42;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .r-step-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+
+    .r-cmp-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+
+    .txt-red { color: #b91c1c; font-weight: 700; }
+    .txt-gold { color: #b45309; font-weight: 700; }
+    .txt-blue { color: #1d4ed8; font-weight: 700; }
+    .txt-green { color: #15803d; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div id="stage">
+    <!-- Nền vector giấy da cổ điển + cây + lá + 4 biển gỗ U-D-S-C -->
+    <svg id="bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="parchmentGrad" cx="55%" cy="50%" r="65%">
+          <stop offset="0%" stop-color="#f9e6be" />
+          <stop offset="75%" stop-color="#edd09a" />
+          <stop offset="100%" stop-color="#cfa463" />
+        </radialGradient>
+        <linearGradient id="woodSign" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8d89c" />
+          <stop offset="100%" stop-color="#dfab63" />
+        </linearGradient>
+      </defs>
+      <rect width="1280" height="720" fill="url(#parchmentGrad)" />
+      <rect x="24" y="0" width="24" height="690" fill="#7c4418" />
+      <rect x="30" y="0" width="8" height="690" fill="#9c5923" />
+      <ellipse cx="62" cy="692" rx="34" ry="16" fill="#7f8c8d" />
+      <path d="M36 690 Q20 640 8 625 Q32 645 44 685 Z" fill="#3a8c28" />
+      <path d="M44 690 Q52 630 68 615 Q62 648 52 688 Z" fill="#4aa832" />
+      <path d="M42 20 Q110 5 185 38 Q115 32 52 44 Z" fill="#438d2b" />
+      <path d="M45 30 Q100 45 150 92 Q98 62 46 52 Z" fill="#56a836" />
+      <path d="M1280 15 Q1180 10 1115 55 Q1190 36 1280 42 Z" fill="#438d2b" />
+      <path d="M1280 45 Q1190 60 1145 112 Q1210 78 1280 75 Z" fill="#56a836" />
+      <path d="M1280 680 Q1220 610 1190 560 Q1235 615 1280 650 Z" fill="#438d2b" />
+
+      <!-- 4 Biển gỗ U, D, S, C -->
+      <g transform="translate(6, 80)">
+        <rect width="144" height="96" rx="20" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4"/>
+        <circle cx="44" cy="48" r="33" fill="#c92a1d" stroke="#7f160e" stroke-width="3"/>
+        <text x="44" y="61" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="38" font-weight="bold">U</text>
+      </g>
+      <g transform="translate(6, 198)">
+        <rect width="144" height="96" rx="20" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4"/>
+        <circle cx="44" cy="48" r="33" fill="#238834" stroke="#13521e" stroke-width="3"/>
+        <text x="44" y="61" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="38" font-weight="bold">D</text>
+      </g>
+      <g transform="translate(6, 316)">
+        <rect width="144" height="96" rx="20" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4"/>
+        <circle cx="44" cy="48" r="33" fill="#6b279c" stroke="#411463" stroke-width="3"/>
+        <text x="44" y="61" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="38" font-weight="bold">S</text>
+      </g>
+      <g transform="translate(6, 434)">
+        <rect width="144" height="96" rx="20" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4"/>
+        <circle cx="44" cy="48" r="33" fill="#1560bd" stroke="#0c3975" stroke-width="3"/>
+        <text x="44" y="61" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="38" font-weight="bold">C</text>
+      </g>
+    </svg>
+
+    <!-- 5 Nút U - D - S - C - R -->
+    <button id="btn-U" class="wooden-btn active" onclick="switchMode('U', event)" title="U (Phím 1)"></button>
+    <button id="btn-D" class="wooden-btn" onclick="switchMode('D', event)" title="D (Phím 2)"></button>
+    <button id="btn-S" class="wooden-btn" onclick="switchMode('S', event)" title="S (Phím 3)"></button>
+    <button id="btn-C" class="wooden-btn" onclick="switchMode('C', event)" title="C (Phím 4)"></button>
+    <button id="btn-R" class="wooden-btn" onclick="switchMode('R', event)" title="R - Ôn tập (Phím 5)">
+      <div class="badge-r">R</div>
+    </button>
+
+    <!-- Thanh công cụ tự ẩn sát mép trên -->
+    <div id="top-hover-zone">
+      <div id="top-toolbar" onclick="event.stopPropagation()">
+        <button class="tool-btn" onclick="prevStep()">◀ Lùi</button>
+        <button class="tool-btn" onclick="nextStep()">Tiếp ▶</button>
+        <button class="tool-btn" onclick="revealAll()">Hiện tất cả</button>
+        <button class="tool-btn" onclick="resetCurrent()">Đặt lại</button>
+        <button class="tool-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+      </div>
+    </div>
+
+    <!-- Vùng nội dung chính -->
+    <div id="content-area" onclick="nextStep()">
+
+      <!-- ==================== MỤC U ==================== -->
+      <div id="panel-U" class="mode-panel active">
+        <div class="paper-board">
+          <div class="problem-row reveal-item" data-step="1">
+            <span>So sánh hai phân số</span>
+            <span class="frac md"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+            <span>và</span>
+            <span class="frac md"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+          </div>
+
+          <div class="u-center-row">
+            <div class="u-mouse-stage reveal-item" data-step="1">
+              <svg viewBox="0 0 560 320" width="520" height="300" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(22, 118)">
+                  <polygon points="10,58 105,12 135,58 10,88" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="10,58 105,12 118,22 25,68" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+                  <circle cx="52" cy="52" r="6" fill="#d97706"/>
+                  <circle cx="88" cy="42" r="5" fill="#d97706"/>
+                  <text x="74" y="68" font-family="Tahoma" font-size="22" font-weight="bold" fill="#451a03" text-anchor="middle">-3/5</text>
+                </g>
+
+                <g transform="translate(390, 128)">
+                  <polygon points="10,48 128,12 145,58 10,78" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="10,48 128,12 136,22 20,56" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+                  <circle cx="48" cy="46" r="5" fill="#d97706"/>
+                  <circle cx="115" cy="44" r="5" fill="#d97706"/>
+                  <text x="82" y="62" font-family="Tahoma" font-size="21" font-weight="bold" fill="#451a03" text-anchor="middle">9/-15</text>
+                </g>
+
+                <path d="M 325 255 C 375 265, 385 215, 345 210 C 315 206, 325 236, 355 232" fill="none" stroke="#9a5b25" stroke-width="6" stroke-linecap="round"/>
+
+                <rect x="232" y="232" width="24" height="36" rx="8" fill="#facc15" stroke="#78350f" stroke-width="3"/>
+                <rect x="292" y="232" width="24" height="36" rx="8" fill="#facc15" stroke="#78350f" stroke-width="3"/>
+                <ellipse cx="238" cy="272" rx="18" ry="8" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+                <ellipse cx="310" cy="272" rx="18" ry="8" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+
+                <rect x="228" y="168" width="96" height="46" rx="14" fill="#ffffff" stroke="#78350f" stroke-width="3"/>
+                <rect x="228" y="204" width="96" height="32" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+
+                <path d="M 228 182 L 152 162" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 228 182 L 152 162" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M 324 182 L 402 164" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 324 182 L 402 164" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                <circle cx="195" cy="82" r="44" fill="#fef08a" stroke="#78350f" stroke-width="3.5"/>
+                <circle cx="195" cy="82" r="26" fill="#fde047"/>
+                <circle cx="357" cy="82" r="44" fill="#fef08a" stroke="#78350f" stroke-width="3.5"/>
+                <circle cx="357" cy="82" r="26" fill="#fde047"/>
+                <ellipse cx="276" cy="116" rx="66" ry="56" fill="#facc15" stroke="#78350f" stroke-width="3.5"/>
+                <path d="M 234 94 Q 248 88, 260 95" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="248" cy="106" r="5" fill="#1e293b"/>
+                <path d="M 292 95 Q 306 88, 318 94" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="304" cy="106" r="5" fill="#1e293b"/>
+                <ellipse cx="228" cy="122" rx="10" ry="6" fill="#fda4af"/>
+                <ellipse cx="324" cy="122" rx="10" ry="6" fill="#fda4af"/>
+                <ellipse cx="276" cy="122" rx="8" ry="6" fill="#78350f"/>
+                <path d="M 262 134 Q 276 146, 290 134" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="u-right-col">
+              <div class="speech-pink reveal-item" data-step="2">
+                <div>Muốn so sánh hai phân số chúng cần có gì giống nhau?</div>
+                <div class="speech-ans reveal-item" data-step="3">
+                  Cần đưa về dạng có <strong>mẫu số dương giống nhau</strong> (cùng mẫu dương).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="speech-yellow reveal-item" data-step="4">
+            Hãy thử<br/>nhé!
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC D (GIỮ NGUYÊN) ==================== -->
+      <div id="panel-D" class="mode-panel">
+        <div class="paper-board">
+          <div class="problem-row reveal-item" data-step="1">
+            <span>So sánh hai phân số</span>
+            <span class="frac md"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+            <span>và</span>
+            <span class="frac md"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+          </div>
+
+          <div class="d-compare-layout">
+            <div class="d-steps-card">
+              <div class="d-step-box s-pos reveal-item" data-step="2">
+                <div class="d-step-title txt-gold">1. Đưa mẫu âm về mẫu dương trước</div>
+                <div class="d-step-math reveal-item" data-step="3">
+                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                  <span style="font-size:14.5px; color:#475569;">(mẫu dương 15)</span>
+                </div>
+                <div class="hand-sketch-sub reveal-item" data-step="3">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>và</span>
+                  <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+              </div>
+
+              <div class="d-step-box s-common reveal-item" data-step="4">
+                <div class="d-step-title txt-blue">2. Quy đồng mẫu số (MSC = 15)</div>
+                <div class="d-step-math reveal-item" data-step="5">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>(-3) · 3</span><span class="frac-bar"></span><span>5 · 3</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-blue"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+                <div class="hand-sketch-sub reveal-item" data-step="5">
+                  <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                  <span>và</span>
+                  <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+              </div>
+
+              <div class="d-step-box s-cmp reveal-item" data-step="6">
+                <div class="d-step-title txt-green">3. So sánh tử số</div>
+                <div class="d-step-math reveal-item" data-step="7">
+                  <span>Tử số: <strong>-9 = -9</strong></span>
+                  <span>⇒</span>
+                  <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-red"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                </div>
+                <div class="hand-sketch-sub reveal-item" data-step="7">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-model-panel reveal-item" data-step="8">
+              <div class="d-model-header">
+                <span>📊 Mô hình trực quan so sánh độ lớn</span>
+                <span style="font-size:14.5px; background:#dbeafe; color:#1d4ed8; padding:3px 12px; border-radius:999px;">1 đơn vị</span>
+              </div>
+
+              <div class="model-bar-row">
+                <div class="model-bar-label">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>(5 phần)</span>
+                </div>
+                <div class="model-segments-5" id="bar-5">
+                  <div class="empty-unit-hint" id="hint-bar-5">1 đơn vị (chờ đáp án)</div>
+                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>5</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>5</span></span></div>
+                </div>
+              </div>
+
+              <div class="model-bar-row reveal-item" data-step="10">
+                <div class="model-bar-label">
+                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+                <div class="model-segments-15" id="bar-15">
+                  <div class="empty-unit-hint" id="hint-bar-15">1 đơn vị (chờ đáp án)</div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>1</span><span class="frac-bar"></span><span>15</span></span></div>
+                </div>
+              </div>
+
+              <div class="d-rule-box reveal-item" data-step="12">
+                <span>Kết luận từ mô hình:</span>
+                <span class="reveal-item" data-step="13" style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <span class="frac sm txt-blue"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                  <span>nên</span>
+                  <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-red"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC S (GIỮ NGUYÊN) ==================== -->
+      <div id="panel-S" class="mode-panel">
+        <div class="paper-board">
+          <div class="problem-row reveal-item" data-step="1">
+            <span>So sánh hai phân số</span>
+            <span class="frac md"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+            <span>và</span>
+            <span class="frac md"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+          </div>
+
+          <div class="s-steps-col">
+            <div class="s-step-card reveal-item" data-step="2">
+              <div><span class="s-tag">Bước 1</span><span>Đưa phân số có mẫu âm về mẫu dương:</span></div>
+              <div class="think-blank-box" data-box-step="3">
+                <span class="think-placeholder">?</span>
+                <div class="reveal-item txt-gold" data-step="3" style="display:flex; align-items:center; gap:8px; font-weight:700;">
+                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s-step-card reveal-item" data-step="4">
+              <div><span class="s-tag">Bước 2</span><span>Quy đồng mẫu số hai phân số (MSC = 15):</span></div>
+              <div class="think-blank-box" data-box-step="5">
+                <span class="think-placeholder">?</span>
+                <div class="reveal-item txt-blue" data-step="5" style="display:flex; align-items:center; gap:8px; font-weight:700;">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>(-3) · 3</span><span class="frac-bar"></span><span>5 · 3</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s-step-card final reveal-item" data-step="6">
+              <div><span class="s-tag" style="background:#9333ea;">Kết luận</span><span>So sánh hai phân số cùng mẫu dương:</span></div>
+              <div class="think-blank-box" data-box-step="7">
+                <span class="think-placeholder">?</span>
+                <div class="reveal-item txt-red" data-step="7" style="display:flex; align-items:center; gap:8px; font-weight:700;">
+                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC C (GIỮ NGUYÊN) ==================== -->
+      <div id="panel-C" class="mode-panel">
+        <div class="paper-board">
+          <div class="problem-row reveal-item" data-step="1">
+            <span>Kiểm tra lại kết quả so sánh</span>
+          </div>
+
+          <div class="c-cards-col">
+            <div class="c-check-card reveal-item" data-step="2">
+              <div class="c-tag">1. Kiểm tra bước đổi mẫu âm thành mẫu dương</div>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span>• Đưa dấu trừ ở mẫu của</span>
+                <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                <span>lên tử:</span>
+                <span class="frac sm txt-gold"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                <span>=</span>
+                <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                <span>(mẫu số dương 15).</span>
+              </div>
+            </div>
+
+            <div class="c-check-card reveal-item" data-step="3">
+              <div class="c-tag">2. Kiểm tra bước quy đồng &amp; rút gọn</div>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span>• Rút gọn</span>
+                <span class="frac sm"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                <span>(chia cả tử và mẫu cho 3) cũng được</span>
+                <span class="frac sm txt-blue"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                <span>&nbsp;⇒&nbsp;</span>
+                <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                <span>=</span>
+                <span class="frac sm txt-red"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC R (CẬP NHẬT THEO YÊU CẦU MỚI) ==================== -->
+      <div id="panel-R" class="mode-panel">
+        <div class="paper-board">
+          <div class="r-heading reveal-item" data-step="1">Ôn tập: So sánh hai phân số (Toán 6)</div>
+
+          <div class="r-grid">
+            <!-- Khung 1: 3 bước so sánh 2 phân số có dấu "-" -->
+            <div class="r-card reveal-item" data-step="2">
+              <div class="r-card-title">1. 3 bước so sánh 2 phân số có dấu "-"</div>
+              <div class="r-card-body">
+                <div class="r-step-line"><span class="txt-gold">Bước 1:</span> Đổi mẫu số dương</div>
+                <div class="r-step-line"><span class="txt-blue">Bước 2:</span> Quy đồng mẫu số</div>
+                <div class="r-step-line"><span class="txt-green">Bước 3:</span> So sánh tử số</div>
+              </div>
+            </div>
+
+            <!-- Khung 2: Quy tắc so sánh tử khi m > 0: a > b, a < b, a = b -->
+            <div class="r-card reveal-item" data-step="3">
+              <div class="r-card-title">2. Quy tắc so sánh tử (khi m &gt; 0)</div>
+              <div class="r-card-body">
+                <div class="r-cmp-line">
+                  <span>Nếu <strong>a &gt; b</strong> thì</span>
+                  <span class="frac sm"><span>a</span><span class="frac-bar"></span><span>m</span></span>
+                  <strong class="txt-blue">&gt;</strong>
+                  <span class="frac sm"><span>b</span><span class="frac-bar"></span><span>m</span></span>
+                </div>
+                <div class="r-cmp-line">
+                  <span>Nếu <strong>a &lt; b</strong> thì</span>
+                  <span class="frac sm"><span>a</span><span class="frac-bar"></span><span>m</span></span>
+                  <strong class="txt-red">&lt;</strong>
+                  <span class="frac sm"><span>b</span><span class="frac-bar"></span><span>m</span></span>
+                </div>
+                <div class="r-cmp-line">
+                  <span>Nếu <strong>a = b</strong> thì</span>
+                  <span class="frac sm"><span>a</span><span class="frac-bar"></span><span>m</span></span>
+                  <strong class="txt-green">=</strong>
+                  <span class="frac sm"><span>b</span><span class="frac-bar"></span><span>m</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Khung 3: Quy đồng mẫu số dương chung -->
+            <div class="r-card reveal-item" data-step="4">
+              <div class="r-card-title">3. Quy đồng về mẫu số chung dương</div>
+              <div class="r-card-body">
+                <div>
+                  Khi hai phân số đã có <strong>mẫu số dương</strong> nhưng khác mẫu, ta chọn <strong>mẫu số chung dương</strong> rồi nhân cả tử và mẫu với thừa số phụ thích hợp để so sánh các tử số.
+                </div>
+              </div>
+            </div>
+
+            <!-- Khung 4 (hiển thị sau cùng ở bước 5): So sánh với số 0 -->
+            <div class="r-card reveal-item" data-step="5">
+              <div class="r-card-title">4. So sánh với số 0</div>
+              <div class="r-card-body">
+                <div>• Phân số có tử và mẫu cùng dấu (cùng âm hoặc cùng dương): <strong class="txt-green">&gt; 0</strong>.</div>
+                <div>• Phân số có tử và mẫu trái dấu (một âm, một dương): <strong class="txt-red">&lt; 0</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const stageState = {
+      mode: "U",
+      steps: { U: 0, D: 0, S: 0, C: 0, R: 0 },
+      maxSteps: { U: 4, D: 13, S: 7, C: 3, R: 5 }
+    };
+
+    function fitStageToWindow() {
+      const stage = document.getElementById("stage");
+      const scaleX = window.innerWidth / 1280;
+      const scaleY = window.innerHeight / 720;
+      stage.style.transform = `scale(${Math.min(scaleX, scaleY)})`;
+    }
+
+    window.addEventListener("resize", fitStageToWindow);
+    fitStageToWindow();
+
+    function switchMode(mode, e) {
+      if (e) e.stopPropagation();
+      stageState.mode = mode;
+
+      ["U", "D", "S", "C", "R"].forEach(m => {
+        document.getElementById("btn-" + m).classList.toggle("active", m === mode);
+        document.getElementById("panel-" + m).classList.toggle("active", m === mode);
+      });
+
+      if (stageState.steps[mode] === 0) {
+        stageState.steps[mode] = 1;
+      }
+      renderSteps();
+    }
+
+    function renderSteps() {
+      const mode = stageState.mode;
+      const current = stageState.steps[mode];
+      const panel = document.getElementById("panel-" + mode);
+
+      panel.querySelectorAll(".reveal-item, .reveal-pop").forEach(item => {
+        const s = parseInt(item.getAttribute("data-step"), 10);
+        item.classList.toggle("shown", s <= current);
+      });
+
+      panel.querySelectorAll(".think-blank-box").forEach(box => {
+        const bs = parseInt(box.getAttribute("data-box-step"), 10);
+        box.classList.toggle("answered", bs <= current);
+      });
+
+      if (mode === "D") {
+        document.querySelectorAll("#bar-5 .part-reveal").forEach(cell => {
+          const p = parseInt(cell.getAttribute("data-part"), 10);
+          cell.classList.toggle("shown", p <= current);
+        });
+        const hint5 = document.getElementById("hint-bar-5");
+        if (hint5) hint5.classList.toggle("hidden", current >= 9);
+
+        const bar5Cells = document.querySelectorAll("#bar-5 .seg-cell");
+        bar5Cells.forEach((cell, idx) => {
+          cell.classList.toggle("shaded-blue", current >= 9 && idx < 3);
+        });
+
+        const bar15Cells = document.querySelectorAll("#bar-15 .seg-cell");
+        bar15Cells.forEach((cell, idx) => {
+          cell.classList.toggle("shown", current >= 11);
+          cell.classList.toggle("shaded-amber", current >= 11 && idx < 9);
+        });
+        const hint15 = document.getElementById("hint-bar-15");
+        if (hint15) hint15.classList.toggle("hidden", current >= 11);
+      }
+    }
+
+    function nextStep() {
+      const mode = stageState.mode;
+      if (stageState.steps[mode] < stageState.maxSteps[mode]) {
+        stageState.steps[mode]++;
+        renderSteps();
+      }
+    }
+
+    function prevStep() {
+      const mode = stageState.mode;
+      if (stageState.steps[mode] > 0) {
+        stageState.steps[mode]--;
+        renderSteps();
+      }
+    }
+
+    function revealAll() {
+      const mode = stageState.mode;
+      stageState.steps[mode] = stageState.maxSteps[mode];
+      renderSteps();
+    }
+
+    function resetCurrent() {
+      const mode = stageState.mode;
+      stageState.steps[mode] = 1;
+      renderSteps();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        nextStep();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevStep();
+      } else if (e.key === "1" || e.key.toLowerCase() === "u") {
+        switchMode("U");
+      } else if (e.key === "2" || e.key.toLowerCase() === "d") {
+        switchMode("D");
+      } else if (e.key === "3" || e.key.toLowerCase() === "s") {
+        switchMode("S");
+      } else if (e.key === "4" || e.key.toLowerCase() === "c") {
+        switchMode("C");
+      } else if (e.key === "5" || e.key.toLowerCase() === "r") {
+        switchMode("R");
+      }
+    });
+
+    switchMode("U");
+  </script>
+</body>
+</html>
