@@ -230,7 +230,7 @@
       line-height: 1.08;
       vertical-align: middle;
       font-weight: 700;
-      margin: 0 4px;
+      margin: 0 3px;
     }
 
     .frac-bar {
@@ -243,10 +243,10 @@
     }
 
     .frac.sm {
-      font-size: 17.5px;
+      font-size: 16.5px;
     }
     .frac.sm .frac-bar {
-      min-width: 28px;
+      min-width: 26px;
       height: 2.2px;
       margin: 2px 0;
     }
@@ -638,45 +638,80 @@
     /* ==================== MỤC R ==================== */
     .r-heading {
       text-align: center;
-      font-size: 33px;
-      font-weight: 700;
+      font-size: 31px;
+      font-weight: 800;
       color: #991b1b;
     }
 
     .r-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 14px;
       flex: 1;
+      min-height: 0;
     }
 
     .r-card {
       background: #ffffff;
       border: 2.5px solid #d97706;
       border-radius: 18px;
-      padding: 16px 20px;
+      padding: 13px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 8px;
       box-shadow: 0 6px 16px rgba(180, 83, 9, 0.1);
+      min-height: 0;
     }
 
     .r-card-title {
       background: #fef3c7;
       border: 1.5px solid #f59e0b;
       color: #92400e;
-      font-size: 20px;
+      font-size: 18.5px;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 4px 13px;
       border-radius: 10px;
       align-self: flex-start;
+      flex-shrink: 0;
     }
 
     .r-card-body {
-      font-size: 19.5px;
-      line-height: 1.45;
+      font-size: 17.5px;
+      line-height: 1.42;
       color: #1e293b;
+      flex: 1;
+    }
+
+    .r-center-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .r-mantra-box {
+      background: #fef9c3;
+      border: 2px solid #f97316;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #7c2d12;
+      line-height: 1.35;
+      width: 100%;
+    }
+
+    .r-ex-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 16px;
+      font-weight: 700;
+      width: 100%;
     }
 
     .txt-red { color: #b91c1c; font-weight: 700; }
@@ -1016,40 +1051,61 @@
       <!-- ==================== MỤC R (ÔN TẬP RÚT GỌN PHÂN SỐ TOÁN 6) ==================== -->
       <div id="panel-R" class="mode-panel">
         <div class="paper-board">
-          <div class="r-heading reveal-item" data-step="1">Ôn tập: Rút gọn phân số (Toán 6)</div>
+          <div class="r-heading reveal-item" data-step="1">Ôn tập: Rút gọn phân số</div>
 
           <div class="r-grid">
             <div class="r-card reveal-item" data-step="2">
               <div class="r-card-title">1. Khái niệm rút gọn phân số</div>
-              <div class="r-card-body">
-                Rút gọn phân số là chia cả tử và mẫu của phân số cho một <strong>ước chung (khác 1 và -1)</strong> để được phân số mới bằng phân số đã cho nhưng đơn giản hơn.
+              <div class="r-card-body r-center-box">
+                <div>
+                  Chia cả tử và mẫu cho cùng một ước chung (khác <strong>1</strong> và <strong>-1</strong>) để được phân số mới bằng phân số đã cho nhưng đơn giản hơn.
+                </div>
               </div>
             </div>
 
             <div class="r-card reveal-item" data-step="3">
               <div class="r-card-title">2. Cách rút gọn nhanh nhất</div>
-              <div class="r-card-body">
-                Chia cả tử và mẫu cho <strong>ƯCLN</strong> của giá trị tuyệt đối tử và mẫu sẽ thu được ngay <strong>phân số tối giản</strong> (nếu mẫu âm, nên chia cho <strong>-ƯCLN</strong> để mẫu thành dương).
+              <div class="r-card-body r-center-box">
+                <div>
+                  Đưa phân số về mẫu dương (nếu mẫu âm), rồi chia cả tử và mẫu cho <strong>ƯCLN</strong> của <strong>|tử|</strong> và <strong>|mẫu|</strong>.
+                </div>
+                <div class="r-mantra-box">
+                  💡 Câu thần chú: <em>"ƯCLN lấy phần chung, số mũ nhỏ nhất ta cùng nhân ra"</em>.
+                </div>
               </div>
             </div>
 
             <div class="r-card reveal-item" data-step="4">
               <div class="r-card-title">3. Phân số tối giản</div>
-              <div class="r-card-body">
-                Phân số tối giản là phân số mà tử và mẫu chỉ có <strong>ước chung là 1 và -1</strong> (với phân số có mẫu dương, ƯCLN của |tử| và mẫu bằng 1).
+              <div class="r-card-body r-center-box">
+                <div>
+                  Là phân số mà tử và mẫu chỉ có ước chung là <strong>1</strong> và <strong>-1</strong> (tức <strong>ƯCLN(|tử|, |mẫu|) = 1</strong>).
+                </div>
               </div>
             </div>
 
             <div class="r-card reveal-item" data-step="5">
               <div class="r-card-title">4. Ví dụ minh họa</div>
-              <div class="r-card-body" style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
-                <span class="frac sm"><span>18</span><span class="frac-bar"></span><span>-24</span></span>
-                <span>=</span>
-                <span class="frac sm txt-blue"><span>-3</span><span class="frac-bar"></span><span>4</span></span>
-                <span>;</span>
-                <span class="frac sm"><span>-15</span><span class="frac-bar"></span><span>25</span></span>
-                <span>=</span>
-                <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+              <div class="r-card-body r-center-box" style="gap: 10px;">
+                <div class="r-ex-line">
+                  <span><strong>Ví dụ 1:</strong></span>
+                  <span class="frac sm"><span>18</span><span class="frac-bar"></span><span>-24</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-blue"><span>-18</span><span class="frac-bar"></span><span>24</span></span>
+                  <span>(Có <strong>ƯCLN(18, 24) = 6</strong>) ⇒</span>
+                  <span class="frac sm"><span>-18 : 6</span><span class="frac-bar"></span><span>24 : 6</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>4</span></span>
+                </div>
+                <div class="r-ex-line">
+                  <span><strong>Ví dụ 2:</strong></span>
+                  <span class="frac sm"><span>-15</span><span class="frac-bar"></span><span>25</span></span>
+                  <span>=</span>
+                  <span class="frac sm"><span>-15 : 5</span><span class="frac-bar"></span><span>25 : 5</span></span>
+                  <span>=</span>
+                  <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                  <span>(Vì <strong>ƯCLN(15, 25) = 5</strong>)</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1176,4 +1232,3 @@
   </script>
 </body>
 </html>
-```[cite: 7, 9]
