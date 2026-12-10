@@ -2,14 +2,18 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài giảng Toán 6: So sánh hai phân số -3/5 và 9/(-15) (U - D - S - C - R)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c4418" />
+  <title>App Bài giảng Toán 6: So sánh hai phân số -3/5 và 9/(-15) (U - D - S - C - R)</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -20,6 +24,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      touch-action: manipulation;
       font-family: Tahoma, Verdana, Geneva, sans-serif;
     }
 
@@ -187,15 +192,6 @@
       pointer-events: auto;
     }
 
-    .part-reveal {
-      opacity: 0;
-      transition: opacity 0.28s ease;
-    }
-
-    .part-reveal.shown {
-      opacity: 1;
-    }
-
     /* Khung giấy vở kẻ ngang */
     .paper-board {
       flex: 1;
@@ -239,11 +235,11 @@
     }
 
     .frac.xs {
-      font-size: 11px;
+      font-size: 13px;
     }
     .frac.xs .frac-bar {
-      min-width: 18px;
-      height: 1.6px;
+      min-width: 20px;
+      height: 1.8px;
       margin: 1px 0;
     }
 
@@ -441,111 +437,36 @@
       background: #ffffff;
       border: 2.5px solid #2563eb;
       border-radius: 18px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
       min-width: 0;
     }
 
     .d-model-header {
-      font-size: 19px;
+      font-size: 19.5px;
       font-weight: 700;
       color: #1e3a8a;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
     }
 
-    .model-bar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .model-bar-label {
-      width: 132px;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .model-segments-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      flex: 1;
-      height: 54px;
-      border: 2.5px solid #1e293b;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
+    /* Khu vực chứa 2 trục số song song & thẳng hàng dọc */
+    .number-lines-stage {
       position: relative;
-      min-width: 0;
-    }
-
-    .model-segments-15 {
-      display: grid;
-      grid-template-columns: repeat(15, minmax(0, 1fr));
       flex: 1;
-      height: 54px;
-      border: 2.5px solid #1e293b;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
-      position: relative;
-      min-width: 0;
-    }
-
-    .empty-unit-hint {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 700;
-      color: #64748b;
+      width: 100%;
       background: #f8fafc;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .empty-unit-hint.hidden {
-      opacity: 0;
-    }
-
-    .seg-cell {
-      border-right: 1.5px solid #475569;
+      border: 1.5px solid #dbeafe;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
-      z-index: 2;
-      min-width: 0;
       overflow: hidden;
-    }
-
-    .seg-cell:last-child {
-      border-right: none;
-    }
-
-    .seg-cell.shaded-blue {
-      background: #bfdbfe;
-      color: #1e3a8a;
-    }
-
-    .seg-cell.shaded-amber {
-      background: #fde68a;
-      color: #92400e;
     }
 
     .d-rule-box {
@@ -554,14 +475,14 @@
       border-left: 8px solid #15803d;
       border-radius: 14px;
       padding: 9px 14px;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       color: #14532d;
-      line-height: 1.38;
+      line-height: 1.4;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     /* ==================== MỤC S ==================== */
@@ -875,6 +796,7 @@
       <!-- ==================== MỤC D ==================== -->
       <div id="panel-D" class="mode-panel">
         <div class="paper-board">
+          <!-- Tiêu đề giữ nguyên -->
           <div class="problem-row reveal-item" data-step="1">
             <span>So sánh hai phân số</span>
             <span class="frac md"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
@@ -883,6 +805,7 @@
           </div>
 
           <div class="d-compare-layout">
+            <!-- Cột bên trái giữ nguyên toàn bộ 3 khung giải đại số -->
             <div class="d-steps-card">
               <div class="d-step-box s-pos reveal-item" data-step="2">
                 <div class="d-step-title txt-gold">1. Đưa mẫu âm về mẫu dương trước</div>
@@ -932,64 +855,127 @@
               </div>
             </div>
 
+            <!-- Khung lớn màu xanh dương bên phải: Mô hình trực quan trên trục số -->
             <div class="d-model-panel reveal-item" data-step="8">
+              <!-- Tiêu đề khung phải (đã xóa nhãn 1 đơn vị ở góc phải) -->
               <div class="d-model-header">
-                <span>📊 Mô hình trực quan so sánh độ lớn</span>
-                <span style="font-size:14.5px; background:#dbeafe; color:#1d4ed8; padding:3px 12px; border-radius:999px;">-1 đơn vị</span>
+                <span>📏 Mô hình trực quan trên trục số</span>
               </div>
 
-              <div class="model-bar-row">
-                <div class="model-bar-label">
-                  <span class="frac sm"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
-                  <span>(5 phần)</span>
-                </div>
-                <div class="model-segments-5" id="bar-5">
-                  <div class="empty-unit-hint" id="hint-bar-5">-1 đơn vị (chờ đáp án)</div>
-                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs txt-blue"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="9"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>5</span></span></div>
-                </div>
+              <!-- Khu vực 2 trục số song song & thẳng hàng dọc -->
+              <div class="number-lines-stage">
+                <svg viewBox="0 0 640 310" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <!-- Mũi tên phải -->
+                    <marker id="axisArrowRight" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+                      <path d="M0,0.5 L0,6.5 L8,3.5 z" fill="#1e293b" />
+                    </marker>
+                    <!-- Mũi tên trái -->
+                    <marker id="axisArrowLeft" markerWidth="10" markerHeight="10" refX="3" refY="3.5" orient="auto">
+                      <path d="M8,0.5 L8,6.5 L0,3.5 z" fill="#1e293b" />
+                    </marker>
+                  </defs>
+
+                  <!-- ==================== TRỤC SỐ 1 (Phía trên: -3/5) ==================== -->
+                  <!-- Tọa độ: -1 tại x = 110, 0 tại x = 560 (Độ dài 450px => mỗi 1/5 = 90px, mỗi 1/15 = 30px) -->
+                  <g class="reveal-item" data-step="9">
+                    <!-- Dải màu xanh dương nhạt mờ chạy từ 0 (560) lùi về bên trái đến -3/5 (290) -->
+                    <rect x="290" y="64" width="270" height="22" rx="4" fill="#3b82f6" fill-opacity="0.22" />
+
+                    <!-- Đường trục số 1 có mũi tên 2 chiều -->
+                    <line x1="62" y1="75" x2="604" y2="75" stroke="#1e293b" stroke-width="2.8" marker-start="url(#axisArrowLeft)" marker-end="url(#axisArrowRight)" />
+
+                    <!-- 5 phần bằng nhau từ 0 (560) sang -1 (110), bước nhảy 90px -->
+                    <line x1="110" y1="63" x2="110" y2="87" stroke="#0f172a" stroke-width="3" />
+                    <line x1="200" y1="66" x2="200" y2="84" stroke="#334155" stroke-width="2.2" />
+                    <line x1="290" y1="66" x2="290" y2="84" stroke="#334155" stroke-width="2.2" />
+                    <line x1="380" y1="66" x2="380" y2="84" stroke="#334155" stroke-width="2.2" />
+                    <line x1="470" y1="66" x2="470" y2="84" stroke="#334155" stroke-width="2.2" />
+                    <line x1="560" y1="63" x2="560" y2="87" stroke="#0f172a" stroke-width="3" />
+
+                    <!-- Nhãn mốc -1 và 0 -->
+                    <text x="110" y="112" font-family="Tahoma, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">-1</text>
+                    <text x="560" y="112" font-family="Tahoma, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">0</text>
+
+                    <!-- Chấm tròn lớn màu xanh dương tại vạch thứ 3 tính từ 0 sang trái (x = 290) -->
+                    <circle cx="290" cy="75" r="8.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" />
+
+                    <!-- Nhãn nổi bật -3/5 phía trên chấm tròn xanh -->
+                    <g transform="translate(290, 22)">
+                      <rect x="-24" y="-17" width="48" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                      <text x="0" y="1" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#1e3a8a" text-anchor="middle">-3</text>
+                      <line x1="-13" y1="6" x2="13" y2="6" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/>
+                      <text x="0" y="22" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#1e3a8a" text-anchor="middle">5</text>
+                    </g>
+                  </g>
+
+                  <!-- ==================== TRỤC SỐ 2 (Phía dưới: 9/-15 = -9/15) ==================== -->
+                  <g class="reveal-item" data-step="10">
+                    <!-- Dải màu cam nhạt mờ chạy từ 0 (560) lùi về bên trái đến -9/15 (290) -->
+                    <rect x="290" y="216" width="270" height="22" rx="4" fill="#f97316" fill-opacity="0.22" />
+
+                    <!-- Đường trục số 2 có mũi tên 2 chiều (thẳng hàng dọc tuyệt đối với trục 1) -->
+                    <line x1="62" y1="227" x2="604" y2="227" stroke="#1e293b" stroke-width="2.8" marker-start="url(#axisArrowLeft)" marker-end="url(#axisArrowRight)" />
+
+                    <!-- 15 phần bằng nhau từ 0 (560) sang -1 (110), bước nhảy 30px -->
+                    <line x1="110" y1="215" x2="110" y2="239" stroke="#0f172a" stroke-width="3" />
+                    <line x1="140" y1="220" x2="140" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="170" y1="220" x2="170" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="200" y1="218" x2="200" y2="236" stroke="#334155" stroke-width="2.2" />
+                    <line x1="230" y1="220" x2="230" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="260" y1="220" x2="260" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="290" y1="218" x2="290" y2="236" stroke="#334155" stroke-width="2.2" />
+                    <line x1="320" y1="220" x2="320" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="350" y1="220" x2="350" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="380" y1="218" x2="380" y2="236" stroke="#334155" stroke-width="2.2" />
+                    <line x1="410" y1="220" x2="410" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="440" y1="220" x2="440" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="470" y1="218" x2="470" y2="236" stroke="#334155" stroke-width="2.2" />
+                    <line x1="500" y1="220" x2="500" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="530" y1="220" x2="530" y2="234" stroke="#475569" stroke-width="1.8" />
+                    <line x1="560" y1="215" x2="560" y2="239" stroke="#0f172a" stroke-width="3" />
+
+                    <!-- Nhãn mốc -1 và 0 thẳng hàng dọc với trục 1 -->
+                    <text x="110" y="264" font-family="Tahoma, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">-1</text>
+                    <text x="560" y="264" font-family="Tahoma, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">0</text>
+
+                    <!-- Chấm tròn lớn màu cam tại vạch thứ 9 tính từ 0 sang trái (x = 290) -->
+                    <circle cx="290" cy="227" r="8.5" fill="#ea580c" stroke="#ffffff" stroke-width="2.5" />
+
+                    <!-- Nhãn nổi bật -9/15 phía dưới chấm tròn cam -->
+                    <g transform="translate(290, 272)">
+                      <rect x="-27" y="-17" width="54" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+                      <text x="0" y="1" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#9a3412" text-anchor="middle">-9</text>
+                      <line x1="-15" y1="6" x2="15" y2="6" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+                      <text x="0" y="22" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#9a3412" text-anchor="middle">15</text>
+                    </g>
+                  </g>
+
+                  <!-- ==================== ĐƯỜNG GIÓNG THẲNG ĐỨNG MÀU ĐỎ ==================== -->
+                  <g class="reveal-item" data-step="11">
+                    <!-- Đường gióng nét mờ tham chiếu tại -1 và 0 -->
+                    <line x1="110" y1="118" x2="110" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <line x1="560" y1="118" x2="560" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4" />
+
+                    <!-- Đường nét đứt thẳng đứng màu đỏ nối từ chấm tròn -3/5 xuống chấm tròn -9/15 -->
+                    <line x1="290" y1="85" x2="290" y2="217" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5" />
+                    <rect x="226" y="139" width="128" height="24" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+                    <text x="290" y="155" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle">Cùng vị trí so với 0</text>
+                  </g>
+                </svg>
               </div>
 
-              <div class="model-bar-row reveal-item" data-step="10">
-                <div class="model-bar-label">
-                  <span class="frac sm"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
-                  <span>=</span>
-                  <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
-                </div>
-                <div class="model-segments-15" id="bar-15">
-                  <div class="empty-unit-hint" id="hint-bar-15">-1 đơn vị (chờ đáp án)</div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs txt-gold"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                  <div class="seg-cell part-reveal" data-part="11"><span class="frac xs"><span>-1</span><span class="frac-bar"></span><span>15</span></span></div>
-                </div>
-              </div>
-
+              <!-- Khung kết luận phía dưới cùng -->
               <div class="d-rule-box reveal-item" data-step="12">
-                <span>Kết luận từ mô hình:</span>
-                <span class="reveal-item" data-step="13" style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px;">
-                  <span class="frac sm txt-blue"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
-                  <span>=</span>
-                  <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
-                  <span>nên</span>
-                  <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
-                  <span>=</span>
-                  <span class="frac sm txt-red"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
-                </span>
+                <span>Kết luận từ trục số: Hai điểm biểu diễn trùng nhau nên</span>
+                <span class="frac sm txt-blue"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                <span>=</span>
+                <span class="frac sm txt-gold"><span>-9</span><span class="frac-bar"></span><span>15</span></span>
+                <span>, suy ra</span>
+                <span class="frac sm txt-red"><span>-3</span><span class="frac-bar"></span><span>5</span></span>
+                <span>=</span>
+                <span class="frac sm txt-red"><span>9</span><span class="frac-bar"></span><span>-15</span></span>
+                <span>.</span>
               </div>
             </div>
           </div>
@@ -1152,7 +1138,7 @@
     const stageState = {
       mode: "U",
       steps: { U: 0, D: 0, S: 0, C: 0, R: 0 },
-      maxSteps: { U: 4, D: 13, S: 7, C: 3, R: 5 }
+      maxSteps: { U: 4, D: 12, S: 7, C: 3, R: 5 }
     };
 
     function fitStageToWindow() {
@@ -1185,7 +1171,7 @@
       const current = stageState.steps[mode];
       const panel = document.getElementById("panel-" + mode);
 
-      panel.querySelectorAll(".reveal-item, .reveal-pop").forEach(item => {
+      panel.querySelectorAll(".reveal-item").forEach(item => {
         const s = parseInt(item.getAttribute("data-step"), 10);
         item.classList.toggle("shown", s <= current);
       });
@@ -1194,28 +1180,6 @@
         const bs = parseInt(box.getAttribute("data-box-step"), 10);
         box.classList.toggle("answered", bs <= current);
       });
-
-      if (mode === "D") {
-        document.querySelectorAll("#bar-5 .part-reveal").forEach(cell => {
-          const p = parseInt(cell.getAttribute("data-part"), 10);
-          cell.classList.toggle("shown", p <= current);
-        });
-        const hint5 = document.getElementById("hint-bar-5");
-        if (hint5) hint5.classList.toggle("hidden", current >= 9);
-
-        const bar5Cells = document.querySelectorAll("#bar-5 .seg-cell");
-        bar5Cells.forEach((cell, idx) => {
-          cell.classList.toggle("shaded-blue", current >= 9 && idx < 3);
-        });
-
-        const bar15Cells = document.querySelectorAll("#bar-15 .seg-cell");
-        bar15Cells.forEach((cell, idx) => {
-          cell.classList.toggle("shown", current >= 11);
-          cell.classList.toggle("shaded-amber", current >= 11 && idx < 9);
-        });
-        const hint15 = document.getElementById("hint-bar-15");
-        if (hint15) hint15.classList.toggle("hidden", current >= 11);
-      }
     }
 
     function nextStep() {
@@ -1252,6 +1216,31 @@
       } else {
         document.exitFullscreen().catch(() => {});
       }
+    }
+
+    // Hỗ trợ thao tác vuốt (Swipe trái/phải) trên màn hình cảm ứng, máy tính bảng và bảng tương tác
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const stageEl = document.getElementById("stage");
+    if (stageEl) {
+      stageEl.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      stageEl.addEventListener("touchend", (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        const diffY = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(diffX) > 65 && Math.abs(diffY) < 55) {
+          const modes = ["U", "D", "S", "C", "R"];
+          const currentIndex = modes.indexOf(stageState.mode);
+          if (diffX < 0 && currentIndex < modes.length - 1) {
+            switchMode(modes[currentIndex + 1]);
+          } else if (diffX > 0 && currentIndex > 0) {
+            switchMode(modes[currentIndex - 1]);
+          }
+        }
+      }, { passive: true });
     }
 
     document.addEventListener("keydown", (e) => {
