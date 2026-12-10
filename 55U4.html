@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f97316">
+    <title>App Bài Giảng Toán: Tìm giá trị của x để mở khóa cánh cửa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Nền giấy vở kẻ ngang chân thực */
+        .notebook-paper {
+            background-color: #fdfcf8;
+            background-image:
+                linear-gradient(90deg, transparent 52px, #fca5a5 52px, #fca5a5 54px, transparent 54px),
+                repeating-linear-gradient(transparent, transparent 35px, #e2e8f0 35px, #e2e8f0 36px);
+            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+        }
+
+        @media (max-width: 640px) {
+            .notebook-paper {
+                background-image: repeating-linear-gradient(transparent, transparent 35px, #e2e8f0 35px, #e2e8f0 36px);
+            }
+        }
+
+        /* Phân số chuẩn toán học dạng gạch ngang */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.05;
+            margin: 0 4px;
+            font-weight: 800;
+        }
+        .frac-num {
+            padding: 0 5px 2px 5px;
+            border-bottom: 2.5px solid currentColor;
+            width: 100%;
+            text-align: center;
+        }
+        .frac-den {
+            padding: 2px 5px 0 5px;
+            width: 100%;
+            text-align: center;
+        }
+        .frac-door .frac-num {
+            border-bottom: 3px solid #fde047;
+        }
+
+        /* Nút bấm nổi khối 3D */
+        .btn-chunky {
+            transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16);
+        }
+        .btn-chunky:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+        }
+
+        /* Dòng trình bày lời giải thẳng hàng dấu bằng */
+        .math-step-row {
+            display: grid;
+            grid-template-columns: 112px 28px 1fr;
+            align-items: center;
+            min-height: 56px;
+        }
+
+        /* Hiệu ứng rung & mở khóa cánh cửa đá */
+        @keyframes doorUnlockShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-2deg) scale(1.02); }
+            40% { transform: rotate(2deg) scale(1.02); }
+            60% { transform: rotate(-1.5deg) scale(1.02); }
+            80% { transform: rotate(1.5deg) scale(1.02); }
+        }
+        .animate-unlock {
+            animation: doorUnlockShake 0.55s ease-in-out;
+        }
+        .door-leaf-left, .door-leaf-right {
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+        .door-opened .door-leaf-left {
+            transform: translateX(-34px) scaleX(0.35);
+            opacity: 0.75;
+        }
+        .door-opened .door-leaf-right {
+            transform: translateX(34px) scaleX(0.35);
+            opacity: 0.75;
+        }
+        /* Hiệu ứng ẩn ban đầu và xuất hiện lần lượt khi nhấp chuột */
+        .step-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px) scale(0.97);
+            pointer-events: none;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+        }
+        .step-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+        }
+
+        /* Hiệu ứng vẽ nét SVG cho mũi tên cong và dấu X nhân chéo */
+        .svg-draw-path {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .step-visible .svg-draw-path {
+            stroke-dashoffset: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center bg-slate-200/80 py-4 px-2 sm:px-6 overflow-x-hidden">
+
+    <!-- Bố cục chính App: Thanh nút U - D - S - C - R dọc lề trái + Trang vở bài giảng -->
+    <main class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-stretch gap-3 sm:gap-4 my-auto">
+        
+        <!-- Thanh điều hướng dọc lề bên trái: U, D, S, C, R + Nút Toàn màn hình App -->
+        <aside class="flex sm:flex-col items-center justify-center sm:justify-between gap-2.5 sm:py-6 z-20 flex-shrink-0">
+            <div class="flex sm:flex-col items-center gap-2.5">
+                <button onclick="switchTab('U')" id="tab-btn-U" class="tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-amber-500 text-white ring-2 ring-amber-300">
+                    U
+                </button>
+                <button onclick="switchTab('D')" id="tab-btn-D" class="tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-white text-slate-700 hover:bg-pink-50 border border-slate-300">
+                    D
+                </button>
+                <button onclick="switchTab('S')" id="tab-btn-S" class="tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-white text-slate-700 hover:bg-blue-50 border border-slate-300">
+                    S
+                </button>
+                <button onclick="switchTab('C')" id="tab-btn-C" class="tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-white text-slate-700 hover:bg-emerald-50 border border-slate-300">
+                    C
+                </button>
+                <button onclick="switchTab('R')" id="tab-btn-R" class="tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-white text-slate-700 hover:bg-orange-50 border border-slate-300">
+                    R
+                </button>
+            </div>
+
+            <!-- Nút tiện ích App: Toàn màn hình & Làm mới bước -->
+            <div class="flex sm:flex-col items-center gap-2">
+                <button onclick="resetCurrentTabSteps()" id="btn-reset-app" aria-label="Làm lại từ đầu" class="btn-chunky w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+                <button onclick="toggleFullScreen()" id="btn-fullscreen-app" aria-label="Toàn màn hình" class="btn-chunky w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Khung trang vở chính (Nhấp chuột hoặc chạm để hiện lần lượt title và từng bước) -->
+        <div id="app-stage" onclick="handleStageClick(event)" class="notebook-paper rounded-3xl border-2 border-slate-300/80 overflow-hidden flex-grow flex flex-col justify-between select-none cursor-pointer min-h-[560px]">
+            
+            <!-- Vùng chứa nội dung các phần -->
+            <div class="p-5 sm:p-8 sm:pl-16 flex-grow flex flex-col justify-center">
+
+                <!-- =========================================================
+                     PHẦN U: UNDERSTAND - TÌM HIỂU BÀI TOÁN
+                ========================================================= -->
+                <section id="section-U" class="tab-panel">
+                    <!-- Tiêu đề phía trên (Hiện khi click) -->
+                    <div class="mb-6">
+                        <h1 id="u-step-1" class="step-hidden text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Tìm giá trị của <span class="italic font-serif">x</span> để mở khóa cánh cửa.
+                        </h1>
+                    </div>
+
+                    <!-- Bố cục 3 phần: Khung vàng góc dưới trái + Cánh cửa đá cổ ở giữa + Khung hồng bên phải -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        
+                        <!-- Cột trái (3 cột): Khung màu vàng "Hãy thử nhé!" ở góc dưới bên trái (Xuất hiện cuối cùng ở bước 6) -->
+                        <div id="u-step-6" class="step-hidden lg:col-span-3 flex flex-col justify-end h-full order-3 lg:order-1">
+                            <div class="relative bg-[#fef08a] border-2 border-amber-400 rounded-full px-6 py-6 text-center shadow-md max-w-[210px] mx-auto lg:mx-0">
+                                <p class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                                    Hãy thử<br>nhé!
+                                </p>
+                                <!-- Đuôi bong bóng thoại -->
+                                <div class="hidden lg:block w-5 h-5 bg-[#fef08a] border-r-2 border-b-2 border-amber-400 transform -rotate-12 absolute -bottom-1 right-6"></div>
+                            </div>
+                        </div>
+
+                        <!-- Cột giữa (4 cột): Cánh cửa đá cổ có ổ khóa ghi -4/11 = x/22 -->
+                        <div id="u-step-2" class="step-hidden lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
+                            <div id="ancient-door-wrapper" class="relative w-64 sm:w-72">
+                                <svg viewBox="0 0 280 340" class="w-full h-auto drop-shadow-xl" role="img" aria-label="Cánh cửa đá cổ có ổ khóa phân số">
+                                    <defs>
+                                        <linearGradient id="stoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#78716c"/>
+                                            <stop offset="50%" stop-color="#57534e"/>
+                                            <stop offset="100%" stop-color="#44403c"/>
+                                        </linearGradient>
+                                        <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#5c3a21"/>
+                                            <stop offset="50%" stop-color="#452713"/>
+                                            <stop offset="100%" stop-color="#2d180b"/>
+                                        </linearGradient>
+                                        <linearGradient id="lockBoxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#292524"/>
+                                            <stop offset="100%" stop-color="#1c1917"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Hào quang bên trong khi cửa mở -->
+                                    <path d="M 55 320 L 55 130 A 85 85 0 0 1 225 130 L 225 320 Z" fill="#fef3c7"/>
+
+                                    <!-- Hai cánh cửa gỗ cổ -->
+                                    <g class="door-leaf-left">
+                                        <path d="M 55 320 L 55 130 A 85 85 0 0 1 140 45 L 140 320 Z" fill="url(#woodGrad)" stroke="#1c1917" stroke-width="3"/>
+                                        <line x1="85" y1="75" x2="85" y2="315" stroke="#2d180b" stroke-width="2.5"/>
+                                        <line x1="112" y1="52" x2="112" y2="315" stroke="#2d180b" stroke-width="2.5"/>
+                                        <rect x="70" y="105" width="55" height="65" rx="4" fill="none" stroke="#291509" stroke-width="3"/>
+                                        <rect x="70" y="210" width="55" height="75" rx="4" fill="none" stroke="#291509" stroke-width="3"/>
+                                    </g>
+                                    <g class="door-leaf-right">
+                                        <path d="M 140 45 A 85 85 0 0 1 225 130 L 225 320 L 140 320 Z" fill="url(#woodGrad)" stroke="#1c1917" stroke-width="3"/>
+                                        <line x1="168" y1="52" x2="168" y2="315" stroke="#2d180b" stroke-width="2.5"/>
+                                        <line x1="195" y1="75" x2="195" y2="315" stroke="#2d180b" stroke-width="2.5"/>
+                                        <rect x="155" y="105" width="55" height="65" rx="4" fill="none" stroke="#291509" stroke-width="3"/>
+                                        <rect x="155" y="210" width="55" height="75" rx="4" fill="none" stroke="#291509" stroke-width="3"/>
+                                    </g>
+
+                                    <!-- Vòm đá cổ & Rêu phong -->
+                                    <path d="M 32 325 L 32 130 A 108 108 0 0 1 248 130 L 248 325 L 224 325 L 224 130 A 84 84 0 0 0 56 130 L 56 325 Z" fill="url(#stoneGrad)" stroke="#292524" stroke-width="3"/>
+                                    <path d="M 75 42 Q 140 2 205 42 L 190 58 Q 140 28 90 58 Z" fill="#67615c" stroke="#292524" stroke-width="3"/>
+                                    <rect x="24" y="318" width="232" height="18" rx="4" fill="#57534e" stroke="#292524" stroke-width="3"/>
+                                    <path d="M 35 160 Q 48 155 52 175 Q 42 190 34 180 Z" fill="#65a30d" opacity="0.75"/>
+                                    <path d="M 228 220 Q 244 215 246 245 Q 232 255 226 240 Z" fill="#4d7c0f" opacity="0.75"/>
+                                    <circle cx="95" cy="36" r="7" fill="#65a30d" opacity="0.65"/>
+
+                                    <!-- Quai móc ổ khóa -->
+                                    <g id="door-shackle" style="transition: transform 0.6s ease;">
+                                        <path d="M 105 135 L 105 112 A 35 35 0 0 1 175 112 L 175 135" fill="none" stroke="#9a3412" stroke-width="14" stroke-linecap="round"/>
+                                        <path d="M 105 135 L 105 112 A 35 35 0 0 1 175 112 L 175 135" fill="none" stroke="#d97706" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                                    </g>
+
+                                    <!-- Thân ổ khóa chứa bảng phân số -->
+                                    <rect x="68" y="130" width="144" height="92" rx="12" fill="url(#lockBoxGrad)" stroke="#78716c" stroke-width="4"/>
+                                    <rect x="74" y="136" width="132" height="80" rx="8" fill="none" stroke="#44403c" stroke-width="1.5"/>
+                                </svg>
+
+                                <!-- Biểu thức phân số phát sáng trên ổ khóa -->
+                                <div class="absolute inset-x-0 top-[39.5%] flex items-center justify-center pointer-events-none">
+                                    <div class="flex items-center gap-2 text-2xl sm:text-3xl font-extrabold text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+                                        <span class="frac frac-door">
+                                            <span class="frac-num">-4</span>
+                                            <span class="frac-den">11</span>
+                                        </span>
+                                        <span class="text-amber-200">=</span>
+                                        <span class="frac frac-door">
+                                            <span id="door-x-display" class="frac-num text-amber-200">x</span>
+                                            <span class="frac-den">22</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải (5 cột): Khung thẻ câu hỏi gợi mở màu hồng nhạt bo góc -->
+                        <div id="u-step-3" class="step-hidden lg:col-span-5 order-2 lg:order-3">
+                            <div class="bg-[#fce7f3] border-2 border-pink-300 rounded-3xl p-5 sm:p-6 shadow-md relative">
+                                <div class="flex items-center gap-2.5 mb-4 pb-2.5 border-b-2 border-pink-200">
+                                    <span class="text-2xl">💭</span>
+                                    <h2 class="text-xl sm:text-2xl font-extrabold text-pink-900">
+                                        Cùng nhớ lại nhé!
+                                    </h2>
+                                </div>
+
+                                <ol class="space-y-3.5 text-slate-800 text-base sm:text-[17px] font-semibold leading-relaxed">
+                                    <li class="flex items-start gap-2.5 bg-white/80 p-3 rounded-2xl border border-pink-200/80">
+                                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-500 text-white font-extrabold text-sm flex items-center justify-center mt-0.5">1</span>
+                                        <div>
+                                            Hai phân số 
+                                            <span class="frac text-sm text-pink-950"><span class="frac-num">a</span><span class="frac-den">b</span></span>
+                                            và 
+                                            <span class="frac text-sm text-pink-950"><span class="frac-num">c</span><span class="frac-den">d</span></span>
+                                            bằng nhau khi nào?
+                                        </div>
+                                    </li>
+
+                                    <li id="u-step-4" class="step-hidden flex items-start gap-2.5 bg-white/80 p-3 rounded-2xl border border-pink-200/80">
+                                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-500 text-white font-extrabold text-sm flex items-center justify-center mt-0.5">2</span>
+                                        <div>
+                                            Nếu nhân cả tử và mẫu của một phân số với cùng một số nguyên khác <span class="font-extrabold">0</span> thì ta được gì?
+                                        </div>
+                                    </li>
+
+                                    <li id="u-step-5" class="step-hidden flex items-start gap-2.5 bg-red-50 p-3 rounded-2xl border-2 border-red-300 shadow-xs">
+                                        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-red-600 text-white font-extrabold text-sm flex items-center justify-center mt-0.5">3</span>
+                                        <div class="text-red-600 font-extrabold">
+                                            Có những cách nào để tìm nhanh giá trị của <span class="italic font-serif">x</span>?
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PHẦN D (PHƯƠNG PHÁP TIẾP CẬN)
+                ========================================================= -->
+                <section id="section-D" class="tab-panel hidden">
+                    <!-- Tiêu đề & Khung đề bài -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <h2 id="d-step-1" class="step-hidden text-2xl sm:text-3xl font-extrabold text-slate-800">
+                            Phương pháp tiếp cận: <span class="text-pink-600">Làm sao để tìm <span class="italic font-serif">x</span>?</span>
+                        </h2>
+
+                        <div id="d-step-2" class="step-hidden flex items-center gap-3 bg-white/95 border-2 border-slate-300 rounded-2xl px-4 py-2 shadow-sm">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-sm border border-amber-300">
+                                Đề bài:
+                            </span>
+                            <div class="flex items-center gap-2 text-xl sm:text-2xl font-extrabold text-slate-800">
+                                <span class="frac text-slate-900"><span class="frac-num">-4</span><span class="frac-den">11</span></span>
+                                <span>=</span>
+                                <span class="frac text-amber-600"><span class="frac-num">x</span><span class="frac-den">22</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Cột lớn song song: CÁCH 1 (trái, viền hồng) và CÁCH 2 (phải, viền xanh dương) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                        
+                        <!-- =====================================================
+                             CỘT TRÁI: CÁCH 1 - HAI PHÂN SỐ BẰNG NHAU
+                        ===================================================== -->
+                        <div id="d-step-3" class="step-hidden bg-pink-50/75 border-2 border-pink-400 rounded-3xl p-5 sm:p-6 shadow-md flex flex-col justify-between min-h-[390px] relative">
+                            <!-- Tiêu đề khung CÁCH 1 -->
+                            <div class="flex items-center gap-2.5 pb-3 border-b-2 border-pink-200">
+                                <span class="px-3 py-1 rounded-xl bg-pink-600 text-white font-extrabold text-sm shadow-sm">
+                                    CÁCH 1
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-pink-900">
+                                    Hai phân số bằng nhau
+                                </h3>
+                            </div>
+
+                            <!-- Sân khấu trực quan ở giữa khung trái (SVG + Biểu thức phân số) -->
+                            <div class="my-auto py-4 flex items-center justify-center">
+                                <div class="relative w-full max-w-[340px] h-[200px] flex items-center justify-center">
+                                    
+                                    <!-- Biểu thức lớn ở giữa khung trái: -4/11 = x/22 -->
+                                    <div id="d-step-4" class="step-hidden z-10 flex items-center justify-center gap-5 text-3xl sm:text-4xl font-extrabold text-slate-800">
+                                        <span class="frac w-16 text-slate-900">
+                                            <span class="frac-num pb-1.5 border-b-[3px] border-slate-800">-4</span>
+                                            <span class="frac-den pt-1.5">11</span>
+                                        </span>
+                                        <span class="text-pink-600 font-black">=</span>
+                                        <span class="frac w-16 text-pink-700">
+                                            <span class="frac-num pb-1.5 border-b-[3px] border-pink-700">x</span>
+                                            <span class="frac-den pt-1.5">22</span>
+                                        </span>
+                                    </div>
+
+                                    <!-- SVG Overlay cho Mũi tên cong trên và dưới -->
+                                    <svg viewBox="0 0 340 200" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+                                        <defs>
+                                            <marker id="redArrowHead" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+                                                <path d="M 1 1.2 L 7.5 4 L 1 6.8 Z" fill="#dc2626"/>
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Mũi tên cong màu đỏ phía dưới nối từ mẫu số 11 sang mẫu số 22 + ô chữ nhật × 2 -->
+                                        <g id="d-step-5" class="step-hidden">
+                                            <path d="M 112 146 Q 170 192 226 148" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" marker-end="url(#redArrowHead)" class="svg-draw-path"/>
+                                            <rect x="143" y="160" width="54" height="26" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                                            <text x="170" y="178" text-anchor="middle" fill="#b91c1c" font-family="Nunito, sans-serif" font-weight="800" font-size="15">× 2</text>
+                                        </g>
+
+                                        <!-- Mũi tên cong màu đỏ phía trên nối từ tử số -4 sang tử số x + ô chữ nhật × 2 -->
+                                        <g id="d-step-6" class="step-hidden">
+                                            <path d="M 112 54 Q 170 8 226 52" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" marker-end="url(#redArrowHead)" class="svg-draw-path"/>
+                                            <rect x="143" y="14" width="54" height="26" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                                            <text x="170" y="32" text-anchor="middle" fill="#b91c1c" font-family="Nunito, sans-serif" font-weight="800" font-size="15">× 2</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Dòng tóm tắt phía dưới khung trái -->
+                            <div id="d-step-7" class="step-hidden bg-white border-2 border-pink-300 rounded-2xl p-3.5 shadow-sm text-center">
+                                <p class="text-sm sm:text-base font-bold text-pink-950 leading-snug">
+                                    Nhân cả tử và mẫu với cùng một số (<span class="text-red-600 font-extrabold">2</span>) để được phân số bằng nhau.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- =====================================================
+                             CỘT PHẢI: CÁCH 2 - TÍCH CHÉO BẰNG NHAU
+                        ===================================================== -->
+                        <div id="d-step-8" class="step-hidden bg-blue-50/75 border-2 border-blue-400 rounded-3xl p-5 sm:p-6 shadow-md flex flex-col justify-between min-h-[390px] relative">
+                            <!-- Tiêu đề khung CÁCH 2 -->
+                            <div class="flex items-center gap-2.5 pb-3 border-b-2 border-blue-200">
+                                <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-sm shadow-sm">
+                                    CÁCH 2
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-blue-900">
+                                    Tích chéo bằng nhau
+                                </h3>
+                            </div>
+
+                            <!-- Sân khấu trực quan ở giữa khung phải -->
+                            <div class="my-auto py-3 flex flex-col items-center justify-center">
+                                <div class="relative w-full max-w-[340px] h-[160px] flex items-center justify-center">
+                                    
+                                    <!-- Biểu thức lớn ở giữa khung phải: -4/11 = x/22 -->
+                                    <div id="d-step-9" class="step-hidden z-20 flex items-center justify-center gap-8 text-3xl sm:text-4xl font-extrabold text-slate-800">
+                                        <span class="frac w-16 text-slate-900">
+                                            <span class="frac-num pb-2 border-b-[3px] border-slate-800">-4</span>
+                                            <span class="frac-den pt-2">11</span>
+                                        </span>
+                                        <span class="text-blue-600 font-black px-1 rounded bg-blue-50/85">=</span>
+                                        <span class="frac w-16 text-blue-700">
+                                            <span class="frac-num pb-2 border-b-[3px] border-blue-700">x</span>
+                                            <span class="frac-den pt-2">22</span>
+                                        </span>
+                                    </div>
+
+                                    <!-- Hai mũi tên nhân chéo màu đỏ thanh mảnh, đối xứng qua dấu =, không đè số và dấu = -->
+                                    <svg id="d-step-10" viewBox="0 0 340 160" class="step-hidden absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
+                                        <defs>
+                                            <marker id="sleekCrossArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                                                <path d="M 0.5 1 L 6.5 3.5 L 0.5 6 Z" fill="#dc2626"/>
+                                            </marker>
+                                            <!-- Mặt nạ làm mờ/tách khoảng tâm dấu = để lộ rõ dấu = -->
+                                            <mask id="equalSignClearMask">
+                                                <rect x="0" y="0" width="340" height="160" fill="white"/>
+                                                <circle cx="170" cy="80" r="14" fill="black" opacity="0.82"/>
+                                            </mask>
+                                        </defs>
+
+                                        <g mask="url(#equalSignClearMask)">
+                                            <!-- Mũi tên 1: Bắt đầu từ mép dưới số -4 (x=122, y=64) chỉ chéo xuống mép trên số 22 (x=218, y=96) -->
+                                            <line x1="122" y1="63" x2="216" y2="96" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sleekCrossArrow)" class="svg-draw-path"/>
+                                            <!-- Mũi tên 2: Bắt đầu từ mép trên số 11 (x=122, y=97) chỉ chéo lên mép dưới số x (x=218, y=64) -->
+                                            <line x1="122" y1="97" x2="216" y2="64" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" marker-end="url(#sleekCrossArrow)" class="svg-draw-path"/>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <!-- Công thức suy ra ngay bên dưới dấu X -->
+                                <div id="d-step-11" class="step-hidden mt-2">
+                                    <div class="inline-flex items-center gap-2 bg-blue-100/90 border-2 border-blue-400 px-5 py-2 rounded-2xl shadow-sm text-lg sm:text-xl font-extrabold text-blue-950">
+                                        <span class="text-blue-600">⇒</span>
+                                        <span>x · 11 = (-4) · 22</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dòng tóm tắt dưới cùng khung phải -->
+                            <div id="d-step-12" class="step-hidden bg-white border-2 border-blue-300 rounded-2xl p-3.5 shadow-sm text-center">
+                                <p class="text-sm sm:text-base font-bold text-blue-950 leading-snug">
+                                    Tích của tử này với mẫu kia bằng tích của mẫu này với tử kia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PHẦN S: SOLVE - TRÌNH BÀY LỜI GIẢI CHI TIẾT
+                ========================================================= -->
+                <section id="section-S" class="tab-panel hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <h2 id="s-step-1" class="step-hidden text-2xl sm:text-3xl font-extrabold text-slate-800">
+                            Trình bày lời giải chi tiết
+                        </h2>
+
+                        <div id="s-step-2" class="step-hidden flex items-center gap-3 bg-white/95 border-2 border-slate-300 rounded-2xl px-4 py-2 shadow-sm">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-sm border border-amber-300">
+                                Đề bài:
+                            </span>
+                            <div class="flex items-center gap-2 text-xl sm:text-2xl font-extrabold text-slate-800">
+                                <span class="frac text-slate-900"><span class="frac-num">-4</span><span class="frac-den">11</span></span>
+                                <span>=</span>
+                                <span class="frac text-amber-600"><span class="frac-num">x</span><span class="frac-den">22</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Cột lời giải chuẩn vở học sinh (Ban đầu trống phần lời giải để HS tự làm) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Cột trái (Khung viền hồng – Cách 1: Hai phân số bằng nhau) -->
+                        <div id="s-step-3" class="step-hidden bg-white/95 border-2 border-pink-400 rounded-3xl p-5 sm:p-6 shadow-md min-h-[300px]">
+                            <div class="flex items-center gap-2 pb-3 mb-4 border-b-2 border-pink-100">
+                                <span class="w-8 h-8 rounded-xl bg-pink-500 text-white font-extrabold flex items-center justify-center">1</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-pink-800">
+                                    Cách 1: Hai phân số bằng nhau
+                                </h3>
+                            </div>
+
+                            <div class="space-y-2 text-lg font-semibold text-slate-800">
+                                <div id="s-step-4" class="step-hidden math-step-row">
+                                    <span class="text-slate-600">Ta có:</span>
+                                    <span class="text-center font-bold"></span>
+                                    <div class="flex items-center flex-wrap gap-1">
+                                        <span class="frac"><span class="frac-num">-4</span><span class="frac-den">11</span></span>
+                                        <span>=</span>
+                                        <span class="frac"><span class="frac-num">-4 · 2</span><span class="frac-den">11 · 2</span></span>
+                                        <span>=</span>
+                                        <span class="frac text-pink-700"><span class="frac-num">-8</span><span class="frac-den">22</span></span>
+                                    </div>
+                                </div>
+
+                                <div id="s-step-5" class="step-hidden math-step-row">
+                                    <span class="text-slate-600">Mà đề cho:</span>
+                                    <span class="text-center font-bold"></span>
+                                    <div class="flex items-center gap-1">
+                                        <span class="frac"><span class="frac-num">-4</span><span class="frac-den">11</span></span>
+                                        <span>=</span>
+                                        <span class="frac"><span class="frac-num">x</span><span class="frac-den">22</span></span>
+                                    </div>
+                                </div>
+
+                                <div id="s-step-6" class="step-hidden math-step-row">
+                                    <span class="text-slate-600">Suy ra:</span>
+                                    <span class="text-center font-bold"></span>
+                                    <div class="flex items-center gap-1">
+                                        <span class="frac text-pink-700"><span class="frac-num">-8</span><span class="frac-den">22</span></span>
+                                        <span>=</span>
+                                        <span class="frac"><span class="frac-num">x</span><span class="frac-den">22</span></span>
+                                    </div>
+                                </div>
+
+                                <div id="s-step-7" class="step-hidden math-step-row pt-2 border-t border-dashed border-pink-200">
+                                    <span class="font-extrabold text-pink-800">Vậy</span>
+                                    <span class="text-center font-extrabold text-pink-800"></span>
+                                    <div>
+                                        <span class="bg-pink-100 text-pink-900 font-extrabold px-3 py-1 rounded-xl border border-pink-300">
+                                            x = -8.
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải (Khung viền xanh dương – Cách 2: Dùng quy tắc nhân chéo) -->
+                        <div id="s-step-8" class="step-hidden bg-white/95 border-2 border-blue-400 rounded-3xl p-5 sm:p-6 shadow-md min-h-[300px]">
+                            <div class="flex items-center gap-2 pb-3 mb-4 border-b-2 border-blue-100">
+                                <span class="w-8 h-8 rounded-xl bg-blue-500 text-white font-extrabold flex items-center justify-center">2</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-blue-800">
+                                    Cách 2: Dùng quy tắc nhân chéo
+                                </h3>
+                            </div>
+
+                            <div class="space-y-2 text-lg font-semibold text-slate-800">
+                                <div id="s-step-9" class="step-hidden flex items-center gap-2 min-h-[54px]">
+                                    <span class="text-slate-600">Vì</span>
+                                    <span class="frac"><span class="frac-num">-4</span><span class="frac-den">11</span></span>
+                                    <span>=</span>
+                                    <span class="frac"><span class="frac-num">x</span><span class="frac-den">22</span></span>
+                                    <span class="text-slate-600">nên:</span>
+                                </div>
+
+                                <div id="s-step-10" class="step-hidden math-step-row">
+                                    <span class="text-right pr-2">x · 11</span>
+                                    <span class="text-center font-bold">=</span>
+                                    <span>(-4) · 22</span>
+                                </div>
+
+                                <div id="s-step-11" class="step-hidden math-step-row">
+                                    <span class="text-right pr-2">x · 11</span>
+                                    <span class="text-center font-bold">=</span>
+                                    <span class="text-blue-700 font-bold">-88</span>
+                                </div>
+
+                                <div id="s-step-12" class="step-hidden math-step-row">
+                                    <span class="text-right pr-2">x</span>
+                                    <span class="text-center font-bold">=</span>
+                                    <span>-88 : 11</span>
+                                </div>
+
+                                <div id="s-step-13" class="step-hidden math-step-row pt-2 border-t border-dashed border-blue-200">
+                                    <span class="font-extrabold text-blue-800 text-right pr-2">Vậy x</span>
+                                    <span class="text-center font-extrabold text-blue-800">=</span>
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-900 font-extrabold px-3 py-1 rounded-xl border border-blue-300">
+                                            -8.
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khung kết quả mở khóa phía dưới -->
+                    <div id="s-step-14" class="step-hidden mt-6 bg-emerald-50 border-2 border-emerald-600 rounded-3xl p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <span class="text-4xl bg-white p-2.5 rounded-2xl border border-emerald-200 shadow-sm">🔓</span>
+                            <div>
+                                <p class="text-lg sm:text-xl font-extrabold text-emerald-900">
+                                    Kết luận: Giá trị cần tìm là <span class="bg-emerald-200/80 px-2.5 py-0.5 rounded-lg text-emerald-950">x = -8</span>. Cánh cửa đã được mở khóa!
+                                </p>
+                                <p class="text-sm text-emerald-700 font-semibold mt-0.5">
+                                    Thử lại: <span class="frac text-xs"><span class="frac-num">-8</span><span class="frac-den">22</span></span> rút gọn cho 2 được <span class="frac text-xs"><span class="frac-num">-4</span><span class="frac-den">11</span></span> (Chính xác).
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="event.stopPropagation(); unlockDoorAndPreview();" class="btn-chunky flex-shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2">
+                            <span>🔑</span>
+                            <span>Mở khóa cánh cửa</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PHẦN C: CHECK - KIỂM TRA & THỬ THÁCH SOI LỖI
+                ========================================================= -->
+                <section id="section-C" class="tab-panel hidden">
+                    <div id="c-step-1" class="step-hidden mb-5">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                            Thử thách soi lỗi mở khóa
+                        </h2>
+                        <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1">
+                            Kiểm tra xem lời giải của các bạn dưới đây là <strong>ĐÚNG</strong> hay <strong>SAI</strong> và chỉ ra lỗi sai nếu có nhé!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                        <!-- Danh sách 3 Ổ khóa kiểm tra (8 cột) -->
+                        <div class="lg:col-span-8 space-y-4">
+                            
+                            <!-- Ổ khóa 1 (Khung viền xanh nhạt) -->
+                            <div id="c-step-2" class="step-hidden bg-sky-50/90 border-2 border-sky-300 rounded-2xl p-4 sm:p-5 shadow-sm transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">🔐 Ổ khóa 1</span>
+                                            <span class="font-bold text-slate-700">Đề bài:</span>
+                                            <span class="frac text-base text-sky-950"><span class="frac-num">x</span><span class="frac-den">5</span></span>
+                                            <span class="font-bold">=</span>
+                                            <span class="frac text-base text-sky-950"><span class="frac-num">-6</span><span class="frac-den">15</span></span>
+                                        </div>
+                                        <p class="text-slate-800 font-semibold text-base bg-white/85 px-3.5 py-2 rounded-xl border border-sky-200">
+                                            <span class="font-extrabold text-sky-800">Lời giải của bạn An:</span> “Vì 15 : 3 = 5 nên x = -6 : 3 = -2”
+                                        </p>
+                                    </div>
+
+                                    <!-- 2 Nút chọn: Ban đầu để trống chưa tô màu -->
+                                    <div class="flex sm:flex-col gap-2 flex-shrink-0" onclick="event.stopPropagation()">
+                                        <button onclick="checkLock(1, true)" id="btn-lock-1-true" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-emerald-400 transition">
+                                            ✅ Đúng
+                                        </button>
+                                        <button onclick="checkLock(1, false)" id="btn-lock-1-false" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-red-400 transition">
+                                            ❌ Sai
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="feedback-lock-1" class="hidden mt-3 pt-2.5 border-t border-sky-200 text-sm font-bold"></div>
+                            </div>
+
+                            <!-- Ổ khóa 2 (Khung viền hồng nhạt) -->
+                            <div id="c-step-3" class="step-hidden bg-pink-50/90 border-2 border-pink-300 rounded-2xl p-4 sm:p-5 shadow-sm transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-lg bg-pink-600 text-white text-xs font-extrabold">🔐 Ổ khóa 2</span>
+                                            <span class="font-bold text-slate-700">Đề bài:</span>
+                                            <span class="frac text-base text-pink-950"><span class="frac-num">-3</span><span class="frac-den">x</span></span>
+                                            <span class="font-bold">=</span>
+                                            <span class="frac text-base text-pink-950"><span class="frac-num">9</span><span class="frac-den">-12</span></span>
+                                        </div>
+                                        <div class="text-slate-800 font-semibold text-base bg-white/85 px-3.5 py-2 rounded-xl border border-pink-200 flex items-center flex-wrap gap-1">
+                                            <span class="font-extrabold text-pink-800">Lời giải của bạn Bình:</span>
+                                            <span>“Ta có x =</span>
+                                            <span class="frac text-sm"><span class="frac-num">-3 · (-12)</span><span class="frac-den">9</span></span>
+                                            <span>= -4”</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2 Nút chọn: Ban đầu để trống chưa tô màu -->
+                                    <div class="flex sm:flex-col gap-2 flex-shrink-0" onclick="event.stopPropagation()">
+                                        <button onclick="checkLock(2, true)" id="btn-lock-2-true" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-emerald-400 transition">
+                                            ✅ Đúng
+                                        </button>
+                                        <button onclick="checkLock(2, false)" id="btn-lock-2-false" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-red-400 transition">
+                                            ❌ Sai
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="feedback-lock-2" class="hidden mt-3 pt-2.5 border-t border-pink-200 text-sm font-bold"></div>
+                            </div>
+
+                            <!-- Ổ khóa 3 (Khung viền vàng nhạt) -->
+                            <div id="c-step-4" class="step-hidden bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm transition">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="space-y-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold">🔐 Ổ khóa 3</span>
+                                            <span class="font-bold text-slate-700">Đề bài:</span>
+                                            <span class="frac text-base text-amber-950"><span class="frac-num">x + 1</span><span class="frac-den">4</span></span>
+                                            <span class="font-bold">=</span>
+                                            <span class="frac text-base text-amber-950"><span class="frac-num">-3</span><span class="frac-den">2</span></span>
+                                        </div>
+                                        <p class="text-slate-800 font-semibold text-base bg-white/85 px-3.5 py-2 rounded-xl border border-amber-200">
+                                            <span class="font-extrabold text-amber-800">Lời giải của bạn Chi:</span> “Vì 4 = 2 · 2 nên x + 1 = -3 · 2 = -6 ⇒ x = -7”
+                                        </p>
+                                    </div>
+
+                                    <!-- 2 Nút chọn: Ban đầu để trống chưa tô màu -->
+                                    <div class="flex sm:flex-col gap-2 flex-shrink-0" onclick="event.stopPropagation()">
+                                        <button onclick="checkLock(3, true)" id="btn-lock-3-true" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-emerald-400 transition">
+                                            ✅ Đúng
+                                        </button>
+                                        <button onclick="checkLock(3, false)" id="btn-lock-3-false" class="btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm hover:border-red-400 transition">
+                                            ❌ Sai
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="feedback-lock-3" class="hidden mt-3 pt-2.5 border-t border-amber-200 text-sm font-bold"></div>
+                            </div>
+                        </div>
+
+                        <!-- Góc dưới bên phải: Chú khỉ Benny cầm kính lúp soi ổ khóa + khung thoại -->
+                        <div id="c-step-5" class="step-hidden lg:col-span-4 flex flex-col items-center justify-end">
+                            <div class="relative bg-white border-2 border-amber-400 rounded-3xl p-4 shadow-md mb-2 max-w-[260px] text-center">
+                                <p class="text-sm sm:text-base font-extrabold text-amber-900 leading-snug">
+                                    “Soi thật kỹ dấu âm trước khi chốt đáp án nhé!”
+                                </p>
+                                <div class="text-xs font-bold text-amber-600 mt-1">— Thám tử khỉ Benny 🐵</div>
+                                <div class="w-4 h-4 bg-white border-r-2 border-b-2 border-amber-400 transform rotate-45 mx-auto -mb-6 mt-1"></div>
+                            </div>
+
+                            <svg viewBox="0 0 220 210" class="w-48 sm:w-52 h-auto drop-shadow-md" role="img" aria-label="Chú khỉ Benny cầm kính lúp">
+                                <path d="M 155 170 Q 195 160 190 130 Q 185 110 170 120" fill="none" stroke="#78350f" stroke-width="10" stroke-linecap="round"/>
+                                <ellipse cx="110" cy="158" rx="42" ry="44" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                                <ellipse cx="110" cy="162" rx="26" ry="30" fill="#fde68a"/>
+                                <circle cx="56" cy="82" r="18" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                                <circle cx="56" cy="82" r="10" fill="#fcd34d"/>
+                                <circle cx="164" cy="82" r="18" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                                <circle cx="164" cy="82" r="10" fill="#fcd34d"/>
+                                <circle cx="110" cy="85" r="46" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                                <path d="M 75 82 Q 75 56 110 64 Q 145 56 145 82 Q 152 118 110 122 Q 68 118 75 82 Z" fill="#fde68a"/>
+                                <path d="M 76 46 Q 110 24 144 46 Z" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+                                <ellipse cx="110" cy="46" rx="42" ry="7" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+                                <circle cx="94" cy="82" r="6" fill="#1c1917"/>
+                                <circle cx="96" cy="80" r="2" fill="#ffffff"/>
+                                <circle cx="126" cy="82" r="6" fill="#1c1917"/>
+                                <circle cx="128" cy="80" r="2" fill="#ffffff"/>
+                                <ellipse cx="82" cy="94" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
+                                <ellipse cx="138" cy="94" rx="6" ry="3.5" fill="#fca5a5" opacity="0.8"/>
+                                <circle cx="106" cy="94" r="2.2" fill="#451a03"/>
+                                <circle cx="114" cy="94" r="2.2" fill="#451a03"/>
+                                <path d="M 97 104 Q 110 115 123 104" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 72 145 Q 45 135 50 115" fill="none" stroke="#92400e" stroke-width="14" stroke-linecap="round"/>
+                                <circle cx="50" cy="113" r="9" fill="#fde68a" stroke="#451a03" stroke-width="2"/>
+                                <path d="M 145 148 Q 168 145 162 125" fill="none" stroke="#92400e" stroke-width="14" stroke-linecap="round"/>
+                                <line x1="162" y1="128" x2="145" y2="105" stroke="#451a03" stroke-width="7" stroke-linecap="round"/>
+                                <circle cx="132" cy="88" r="24" fill="#bae6fd" fill-opacity="0.45" stroke="#334155" stroke-width="5"/>
+                                <path d="M 120 76 A 14 14 0 0 1 136 72" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="162" cy="126" r="9" fill="#fde68a" stroke="#451a03" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================
+                     PHẦN R: REVIEW - ÔN TẬP & TỔNG KẾT
+                ========================================================= -->
+                <section id="section-R" class="tab-panel hidden">
+                    <div id="r-step-1" class="step-hidden mb-6">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                            Ôn tập: <span class="text-orange-600">Phương pháp & Các bước tìm <span class="italic font-serif">x</span>.</span>
+                        </h2>
+                    </div>
+
+                    <!-- 3 Bước giải chuẩn nối tiếp nhau bằng mũi tên từ trái sang phải -->
+                    <div class="flex flex-col lg:flex-row items-stretch justify-between gap-3 sm:gap-4">
+                        
+                        <!-- Bước 1: Khung viền xanh dương -->
+                        <div id="r-step-2" class="step-hidden flex-1 bg-blue-50 border-2 border-blue-400 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm">1</span>
+                                    <h3 class="text-lg font-extrabold text-blue-900">
+                                        Quan sát & Chọn phương pháp
+                                    </h3>
+                                </div>
+                                <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-blue-200 leading-relaxed">
+                                        <strong class="text-blue-800">Cách 1 (Phân số bằng nhau):</strong> Dùng khi thấy tử (hoặc mẫu) chia hết cho nhau.
+                                    </li>
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-blue-200 leading-relaxed">
+                                        <strong class="text-blue-800">Cách 2 (Tích chéo):</strong> Dùng cho mọi trường hợp:
+                                        <div class="mt-1.5 text-center font-bold text-blue-950">
+                                            <span class="frac"><span class="frac-num">a</span><span class="frac-den">b</span></span>
+                                            <span>=</span>
+                                            <span class="frac"><span class="frac-num">c</span><span class="frac-den">d</span></span>
+                                            <span>⇒ a · d = b · c</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mũi tên nối Bước 1 -> Bước 2 -->
+                        <div id="r-step-3" class="step-hidden flex items-center justify-center py-1 lg:py-0">
+                            <span class="hidden lg:inline-block text-3xl text-orange-500 font-black">➔</span>
+                            <span class="lg:hidden text-2xl text-orange-500 font-black">⬇</span>
+                        </div>
+
+                        <!-- Bước 2: Khung viền hồng -->
+                        <div id="r-step-4" class="step-hidden flex-1 bg-pink-50 border-2 border-pink-400 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-8 h-8 rounded-full bg-pink-600 text-white font-extrabold flex items-center justify-center text-sm">2</span>
+                                    <h3 class="text-lg font-extrabold text-pink-900">
+                                        Thiết lập phép tính
+                                    </h3>
+                                </div>
+                                <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-pink-200 leading-relaxed">
+                                        <strong class="text-pink-800">Cách 1:</strong> Nhân hoặc chia cả tử và mẫu cho cùng một số khác <span class="font-extrabold">0</span>.
+                                    </li>
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-pink-200 leading-relaxed">
+                                        <strong class="text-pink-800">Cách 2:</strong> Nhân chéo hai tích bằng nhau rồi tìm <span class="italic font-serif font-bold">x</span> (<span class="font-extrabold text-pink-900">“Nhân chéo, chia ngang”</span>).
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Mũi tên nối Bước 2 -> Bước 3 -->
+                        <div id="r-step-5" class="step-hidden flex items-center justify-center py-1 lg:py-0">
+                            <span class="hidden lg:inline-block text-3xl text-orange-500 font-black">➔</span>
+                            <span class="lg:hidden text-2xl text-orange-500 font-black">⬇</span>
+                        </div>
+
+                        <!-- Bước 3: Khung viền vàng -->
+                        <div id="r-step-6" class="step-hidden flex-1 bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-extrabold flex items-center justify-center text-sm">3</span>
+                                    <h3 class="text-lg font-extrabold text-amber-900">
+                                        Tính toán & Kiểm tra
+                                    </h3>
+                                </div>
+                                <ul class="space-y-3 text-slate-700 text-sm sm:text-base">
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-amber-200 leading-relaxed">
+                                        Tính cẩn thận, chú ý quy tắc dấu âm (<strong class="text-red-600">âm nhân/chia âm ra dương</strong>).
+                                    </li>
+                                    <li class="bg-white/90 p-3.5 rounded-2xl border border-amber-200 leading-relaxed">
+                                        Thay <span class="italic font-serif font-bold">x</span> ngược lại đề bài để kiểm tra kết quả.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dải băng ghi chú nổi bật ở góc dưới cùng (viền cam) -->
+                    <div id="r-step-7" class="step-hidden mt-7 bg-gradient-to-r from-amber-100 via-orange-50 to-amber-100 border-2 border-orange-500 rounded-2xl p-4 sm:p-5 shadow-md text-center">
+                        <p class="text-base sm:text-lg font-extrabold text-orange-950">
+                            🔑 <span class="text-orange-700">Chìa khóa vàng:</span> Ưu tiên Cách 1 (Phân số bằng nhau) → Không được dùng Cách 2 (Tích chéo) → <span class="text-red-600 underline decoration-2">Soi kỹ dấu âm!</span>
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Thanh chân trang màu cam nổi bật giống ảnh gốc -->
+            <div class="h-4 sm:h-5 w-full bg-[#f97316] border-t border-orange-600"></div>
+        </div>
+    </main>
+
+    <!-- Hộp thông báo nhẹ nhàng -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 hidden">
+        <div class="bg-slate-900/95 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm sm:text-base flex items-center gap-2.5 border border-slate-700">
+            <span id="toast-icon">🔓</span>
+            <span id="toast-message">Thông báo</span>
+        </div>
+    </div>
+
+    <script>
+        // Trạng thái tab hiện tại (U - D - S - C - R)
+        let currentTab = 'U';
+
+        // Số bước tương tác (click chuột) cho từng mục - Mọi wrapper xuất hiện lần lượt sau khi click
+        const tabSteps = {
+            'U': { current: 0, max: 6, prefix: 'u-step-' },  // Click 1: Title, 2: Cánh cửa, 3-5: Thẻ câu hỏi & 3 câu hỏi, 6: Khung vàng "Hãy thử nhé!"
+            'D': { current: 0, max: 12, prefix: 'd-step-' }, // Click 1: Title, 2: Đề bài, 3-7: Khung & các bước Cách 1, 8-12: Khung & các bước Cách 2
+            'S': { current: 0, max: 14, prefix: 's-step-' }, // Click 1: Title, 2: Đề bài, 3-7: Khung & lời giải C1, 8-13: Khung & lời giải C2, 14: Kết luận
+            'C': { current: 0, max: 5, prefix: 'c-step-' },  // Click 1: Title, 2-4: 3 Ổ khóa, 5: Khỉ Benny
+            'R': { current: 0, max: 7, prefix: 'r-step-' }   // Click 1: Title, 2-6: 3 bước & mũi tên, 7: Chìa khóa vàng
+        };
+
+        // Dữ liệu đáp án và giải thích cho Phần C
+        const lockAnswers = {
+            1: {
+                isCorrect: true,
+                correctMsg: "✅ Chính xác! Bạn An làm ĐÚNG. Vì 15 : 3 = 5 nên ta chia cả tử và mẫu của phân số -6/15 cho 3 được x = -6 : 3 = -2.",
+                wrongMsg: "❌ Chưa đúng rồi! Lời giải của bạn An hoàn toàn ĐÚNG nhé. Chia cả tử và mẫu cho 3: (-6 : 3) / (15 : 3) = -2/5."
+            },
+            2: {
+                isCorrect: false,
+                correctMsg: "✅ Tinh mắt lắm! Bạn Bình làm SAI ở dấu âm: (-3) · (-12) = +36 (âm nhân âm ra dương), nên x = 36 : 9 = 4 mới đúng!",
+                wrongMsg: "❌ Bị mắc bẫy dấu âm rồi! Lời giải của bạn Bình SAI vì (-3) · (-12) = +36, do đó x = 36 : 9 = 4 (không phải -4)."
+            },
+            3: {
+                isCorrect: true,
+                correctMsg: "✅ Xuất sắc! Bạn Chi làm ĐÚNG. Nhân cả tử và mẫu của -3/2 với 2 được -6/4, suy ra x + 1 = -6 ⇒ x = -6 - 1 = -7.",
+                wrongMsg: "❌ Xem kỹ lại nhé! Lời giải của bạn Chi ĐÚNG rồi: x + 1 = -6 thì x = -6 - 1 = -7."
+            }
+        };
+
+        /**
+         * Chuyển đổi giữa các phần U - D - S - C - R
+         */
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            const tabs = ['U', 'D', 'S', 'C', 'R'];
+            const activeColors = {
+                'U': 'bg-amber-500 text-white ring-2 ring-amber-300',
+                'D': 'bg-pink-600 text-white ring-2 ring-pink-300',
+                'S': 'bg-blue-600 text-white ring-2 ring-blue-300',
+                'C': 'bg-emerald-600 text-white ring-2 ring-emerald-300',
+                'R': 'bg-orange-600 text-white ring-2 ring-orange-300'
+            };
+
+            tabs.forEach(t => {
+                const section = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabId) {
+                    section.classList.remove('hidden');
+                    btn.className = `tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center ${activeColors[t]}`;
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = 'tab-nav-btn btn-chunky w-12 h-12 sm:w-14 sm:h-14 rounded-2xl font-extrabold text-xl sm:text-2xl flex items-center justify-center bg-white text-slate-700 hover:bg-slate-100 border border-slate-300';
+                }
+            });
+
+            renderTabSteps(tabId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Hiển thị các phần tử theo tiến độ click của tab hiện tại
+         */
+        function renderTabSteps(tabId) {
+            const state = tabSteps[tabId];
+            if (!state) return;
+
+            for (let i = 1; i <= state.max; i++) {
+                const el = document.getElementById(`${state.prefix}${i}`);
+                if (!el) continue;
+                if (i <= state.current) {
+                    el.classList.remove('step-hidden');
+                    el.classList.add('step-visible');
+                } else {
+                    el.classList.remove('step-visible');
+                    el.classList.add('step-hidden');
+                }
+            }
+        }
+
+        function nextStep() {
+            const state = tabSteps[currentTab];
+            if (state && state.current < state.max) {
+                state.current++;
+                renderTabSteps(currentTab);
+            }
+        }
+
+        function prevStep() {
+            const state = tabSteps[currentTab];
+            if (state && state.current > 0) {
+                state.current--;
+                renderTabSteps(currentTab);
+            }
+        }
+
+        /**
+         * Xử lý nhấp chuột vào trang vở để lần lượt hiện title và các bước tiếp theo
+         */
+        function handleStageClick(event) {
+            if (window.getSelection && window.getSelection().toString().length > 0) return;
+            nextStep();
+        }
+
+        // Hỗ trợ phím Space hoặc Mũi tên phải/trái để tiến/lùi bước trình chiếu
+        document.addEventListener('keydown', function(e) {
+            if (e.code === 'Space' || e.code === 'ArrowRight') {
+                e.preventDefault();
+                nextStep();
+            } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
+                prevStep();
+            }
+        });
+
+        /**
+         * Xử lý tương tác kiểm tra Đúng / Sai trong Phần C
+         */
+        function checkLock(lockNumber, userSaidTrue) {
+            const data = lockAnswers[lockNumber];
+            const btnTrue = document.getElementById(`btn-lock-${lockNumber}-true`);
+            const btnFalse = document.getElementById(`btn-lock-${lockNumber}-false`);
+            const feedbackBox = document.getElementById(`feedback-lock-${lockNumber}`);
+
+            btnTrue.className = 'btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm transition';
+            btnFalse.className = 'btn-chunky px-4 py-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-sm transition';
+
+            const isUserRight = (userSaidTrue === data.isCorrect);
+
+            if (userSaidTrue) {
+                btnTrue.className = isUserRight
+                    ? 'btn-chunky px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-extrabold text-sm shadow-md'
+                    : 'btn-chunky px-4 py-2 rounded-xl border-2 border-red-600 bg-red-500 text-white font-extrabold text-sm shadow-md';
+            } else {
+                btnFalse.className = isUserRight
+                    ? 'btn-chunky px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-extrabold text-sm shadow-md'
+                    : 'btn-chunky px-4 py-2 rounded-xl border-2 border-red-600 bg-red-500 text-white font-extrabold text-sm shadow-md';
+            }
+
+            feedbackBox.classList.remove('hidden');
+            if (isUserRight) {
+                feedbackBox.className = 'mt-3 pt-2.5 border-t border-emerald-300 text-sm sm:text-base font-bold text-emerald-800 bg-emerald-100/80 p-3 rounded-xl';
+                feedbackBox.textContent = data.correctMsg;
+            } else {
+                feedbackBox.className = 'mt-3 pt-2.5 border-t border-red-300 text-sm sm:text-base font-bold text-red-800 bg-red-100/80 p-3 rounded-xl';
+                feedbackBox.textContent = data.wrongMsg;
+            }
+        }
+
+        /**
+         * Hiệu ứng mô phỏng mở khóa cánh cửa đá từ Phần S quay lại Phần U
+         */
+        function unlockDoorAndPreview() {
+            tabSteps['U'].current = tabSteps['U'].max; // Hiển thị đầy đủ Phần U khi quay lại mở khóa
+            switchTab('U');
+            const doorWrapper = document.getElementById('ancient-door-wrapper');
+            const shackle = document.getElementById('door-shackle');
+            const xDisplay = document.getElementById('door-x-display');
+
+            doorWrapper.classList.add('animate-unlock');
+            setTimeout(() => {
+                doorWrapper.classList.remove('animate-unlock');
+                doorWrapper.classList.add('door-opened');
+                shackle.style.transform = 'translateY(-16px) rotate(-12deg)';
+                xDisplay.textContent = '-8';
+                xDisplay.classList.remove('text-amber-200');
+                xDisplay.classList.add('text-emerald-300');
+                showToast("🎉 Chúc mừng! Bạn đã mở khóa thành công cánh cửa đá!");
+            }, 550);
+        }
+
+        /**
+         * Bật / tắt chế độ toàn màn hình (App Fullscreen Mode)
+         */
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast("Trình duyệt chưa hỗ trợ tự động phóng toàn màn hình.");
+                });
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        /**
+         * Đặt lại trạng thái ẩn ban đầu của mục hiện tại để trình bày lại
+         */
+        function resetCurrentTabSteps() {
+            if (tabSteps[currentTab]) {
+                tabSteps[currentTab].current = 0;
+                renderTabSteps(currentTab);
+            }
+            if (currentTab === 'U') {
+                const doorWrapper = document.getElementById('ancient-door-wrapper');
+                const shackle = document.getElementById('door-shackle');
+                const xDisplay = document.getElementById('door-x-display');
+                doorWrapper.classList.remove('door-opened');
+                shackle.style.transform = 'none';
+                xDisplay.textContent = 'x';
+                xDisplay.classList.remove('text-emerald-300');
+                xDisplay.classList.add('text-amber-200');
+            }
+        }
+
+        // Hỗ trợ thao tác vuốt (Swipe trái/phải) trên màn hình cảm ứng / iPad / Bảng tương tác
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const appStage = document.getElementById('app-stage');
+        if (appStage) {
+            appStage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            appStage.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(diffX) > 60 && Math.abs(diffY) < 50) {
+                    const order = ['U', 'D', 'S', 'C', 'R'];
+                    const idx = order.indexOf(currentTab);
+                    if (diffX < 0 && idx < order.length - 1) {
+                        switchTab(order[idx + 1]);
+                    } else if (diffX > 0 && idx > 0) {
+                        switchTab(order[idx - 1]);
+                    }
+                }
+            }, { passive: true });
+        }
+
+        /**
+         * Hiển thị thông báo toast ngắn gọn
+         */
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
