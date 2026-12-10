@@ -288,6 +288,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
+      padding: 0 8px;
     }
 
     .u-right-col {
@@ -827,51 +829,30 @@
 
           <div class="u-center-row">
             <div class="u-mouse-stage reveal-item" data-step="1">
-              <svg viewBox="0 0 560 320" width="520" height="300" xmlns="http://www.w3.org/2000/svg">
-                <g transform="translate(22, 118)">
-                  <polygon points="10,58 105,12 135,58 10,88" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
-                  <polygon points="10,58 105,12 118,22 25,68" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
-                  <circle cx="52" cy="52" r="6" fill="#d97706"/>
-                  <circle cx="88" cy="42" r="5" fill="#d97706"/>
-                  <text x="74" y="68" font-family="Tahoma" font-size="22" font-weight="bold" fill="#451a03" text-anchor="middle">-3/5</text>
-                </g>
+              <!-- Miếng phô mai bên trái (-3/5) -->
+              <svg viewBox="0 0 155 105" width="145" height="98" style="flex-shrink: 0;" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="10,58 105,12 135,58 10,88" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="10,58 105,12 118,22 25,68" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+                <circle cx="52" cy="52" r="6" fill="#d97706"/>
+                <circle cx="88" cy="42" r="5" fill="#d97706"/>
+                <text x="74" y="68" font-family="Tahoma" font-size="22" font-weight="bold" fill="#451a03" text-anchor="middle">-3/5</text>
+              </svg>
 
-                <g transform="translate(390, 128)">
-                  <polygon points="10,48 128,12 145,58 10,78" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
-                  <polygon points="10,48 128,12 136,22 20,56" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
-                  <circle cx="48" cy="46" r="5" fill="#d97706"/>
-                  <circle cx="115" cy="44" r="5" fill="#d97706"/>
-                  <text x="82" y="62" font-family="Tahoma" font-size="21" font-weight="bold" fill="#451a03" text-anchor="middle">9/-15</text>
-                </g>
+              <!-- Ảnh chú chuột từ GitHub -->
+              <img 
+                src="https://math-e2.github.io/C6/csey.png" 
+                onerror="if(!this.dataset.tried){this.dataset.tried=1; this.src='https://raw.githubusercontent.com/math-e2/C6/main/csey.png';}"
+                alt="Chú chuột suy nghĩ" 
+                style="max-height: 315px; width: auto; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(120, 53, 15, 0.18));" 
+              />
 
-                <path d="M 325 255 C 375 265, 385 215, 345 210 C 315 206, 325 236, 355 232" fill="none" stroke="#9a5b25" stroke-width="6" stroke-linecap="round"/>
-
-                <rect x="232" y="232" width="24" height="36" rx="8" fill="#facc15" stroke="#78350f" stroke-width="3"/>
-                <rect x="292" y="232" width="24" height="36" rx="8" fill="#facc15" stroke="#78350f" stroke-width="3"/>
-                <ellipse cx="238" cy="272" rx="18" ry="8" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
-                <ellipse cx="310" cy="272" rx="18" ry="8" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
-
-                <rect x="228" y="168" width="96" height="46" rx="14" fill="#ffffff" stroke="#78350f" stroke-width="3"/>
-                <rect x="228" y="204" width="96" height="32" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
-
-                <path d="M 228 182 L 152 162" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
-                <path d="M 228 182 L 152 162" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
-                <path d="M 324 182 L 402 164" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
-                <path d="M 324 182 L 402 164" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
-
-                <circle cx="195" cy="82" r="44" fill="#fef08a" stroke="#78350f" stroke-width="3.5"/>
-                <circle cx="195" cy="82" r="26" fill="#fde047"/>
-                <circle cx="357" cy="82" r="44" fill="#fef08a" stroke="#78350f" stroke-width="3.5"/>
-                <circle cx="357" cy="82" r="26" fill="#fde047"/>
-                <ellipse cx="276" cy="116" rx="66" ry="56" fill="#facc15" stroke="#78350f" stroke-width="3.5"/>
-                <path d="M 234 94 Q 248 88, 260 95" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="248" cy="106" r="5" fill="#1e293b"/>
-                <path d="M 292 95 Q 306 88, 318 94" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="304" cy="106" r="5" fill="#1e293b"/>
-                <ellipse cx="228" cy="122" rx="10" ry="6" fill="#fda4af"/>
-                <ellipse cx="324" cy="122" rx="10" ry="6" fill="#fda4af"/>
-                <ellipse cx="276" cy="122" rx="8" ry="6" fill="#78350f"/>
-                <path d="M 262 134 Q 276 146, 290 134" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+              <!-- Miếng phô mai bên phải (9/-15) -->
+              <svg viewBox="0 0 160 100" width="150" height="94" style="flex-shrink: 0;" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="10,48 128,12 145,58 10,78" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+                <polygon points="10,48 128,12 136,22 20,56" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+                <circle cx="48" cy="46" r="5" fill="#d97706"/>
+                <circle cx="115" cy="44" r="5" fill="#d97706"/>
+                <text x="82" y="62" font-family="Tahoma" font-size="21" font-weight="bold" fill="#451a03" text-anchor="middle">9/-15</text>
               </svg>
             </div>
 
@@ -891,7 +872,7 @@
         </div>
       </div>
 
-      <!-- ==================== MỤC D (ĐÃ SỬA HOÀN CHỈNH) ==================== -->
+      <!-- ==================== MỤC D ==================== -->
       <div id="panel-D" class="mode-panel">
         <div class="paper-board">
           <div class="problem-row reveal-item" data-step="1">
