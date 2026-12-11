@@ -6,18 +6,18 @@
   <title>So Sánh Hai Phân Số - U D S C R</title>
   <style>
     :root {
-      --bg-paper: #fbf4f2;
-      --paper-line: #eedad5;
-      --orange-bar: #ff7a00;
-      --card-bg: #ffffff;
-      --ink: #1f2937;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --error: #dc2626;
-      --error-bg: #fee2e2;
-      --shadow-2d: 3px 3px 0px #1f2937;
+      --bg-paper: #fff8e9;
+      --paper-line: #f4e7cf;
+      --orange-bar: #ff9b42;
+      --ink: #26334a;
+      --primary: #5278d8;
+      --primary-soft: #edf3ff;
+      --success: #269b68;
+      --success-bg: #e8f8ef;
+      --error: #dc5555;
+      --error-bg: #fff0ed;
+      --shadow-2d: 5px 5px 0 #d7c7aa;
+      --card-bg: #fffefa;
     }
 
     * {
@@ -26,19 +26,27 @@
       padding: 0;
     }
 
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
       color: var(--ink);
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
       background-color: var(--bg-paper);
       background-image:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 35px,
-          var(--paper-line) 36px
-        );
-      padding-bottom: 54px;
+        radial-gradient(circle at 12px 12px, rgba(255,190,110,.16) 2px, transparent 2.5px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 39px, var(--paper-line) 40px);
+      background-size: 28px 28px, auto;
+      padding: 0;
     }
 
     .bottom-orange-strip {
@@ -46,27 +54,9 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 14px;
-      background-color: var(--orange-bar);
+      height: 6px;
+      background-color: #ffad5c;
       z-index: 100;
-    }
-
-    header {
-      padding: 18px 24px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .accent-bar {
-      width: 4px;
-      height: 28px;
-      background: var(--orange-bar);
-      border-radius: 2px;
-      margin-right: 6px;
     }
 
     .frac {
@@ -77,6 +67,7 @@
       margin: 0 4px;
       font-weight: 800;
       line-height: 1.05;
+      font-size: 0.95em;
     }
     .frac .num {
       padding: 0 5px 2px;
@@ -92,32 +83,41 @@
 
     .layout {
       display: flex;
-      align-items: flex-start;
-      padding: 16px 24px 32px 0;
-      gap: 24px;
+      align-items: stretch;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      padding: 12px 22px 54px 0;
+      gap: 18px;
+      overflow: hidden;
     }
 
     .nav-rail {
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      align-self: flex-start;
       position: sticky;
-      top: 24px;
+      top: 12px;
       z-index: 50;
     }
 
     .nav-btn {
-      width: 52px;
-      height: 52px;
-      border: 2px solid var(--ink);
-      border-left: none;
-      border-radius: 0 12px 12px 0;
-      background: var(--card-bg);
+      width: 56px;
+      height: 56px;
+      border: 2.5px solid var(--ink);
+      border-left: 0;
+      border-radius: 0 17px 17px 0;
+      background: #ffffff;
       color: var(--ink);
-      font-size: 1.25rem;
+      font-family: inherit;
+      font-size: 1.3rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 2px 2px 0px var(--ink);
+      box-shadow: 3px 3px 0 #d7c7aa;
       transition: all 0.15s ease;
     }
 
@@ -127,27 +127,40 @@
     }
 
     .nav-btn.active {
-      background: var(--orange-bar);
-      color: #ffffff;
-      width: 60px;
+      background: #ffad5c;
+      color: #26334a;
+      border-color: var(--ink);
+      width: 64px;
     }
 
     .nav-btn.done:not(.active) {
-      background: var(--success);
-      color: #ffffff;
+      background: #bcebd0;
+      color: #155b3c;
     }
 
     .container {
       flex: 1;
-      max-width: 1040px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      max-width: 1240px;
       margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .panel {
       display: none;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
     .panel.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
 
     .reveal-step {
@@ -155,20 +168,13 @@
     }
     .reveal-step.visible {
       display: block;
-      animation: fadePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .reveal-flex {
-      display: none;
-    }
-    .reveal-flex.visible {
-      display: flex;
-      animation: fadePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes fadePop {
       from {
         opacity: 0;
-        transform: translateY(8px) scale(0.98);
+        transform: translateY(8px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -176,260 +182,342 @@
       }
     }
 
+    @keyframes pulseBorder {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 155, 66, 0.55);
+        border-color: #ff9b42;
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(255, 155, 66, 0.12);
+        border-color: #5278d8;
+      }
+    }
+
+    /* Thanh đề bài chuẩn thẳng lề trái/phải */
+    .problem-strip {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      width: 100%;
+      padding: 8px 16px;
+      margin: 0 0 12px;
+      border: 2.5px solid #26334a;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff 0%, #fff2dc 100%);
+      box-shadow: 4px 4px 0 #e7c69d;
+      font-weight: 800;
+      font-size: clamp(.88rem, 1.15vw, 1.02rem);
+      line-height: 1.35;
+      text-align: center;
+    }
+    .problem-tag {
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #ffad5c;
+      border: 1.5px solid #26334a;
+      font-size: .76em;
+      letter-spacing: .04em;
+    }
+
     /* ================= PHẦN U ================= */
-    .u-diagram {
+    .u-sequential {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 10px 0;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
     }
-
-    .u-root-node {
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: var(--shadow-2d);
-      padding: 16px 28px;
-      font-size: 1.15rem;
-      font-weight: 800;
+    .u-question-list {
       display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .u-tree-lines {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
       width: 100%;
-      max-width: 780px;
-      height: 44px;
-      display: block;
+      max-width: 900px;
+      margin: 0 auto;
     }
-
-    .u-branches {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      width: 100%;
-    }
-
     .u-node {
-      background: var(--card-bg);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-2d);
-      padding: 18px 16px;
-      text-align: center;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #d7c7aa;
+      background: linear-gradient(120deg, #fff 0%, #f4f8ff 100%);
+      padding: 15px 20px;
+      text-align: left;
       cursor: pointer;
       transition: transform 0.15s, background-color 0.2s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 155px;
     }
-
     .u-node:hover {
       transform: translateY(-2px);
-      background: #fffaf8;
     }
-
     .u-node.opened {
-      border-color: var(--success);
-      box-shadow: 3px 3px 0px var(--success);
-      background: #f4fdf7;
+      border-color: #269b68;
+      box-shadow: 5px 5px 0 #a9dfc1;
+      background: #effbf4;
     }
-
     .u-node-q {
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: clamp(.95rem, 1.2vw, 1.1rem);
       color: var(--ink);
     }
-
     .u-node-a {
       display: none;
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1.5px dashed #94a3b8;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: clamp(.88rem, 1.05vw, 1rem);
       color: var(--primary);
+      line-height: 1.5;
     }
-
     .u-node-a.visible {
       display: block;
       animation: fadePop 0.28s ease forwards;
     }
+    #panel-U #u-n2, #panel-U #u-n3 {
+      display: none;
+    }
+    #panel-U #u-n2.visible, #panel-U #u-n3.visible {
+      display: block;
+    }
 
-    /* ================= PHẦN D ================= */
-    .d-diagram {
+    /* ================= PHẦN D: SƠ ĐỒ TƯ DUY 5 CỘT ================= */
+    .d-workspace {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 12px;
+      width: 100%;
     }
 
-    .d-row {
+    .d-flow {
       display: grid;
-      grid-template-columns: 1.15fr 54px 1fr;
-      align-items: center;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: start;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .d-map-node {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
       gap: 8px;
+      min-width: 0;
+      padding: 11px 9px;
+      border: 2.5px solid #34445f;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff 0%, #f0f6ff 100%);
+      box-shadow: 4px 5px 0 #cbd6e8;
+      animation: fadePop 0.3s ease-out;
     }
 
-    .d-q-box {
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-2d);
-      padding: 15px 18px;
-      font-weight: 800;
-      font-size: 1.02rem;
-      cursor: pointer;
-      transition: transform 0.12s, background-color 0.2s;
+    .d-map-node:nth-child(even) {
+      background: linear-gradient(180deg, #fff 0%, #fff5e7 100%);
     }
 
-    .d-q-box:hover {
-      background: #fffaf8;
-      transform: translateX(2px);
+    .d-map-node.d-answered {
+      border-color: #269b68;
+      box-shadow: 4px 5px 0 #b9e5cf;
     }
 
-    .d-q-box.done-box {
-      border-color: var(--success);
-      background: #f4fdf7;
+    .d-map-step {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      align-self: center;
+      display: grid;
+      place-items: center;
+      border: 2.5px solid #26334a;
+      border-radius: 50%;
+      background: #ffbd73;
+      color: #26334a;
+      font-weight: 900;
+      font-size: 1rem;
     }
 
-    .d-arrow-mid {
+    .d-map-question {
+      flex: 0 0 88px;
+      height: 88px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--orange-bar);
-    }
-
-    .d-a-box {
-      background: var(--primary-soft);
-      border: 2px solid var(--primary);
+      padding: 8px 8px;
+      border: 2.5px solid #91a4c5;
       border-radius: 14px;
-      box-shadow: 3px 3px 0px var(--primary);
-      padding: 15px 18px;
-      font-weight: 800;
-      font-size: 1.04rem;
-      color: #1e3a8a;
-      display: none;
-    }
-
-    .d-a-box.visible {
-      display: block;
-      animation: fadePop 0.3s ease forwards;
-    }
-
-    .d-final-summary {
-      display: none;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .d-final-summary.visible {
-      display: flex;
-      animation: fadePop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .d-summary-banner {
-      background: linear-gradient(135deg, #fff3e6, #ffe4cc);
-      border: 3px solid var(--orange-bar);
-      border-radius: 16px;
-      box-shadow: 4px 4px 0px var(--ink);
-      padding: 20px 24px;
+      background: #ffffff;
+      color: #26334a;
+      font-family: Verdana, Arial, sans-serif;
       text-align: center;
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: #9a3412;
+      font-size: clamp(0.75rem, 0.88vw, 0.88rem);
+      font-weight: 800;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
     }
 
-    .d-steps-vertical {
+    .d-map-question.pulse-hint {
+      animation: pulseBorder 1.6s infinite;
+    }
+
+    .d-map-question:hover {
+      background: #edf3ff;
+      border-color: #5278d8;
+    }
+
+    .d-map-question.done-box {
+      border-color: #5278d8;
+      background: #edf3ff;
+      animation: none;
+    }
+
+    .d-inline-reveal-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border: 2px solid #26334a;
+      border-radius: 10px;
+      background: #ffad5c;
+      color: #26334a;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #26334a;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .d-inline-reveal-btn:hover {
+      background: #ff9b42;
+      transform: translateY(-1px);
+    }
+
+    .d-map-arrow-slot {
+      flex: 0 0 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .d-map-arrow {
+      color: #5278d8;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+      animation: fadePop 0.25s ease-out;
+    }
+
+    .d-map-answer {
+      min-height: 98px;
+      width: 100%;
+      padding: 8px 8px;
+      border: 2px solid #79bf98;
+      border-radius: 14px;
+      background: #eaf8ef;
+      color: #185c3b;
+      text-align: center;
+      font-size: clamp(0.74rem, 0.85vw, 0.86rem);
+      font-weight: 800;
+      line-height: 1.38;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      animation: fadePop 0.3s ease-out;
+    }
+
+    .d-bc-syntax {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: var(--shadow-2d);
-      padding: 24px 28px;
-    }
-
-    .d-step-pill {
+      justify-content: center;
+      gap: 5px;
       width: 100%;
-      max-width: 560px;
-      text-align: center;
-      background: #f4fdf7;
-      border: 2px solid var(--success);
-      box-shadow: 3px 3px 0px var(--success);
-      border-radius: 12px;
-      padding: 14px 20px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      color: #14532d;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #185c3b;
+    }
+    .d-bc-brace-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      font-size: 0.95rem;
+    }
+    .d-bc-input {
+      width: 122px !important;
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 2px 6px !important;
+      font-size: 0.78rem !important;
+      border: 2px solid #269b68 !important;
+      border-radius: 8px !important;
+      background: #ffffff !important;
+      color: #185c3b !important;
     }
 
-    .d-step-down-arrow {
-      font-size: 1.45rem;
+    .d-summary-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #fff3e6, #ffe4cc);
+      border: 2.5px solid #ff9b42;
+      border-radius: 15px;
+      box-shadow: 4px 4px 0 #d7c7aa;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: clamp(0.86rem, 1.05vw, 1rem);
       font-weight: 900;
-      color: var(--orange-bar);
-      line-height: 1;
+      color: #9a3412;
+      line-height: 1.4;
+      animation: fadePop 0.32s ease-out;
     }
 
     /* ================= PHẦN S ================= */
     .s-grid {
       display: grid;
-      grid-template-columns: 1.08fr 1.28fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+      gap: 14px;
       align-items: start;
+      min-height: 0;
     }
 
-    .card {
-      background: var(--card-bg);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-2d);
-      padding: 18px 22px;
-      margin-bottom: 16px;
+    .card, .bcnn-side-card {
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #d7c7aa;
+      background: linear-gradient(160deg, #fff 0%, #f8fbff 100%);
+      padding: 14px 16px;
+      margin-bottom: 0;
     }
 
-    .card.ok {
+    .card.ok, .bcnn-side-card.ok {
       border-color: var(--success);
-      box-shadow: 3px 3px 0px var(--success);
-      background: #f4fdf7;
+      box-shadow: 4px 4px 0 #a9dfc1;
+      background: #effbf4;
     }
 
     .bcnn-side-card {
-      background: #fffaf5;
-      border: 2px solid var(--orange-bar);
-      border-radius: 14px;
-      box-shadow: 3px 3px 0px var(--ink);
-      padding: 18px 20px;
-    }
-
-    .bcnn-side-card.ok {
-      border-color: var(--success);
-      background: #f4fdf7;
-    }
-
-    .bcnn-title {
-      display: inline-block;
-      background: var(--orange-bar);
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 0.95rem;
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      border-color: #f09a43;
+      background: linear-gradient(160deg, #fffdf7 0%, #fff1dc 100%);
+      box-shadow: 5px 5px 0 #e7c69d;
     }
 
     .bcnn-step {
-      padding: 14px 16px;
+      border: 2px solid #e5c89e;
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       background: #ffffff;
-      border: 1.5px solid var(--ink);
-      border-radius: 10px;
-      margin-bottom: 14px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
     .bcnn-step:last-of-type {
       margin-bottom: 0;
@@ -439,45 +527,403 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 4px;
+      min-height: 50px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
-    /* SỬA TRIỆT ĐỂ LỖI HIỂN THỊ SỐ MŨ:
-       Không dùng padding lớn làm cắt số, dùng kích thước chuẩn & line-height: 1 */
     .pow-group {
       display: inline-flex;
       align-items: flex-start;
-      margin-right: 4px;
+      position: relative;
+      vertical-align: middle;
+      padding-right: 2px;
     }
 
     input.base-in {
       width: 44px !important;
-      height: 38px !important;
+      height: 40px !important;
       padding: 0 !important;
-      line-height: 34px !important;
-      font-size: 1.05rem !important;
+      line-height: 36px !important;
+      font-size: 1rem !important;
     }
 
     input.exp-in {
-      width: 30px !important;
+      position: relative !important;
+      top: -15px !important;
+      left: -1px !important;
+      width: 28px !important;
       height: 26px !important;
       padding: 0 !important;
       line-height: 22px !important;
-      font-size: 0.85rem !important;
+      font-size: 0.82rem !important;
       border-radius: 6px !important;
-      margin-left: 3px;
-      transform: translateY(-13px);
       background: #fffbeb;
+      transform: scale(.85);
+      transform-origin: bottom left;
+      z-index: 2;
     }
 
-    /* Thanh công cụ mini góc dưới bên trái */
-    .mini-dock-left {
+    /* ================= PHẦN C: 1 KHUNG DỌC DUY NHẤT Ở GIỮA (4 NHỊP) ================= */
+    .c-single-wrapper {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .c-step-box {
+      border: 2.5px solid #26334a;
+      border-radius: 18px;
+      box-shadow: 4px 4px 0 #d7c7aa;
+      background: #fffefa;
+      padding: 13px 18px;
+      transition: all 0.2s ease;
+      animation: fadePop 0.28s ease-out;
+    }
+
+    .c-step-box.c-row-check {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .c-step-box.c-row-check:hover {
+      border-color: #5278d8;
+      background: #f5f9ff;
+    }
+
+    .c-step-box.checked {
+      border-color: #269b68;
+      background: #effbf4;
+      box-shadow: 4px 4px 0 #a9dfc1;
+      color: #14532d;
+    }
+
+    .c-step-box input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      accent-color: #269b68;
+      cursor: pointer;
+    }
+
+    /* Nhịp 3: Trục số thu gọn + 2 nút từ khóa */
+    .c-axis-box {
+      background: linear-gradient(155deg, #fff 0%, #fff9ee 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .c-mini-axis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 2px solid #f09a43;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #26334a;
+    }
+
+    .axis-pill {
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 2px solid #26334a;
+    }
+    .axis-pill.neg-left {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .axis-pill.neg-right {
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .axis-pill.zero {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+    .axis-line {
+      color: #64748b;
+      letter-spacing: 1px;
+    }
+
+    .c-axis-q {
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-align: center;
+      color: #26334a;
+    }
+
+    .c-axis-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .c-kw-btn {
+      padding: 10px 12px;
+      border: 2.5px solid #26334a;
+      border-radius: 12px;
+      background: #ffffff;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #26334a;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #d7c7aa;
+      transition: all 0.15s ease;
+    }
+    .c-kw-btn:hover {
+      background: #edf4ff;
+      border-color: #5278d8;
+    }
+    .c-kw-btn.ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      box-shadow: 3px 3px 0 #a9dfc1;
+    }
+    .c-kw-btn.err {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    /* Nhịp 4: Dòng chốt 1 hàng */
+    .c-final-line {
+      padding: 12px 16px;
+      border: 2.5px solid #269b68;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #e8f8ef 0%, #d1fae5 100%);
+      box-shadow: 4px 4px 0 #a9dfc1;
+      color: #14532d;
+      font-weight: 900;
+      font-size: 1rem;
+      text-align: center;
+      animation: fadePop 0.28s ease-out;
+    }
+
+    /* ================= PHẦN R (REVIEW - TỐI GIẢN TỪ KHÓA) ================= */
+    .r-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .r-col-card {
+      border: 2.5px solid #26334a;
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #d7c7aa;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .r-col-left {
+      background: linear-gradient(155deg, #fff 0%, #eef8ff 100%);
+    }
+
+    .r-col-right {
+      background: linear-gradient(155deg, #fff 0%, #fff5e7 100%);
+      transition: opacity 0.3s ease;
+    }
+    .r-col-right.locked-col {
+      opacity: 0.65;
+    }
+
+    .r-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed #c9b99e;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #26334a;
+    }
+
+    .r-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* Thẻ quy trình cột trái */
+    .r-step-card {
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 12px 15px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .r-step-card:hover {
+      border-color: #5278d8;
+      background: #ffffff;
+    }
+    .r-step-card.opened {
+      border-color: #269b68;
+      background: #effbf4;
+      box-shadow: 3px 3px 0 #b8e2c9;
+    }
+    .r-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: #26334a;
+    }
+    .r-num-badge {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #26334a;
+      background: #e2e8f0;
+      color: #475569;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .r-step-card.opened .r-num-badge {
+      background: #c9f0d9;
+      border-color: #236b49;
+      color: #155b3c;
+    }
+    .r-step-detail {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1.5px dashed #8bc9a7;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #185c3b;
+      line-height: 1.45;
+      animation: fadePop 0.25s ease-out;
+    }
+
+    .r-next-step-btn {
+      align-self: flex-end;
+      padding: 7px 14px;
+      border: 2px solid #26334a;
+      border-radius: 11px;
+      background: #ffad5c;
+      color: #26334a;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #26334a;
+    }
+    .r-next-step-btn:hover {
+      background: #ff9b42;
+    }
+
+    /* Thẻ ghi nhớ cột phải */
+    .r-flashcard {
+      border: 2px solid #e7bf86;
+      border-radius: 14px;
+      padding: 12px 15px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .r-flashcard:hover {
+      border-color: #ff9b42;
+      transform: translateY(-1px);
+    }
+    .r-flashcard.warning-card {
+      border-color: #f97316;
+      background: #fff7ed;
+    }
+    .r-flashcard.flipped {
+      border-color: #269b68;
+      background: #f1fbf5;
+      box-shadow: 3px 3px 0 #b8e2c9;
+    }
+    .r-flashcard.warning-card.flipped {
+      border-color: #ea580c;
+      background: #ffedd5;
+      box-shadow: 3px 3px 0 #fdba74;
+    }
+    .r-fc-q {
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #26334a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .r-fc-a {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1.5px dashed #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.4;
+      animation: fadePop 0.25s ease-out;
+    }
+    .r-flashcard.warning-card .r-fc-a {
+      color: #9a3412;
+      border-top-color: #fdba74;
+    }
+
+    .r-complete-banner {
+      margin-top: 10px;
+      padding: 9px 16px;
+      border: 2.5px solid #269b68;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8f8ef 0%, #d1fae5 100%);
+      box-shadow: 3px 3px 0 #a9dfc1;
+      color: #14532d;
+      font-weight: 900;
+      font-size: 0.92rem;
+      text-align: center;
+      animation: fadePop 0.3s ease-out;
+    }
+
+    /* ================= THANH CÔNG CỤ ĐÁY FLEXBOX THẲNG HÀNG ================= */
+    .bottom-toolbar-wrap {
       position: fixed;
-      bottom: 22px;
-      left: 14px;
+      bottom: 10px;
+      left: 0;
+      right: 0;
       z-index: 110;
+      pointer-events: none;
+      padding: 0 22px 0 82px;
+    }
+
+    .bottom-toolbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-dock-left {
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -488,12 +934,13 @@
       color: #4b5563;
       border: 1.5px solid #9ca3af;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
+      padding: 5px 11px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 1px 1px 0px #9ca3af;
-      opacity: 0.92;
+      opacity: 0.95;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -522,11 +969,18 @@
       border-radius: 999px;
       box-shadow: 1px 1px 0px #2563eb;
       overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .mini-ex-group.ex-unlocked {
+      border-color: #16a34a;
+      box-shadow: 2px 2px 0 #16a34a;
+      background: #f0fdf4;
     }
 
     .mini-ex-open {
-      padding: 4px 9px 4px 11px;
-      font-size: 0.74rem;
+      padding: 5px 10px 5px 11px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.76rem;
       font-weight: 800;
       color: #2563eb;
       background: transparent;
@@ -536,14 +990,18 @@
       align-items: center;
       gap: 4px;
     }
+    .mini-ex-group.ex-unlocked .mini-ex-open {
+      color: #15803d;
+      padding-right: 12px;
+    }
 
     .mini-ex-open:hover {
       background: #eff6ff;
     }
 
     .mini-ex-lock {
-      padding: 4px 8px 4px 6px;
-      font-size: 0.72rem;
+      padding: 5px 8px 5px 6px;
+      font-size: 0.74rem;
       color: #4b5563;
       background: #f3f4f6;
       border: none;
@@ -556,29 +1014,46 @@
       color: var(--ink);
     }
 
+    .toolbar-right-group {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-next-tab-btn {
+      background: #269b68;
+      color: #ffffff;
+      border: 2px solid #26334a;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #26334a;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .toolbar-next-tab-btn:hover {
+      background: #1e8256;
+      transform: translateY(-1px);
+    }
+
     .gv-mini-btn {
-      position: fixed;
-      bottom: 22px;
-      right: 16px;
-      z-index: 110;
       background: #ffffff;
       color: #6b7280;
       border: 1.5px solid #9ca3af;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
+      padding: 5px 11px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 1px 1px 0px #9ca3af;
-      opacity: 0.85;
+      opacity: 0.9;
       transition: all 0.15s ease;
-      display: none;
-    }
-
-    .gv-mini-btn.show-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .gv-mini-btn:hover {
@@ -588,7 +1063,7 @@
       background: #fff3e6;
     }
 
-    /* Modal cấu hình & mở link Exercise chỉ dành cho GV */
+    /* Modal cấu hình & mở link Exercise */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -605,8 +1080,8 @@
     .modal-card {
       background: #ffffff;
       border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #d7c7aa;
       padding: 20px 22px;
       width: 100%;
       max-width: 440px;
@@ -643,10 +1118,12 @@
     input[type="password"],
     input[type="url"],
     select {
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.98rem;
+      min-height: 38px;
+      border: 2px solid #40516d;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--primary);
       background: #ffffff;
@@ -654,9 +1131,9 @@
       outline: none;
     }
 
-    input.xs { width: 54px; }
-    input.sm { width: 76px; }
-    select.sign-sel { width: 54px; }
+    input.xs { width: 52px; }
+    input.sm { width: 72px; }
+    select.sign-sel { width: 52px; }
 
     input.valid, select.valid {
       border-color: var(--success) !important;
@@ -672,12 +1149,13 @@
 
     .btn {
       border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 9px 17px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 2px 2px 0px var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       background: #ffffff;
       color: var(--ink);
       transition: transform 0.1s;
@@ -694,233 +1172,92 @@
       background: #16a34a;
       color: #ffffff;
     }
-    .btn-next {
-      background: var(--success);
-      color: #ffffff;
-      padding: 10px 22px;
-      font-size: 0.98rem;
-    }
-
-    .flex-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
 
     .btn-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .solve-line {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      padding: 10px 0;
+      gap: 8px;
+      padding: 8px 0;
       border-bottom: 1.5px dashed #e2d2ce;
-      font-size: 1.05rem;
+      font-size: 0.94rem;
       font-weight: 600;
+      line-height: 1.5;
     }
     .solve-line:last-of-type {
       border-bottom: none;
     }
 
-    .chk-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chk-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--success);
-    }
-
-    .opt-2d {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      margin-top: 8px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      background: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .opt-2d.ok {
-      background: var(--success-bg);
-      border-color: var(--success);
-    }
-    .opt-2d.err {
-      background: var(--error-bg);
-      border-color: var(--error);
-    }
-
-    .end-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 14px;
-    }
-
-    /* ================= PHẦN R (ÔN TẬP) ================= */
-    .review-header-pill {
-      display: inline-block;
-      background: var(--orange-bar);
-      color: #ffffff;
-      border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
-      border-radius: 10px;
-      padding: 6px 18px;
-      font-size: 1.12rem;
-      font-weight: 900;
-      margin-bottom: 16px;
-      letter-spacing: 0.4px;
-    }
-
-    .r-steps-box {
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-2d);
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      cursor: pointer;
-      transition: background-color 0.15s;
-    }
-
-    .r-steps-box:hover {
-      background: #fffaf8;
-    }
-
-    .r-steps-title {
-      font-size: 1.06rem;
-      font-weight: 900;
-      color: #9a3412;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .r-step-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .r-step-item {
-      background: #f4fdf7;
-      border: 2px solid var(--success);
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-weight: 800;
-      color: #14532d;
-      font-size: 1.02rem;
-    }
-
-    .r-qa-card {
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-2d);
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      cursor: pointer;
-      transition: background-color 0.15s, border-color 0.2s;
-    }
-
-    .r-qa-card:hover {
-      background: #fffaf8;
-    }
-
-    .r-qa-card.opened {
-      border-color: var(--primary);
-      box-shadow: 3px 3px 0px var(--primary);
-      background: #f8fbff;
-    }
-
-    .r-q {
-      font-weight: 800;
-      font-size: 1.06rem;
-      color: var(--ink);
-    }
-
-    .r-a {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1.5px dashed #94a3b8;
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: #1e3a8a;
-      line-height: 1.7;
-    }
-
-    .r-a.visible {
-      display: block;
-      animation: fadePop 0.3s ease forwards;
-    }
-
-    @media (max-width: 860px) {
-      .s-grid {
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1050px) {
+      html, body {
+        overflow-y: auto;
+        height: auto;
+      }
+      .layout {
+        height: auto;
+        max-height: none;
+        padding-bottom: 64px;
+      }
+      .container, .panel {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      .d-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .r-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 760px) {
       .layout {
         flex-direction: column;
-        padding: 12px;
+        padding: 10px 12px 66px;
+        gap: 10px;
       }
       .nav-rail {
-        flex-direction: row;
         position: static;
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
       }
-      .nav-btn {
-        border-left: 2px solid var(--ink);
-        border-radius: 10px;
-        width: 46px;
-        height: 46px;
+      .nav-btn, .nav-btn.active {
+        width: 44px;
+        height: 44px;
+        border: 2px solid var(--ink);
+        border-radius: 13px;
+        font-size: 1.05rem;
       }
-      .nav-btn.active {
-        width: 46px;
-      }
-      .u-branches {
+      .d-flow, .s-grid, .c-axis-btns {
         grid-template-columns: 1fr;
       }
-      .u-tree-lines {
-        display: none;
+      .d-map-question {
+        flex: 0 0 auto;
+        height: auto;
+        min-height: 62px;
       }
-      .d-row {
-        grid-template-columns: 1fr;
+      .bottom-toolbar-wrap {
+        padding: 0 12px;
       }
-      .d-arrow-mid {
-        transform: rotate(90deg);
-        padding: 4px 0;
+      .mini-tool-btn, .mini-ex-open, .toolbar-next-tab-btn {
+        font-size: 0.68rem;
+        padding: 4px 8px;
       }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <span class="accent-bar"></span>
-    <span>So sánh hai phân số</span>
-    <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
-    <span>và</span>
-    <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
-    <span>, phân số nào lớn hơn?</span>
-  </header>
 
   <div class="layout">
     <nav class="nav-rail">
@@ -935,124 +1272,173 @@
 
       <!-- ==================== U ==================== -->
       <section id="panel-U" class="panel active">
-        <div class="u-diagram">
-          <div class="u-root-node">
-            <span>Đề bài: So sánh</span>
+        <div class="u-sequential">
+          <div class="problem-strip" aria-label="Đề bài">
+            <span class="problem-tag">ĐỀ BÀI</span>
+            <span>So sánh</span>
             <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
             <span>và</span>
             <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+            <span>Phân số nào lớn hơn?</span>
           </div>
 
-          <svg class="u-tree-lines" viewBox="0 0 780 44" preserveAspectRatio="none">
-            <line x1="390" y1="0" x2="390" y2="20" stroke="#1f2937" stroke-width="2.5" />
-            <line x1="130" y1="20" x2="650" y2="20" stroke="#1f2937" stroke-width="2.5" />
-            <line x1="130" y1="20" x2="130" y2="44" stroke="#1f2937" stroke-width="2.5" />
-            <line x1="390" y1="20" x2="390" y2="44" stroke="#1f2937" stroke-width="2.5" />
-            <line x1="650" y1="20" x2="650" y2="44" stroke="#1f2937" stroke-width="2.5" />
-          </svg>
-
-          <div class="u-branches">
+          <div class="u-question-list">
             <div class="u-node" id="u-n1" onclick="stepU(1)">
-              <div class="u-node-q">1. Đối tượng đề bài cho</div>
+              <div class="u-node-q">1. Đề bài cho biết những gì?</div>
               <div class="u-node-a" id="u-a1">
-                Hai phân số
-                <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
-                và
-                <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+                Hai phân số <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
+                và <span class="frac"><span class="num">-11</span><span class="den">18</span></span>.
               </div>
             </div>
 
-            <div class="u-node reveal-flex" id="u-n2" onclick="stepU(2)">
-              <div class="u-node-q">2. Đặc điểm hai mẫu số 12 và 18</div>
+            <div class="u-node reveal-step" id="u-n2" onclick="stepU(2)">
+              <div class="u-node-q">2. Hai phân số có đặc điểm gì về mẫu số?</div>
               <div class="u-node-a" id="u-a2">
-                Cả hai đều là số dương và khác nhau (12 ≠ 18)
+                Mẫu số 12 và 18 đều dương nhưng khác nhau.
               </div>
             </div>
 
-            <div class="u-node reveal-flex" id="u-n3" onclick="stepU(3)">
-              <div class="u-node-q">3. Nhiệm vụ cần tìm</div>
+            <div class="u-node reveal-step" id="u-n3" onclick="stepU(3)">
+              <div class="u-node-q">3. Bài toán yêu cầu tìm điều gì?</div>
               <div class="u-node-a" id="u-a3">
-                Xác định phân số nào lớn hơn
+                Xác định phân số nào lớn hơn.
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="end-bar reveal-step" id="u-next">
-          <button class="btn btn-next" onclick="unlock('U', 'D')">Tiếp tục ➔</button>
         </div>
       </section>
 
-      <!-- ==================== D ==================== -->
+      <!-- ==================== D: SƠ ĐỒ TƯ DUY 5 CỘT ==================== -->
       <section id="panel-D" class="panel">
-        <div class="d-diagram" id="d-questions-area">
-          <div class="d-row" id="d-r1">
-            <div class="d-q-box" id="d-q1" onclick="stepD(1)">
-              Muốn so sánh 2 phân số khác mẫu thì ta làm gì
-            </div>
-            <div class="d-arrow-mid reveal-flex" id="d-arr1">➔</div>
-            <div class="d-a-box" id="d-a1">Tìm mẫu số chung (MSC)</div>
-          </div>
-
-          <div class="d-row reveal-step" id="d-r2" style="display: none;">
-            <div class="d-q-box" id="d-q2" onclick="stepD(2)">
-              Gọi M là MSC của 12 và 18 thì M là gì của 12 và 18
-            </div>
-            <div class="d-arrow-mid reveal-flex" id="d-arr2">➔</div>
-            <div class="d-a-box" id="d-a2">M ∈ BC(12, 18)</div>
-          </div>
-
-          <div class="d-row reveal-step" id="d-r3" style="display: none;">
-            <div class="d-q-box" id="d-q3" onclick="stepD(3)">
-              Vậy BC(12, 18) là những số nào
-            </div>
-            <div class="d-arrow-mid reveal-flex" id="d-arr3">➔</div>
-            <div class="d-a-box" id="d-a3">BC(12, 18) = { 0 ; 36 ; 72 ; 108 ; ... }</div>
-          </div>
-
-          <div class="d-row reveal-step" id="d-r4" style="display: none;">
-            <div class="d-q-box" id="d-q4" onclick="stepD(4)">
-              Trong các BC này chúng ta chọn số nào và tại sao
-            </div>
-            <div class="d-arrow-mid reveal-flex" id="d-arr4">➔</div>
-            <div class="d-a-box" id="d-a4">Chọn số 36 (bội chung dương nhỏ nhất) để tính gọn nhẹ nhất</div>
-          </div>
-
-          <div class="d-row reveal-step" id="d-r5" style="display: none;">
-            <div class="d-q-box" id="d-q5" onclick="stepD(5)">
-              BCNN(12, 18) = MSC của 12; 18 =
-            </div>
-            <div class="d-arrow-mid reveal-flex" id="d-arr5">➔</div>
-            <div class="d-a-box" id="d-a5">BCNN(12, 18) = MSC(12, 18) = 36</div>
-          </div>
+        <div class="problem-strip" aria-label="Đề bài">
+          <span class="problem-tag">ĐỀ BÀI</span>
+          <span>So sánh</span>
+          <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
+          <span>và</span>
+          <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+          <span>Phân số nào lớn hơn?</span>
         </div>
 
-        <div class="d-final-summary" id="d-final-summary">
-          <div class="d-summary-banner">
-            Muốn so sánh hai phân số khác mẫu ta tìm BCNN
+        <div class="d-workspace" id="d-questions-area">
+          <div class="d-flow" id="d-flow-grid">
+            <!-- CỘT 1 -->
+            <div class="d-map-node col-1" id="d-r1" style="display: flex;">
+              <div class="d-map-step">1</div>
+              <button type="button" class="d-map-question pulse-hint" id="d-q1" onclick="revealNextStep(1)">
+                Hai phân số khác mẫu: cần làm gì để so sánh?
+              </button>
+              <button type="button" class="d-inline-reveal-btn" id="d-btn-1" onclick="revealNextStep(1)" style="display: block;">
+                👆 Bấm xem gợi ý 1
+              </button>
+              <div class="d-map-arrow-slot">
+                <div class="d-map-arrow" id="d-arr1" style="display: none;">↓</div>
+              </div>
+              <div class="d-map-answer answer-box-1" id="d-a1" style="display: none;">
+                Tìm mẫu số chung (MSC).
+              </div>
+            </div>
+
+            <!-- CỘT 2 -->
+            <div class="d-map-node col-2" id="d-r2" style="display: none;">
+              <div class="d-map-step">2</div>
+              <button type="button" class="d-map-question pulse-hint" id="d-q2" onclick="revealNextStep(2)">
+                MSC của 12 và 18 phải là số như thế nào?
+              </button>
+              <button type="button" class="d-inline-reveal-btn" id="d-btn-2" onclick="revealNextStep(2)" style="display: none;">
+                👆 Bấm xem gợi ý 2
+              </button>
+              <div class="d-map-arrow-slot">
+                <div class="d-map-arrow" id="d-arr2" style="display: none;">↓</div>
+              </div>
+              <div class="d-map-answer answer-box-2" id="d-a2" style="display: none;">
+                Là bội chung của 12 và 18.
+              </div>
+            </div>
+
+            <!-- CỘT 3 -->
+            <div class="d-map-node col-3" id="d-r3" style="display: none;">
+              <div class="d-map-step">3</div>
+              <button type="button" class="d-map-question pulse-hint" id="d-q3" onclick="revealNextStep(3)">
+                Những bội chung nào có thể chọn?
+              </button>
+              <button type="button" class="d-inline-reveal-btn" id="d-btn-3" onclick="revealNextStep(3)" style="display: none;">
+                👆 Bấm xem gợi ý 3
+              </button>
+              <div class="d-map-arrow-slot">
+                <div class="d-map-arrow" id="d-arr3" style="display: none;">↓</div>
+              </div>
+              <div class="d-map-answer answer-box-3" id="d-a3" style="display: none;">
+                <div class="d-bc-syntax" onclick="event.stopPropagation()">
+                  <span>BC(12, 18) =</span>
+                  <div class="d-bc-brace-row">
+                    <span>{</span>
+                    <input
+                      type="text"
+                      id="d-bc-input"
+                      class="d-bc-input"
+                      placeholder="..."
+                      oninput="validateDBCInput(this)"
+                    />
+                    <span>}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT 4 -->
+            <div class="d-map-node col-4" id="d-r4" style="display: none;">
+              <div class="d-map-step">4</div>
+              <button type="button" class="d-map-question pulse-hint" id="d-q4" onclick="revealNextStep(4)">
+                Nên chọn bội chung nào để tính gọn?
+              </button>
+              <button type="button" class="d-inline-reveal-btn" id="d-btn-4" onclick="revealNextStep(4)" style="display: none;">
+                👆 Bấm xem gợi ý 4
+              </button>
+              <div class="d-map-arrow-slot">
+                <div class="d-map-arrow" id="d-arr4" style="display: none;">↓</div>
+              </div>
+              <div class="d-map-answer answer-box-4" id="d-a4" style="display: none;">
+                Chọn 36: bội chung dương nhỏ nhất.
+              </div>
+            </div>
+
+            <!-- CỘT 5 -->
+            <div class="d-map-node col-5" id="d-r5" style="display: none;">
+              <div class="d-map-step">5</div>
+              <button type="button" class="d-map-question pulse-hint" id="d-q5" onclick="revealNextStep(5)">
+                Vậy BCNN(12, 18) bằng bao nhiêu?
+              </button>
+              <button type="button" class="d-inline-reveal-btn" id="d-btn-5" onclick="revealNextStep(5)" style="display: none;">
+                👆 Bấm xem gợi ý 5
+              </button>
+              <div class="d-map-arrow-slot">
+                <div class="d-map-arrow" id="d-arr5" style="display: none;">↓</div>
+              </div>
+              <div class="d-map-answer answer-box-5" id="d-a5" style="display: none;">
+                BCNN(12, 18) = MSC(12, 18) = 36.
+              </div>
+            </div>
           </div>
 
-          <div class="d-steps-vertical">
-            <div class="d-step-pill">Bước 1: Tìm BCNN(12, 18) = MSC(12, 18) = 36</div>
-            <div class="d-step-down-arrow">↓</div>
-            <div class="d-step-pill">Bước 2: Quy đồng mẫu số hai phân số</div>
-            <div class="d-step-down-arrow">↓</div>
-            <div class="d-step-pill">Bước 3: So sánh tử số và kết luận</div>
+          <div class="d-summary-banner" id="d-final-summary" style="display: none;">
+            ✨ Ghi nhớ: Muốn so sánh hai phân số khác mẫu, hãy tìm BCNN để quy đồng.
           </div>
-        </div>
-
-        <div class="end-bar reveal-step" id="d-next">
-          <button class="btn btn-next" onclick="unlock('D', 'S')">Tiếp tục ➔</button>
         </div>
       </section>
 
       <!-- ==================== S ==================== -->
       <section id="panel-S" class="panel">
-        <div class="s-grid">
-          <!-- BÊN TRÁI: Cách tìm BCNN(12, 18) -->
-          <aside class="bcnn-side-card" id="bcnn-side-card">
-            <div class="bcnn-title">Cách tìm BCNN(12, 18)</div>
+        <div class="problem-strip" aria-label="Đề bài">
+          <span class="problem-tag">ĐỀ BÀI</span>
+          <span>So sánh</span>
+          <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
+          <span>và</span>
+          <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+          <span>Phân số nào lớn hơn?</span>
+        </div>
 
+        <div class="s-grid">
+          <aside class="bcnn-side-card" id="bcnn-side-card">
             <div class="bcnn-step">
               <div><strong>B1: Phân tích thừa số nguyên tố 12, 18</strong></div>
               <div class="bcnn-line">
@@ -1098,8 +1484,7 @@
             </div>
           </aside>
 
-          <!-- BÊN PHẢI: Trình bày bài giải -->
-          <div class="card" id="s-card" style="margin-bottom: 0;">
+          <div class="card" id="s-card">
             <div class="solve-line">
               <span>BCNN(12, 18) =</span>
               <input type="text" id="s-bcnn" class="sm" />
@@ -1161,102 +1546,204 @@
             </div>
           </div>
         </div>
-
-        <div class="end-bar reveal-step" id="s-next">
-          <button class="btn btn-next" onclick="unlock('S', 'C')">Tiếp tục ➔</button>
-        </div>
       </section>
 
-      <!-- ==================== C ==================== -->
+      <!-- ==================== C: CHECK (1 KHUNG DỌC - 4 NHỊP CLICK) ==================== -->
       <section id="panel-C" class="panel">
-        <div class="card" id="c1-card">
-          <label class="chk-row">
-            <input type="checkbox" class="c-chk" onchange="checkC1()" />
-            <span>Giữ nguyên dấu âm ở tử số (-21 và -22)</span>
-          </label>
-          <label class="chk-row">
-            <input type="checkbox" class="c-chk" onchange="checkC1()" />
-            <span>Nhân cả tử và mẫu với cùng thừa số phụ</span>
-          </label>
+        <div class="problem-strip" aria-label="Đề bài">
+          <span class="problem-tag">ĐỀ BÀI</span>
+          <span>So sánh</span>
+          <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
+          <span>và</span>
+          <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+          <span>Phân số nào lớn hơn?</span>
         </div>
 
-        <div class="card reveal-step" id="c2-card">
-          <div class="flex-line" style="margin-bottom: 8px;">
-            <span>Vì sao</span>
-            <span class="frac"><span class="num">-21</span><span class="den">36</span></span>
-            <span>&gt;</span>
-            <span class="frac"><span class="num">-22</span><span class="den">36</span></span>
+        <div class="c-single-wrapper">
+          <!-- Nhịp 1 (Hiện sẵn) -->
+          <label class="c-step-box c-row-check" id="c-step-1">
+            <input type="checkbox" id="c-chk-1" onchange="toggleCStep1()" />
+            <span>Mẫu chung: 12 × 3 = 36 và 18 × 2 = 36</span>
+          </label>
+
+          <!-- Nhịp 2 (Mở khi tích nhịp 1) -->
+          <label class="c-step-box c-row-check" id="c-step-2" style="display: none;">
+            <input type="checkbox" id="c-chk-2" onchange="toggleCStep2()" />
+            <span>Dấu âm ở tử: (-7) × 3 = -21 và (-11) × 2 = -22</span>
+          </label>
+
+          <!-- Nhịp 3 (Mở khi tích nhịp 2) -->
+          <div class="c-step-box c-axis-box" id="c-step-3" style="display: none;">
+            <div class="c-mini-axis" aria-label="Trục số minh họa">
+              <span class="axis-pill neg-left">-22</span>
+              <span class="axis-line">——</span>
+              <span class="axis-pill neg-right">-21</span>
+              <span class="axis-line">————</span>
+              <span class="axis-pill zero">0</span>
+            </div>
+
+            <div class="c-axis-q">Trên trục số, -21 nằm bên nào của -22?</div>
+
+            <div class="c-axis-btns">
+              <button type="button" class="c-kw-btn" id="c-btn-right" onclick="chooseCAxis(true, this)">
+                Bên phải (-21 &gt; -22)
+              </button>
+              <button type="button" class="c-kw-btn" id="c-btn-left" onclick="chooseCAxis(false, this)">
+                Bên trái (-21 &lt; -22)
+              </button>
+            </div>
           </div>
-          <button class="opt-2d" onclick="checkC2(true, this)">Điểm -21 nằm bên phải điểm -22 trên trục số</button>
-          <button class="opt-2d" onclick="checkC2(false, this)">Điểm -21 nằm bên trái điểm -22 trên trục số</button>
-        </div>
 
-        <div class="end-bar reveal-step" id="c-next">
-          <button class="btn btn-next" onclick="unlock('C', 'R')">Tiếp tục ➔</button>
+          <!-- Nhịp 4 (Mở khi chọn đúng bên phải) -->
+          <div class="c-final-line" id="c-step-4" style="display: none;">
+            ✅ Chính xác: -7/12 &gt; -11/18
+          </div>
         </div>
       </section>
 
-      <!-- ==================== R: ÔN TẬP ==================== -->
+      <!-- ==================== R: REVIEW (TỐI GIẢN TỪ KHÓA) ==================== -->
       <section id="panel-R" class="panel">
-        <div class="review-header-pill">Ôn tập</div>
+        <div class="problem-strip" aria-label="Đề bài">
+          <span class="problem-tag">ĐỀ BÀI</span>
+          <span>So sánh</span>
+          <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
+          <span>và</span>
+          <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
+          <span>Phân số nào lớn hơn?</span>
+        </div>
 
-        <div class="r-steps-box" id="r-steps-box" onclick="advanceReviewSteps()">
-          <div class="r-steps-title">
-            <span>3 bước so sánh hai phân số khác mẫu dương</span>
+        <div class="r-grid">
+          <!-- Cột trái: QUY TRÌNH 3 BƯỚC -->
+          <div class="r-col-card r-col-left">
+            <div class="r-col-header">
+              <span>🧭 QUY TRÌNH 3 BƯỚC</span>
+            </div>
+
+            <div class="r-cards-stack">
+              <div class="r-step-card" id="r-step-1" onclick="revealRProcessStep(1)">
+                <div class="r-step-head">
+                  <span class="r-num-badge">①</span>
+                  <span>Bước 1</span>
+                </div>
+                <div class="r-step-detail" id="r-step-desc-1" style="display: none;">
+                  <strong>Tìm MSC</strong> — Chọn BCNN của các mẫu dương.
+                </div>
+              </div>
+
+              <div class="r-step-card" id="r-step-2" onclick="revealRProcessStep(2)">
+                <div class="r-step-head">
+                  <span class="r-num-badge">②</span>
+                  <span>Bước 2</span>
+                </div>
+                <div class="r-step-detail" id="r-step-desc-2" style="display: none;">
+                  <strong>Quy đồng</strong> — Đưa về cùng mẫu chung.
+                </div>
+              </div>
+
+              <div class="r-step-card" id="r-step-3" onclick="revealRProcessStep(3)">
+                <div class="r-step-head">
+                  <span class="r-num-badge">③</span>
+                  <span>Bước 3</span>
+                </div>
+                <div class="r-step-detail" id="r-step-desc-3" style="display: none;">
+                  <strong>So sánh tử</strong> — Tử lớn hơn thì phân số lớn hơn.
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="r-next-step-btn" id="r-open-next-btn" onclick="advanceRProcess()">
+              Mở bước tiếp theo ➔
+            </button>
           </div>
-          <div class="r-step-list">
-            <div class="r-step-item reveal-step" id="r-st-1">Bước 1: Tìm mẫu số chung (thường chọn BCNN của các mẫu dương).</div>
-            <div class="r-step-item reveal-step" id="r-st-2">Bước 2: Quy đồng mẫu số các phân số đã cho.</div>
-            <div class="r-step-item reveal-step" id="r-st-3">Bước 3: So sánh tử số của các phân số cùng mẫu dương rồi kết luận.</div>
+
+          <!-- Cột phải: GHI NHỚ NHANH -->
+          <div class="r-col-card r-col-right locked-col" id="r-right-col">
+            <div class="r-col-header">
+              <span>💡 GHI NHỚ NHANH</span>
+            </div>
+
+            <div class="r-cards-stack">
+              <div class="r-flashcard" id="r-fc-1" onclick="flipRFlashcard(1)">
+                <div class="r-fc-q">
+                  <span>Vì sao chọn BCNN?</span>
+                  <span id="r-fc-icon-1">🔒</span>
+                </div>
+                <div class="r-fc-a" id="r-fc-ans-1" style="display: none;">
+                  <strong>Nhỏ nhất</strong> để phép tính gọn nhất.
+                </div>
+              </div>
+
+              <div class="r-flashcard" id="r-fc-2" onclick="flipRFlashcard(2)">
+                <div class="r-fc-q">
+                  <span>Cách tìm BCNN?</span>
+                  <span id="r-fc-icon-2">🔒</span>
+                </div>
+                <div class="r-fc-a" id="r-fc-ans-2" style="display: none;">
+                  Phân tích <strong>thừa số nguyên tố</strong>, lấy <strong>mũ lớn nhất</strong>.
+                </div>
+              </div>
+
+              <div class="r-flashcard warning-card" id="r-fc-3" onclick="flipRFlashcard(3)">
+                <div class="r-fc-q">
+                  <span>Lưu ý phân số âm?</span>
+                  <span id="r-fc-icon-3">🔒</span>
+                </div>
+                <div class="r-fc-a" id="r-fc-ans-3" style="display: none;">
+                  <strong>Giữ nguyên dấu (-)</strong> ở tử số.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="r-qa-card reveal-step" id="r-q1-card" onclick="stepR(1)">
-          <div class="r-q">1. Tại sao phải tìm BCNN làm mẫu số chung</div>
-          <div class="r-a" id="r-a1">
-            ➔ Vì BCNN là bội chung dương nhỏ nhất của các mẫu số, giúp các thừa số phụ nhỏ nhất, phép nhân quy đồng gọn nhẹ và hạn chế sai sót tính toán.
-          </div>
-        </div>
-
-        <div class="r-qa-card reveal-step" id="r-q2-card" onclick="stepR(2)">
-          <div class="r-q">2. Muốn tìm BCNN của hai hay nhiều số lớn hơn 1 thì ta làm gì</div>
-          <div class="r-a" id="r-a2">
-            <div>• <strong>Bước 1:</strong> Phân tích mỗi số ra thừa số nguyên tố.</div>
-            <div>• <strong>Bước 2:</strong> Chọn ra các thừa số nguyên tố chung và riêng, lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ lớn nhất.</div>
-          </div>
+        <div class="r-complete-banner" id="r-all-done-banner" style="display: none;">
+          🎉 Hoàn thành! Nút <strong>Exercise</strong> bên dưới đã được mở khóa.
         </div>
       </section>
 
     </main>
   </div>
 
-  <!-- Thanh công cụ siêu nhỏ cố định góc dưới bên trái -->
-  <div class="mini-dock-left">
-    <a class="mini-tool-btn" href="https://math-e2.github.io/home/sparkle-teacher-toan6.html" title="Quay lại trang chủ">
-      🏠
-    </a>
-    <button class="mini-tool-btn" id="btn-prev-step" onclick="prevStep()" title="Lùi lại bước trước" disabled>
-      ← Lùi
-    </button>
-    <button class="mini-tool-btn" onclick="resetCurrentStep()" title="Đặt lại bước hiện tại">
-      ↺ Đặt lại
-    </button>
-    <div class="mini-ex-group">
-      <button class="mini-ex-open" onclick="openExerciseDirect()" title="Mở link Exercise">
-        ↗ Exercise
-      </button>
-      <button class="mini-ex-lock" onclick="openTeacherLinkModal()" title="Chỉ Giáo viên: Gắn link Exercise">
-        🔒
-      </button>
+  <!-- Thanh công cụ đáy Flexbox thẳng hàng ngang tuyệt đối -->
+  <div class="bottom-toolbar-wrap">
+    <div class="bottom-toolbar-inner">
+      <div class="mini-dock-left">
+        <a class="mini-tool-btn" href="https://math-e2.github.io/home/sparkle-teacher-toan6.html" title="Quay lại trang chủ">
+          🏠
+        </a>
+        <button class="mini-tool-btn" id="btn-prev-step" onclick="prevStep()" title="Lùi lại bước trước" disabled>
+          ← Lùi
+        </button>
+        <button class="mini-tool-btn" onclick="resetCurrentStep()" title="Đặt lại bước hiện tại">
+          ↺ Đặt lại
+        </button>
+        <div class="mini-ex-group" id="mini-ex-group">
+          <button class="mini-ex-open" id="mini-ex-open-btn" onclick="openExerciseDirect()" title="Mở link Exercise">
+            ↗ Exercise
+          </button>
+          <button class="mini-ex-lock" id="mini-ex-lock-btn" onclick="openTeacherLinkModal()" title="Chỉ Giáo viên: Gắn link Exercise">
+            🔒
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right-group">
+        <button class="toolbar-next-tab-btn" id="d-to-s-btn" onclick="unlock('D', 'S')" style="display: none;">
+          Sang bước S →
+        </button>
+
+        <button class="toolbar-next-tab-btn" id="c-to-r-btn" onclick="unlock('C', 'R')" style="display: none;">
+          Sang bước R →
+        </button>
+
+        <button class="gv-mini-btn" id="gv-s-btn" onclick="revealAllS()" style="display: none;" title="Dành cho Giáo viên: Hiện toàn bộ đáp án Bước S">
+          GV: Đáp án
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Nút nhỏ xíu góc dưới bên phải cho GV bấm hiện đáp án phần S -->
-  <button class="gv-mini-btn" id="gv-s-btn" onclick="revealAllS()" title="Dành cho Giáo viên: Hiện toàn bộ đáp án Bước S">
-    GV: Đáp án
-  </button>
-
-  <!-- Hộp thoại chỉ dành cho Giáo viên nhập & mở link Exercise -->
+  <!-- Modal gắn link Exercise -->
   <div class="modal-backdrop" id="ex-modal">
     <div class="modal-card">
       <div class="modal-title">Cài đặt link Exercise (Chỉ dành cho Giáo viên)</div>
@@ -1283,8 +1770,18 @@
     const STORAGE_KEY_EX = "toan6_sosanhphanso_exercise_url";
 
     const stepOrder = ["U", "D", "S", "C", "R"];
-    let currentStep = "U";
-    let rStepCounter = 0;
+    let activeTab = "U";
+
+    /* Biến trạng thái tab D */
+    let dStepState = 0;
+
+    /* Biến trạng thái tab C (4 nhịp) */
+    let cCompleted = false;
+
+    /* Biến trạng thái tab R */
+    let rLeftOpenedCount = 0;
+    let rRightUnlocked = false;
+    let rRightFlipped = [false, false, false];
 
     function norm(s) {
       return String(s || "").trim().replace(/\s+/g, "");
@@ -1294,7 +1791,6 @@
       const el = document.getElementById(id);
       if (el && !el.classList.contains("visible")) {
         el.classList.add("visible");
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
       }
     }
 
@@ -1303,28 +1799,33 @@
       el.classList.add(ok ? "valid" : "invalid");
     }
 
+    function updateToolbarVisibility() {
+      const idx = stepOrder.indexOf(activeTab);
+      document.getElementById("btn-prev-step").disabled = (idx <= 0);
+
+      const dToSBtn = document.getElementById("d-to-s-btn");
+      dToSBtn.style.display = (activeTab === "D" && dStepState >= 5) ? "inline-flex" : "none";
+
+      const cToRBtn = document.getElementById("c-to-r-btn");
+      cToRBtn.style.display = (activeTab === "C" && cCompleted) ? "inline-flex" : "none";
+
+      const gvBtn = document.getElementById("gv-s-btn");
+      gvBtn.style.display = (activeTab === "S") ? "inline-flex" : "none";
+    }
+
     function switchTab(t) {
-      currentStep = t;
+      activeTab = t;
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("panel-" + t).classList.add("active");
       document.getElementById("nav-" + t).classList.add("active");
 
-      const idx = stepOrder.indexOf(t);
-      document.getElementById("btn-prev-step").disabled = (idx <= 0);
-
-      const gvBtn = document.getElementById("gv-s-btn");
-      if (t === "S") {
-        gvBtn.classList.add("show-btn");
-      } else {
-        gvBtn.classList.remove("show-btn");
-      }
-
+      updateToolbarVisibility();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function prevStep() {
-      const idx = stepOrder.indexOf(currentStep);
+      const idx = stepOrder.indexOf(activeTab);
       if (idx > 0) {
         switchTab(stepOrder[idx - 1]);
       }
@@ -1335,7 +1836,7 @@
       switchTab(next);
     }
 
-    /* ===== QUẢN LÝ & MỞ LINK EXERCISE ===== */
+    /* ===== QUẢN LÝ LINK EXERCISE ===== */
     function getExerciseUrl() {
       return (localStorage.getItem(STORAGE_KEY_EX) || DEFAULT_EXERCISE_URL || "").trim();
     }
@@ -1393,41 +1894,70 @@
       }
     }
 
-    /* ===== MÔ HÌNH U ===== */
+    /* ===== PHẦN U ===== */
     function stepU(idx) {
       const node = document.getElementById("u-n" + idx);
       const ans = document.getElementById("u-a" + idx);
-      if (!ans.classList.contains("visible")) {
-        ans.classList.add("visible");
-        node.classList.add("opened");
-        if (idx === 1) showEl("u-n2");
-        if (idx === 2) showEl("u-n3");
-        if (idx === 3) showEl("u-next");
-      }
+      if (!node || !ans || ans.classList.contains("visible")) return;
+
+      ans.classList.add("visible");
+      node.classList.add("opened");
+
+      if (idx === 1) showEl("u-n2");
+      if (idx === 2) showEl("u-n3");
+      if (idx === 3) document.getElementById("nav-U").classList.add("done");
     }
 
-    /* ===== MÔ HÌNH D ===== */
-    function stepD(idx) {
-      const qBox = document.getElementById("d-q" + idx);
-      const arr = document.getElementById("d-arr" + idx);
-      const aBox = document.getElementById("d-a" + idx);
+    /* ===== PHẦN D ===== */
+    function revealNextStep(colIdx) {
+      const targetStep = (typeof colIdx === "number") ? colIdx : (dStepState + 1);
+      if (targetStep !== dStepState + 1 || targetStep > 5) return;
 
-      if (!aBox.classList.contains("visible")) {
+      dStepState = targetStep;
+
+      const curCol = document.getElementById("d-r" + targetStep);
+      const qBox = document.getElementById("d-q" + targetStep);
+      const inlineBtn = document.getElementById("d-btn-" + targetStep);
+      const arrow = document.getElementById("d-arr" + targetStep);
+      const ansBox = document.getElementById("d-a" + targetStep);
+
+      if (curCol) curCol.classList.add("d-answered");
+      if (qBox) {
+        qBox.classList.remove("pulse-hint");
         qBox.classList.add("done-box");
-        arr.classList.add("visible");
-        aBox.classList.add("visible");
+      }
+      if (inlineBtn) inlineBtn.style.display = "none";
+      if (arrow) arrow.style.display = "block";
+      if (ansBox) ansBox.style.display = "flex";
 
-        if (idx < 5) {
-          const nextRow = document.getElementById("d-r" + (idx + 1));
-          nextRow.style.display = "grid";
-          nextRow.classList.add("visible");
-        } else if (idx === 5) {
+      if (targetStep < 5) {
+        const nextStep = targetStep + 1;
+        const nextCol = document.getElementById("d-r" + nextStep);
+        const nextBtn = document.getElementById("d-btn-" + nextStep);
+        if (nextCol) nextCol.style.display = "flex";
+        if (nextBtn) nextBtn.style.display = "block";
+
+        if (targetStep === 3) {
           setTimeout(() => {
-            document.getElementById("d-questions-area").style.display = "none";
-            showEl("d-final-summary");
-            showEl("d-next");
-          }, 650);
+            const bcInput = document.getElementById("d-bc-input");
+            if (bcInput) bcInput.focus({ preventScroll: true });
+          }, 180);
         }
+      } else {
+        const summaryBanner = document.getElementById("d-final-summary");
+        if (summaryBanner) summaryBanner.style.display = "block";
+        document.getElementById("nav-D").classList.add("done");
+      }
+
+      updateToolbarVisibility();
+    }
+
+    function validateDBCInput(inputEl) {
+      const cleaned = inputEl.value.replace(/\s+/g, "").replace(/,/g, ";");
+      inputEl.classList.remove("valid", "invalid");
+      if (!cleaned) return;
+      if (cleaned.includes("0;36;72")) {
+        inputEl.classList.add("valid");
       }
     }
 
@@ -1455,7 +1985,7 @@
       if (ok) {
         document.getElementById("s-card").classList.add("ok");
         document.getElementById("bcnn-side-card").classList.add("ok");
-        showEl("s-next");
+        document.getElementById("nav-S").classList.add("done");
       }
     }
 
@@ -1467,72 +1997,166 @@
       });
       document.getElementById("s-card").classList.add("ok");
       document.getElementById("bcnn-side-card").classList.add("ok");
-      showEl("s-next");
+      document.getElementById("nav-S").classList.add("done");
     }
 
-    /* ===== C ===== */
-    function checkC1() {
-      const all = Array.from(document.querySelectorAll(".c-chk")).every(c => c.checked);
-      if (all) {
-        document.getElementById("c1-card").classList.add("ok");
-        showEl("c2-card");
-      }
-    }
+    /* ===== PHẦN C: 4 NHỊP TUẦN TỰ ===== */
+    function toggleCStep1() {
+      const chk1 = document.getElementById("c-chk-1");
+      const box1 = document.getElementById("c-step-1");
+      const box2 = document.getElementById("c-step-2");
 
-    function checkC2(right, btn) {
-      document.querySelectorAll(".opt-2d").forEach(b => b.classList.remove("ok", "err"));
-      if (right) {
-        btn.classList.add("ok");
-        document.getElementById("c2-card").classList.add("ok");
-        showEl("c-next");
+      if (chk1.checked) {
+        box1.classList.add("checked");
+        box2.style.display = "flex";
       } else {
-        btn.classList.add("err");
+        box1.classList.remove("checked");
+        document.getElementById("c-chk-2").checked = false;
+        document.getElementById("c-step-2").classList.remove("checked");
+        box2.style.display = "none";
+        document.getElementById("c-step-3").style.display = "none";
+        document.getElementById("c-step-4").style.display = "none";
+        cCompleted = false;
+        document.getElementById("nav-C").classList.remove("done");
+        updateToolbarVisibility();
       }
     }
 
-    /* ===== PHẦN R (ÔN TẬP) ===== */
-    function advanceReviewSteps() {
-      if (rStepCounter < 3) {
-        rStepCounter++;
-        showEl("r-st-" + rStepCounter);
-        if (rStepCounter === 3) {
-          showEl("r-q1-card");
-        }
+    function toggleCStep2() {
+      const chk2 = document.getElementById("c-chk-2");
+      const box2 = document.getElementById("c-step-2");
+      const box3 = document.getElementById("c-step-3");
+
+      if (chk2.checked) {
+        box2.classList.add("checked");
+        box3.style.display = "flex";
+      } else {
+        box2.classList.remove("checked");
+        box3.style.display = "none";
+        document.getElementById("c-step-4").style.display = "none";
+        cCompleted = false;
+        document.getElementById("nav-C").classList.remove("done");
+        updateToolbarVisibility();
       }
     }
 
-    function stepR(idx) {
-      const card = document.getElementById("r-q" + idx + "-card");
-      const ans = document.getElementById("r-a" + idx);
-      if (!ans.classList.contains("visible")) {
-        ans.classList.add("visible");
-        card.classList.add("opened");
-        if (idx === 1) {
-          showEl("r-q2-card");
-        } else if (idx === 2) {
-          document.getElementById("nav-R").classList.add("done");
-        }
+    function chooseCAxis(isRight, btnEl) {
+      const btnRight = document.getElementById("c-btn-right");
+      const btnLeft = document.getElementById("c-btn-left");
+      const box4 = document.getElementById("c-step-4");
+
+      btnRight.classList.remove("ok", "err");
+      btnLeft.classList.remove("ok", "err");
+
+      if (isRight) {
+        btnEl.classList.add("ok");
+        box4.style.display = "block";
+        cCompleted = true;
+        document.getElementById("nav-C").classList.add("done");
+      } else {
+        btnEl.classList.add("err");
+        box4.style.display = "none";
+        cCompleted = false;
+        document.getElementById("nav-C").classList.remove("done");
+      }
+
+      updateToolbarVisibility();
+    }
+
+    /* ===== PHẦN R: TỐI GIẢN TỪ KHÓA ===== */
+    function advanceRProcess() {
+      if (rLeftOpenedCount < 3) {
+        revealRProcessStep(rLeftOpenedCount + 1);
       }
     }
 
+    function revealRProcessStep(stepIdx) {
+      if (stepIdx !== rLeftOpenedCount + 1) return;
+
+      rLeftOpenedCount = stepIdx;
+
+      const card = document.getElementById("r-step-" + stepIdx);
+      const desc = document.getElementById("r-step-desc-" + stepIdx);
+
+      if (card) card.classList.add("opened");
+      if (desc) desc.style.display = "block";
+
+      if (rLeftOpenedCount === 3) {
+        document.getElementById("r-open-next-btn").style.display = "none";
+        unlockRRightColumn();
+      }
+    }
+
+    function unlockRRightColumn() {
+      rRightUnlocked = true;
+      const rightCol = document.getElementById("r-right-col");
+      rightCol.classList.remove("locked-col");
+
+      for (let i = 1; i <= 3; i++) {
+        const icon = document.getElementById("r-fc-icon-" + i);
+        if (icon) icon.textContent = "👆";
+      }
+    }
+
+    function flipRFlashcard(cardIdx) {
+      if (!rRightUnlocked || rRightFlipped[cardIdx - 1]) return;
+
+      rRightFlipped[cardIdx - 1] = true;
+      const card = document.getElementById("r-fc-" + cardIdx);
+      const ans = document.getElementById("r-fc-ans-" + cardIdx);
+      const icon = document.getElementById("r-fc-icon-" + cardIdx);
+
+      if (card) card.classList.add("flipped");
+      if (ans) ans.style.display = "block";
+      if (icon) icon.textContent = "✔";
+
+      if (rRightFlipped.every(Boolean)) {
+        document.getElementById("r-all-done-banner").style.display = "block";
+        document.getElementById("nav-R").classList.add("done");
+
+        const exGroup = document.getElementById("mini-ex-group");
+        const lockBtn = document.getElementById("mini-ex-lock-btn");
+        if (exGroup) exGroup.classList.add("ex-unlocked");
+        if (lockBtn) lockBtn.style.display = "none";
+      }
+    }
+
+    /* ===== ĐẶT LẠI TỪNG TAB ===== */
     function resetCurrentStep() {
-      document.getElementById("nav-" + currentStep).classList.remove("done");
+      document.getElementById("nav-" + activeTab).classList.remove("done");
 
-      if (currentStep === "U") {
+      if (activeTab === "U") {
         document.querySelectorAll("#panel-U .u-node").forEach(n => n.classList.remove("opened"));
-        document.querySelectorAll("#panel-U .u-node-a, #panel-U .reveal-step, #panel-U .reveal-flex").forEach(el => {
+        document.querySelectorAll("#panel-U .u-node-a, #panel-U .reveal-step").forEach(el => {
           el.classList.remove("visible");
         });
-      } else if (currentStep === "D") {
-        document.getElementById("d-questions-area").style.display = "flex";
-        document.querySelectorAll("#panel-D .d-q-box").forEach(q => q.classList.remove("done-box"));
-        document.querySelectorAll("#panel-D .d-a-box, #panel-D .d-arrow-mid, #panel-D .reveal-step, #panel-D .reveal-flex, #panel-D .d-final-summary").forEach(el => {
-          el.classList.remove("visible");
-        });
-        ["d-r2", "d-r3", "d-r4", "d-r5"].forEach(id => {
-          document.getElementById(id).style.display = "none";
-        });
-      } else if (currentStep === "S") {
+      } else if (activeTab === "D") {
+        dStepState = 0;
+        for (let i = 1; i <= 5; i++) {
+          const col = document.getElementById("d-r" + i);
+          const q = document.getElementById("d-q" + i);
+          const inlineBtn = document.getElementById("d-btn-" + i);
+          const arr = document.getElementById("d-arr" + i);
+          const ans = document.getElementById("d-a" + i);
+
+          col.classList.remove("d-answered");
+          col.style.display = (i === 1) ? "flex" : "none";
+
+          q.classList.remove("done-box");
+          q.classList.add("pulse-hint");
+
+          if (inlineBtn) inlineBtn.style.display = (i === 1) ? "block" : "none";
+          if (arr) arr.style.display = "none";
+          if (ans) ans.style.display = "none";
+        }
+        const bcInput = document.getElementById("d-bc-input");
+        if (bcInput) {
+          bcInput.value = "";
+          bcInput.classList.remove("valid", "invalid");
+        }
+        document.getElementById("d-final-summary").style.display = "none";
+        updateToolbarVisibility();
+      } else if (activeTab === "S") {
         document.querySelectorAll("#panel-S input[type='text']").forEach(i => {
           i.value = "";
           i.classList.remove("valid", "invalid");
@@ -1543,16 +2167,41 @@
         });
         document.getElementById("s-card").classList.remove("ok");
         document.getElementById("bcnn-side-card").classList.remove("ok");
-        document.getElementById("s-next").classList.remove("visible");
-      } else if (currentStep === "C") {
-        document.querySelectorAll("#panel-C input[type='checkbox']").forEach(c => c.checked = false);
-        document.querySelectorAll("#panel-C .card").forEach(c => c.classList.remove("ok"));
-        document.querySelectorAll("#panel-C .opt-2d").forEach(b => b.classList.remove("ok", "err"));
-        document.querySelectorAll("#panel-C .reveal-step").forEach(el => el.classList.remove("visible"));
-      } else if (currentStep === "R") {
-        rStepCounter = 0;
-        document.querySelectorAll("#panel-R .r-qa-card").forEach(c => c.classList.remove("opened"));
-        document.querySelectorAll("#panel-R .reveal-step, #panel-R .r-a").forEach(el => el.classList.remove("visible"));
+      } else if (activeTab === "C") {
+        cCompleted = false;
+        document.getElementById("c-chk-1").checked = false;
+        document.getElementById("c-chk-2").checked = false;
+        document.getElementById("c-step-1").classList.remove("checked");
+        document.getElementById("c-step-2").classList.remove("checked");
+        document.getElementById("c-step-2").style.display = "none";
+        document.getElementById("c-step-3").style.display = "none";
+        document.getElementById("c-step-4").style.display = "none";
+        document.getElementById("c-btn-right").classList.remove("ok", "err");
+        document.getElementById("c-btn-left").classList.remove("ok", "err");
+        updateToolbarVisibility();
+      } else if (activeTab === "R") {
+        rLeftOpenedCount = 0;
+        rRightUnlocked = false;
+        rRightFlipped = [false, false, false];
+
+        document.getElementById("r-open-next-btn").style.display = "inline-block";
+
+        for (let i = 1; i <= 3; i++) {
+          const stepCard = document.getElementById("r-step-" + i);
+          const stepDesc = document.getElementById("r-step-desc-" + i);
+          stepCard.classList.remove("opened");
+          stepDesc.style.display = "none";
+
+          const fc = document.getElementById("r-fc-" + i);
+          const fcAns = document.getElementById("r-fc-ans-" + i);
+          const fcIcon = document.getElementById("r-fc-icon-" + i);
+          fc.classList.remove("flipped");
+          fcAns.style.display = "none";
+          fcIcon.textContent = "🔒";
+        }
+
+        document.getElementById("r-right-col").classList.add("locked-col");
+        document.getElementById("r-all-done-banner").style.display = "none";
       }
     }
   </script>
