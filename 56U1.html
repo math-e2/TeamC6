@@ -205,34 +205,44 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 12px 20px;
       width: 100%;
-      padding: clamp(10px, 1.4vh, 14px) 22px;
-      margin: 0 0 12px;
-      border: 3px solid #26334a;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fffdf9 0%, #ffe6be 100%);
-      box-shadow: 5px 5px 0 #dfb782;
+      padding: clamp(14px, 1.9vh, 20px) 28px;
+      margin: 0 0 14px;
+      border: 3.5px solid #26334a;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fffdf9 0%, #ffe2b3 100%);
+      box-shadow: 6px 6px 0 #dfb782;
       font-weight: 900;
-      font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+      font-size: clamp(1.32rem, 1.85vw, 1.72rem);
       color: var(--ink);
-      line-height: 1.32;
+      line-height: 1.35;
       text-align: center;
     }
     .problem-tag {
-      padding: 5px 14px;
-      border-radius: 10px;
+      padding: 7px 18px;
+      border-radius: 12px;
       background: #ff9b42;
-      border: 2px solid #26334a;
+      border: 2.5px solid #26334a;
       color: #26334a;
-      font-size: 0.8em;
+      font-size: 0.82em;
       font-weight: 900;
-      letter-spacing: 0.05em;
-      box-shadow: 2px 2px 0 #26334a;
+      letter-spacing: 0.06em;
+      box-shadow: 3px 3px 0 #26334a;
     }
     .problem-strip .frac {
-      font-size: 1.06em;
+      font-size: 1.12em;
       color: #b91c1c;
+      margin: 0 8px;
+    }
+    .problem-strip .frac .num {
+      padding: 0 9px 4px;
+      border-bottom: 3.5px solid currentColor;
+      min-width: 34px;
+    }
+    .problem-strip .frac .den {
+      padding: 4px 9px 0;
+      min-width: 34px;
     }
 
     /* ================= PHẦN U (DÀN TRẢI ĐẦY MÀN HÌNH) ================= */
@@ -339,55 +349,81 @@
       animation: fadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* --- WRAPPER PHƯƠNG PHÁP TO, NỀN CAM, CHỮ NỔI TO --- */
-    .d-method-slot {
+    /* --- CÂU HỎI DẪN NHẬP PHẦN D (HIỆN TRƯỚC KHI HIỂN THỊ 2 PHÂN SỐ) --- */
+    .d-intro-guide {
       flex: 0 0 auto;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .d-method-wrapper {
-      display: none;
       width: 100%;
-      padding: 14px 20px;
+      padding: 12px 16px;
       border-radius: 18px;
       background: linear-gradient(135deg, #ff8811 0%, #f2643d 55%, #e8511e 100%);
       border: 3px solid #9a3412;
-      box-shadow: 0 8px 22px rgba(242, 100, 61, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(242, 100, 61, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       color: #ffffff;
-      font-size: clamp(1.02rem, 1.28vw, 1.22rem);
-      font-weight: 900;
-      line-height: 1.42;
-      text-shadow: 0 2px 4px rgba(124, 45, 18, 0.42);
-      align-items: center;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
     }
-    .d-method-wrapper strong {
-      color: #fef08a;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .d-intro-q-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(0.98rem, 1.22vw, 1.15rem);
+      font-weight: 900;
+      line-height: 1.38;
+      text-shadow: 0 2px 4px rgba(124, 45, 18, 0.42);
     }
     .d-method-badge {
       flex: 0 0 auto;
-      padding: 7px 14px;
-      border-radius: 12px;
+      padding: 6px 12px;
+      border-radius: 11px;
       background: #fffbeb;
       border: 2px solid #9a3412;
       color: #c2410c;
-      font-size: clamp(0.82rem, 0.96vw, 0.94rem);
+      font-size: clamp(0.78rem, 0.92vw, 0.9rem);
       font-weight: 900;
       letter-spacing: 0.04em;
       text-shadow: none;
       white-space: nowrap;
       box-shadow: 0 3px 8px rgba(124, 45, 18, 0.25);
     }
+    .d-intro-chain {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      padding-top: 8px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.45);
+    }
+    .d-chain-pill {
+      display: none;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 2px solid #9a3412;
+      color: #9a3412;
+      font-size: clamp(0.9rem, 1.08vw, 1.02rem);
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(124, 45, 18, 0.22);
+    }
+    .d-chain-pill.highlight-msc {
+      background: #fef08a;
+      color: #7c2d12;
+      border-color: #7c2d12;
+    }
+    .d-chain-arrow {
+      display: none;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 1px 3px rgba(124, 45, 18, 0.5);
+    }
 
-    /* --- TẦNG GIỮA KHUNG TRÁI: HAI PHÂN SỐ VÀ MŨI TÊN HỘI TỤ --- */
+    /* --- TẦNG GIỮA KHUNG TRÁI: HAI PHÂN SỐ VÀ MŨI TÊN HỘI TỤ (ẨN BAN ĐẦU) --- */
     .d-fractions-stage {
       flex: 0 0 auto;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -1645,18 +1681,24 @@
         </div>
 
         <div class="d-workspace" id="d-workspace">
-          <!-- KHUNG BÊN TRÁI: HAI PHÂN SỐ VÀ MSC -->
+          <!-- KHUNG BÊN TRÁI: CÂU HỎI DẪN NHẬP -> HAI PHÂN SỐ -> MSC -->
           <div class="d-panel-box" id="d-left-panel" onclick="handleDLeftPanelClick(event)">
-            <!-- Góc trên: Wrapper phương pháp TO, NỀN CAM, CHỮ NỔI TO -->
-            <div class="d-method-slot">
-              <div class="d-method-wrapper" id="d-method-wrapper">
-                <span class="d-method-badge">🌟 PHƯƠNG PHÁP</span>
-                <span>Muốn so sánh hai phân số khác mẫu, ta tìm <strong>BCNN</strong> của các mẫu làm mẫu số chung.</span>
+            <!-- Góc trên: Câu hỏi hiện lên trước khi hiển thị 2 phân số -->
+            <div class="d-intro-guide" id="d-intro-guide" onclick="event.stopPropagation(); advanceDIntroStep()">
+              <div class="d-intro-q-row">
+                <span class="d-method-badge">❓ CÂU HỎI</span>
+                <span>Muốn so sánh 2 phân số khác mẫu thì làm gì?</span>
+              </div>
+              <div class="d-intro-chain" id="d-intro-chain">
+                <span class="d-chain-arrow" id="d-chain-arr-1">➔</span>
+                <span class="d-chain-pill" id="d-chain-step-1">Quy đồng mẫu số</span>
+                <span class="d-chain-arrow" id="d-chain-arr-2">➔</span>
+                <span class="d-chain-pill highlight-msc" id="d-chain-step-2">Tìm MSC</span>
               </div>
             </div>
 
-            <!-- Tầng giữa: Hai phân số phóng to & mũi tên hội tụ -->
-            <div class="d-fractions-stage">
+            <!-- Tầng giữa: Hai phân số phóng to & mũi tên hội tụ (hiện sau khi trả lời câu hỏi trên) -->
+            <div class="d-fractions-stage" id="d-fractions-stage">
               <div class="d-frac-row" onclick="event.stopPropagation(); triggerDBeat(1)">
                 <div class="d-frac-card pulse-hint" id="d-frac-left" aria-label="Âm 7 phần 12">
                   <span class="f-num">-7</span>
@@ -2176,6 +2218,7 @@
     let activeTab = "U";
 
     /* Biến trạng thái tab D */
+    let dIntroStep = 0; // 0: chỉ hiện câu hỏi; 1: hiện "Quy đồng mẫu số"; 2: hiện "Tìm MSC"; 3: hiện 2 phân số
     let dBeat = 1;
     let dOptionPicked = false;
     let dWhyRevealed = false;
@@ -2371,13 +2414,34 @@
       }
     }
 
+    function advanceDIntroStep() {
+      if (dIntroStep === 0) {
+        dIntroStep = 1;
+        revealDWrapper("d-intro-chain", "flex");
+        revealDWrapper("d-chain-arr-1", "inline-block");
+        revealDWrapper("d-chain-step-1", "inline-block");
+      } else if (dIntroStep === 1) {
+        dIntroStep = 2;
+        revealDWrapper("d-chain-arr-2", "inline-block");
+        revealDWrapper("d-chain-step-2", "inline-block");
+      } else if (dIntroStep === 2) {
+        dIntroStep = 3;
+        revealDWrapper("d-fractions-stage", "flex");
+      }
+    }
+
     function triggerDBeat(expectedBeat) {
+      if (dIntroStep < 3) return;
       if (dBeat === expectedBeat) {
         setDBeatState(expectedBeat + 1);
       }
     }
 
     function handleDLeftPanelClick() {
+      if (dIntroStep < 3) {
+        advanceDIntroStep();
+        return;
+      }
       if (dBeat === 1) {
         setDBeatState(2);
       } else if (dBeat === 2) {
@@ -2393,6 +2457,10 @@
     }
 
     function handleDRightPanelClick() {
+      if (dIntroStep < 3) {
+        advanceDIntroStep();
+        return;
+      }
       if (dBeat === 2) {
         setDBeatState(3);
       } else if (dBeat >= 3 && dBeat < 6) {
@@ -2451,10 +2519,6 @@
       revealDWrapper("d-bcnn-result-pill", "block");
       revealDWrapper("d-direct-arrow-bridge", "flex");
 
-      const methodEl = document.getElementById("d-method-wrapper");
-      methodEl.style.display = "flex";
-      methodEl.classList.add("d-click-reveal");
-
       const mscCluster = document.getElementById("d-msc-cluster");
       mscCluster.classList.add("msc-target-highlight");
 
@@ -2484,12 +2548,6 @@
         btnEl.textContent = "✔ Chính xác: MSC = 36";
         fbEl.style.color = "#15803d";
         fbEl.textContent = "Tuyệt vời! 36 chia hết cho cả 12 và 18 (BCNN = 36).";
-
-        const methodEl = document.getElementById("d-method-wrapper");
-        if (methodEl.style.display !== "flex") {
-          methodEl.style.display = "flex";
-          methodEl.classList.add("d-click-reveal");
-        }
 
         document.getElementById("nav-D").classList.add("done");
         updateToolbarVisibility();
@@ -2671,16 +2729,23 @@
           el.classList.remove("visible");
         });
       } else if (activeTab === "D") {
+        dIntroStep = 0;
         dBeat = 1;
         dOptionPicked = false;
         dWhyRevealed = false;
         dBcnnRevealed = false;
         dCompleted = false;
 
+        document.getElementById("d-intro-chain").style.display = "none";
+        document.getElementById("d-chain-arr-1").style.display = "none";
+        document.getElementById("d-chain-step-1").style.display = "none";
+        document.getElementById("d-chain-arr-2").style.display = "none";
+        document.getElementById("d-chain-step-2").style.display = "none";
+        document.getElementById("d-fractions-stage").style.display = "none";
+
         document.getElementById("d-frac-left").classList.add("pulse-hint");
         document.getElementById("d-frac-right").classList.add("pulse-hint");
 
-        document.getElementById("d-method-wrapper").style.display = "none";
         document.getElementById("d-converge-svg").style.display = "none";
 
         const mscCluster = document.getElementById("d-msc-cluster");
@@ -2769,3 +2834,5 @@
   </script>
 </body>
 </html>
+56U1.html
+Đang hiển thị 56U1.html.
