@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c4418" />
+  <title>Toán 6: Sắp xếp dãy phân số theo thứ tự tăng dần (U - D - S - C)</title>
+  <style>
+    :root {
+      --bg-dark: #18110b;
+      --paper-bg: #fcf9f3;
+      --paper-grid: rgba(214, 203, 188, 0.55);
+      --orange-bottom: #f97316;
+      --border-amber: #d97706;
+      --ink: #1e293b;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-soft: #f0fdf4;
+      --purple: #7e22ce;
+      --pink-bubble: #f5d0d0;
+      --yellow-bubble: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: manipulation;
+      font-family: Tahoma, Verdana, Geneva, sans-serif;
+      color: var(--ink);
+    }
+
+    /* Khung sân khấu 16:9 tự co giãn chuẩn xác với mọi màn hình trình chiếu & thiết bị */
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      background-color: #ebd09e;
+    }
+
+    /* Nền vector giấy da cổ điển + cây + lá + 4 biển gỗ U - D - S - C */
+    #bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* 4 Nút điều hướng U - D - S - C cạnh trái */
+    .wooden-btn {
+      position: absolute;
+      left: 0.5%;
+      width: 11.6%;
+      height: 15.8%;
+      border-radius: 22px;
+      cursor: pointer;
+      z-index: 20;
+      background: transparent;
+      border: 3.5px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .wooden-btn:hover {
+      transform: scale(1.04) translateX(4px);
+      border-color: rgba(255, 248, 220, 0.72);
+    }
+
+    .wooden-btn.active {
+      border-color: #fff3b0;
+      box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.75), 0 10px 22px rgba(0, 0, 0, 0.42);
+      transform: scale(1.05) translateX(6px);
+    }
+
+    #btn-U { top: 12.0%; }
+    #btn-D { top: 31.5%; }
+    #btn-S { top: 51.0%; }
+    #btn-C { top: 70.5%; }
+
+    /* Thanh công cụ toàn màn hình tự ẩn sát mép trên */
+    #top-hover-zone {
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 3%;
+      height: 36px;
+      z-index: 60;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-top: 4px;
+    }
+
+    #top-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 48, 56, 0.92);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 232, 179, 0.55);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #top-hover-zone:hover #top-toolbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tool-btn {
+      background: rgba(255, 248, 231, 0.16);
+      color: #fff8e7;
+      border: 1px solid rgba(255, 232, 179, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: Tahoma, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover { background: rgba(255, 248, 231, 0.32); }
+
+    /* Vùng nội dung chính */
+    #content-area {
+      position: absolute;
+      top: 22px;
+      left: 176px;
+      right: 40px;
+      bottom: 22px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .mode-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .mode-panel.active {
+      display: flex;
+    }
+
+    /* Hiệu ứng trượt nhẹ từng bước (fade-in + slide-up), ẩn hoàn toàn trước khi mở */
+    .step-reveal {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s;
+    }
+
+    .step-reveal.shown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    /* Khung giấy vở kẻ ô ly ấm áp viền cam đáy */
+    .paper-board {
+      flex: 1;
+      background-color: var(--paper-bg);
+      background-image:
+        linear-gradient(to right, rgba(226, 217, 204, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border-radius: 22px;
+      border: 3px solid var(--border-amber);
+      border-bottom: 16px solid var(--orange-bottom);
+      box-shadow: 0 12px 30px rgba(68, 38, 12, 0.24);
+      padding: 18px 26px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Phân số đứng chuẩn toán học */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      vertical-align: middle;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    .frac-bar {
+      width: 100%;
+      min-width: 28px;
+      height: 2.8px;
+      background: currentColor;
+      margin: 3px 0;
+      border-radius: 2px;
+    }
+
+    .frac.sm { font-size: 18px; }
+    .frac.sm .frac-bar { min-width: 26px; height: 2.2px; margin: 2px 0; }
+
+    .frac.md { font-size: 25px; }
+    .frac.md .frac-bar { min-width: 34px; height: 3px; margin: 3px 0; }
+
+    .frac.lg { font-size: 32px; }
+    .frac.lg .frac-bar { min-width: 44px; height: 3.5px; margin: 4px 0; }
+
+    .frac.xl { font-size: 46px; margin: 0 8px; }
+    .frac.xl .frac-bar { min-width: 62px; height: 4.5px; margin: 5px 0; }
+
+    .txt-red { color: var(--red); font-weight: 700; }
+    .txt-blue { color: var(--blue); font-weight: 700; }
+    .txt-green { color: var(--green-dark); font-weight: 700; }
+    .txt-purple { color: var(--purple); font-weight: 700; }
+    .txt-gold { color: #b45309; font-weight: 700; }
+
+    /* Thanh điều khiển bước mini góc trên phải */
+    .mini-ctrl-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .mini-step-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .icon-nav-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .icon-nav-btn:hover { transform: scale(1.08); filter: brightness(1.06); }
+    .icon-nav-btn.primary {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.35);
+    }
+    .icon-nav-btn.blue {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+    }
+    .icon-nav-btn.primary:disabled,
+    .icon-nav-btn.blue:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      box-shadow: none;
+      cursor: default;
+      transform: none;
+    }
+    .icon-nav-btn.secondary {
+      background: #ffffff;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+    }
+    .icon-nav-btn.secondary:disabled {
+      opacity: 0.45;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Bóng thoại oval hồng & vàng giống hệt ảnh mẫu */
+    .oval-pink-bubble {
+      position: relative;
+      background: var(--pink-bubble);
+      border-radius: 50%;
+      padding: 22px 32px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.38;
+      box-shadow: 0 5px 14px rgba(190, 24, 93, 0.14);
+      flex-shrink: 0;
+    }
+
+    .oval-pink-bubble::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: 24%;
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 16px solid transparent;
+      border-left: 34px solid var(--pink-bubble);
+      transform: rotate(-16deg);
+    }
+
+    .oval-yellow-bubble {
+      position: relative;
+      display: inline-block;
+      background: var(--yellow-bubble);
+      border-radius: 50%;
+      padding: 22px 42px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.25;
+      box-shadow: 0 6px 16px rgba(202, 138, 4, 0.22);
+    }
+
+    .oval-yellow-bubble::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: 10px;
+      width: 0;
+      height: 0;
+      border-top: 12px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 30px solid var(--yellow-bubble);
+      transform: rotate(24deg);
+    }
+
+    /* ==================== MỤC U (BÁM SÁT ẢNH 1) ==================== */
+    .u-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .u-prompt-heading {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .u-middle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .u-fractions-display {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 46px;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 20px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .u-observe-card {
+      background: #fffbeb;
+      border: 2.5px solid #f59e0b;
+      border-left: 10px solid #ea580c;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.5;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .u-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding-left: 8px;
+    }
+
+    /* ==================== MỤC D (BÁM SÁT ẢNH 2 - 7 BƯỚC CLICK-TO-REVEAL) ==================== */
+    .d-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .d-title-txt {
+      font-size: 25px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .d-layout-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 315px;
+      gap: 22px;
+      align-items: stretch;
+      min-height: 0;
+      margin-top: 4px;
+    }
+
+    .d-left-flow {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .d-seq-inline {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      padding-left: 16px;
+    }
+
+    .d-step-banner {
+      background: #eff6ff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-size: 21.5px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Hai khung Số âm và Số dương song song */
+    .d-groups-row {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      padding-left: 44px;
+    }
+
+    .d-group-box {
+      background: #ffffff;
+      border: 3px solid #1e293b;
+      border-radius: 20px;
+      padding: 14px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 245px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .d-group-title {
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .d-group-items {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Hai thẻ kết quả BCNN phía dưới */
+    .d-bcnn-row {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding-top: 2px;
+    }
+
+    .d-bcnn-card {
+      flex: 1;
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 13px 20px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .d-right-prompts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 2px;
+    }
+
+    .d-bcnn-badge {
+      width: 100%;
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--purple);
+      box-shadow: 0 5px 12px rgba(126, 34, 206, 0.12);
+    }
+
+    /* ==================== MỤC S (ĐỂ TRỐNG CHO HS TỰ LÀM + NÚT MẮT XEM ĐÁP ÁN MẪU) ==================== */
+    .s-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .s-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s-ans-toggle-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .s-ans-toggle-btn:hover { background: #fde68a; }
+
+    .s-steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .s-step-card {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-left: 10px solid #7c3aed;
+      border-radius: 15px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .s-step-card.b1 { border-left-color: #7e22ce; }
+    .s-step-card.b2 { border-left-color: #dc2626; }
+    .s-step-card.b3 { border-left-color: #2563eb; }
+    .s-step-card.b4 { border-left-color: #16a34a; }
+
+    .s-step-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 390px;
+      flex-shrink: 0;
+    }
+
+    .s-step-main-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .s-step-sub-hint {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .s-tag {
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .student-work-blank {
+      flex: 1;
+      min-height: 62px;
+      border-radius: 12px;
+      border: 2.5px dashed #94a3b8;
+      background: repeating-linear-gradient(
+        to bottom,
+        #f8fafc 0px,
+        #f8fafc 29px,
+        #e2e8f0 30px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+    }
+
+    .student-work-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .teacher-sample-ans {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    #panel-S.show-sample .student-work-label { display: none; }
+    #panel-S.show-sample .teacher-sample-ans { display: flex; }
+    #panel-S.show-sample .student-work-blank {
+      border-style: solid;
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    /* ==================== MỤC C (TRỤC SỐ TRỰC QUAN + KIỂM TRA 3 TIÊU CHÍ + CHỐT QUY TẮC) ==================== */
+    .c-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .c-body-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    /* Thẻ Trục số trực quan */
+    .c-numberline-card {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 20px 10px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .c-nl-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    /* Thẻ 3 tiêu chí kiểm tra */
+    .c-criteria-card {
+      background: var(--blue-soft);
+      border: 2.5px solid #3b82f6;
+      border-left: 10px solid var(--blue);
+      border-radius: 16px;
+      padding: 13px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.08);
+    }
+
+    .c-criteria-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .c-criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .c-crit-item {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.38;
+    }
+
+    /* Thẻ chốt quy tắc ghi nhớ */
+    .c-rule-card {
+      background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+      border: 3px solid #f97316;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #7c2d12;
+      line-height: 1.42;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.18);
+    }
+
+    .c-rule-badge {
+      display: inline-block;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="stage">
+    <!-- Nền vector giấy da cổ điển + cây + lá + 4 biển gỗ U - D - S - C -->
+    <svg id="bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="parchmentGrad" cx="55%" cy="50%" r="65%">
+          <stop offset="0%" stop-color="#f9e6be" />
+          <stop offset="75%" stop-color="#edd09a" />
+          <stop offset="100%" stop-color="#cfa463" />
+        </radialGradient>
+        <linearGradient id="woodSign" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8d89c" />
+          <stop offset="100%" stop-color="#dfab63" />
+        </linearGradient>
+      </defs>
+
+      <!-- Giấy da nền -->
+      <rect width="1280" height="720" fill="url(#parchmentGrad)" />
+
+      <!-- Trụ gỗ & tiểu cảnh lá cây -->
+      <rect x="24" y="0" width="24" height="690" fill="#7c4418" />
+      <rect x="30" y="0" width="8" height="690" fill="#9c5923" />
+      <ellipse cx="62" cy="692" rx="34" ry="16" fill="#7f8c8d" />
+      <path d="M36 690 Q20 640 8 625 Q32 645 44 685 Z" fill="#3a8c28" />
+      <path d="M44 690 Q52 630 68 615 Q62 648 52 688 Z" fill="#4aa832" />
+      <path d="M42 20 Q110 5 185 38 Q115 32 52 44 Z" fill="#438d2b" />
+      <path d="M45 30 Q100 45 150 92 Q98 62 46 52 Z" fill="#56a836" />
+      <path d="M1280 15 Q1180 10 1115 55 Q1190 36 1280 42 Z" fill="#438d2b" />
+      <path d="M1280 45 Q1190 60 1145 112 Q1210 78 1280 75 Z" fill="#56a836" />
+      <path d="M1280 680 Q1220 610 1190 560 Q1235 615 1280 650 Z" fill="#438d2b" />
+
+      <!-- 4 Biển gỗ U, D, S, C -->
+      <g transform="translate(6, 86)">
+        <rect width="148" height="114" rx="22" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4.5"/>
+        <circle cx="48" cy="57" r="38" fill="#c92a1d" stroke="#7f160e" stroke-width="3.5"/>
+        <text x="48" y="72" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="44" font-weight="bold">U</text>
+      </g>
+
+      <g transform="translate(6, 226)">
+        <rect width="148" height="114" rx="22" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4.5"/>
+        <circle cx="48" cy="57" r="38" fill="#238834" stroke="#13521e" stroke-width="3.5"/>
+        <text x="48" y="72" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="44" font-weight="bold">D</text>
+      </g>
+
+      <g transform="translate(6, 366)">
+        <rect width="148" height="114" rx="22" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4.5"/>
+        <circle cx="48" cy="57" r="38" fill="#6b279c" stroke="#411463" stroke-width="3.5"/>
+        <text x="48" y="72" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="44" font-weight="bold">S</text>
+      </g>
+
+      <g transform="translate(6, 506)">
+        <rect width="148" height="114" rx="22" fill="url(#woodSign)" stroke="#5c2e0e" stroke-width="4.5"/>
+        <circle cx="48" cy="57" r="38" fill="#1560bd" stroke="#0c3975" stroke-width="3.5"/>
+        <text x="48" y="72" text-anchor="middle" fill="#fff" font-family="Tahoma" font-size="44" font-weight="bold">C</text>
+      </g>
+    </svg>
+
+    <!-- 4 Nút điều hướng U - D - S - C -->
+    <button id="btn-U" class="wooden-btn active" onclick="switchMode('U', event)" title="U - Hiểu đề bài (Phím 1)"></button>
+    <button id="btn-D" class="wooden-btn" onclick="switchMode('D', event)" title="D - Hướng giải quyết (Phím 2)"></button>
+    <button id="btn-S" class="wooden-btn" onclick="switchMode('S', event)" title="S - Trình bày bài giải (Phím 3)"></button>
+    <button id="btn-C" class="wooden-btn" onclick="switchMode('C', event)" title="C - Kiểm tra & Trục số (Phím 4)"></button>
+
+    <!-- Thanh công cụ toàn màn hình tự ẩn sát mép trên -->
+    <div id="top-hover-zone">
+      <div id="top-toolbar" onclick="event.stopPropagation()">
+        <button class="tool-btn" onclick="prevStep(event)" title="Lùi bước">◀</button>
+        <button class="tool-btn" onclick="nextStep(event)" title="Bước tiếp theo">▶</button>
+        <button class="tool-btn" onclick="revealAll(event)" title="Hiện toàn bộ bước">Hiện hết</button>
+        <button class="tool-btn" onclick="resetCurrent(event)" title="Đặt lại từ đầu">↺</button>
+        <button class="tool-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+      </div>
+    </div>
+
+    <!-- Vùng sân khấu nội dung chính -->
+    <div id="content-area" onclick="nextStep(event)">
+
+      <!-- ==================== MỤC U (UNDERSTAND - BÁM SÁT ẢNH 1) ==================== -->
+      <div id="panel-U" class="mode-panel active">
+        <div class="paper-board">
+          <!-- Bước 1: Tiêu đề đề bài + thanh điều khiển góc trên -->
+          <div class="u-top-bar step-reveal shown" data-step="1">
+            <div class="u-prompt-heading">
+              Sắp xếp dãy phân số sau theo thứ tự tăng dần:
+            </div>
+
+            <div class="mini-ctrl-strip" onclick="event.stopPropagation()">
+              <span id="u-step-counter" class="mini-step-tag">1/4</span>
+              <button class="icon-nav-btn secondary" onclick="prevStep(event)" title="Lùi lại">◀</button>
+              <button class="icon-nav-btn primary" onclick="nextStep(event)" title="Bước tiếp theo">▶</button>
+              <button class="icon-nav-btn secondary" onclick="resetCurrent(event)" title="Đặt lại">↺</button>
+            </div>
+          </div>
+
+          <!-- Bước 1 (dãy phân số lớn) + Bước 2 (bóng thoại hồng bên phải) -->
+          <div class="u-middle-row">
+            <div class="u-fractions-display step-reveal shown" data-step="1">
+              <span class="frac xl"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+              <span>;</span>
+              <span class="frac xl"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+              <span>;</span>
+              <span class="frac xl"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+              <span>;</span>
+              <span class="frac xl"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+              <span>;</span>
+              <span class="frac xl"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+            </div>
+
+            <div class="oval-pink-bubble step-reveal" data-step="2">
+              Làm sao để sắp<br/>xếp dãy số có số<br/>âm và số dương?
+            </div>
+          </div>
+
+          <!-- Bước 3: Thẻ gợi ý quan sát đặc điểm dãy phân số -->
+          <div class="u-observe-card step-reveal" data-step="3">
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span>🔍 <strong>Quan sát dãy số:</strong> Dãy gồm <span class="txt-red">3 phân số âm</span> (</span>
+              <span class="frac sm txt-red"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+              <span>;</span>
+              <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+              <span>;</span>
+              <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+              <span>) và <span class="txt-blue">2 phân số dương</span> (</span>
+              <span class="frac sm txt-blue"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+              <span>;</span>
+              <span class="frac sm txt-blue"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+              <span>).</span>
+            </div>
+            <div>
+              💡 <strong>Tính chất:</strong> Phân số âm luôn <strong>nhỏ hơn 0</strong> và luôn <strong>nhỏ hơn phân số dương</strong>.
+            </div>
+          </div>
+
+          <!-- Bước 4: Bóng thoại vàng góc dưới trái "Hãy thử nhé!" -->
+          <div class="u-bottom-row">
+            <div class="oval-yellow-bubble step-reveal" data-step="4">
+              Hãy thử<br/>nhé!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC D (DIRECTION - BÁM SÁT ẢNH 2, 7 BƯỚC CLICK-TO-REVEAL) ==================== -->
+      <div id="panel-D" class="mode-panel">
+        <div class="paper-board">
+          <!-- Bước 1: Đề bài trên cùng + nút điều khiển -->
+          <div class="d-header-bar step-reveal shown" data-step="1">
+            <div class="d-title-txt">
+              Sắp xếp dãy phân số sau theo thứ tự tăng dần:
+            </div>
+
+            <div class="mini-ctrl-strip" onclick="event.stopPropagation()">
+              <span id="d-step-counter" class="mini-step-tag">1/7</span>
+              <button class="icon-nav-btn secondary" onclick="prevStep(event)" title="Lùi lại">◀</button>
+              <button class="icon-nav-btn blue" onclick="nextStep(event)" title="Bước tiếp theo">▶</button>
+              <button class="icon-nav-btn secondary" onclick="resetCurrent(event)" title="Đặt lại">↺</button>
+            </div>
+          </div>
+
+          <div class="d-layout-grid">
+            <!-- Cột trái: Luồng phân tích 2 bước -->
+            <div class="d-left-flow">
+              <!-- Bước 1: Dãy phân số đề bài + Thẻ Bước 1 -->
+              <div class="d-seq-inline step-reveal shown" data-step="1">
+                <span class="frac md"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+                <span>;</span>
+                <span class="frac md"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+                <span>;</span>
+                <span class="frac md"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+                <span>;</span>
+                <span class="frac md"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+                <span>;</span>
+                <span class="frac md"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+              </div>
+
+              <div class="d-step-banner step-reveal shown" data-step="1">
+                Bước 1: Chia làm 2 nhóm <span class="txt-red">số âm</span> và <span class="txt-blue">số dương</span>
+              </div>
+
+              <!-- Bước 2: Hai khung phân loại song song Số âm & Số dương -->
+              <div class="d-groups-row step-reveal" data-step="2">
+                <div class="d-group-box">
+                  <div class="d-group-title txt-red">Số âm</div>
+                  <div class="d-group-items">
+                    <span class="frac md"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+                    <span>;</span>
+                    <span class="frac md"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+                    <span>;</span>
+                    <span class="frac md"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+                  </div>
+                </div>
+
+                <div class="d-group-box">
+                  <div class="d-group-title txt-blue">Số dương</div>
+                  <div class="d-group-items">
+                    <span class="frac md"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+                    <span>;</span>
+                    <span class="frac md"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bước 4: Thẻ Bước 2 -->
+              <div class="d-step-banner step-reveal" data-step="4">
+                Bước 2: <span class="txt-green">Quy đồng</span> và so sánh trên <span style="color:#d946ef; font-weight:700;">trục số</span>
+              </div>
+
+              <!-- Bước 7: Hai thẻ kết quả BCNN phía dưới -->
+              <div class="d-bcnn-row step-reveal" data-step="7">
+                <div class="d-bcnn-card txt-red">BCNN(8, 24, 9) = 72</div>
+                <div class="d-bcnn-card txt-blue">BCNN(2, 18) = 18</div>
+              </div>
+            </div>
+
+            <!-- Cột phải: Các bóng thoại gợi mở & Thẻ Tìm BCNN -->
+            <div class="d-right-prompts">
+              <!-- Bước 3: Bóng thoại hồng 1 -->
+              <div class="oval-pink-bubble step-reveal" data-step="3" style="width:100%;">
+                Tiếp theo chúng<br/>ta sẽ làm gì?
+              </div>
+
+              <!-- Bước 5: Bóng thoại hồng 2 -->
+              <div class="oval-pink-bubble step-reveal" data-step="5" style="width:100%;">
+                Để quy đồng<br/>phân số, chúng<br/>ta phải tìm gì?
+              </div>
+
+              <!-- Bước 6: Thẻ Tìm BCNN -->
+              <div class="d-bcnn-badge step-reveal" data-step="6">
+                Tìm BCNN
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC S (SOLVE - TRÌNH BÀY BÀI GIẢI, ĐỂ TRỐNG CHO HS + NÚT MẮT ĐÁP ÁN MẪU) ==================== -->
+      <div id="panel-S" class="mode-panel">
+        <div class="paper-board">
+          <div class="s-header-bar step-reveal shown" data-step="1">
+            <div style="font-size:24px; font-weight:700; color:#0f172a; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+              <span>Trình bày bài giải: Sắp xếp tăng dần</span>
+              <span class="frac sm"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+              <span>;</span>
+              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+              <span>;</span>
+              <span class="frac sm"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+              <span>;</span>
+              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+              <span>;</span>
+              <span class="frac sm"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+            </div>
+
+            <div class="s-actions-right" onclick="event.stopPropagation()">
+              <button id="s-btn-sample" class="s-ans-toggle-btn" onclick="toggleSampleAnswer(event)" title="Giáo viên: Xem hoặc ẩn đáp án mẫu">👁 Đáp án mẫu</button>
+              <span id="s-step-counter" class="mini-step-tag">1/4</span>
+              <button class="icon-nav-btn secondary" onclick="prevStep(event)" title="Lùi lại">◀</button>
+              <button class="icon-nav-btn primary" onclick="nextStep(event)" title="Bước tiếp theo">▶</button>
+              <button class="icon-nav-btn secondary" onclick="resetCurrent(event)" title="Đặt lại">↺</button>
+            </div>
+          </div>
+
+          <div class="s-steps-col">
+            <!-- Bước 1 -->
+            <div class="s-step-card b1 step-reveal shown" data-step="1">
+              <div class="s-step-title-group">
+                <div class="s-step-main-title">
+                  <span class="s-tag" style="background:#7e22ce;">Bước 1</span>
+                  <span>Chia dãy phân số thành hai nhóm</span>
+                </div>
+                <div class="s-step-sub-hint">(Tách riêng nhóm phân số âm và nhóm phân số dương)</div>
+              </div>
+              <div class="student-work-blank">
+                <span class="student-work-label">Phần trình bày của học sinh...</span>
+                <div class="teacher-sample-ans">
+                  <span>• <span class="txt-red">Nhóm âm:</span></span>
+                  <span class="frac sm txt-red"><span>−1</span><span class="frac-bar"></span><span>8</span></span><span>;</span>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>24</span></span><span>;</span>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+                  <span>&nbsp;&nbsp;|&nbsp;&nbsp;• <span class="txt-blue">Nhóm dương:</span></span>
+                  <span class="frac sm txt-blue"><span>7</span><span class="frac-bar"></span><span>18</span></span><span>;</span>
+                  <span class="frac sm txt-blue"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="s-step-card b2 step-reveal" data-step="2">
+              <div class="s-step-title-group">
+                <div class="s-step-main-title">
+                  <span class="s-tag" style="background:#dc2626;">Bước 2</span>
+                  <span>Quy đồng &amp; sắp xếp nhóm phân số âm</span>
+                </div>
+                <div class="s-step-sub-hint">(Chọn MSC = BCNN(8, 24, 9) = 72)</div>
+              </div>
+              <div class="student-work-blank">
+                <span class="student-work-label">Phần trình bày của học sinh...</span>
+                <div class="teacher-sample-ans">
+                  <span class="frac sm"><span>−1</span><span class="frac-bar"></span><span>8</span></span><span>=</span><span class="frac sm txt-red"><span>−9</span><span class="frac-bar"></span><span>72</span></span><span>;</span>
+                  <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>24</span></span><span>=</span><span class="frac sm txt-red"><span>−15</span><span class="frac-bar"></span><span>72</span></span><span>;</span>
+                  <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>9</span></span><span>=</span><span class="frac sm txt-red"><span>−40</span><span class="frac-bar"></span><span>72</span></span>
+                  <span>⇒ Vì −40 &lt; −15 &lt; −9 nên</span>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>9</span></span><span>&lt;</span>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>24</span></span><span>&lt;</span>
+                  <span class="frac sm txt-red"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="s-step-card b3 step-reveal" data-step="3">
+              <div class="s-step-title-group">
+                <div class="s-step-main-title">
+                  <span class="s-tag" style="background:#2563eb;">Bước 3</span>
+                  <span>Quy đồng &amp; sắp xếp nhóm phân số dương</span>
+                </div>
+                <div class="s-step-sub-hint">(Chọn MSC = BCNN(2, 18) = 18)</div>
+              </div>
+              <div class="student-work-blank">
+                <span class="student-work-label">Phần trình bày của học sinh...</span>
+                <div class="teacher-sample-ans">
+                  <span class="frac sm"><span>1</span><span class="frac-bar"></span><span>2</span></span><span>=</span><span class="frac sm txt-blue"><span>9</span><span class="frac-bar"></span><span>18</span></span><span>;</span>
+                  <span>giữ nguyên</span>
+                  <span class="frac sm txt-blue"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+                  <span>⇒ Vì 7 &lt; 9 nên</span>
+                  <span class="frac sm txt-blue"><span>7</span><span class="frac-bar"></span><span>18</span></span><span>&lt;</span>
+                  <span class="frac sm txt-blue"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 4 -->
+            <div class="s-step-card b4 step-reveal" data-step="4">
+              <div class="s-step-title-group">
+                <div class="s-step-main-title">
+                  <span class="s-tag" style="background:#16a34a;">Bước 4</span>
+                  <span>Kết luận dãy phân số theo thứ tự tăng dần</span>
+                </div>
+                <div class="s-step-sub-hint">(Ghép hai nhóm theo chiều từ bé đến lớn)</div>
+              </div>
+              <div class="student-work-blank">
+                <span class="student-work-label">Phần trình bày của học sinh...</span>
+                <div class="teacher-sample-ans">
+                  <span>Thứ tự tăng dần:</span>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
+                  <strong>&lt;</strong>
+                  <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
+                  <strong>&lt;</strong>
+                  <span class="frac sm txt-red"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
+                  <strong>&lt;</strong>
+                  <span class="frac sm txt-blue"><span>7</span><span class="frac-bar"></span><span>18</span></span>
+                  <strong>&lt;</strong>
+                  <span class="frac sm txt-blue"><span>1</span><span class="frac-bar"></span><span>2</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MỤC C (CHECK - TRỤC SỐ TRỰC QUAN & KIỂM TRA) ==================== -->
+      <div id="panel-C" class="mode-panel">
+        <div class="paper-board">
+          <div class="c-header-bar step-reveal shown" data-step="1">
+            <div style="font-size:25px; font-weight:700; color:#0f172a;">
+              Kiểm tra trên trục số &amp; Tổng kết quy tắc sắp xếp
+            </div>
+
+            <div class="mini-ctrl-strip" onclick="event.stopPropagation()">
+              <span id="c-step-counter" class="mini-step-tag">1/3</span>
+              <button class="icon-nav-btn secondary" onclick="prevStep(event)" title="Lùi lại">◀</button>
+              <button class="icon-nav-btn blue" onclick="nextStep(event)" title="Bước tiếp theo">▶</button>
+              <button class="icon-nav-btn secondary" onclick="resetCurrent(event)" title="Đặt lại">↺</button>
+            </div>
+          </div>
+
+          <div class="c-body-col">
+            <!-- Bước 1: Trục số trực quan đầy đủ -->
+            <div class="c-numberline-card step-reveal shown" data-step="1">
+              <div class="c-nl-legend">
+                <span class="txt-red">◀ Phía trái số 0: Nhóm phân số âm (càng xa 0 càng bé)</span>
+                <span class="txt-blue">Phía phải số 0: Nhóm phân số dương (càng xa 0 càng lớn) ▶</span>
+              </div>
+
+              <svg viewBox="0 0 1000 185" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trục số sắp xếp thứ tự tăng dần các phân số">
+                <defs>
+                  <marker id="nlArrow" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="9" refY="6" orient="auto">
+                    <path d="M 1 1.5 L 10.5 6 L 1 10.5 L 3.5 6 Z" fill="#1e293b" />
+                  </marker>
+                </defs>
+
+                <!-- Đường trục chính -->
+                <line x1="35" y1="92" x2="965" y2="92" stroke="#1e293b" stroke-width="4" stroke-linecap="round" marker-end="url(#nlArrow)" />
+
+                <!-- Vùng nền nhẹ phân biệt âm và dương -->
+                <rect x="45" y="78" width="545" height="28" rx="6" fill="rgba(220, 38, 38, 0.08)" />
+                <rect x="590" y="78" width="350" height="28" rx="6" fill="rgba(29, 78, 216, 0.08)" />
+
+                <!-- Mốc -1 -->
+                <line x1="80" y1="80" x2="80" y2="104" stroke="#475569" stroke-width="3" />
+                <text x="80" y="130" font-family="Tahoma, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">−1</text>
+
+                <!-- Điểm 1: -5/9 (-40/72) -->
+                <circle cx="195" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
+                <text x="195" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−5</text>
+                <line x1="176" y1="41" x2="214" y2="41" stroke="#dc2626" stroke-width="2.8" />
+                <text x="195" y="63" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">9</text>
+                <rect x="148" y="114" width="94" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+                <text x="195" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−40/72)</text>
+
+                <!-- Điểm 2: -5/24 (-15/72) -->
+                <circle cx="355" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
+                <text x="355" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−5</text>
+                <line x1="336" y1="41" x2="374" y2="41" stroke="#dc2626" stroke-width="2.8" />
+                <text x="355" y="63" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">24</text>
+                <rect x="308" y="114" width="94" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+                <text x="355" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−15/72)</text>
+
+                <!-- Điểm 3: -1/8 (-9/72) -->
+                <circle cx="485" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
+                <text x="485" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−1</text>
+                <line x1="467" y1="41" x2="503" y2="41" stroke="#dc2626" stroke-width="2.8" />
+                <text x="485" y="63" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">8</text>
+                <rect x="442" y="114" width="86" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+                <text x="485" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−9/72)</text>
+
+                <!-- Mốc 0 ở giữa -->
+                <line x1="590" y1="74" x2="590" y2="110" stroke="#0f172a" stroke-width="4" />
+                <circle cx="590" cy="92" r="7" fill="#0f172a" />
+                <rect x="572" y="118" width="36" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" />
+                <text x="590" y="139" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">0</text>
+
+                <!-- Điểm 4: 7/18 -->
+                <circle cx="725" cy="92" r="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
+                <text x="725" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">7</text>
+                <line x1="707" y1="41" x2="743" y2="41" stroke="#1d4ed8" stroke-width="2.8" />
+                <text x="725" y="63" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">18</text>
+                <rect x="686" y="114" width="78" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+                <text x="725" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#1e40af" text-anchor="middle">(7/18)</text>
+
+                <!-- Điểm 5: 1/2 (9/18) -->
+                <circle cx="855" cy="92" r="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
+                <text x="855" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">1</text>
+                <line x1="837" y1="41" x2="873" y2="41" stroke="#1d4ed8" stroke-width="2.8" />
+                <text x="855" y="63" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">2</text>
+                <rect x="816" y="114" width="78" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+                <text x="855" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#1e40af" text-anchor="middle">(9/18)</text>
+
+                <!-- Mốc +1 -->
+                <line x1="935" y1="80" x2="935" y2="104" stroke="#475569" stroke-width="3" />
+                <text x="935" y="130" font-family="Tahoma, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">1</text>
+
+                <!-- Mũi tên chiều tăng dần dưới đáy -->
+                <text x="500" y="175" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">
+                  Chiều tăng dần từ trái sang phải:  −5/9  &lt;  −5/24  &lt;  −1/8  &lt;  7/18  &lt;  1/2
+                </text>
+              </svg>
+            </div>
+
+            <!-- Bước 2: Thẻ kiểm tra nhanh 3 tiêu chí -->
+            <div class="c-criteria-card step-reveal" data-step="2">
+              <div class="c-criteria-title">✅ Kiểm tra nhanh 3 tiêu chí trước khi nộp bài:</div>
+              <div class="c-criteria-grid">
+                <div class="c-crit-item">
+                  <span class="txt-blue">(1) Đủ số lượng:</span> Đã viết đủ cả <strong>5 phân số</strong> ban đầu của đề bài, không bỏ sót hay viết nhầm tử/mẫu.
+                </div>
+                <div class="c-crit-item">
+                  <span class="txt-red">(2) Đúng dấu âm/dương:</span> Giữ nguyên dấu <strong>(−)</strong> khi quy đồng nhóm phân số âm.
+                </div>
+                <div class="c-crit-item">
+                  <span class="txt-green">(3) Đúng chiều tăng dần:</span> Sắp xếp từ <strong>bé đến lớn</strong> (từ trái sang phải trên trục số).
+                </div>
+              </div>
+            </div>
+
+            <!-- Bước 3: Thẻ chốt quy tắc ghi nhớ -->
+            <div class="c-rule-card step-reveal" data-step="3">
+              <span class="c-rule-badge">📌 GHI NHỚ CHIẾN THUẬT</span>
+              Khi sắp xếp hỗn hợp phân số âm và dương, luôn <strong>tách riêng 2 nhóm trước</strong> rồi quy đồng từng nhóm sẽ gọn nhẹ hơn nhiều so với tìm BCNN chung của cả 5 mẫu số (72 và 18 gọn hơn nhiều so với BCNN(8, 24, 9, 18, 2) = 72 cho cả 5 số!).
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const stageState = {
+      mode: "U",
+      steps: { U: 1, D: 1, S: 1, C: 1 },
+      minSteps: { U: 1, D: 1, S: 1, C: 1 },
+      maxSteps: { U: 4, D: 7, S: 4, C: 3 },
+      lastStepTime: 0
+    };
+
+    function fitStageToWindow() {
+      const stage = document.getElementById("stage");
+      const scaleX = window.innerWidth / 1280;
+      const scaleY = window.innerHeight / 720;
+      stage.style.transform = `scale(${Math.min(scaleX, scaleY)})`;
+    }
+
+    window.addEventListener("resize", fitStageToWindow);
+    fitStageToWindow();
+
+    function switchMode(mode, e) {
+      if (e) e.stopPropagation();
+      stageState.mode = mode;
+
+      ["U", "D", "S", "C"].forEach(m => {
+        document.getElementById("btn-" + m).classList.toggle("active", m === mode);
+        document.getElementById("panel-" + m).classList.toggle("active", m === mode);
+      });
+
+      renderSteps();
+    }
+
+    function renderSteps() {
+      const mode = stageState.mode;
+      const current = stageState.steps[mode];
+      const max = stageState.maxSteps[mode];
+
+      const counterEl = document.getElementById(mode.toLowerCase() + "-step-counter");
+      if (counterEl) {
+        counterEl.textContent = `${current}/${max}`;
+      }
+
+      const panel = document.getElementById("panel-" + mode);
+      panel.querySelectorAll(".step-reveal").forEach(item => {
+        const s = parseInt(item.getAttribute("data-step"), 10);
+        item.classList.toggle("shown", s <= current);
+      });
+    }
+
+    function nextStep(e) {
+      if (e) e.stopPropagation();
+      const now = Date.now();
+      if (now - stageState.lastStepTime < 180) return;
+      stageState.lastStepTime = now;
+
+      const mode = stageState.mode;
+      if (stageState.steps[mode] < stageState.maxSteps[mode]) {
+        stageState.steps[mode]++;
+        renderSteps();
+      }
+    }
+
+    function prevStep(e) {
+      if (e) e.stopPropagation();
+      const now = Date.now();
+      if (now - stageState.lastStepTime < 180) return;
+      stageState.lastStepTime = now;
+
+      const mode = stageState.mode;
+      if (stageState.steps[mode] > stageState.minSteps[mode]) {
+        stageState.steps[mode]--;
+        renderSteps();
+      }
+    }
+
+    function revealAll(e) {
+      if (e) e.stopPropagation();
+      const mode = stageState.mode;
+      stageState.steps[mode] = stageState.maxSteps[mode];
+      renderSteps();
+    }
+
+    function resetCurrent(e) {
+      if (e) e.stopPropagation();
+      const mode = stageState.mode;
+      stageState.steps[mode] = stageState.minSteps[mode];
+      if (mode === "S") {
+        document.getElementById("panel-S").classList.remove("show-sample");
+        document.getElementById("s-btn-sample").textContent = "👁 Đáp án mẫu";
+      }
+      renderSteps();
+    }
+
+    function toggleSampleAnswer(e) {
+      if (e) e.stopPropagation();
+      const panelS = document.getElementById("panel-S");
+      const btn = document.getElementById("s-btn-sample");
+      const isShowing = panelS.classList.toggle("show-sample");
+      btn.textContent = isShowing ? "🙈 Ẩn đáp án" : "👁 Đáp án mẫu";
+      if (isShowing) {
+        stageState.steps.S = stageState.maxSteps.S;
+        renderSteps();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Hỗ trợ thao tác vuốt (Swipe trái/phải) trên màn hình cảm ứng & bảng tương tác
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const stageEl = document.getElementById("stage");
+    if (stageEl) {
+      stageEl.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      stageEl.addEventListener("touchend", (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        const diffY = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(diffX) > 65 && Math.abs(diffY) < 55) {
+          const modes = ["U", "D", "S", "C"];
+          const currentIndex = modes.indexOf(stageState.mode);
+          if (diffX < 0 && currentIndex < modes.length - 1) {
+            switchMode(modes[currentIndex + 1]);
+          } else if (diffX > 0 && currentIndex > 0) {
+            switchMode(modes[currentIndex - 1]);
+          }
+        }
+      }, { passive: true });
+    }
+
+    // Hỗ trợ phím tắt trình chiếu (Mũi tên, Space, Enter, 1-4, U-D-S-C)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        nextStep();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevStep();
+      } else if (e.key === "1" || e.key.toLowerCase() === "u") {
+        switchMode("U");
+      } else if (e.key === "2" || e.key.toLowerCase() === "d") {
+        switchMode("D");
+      } else if (e.key === "3" || e.key.toLowerCase() === "s") {
+        switchMode("S");
+      } else if (e.key === "4" || e.key.toLowerCase() === "c") {
+        switchMode("C");
+      }
+    });
+
+    switchMode("U");
+  </script>
+</body>
+</html>
