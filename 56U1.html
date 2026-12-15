@@ -349,7 +349,7 @@
       animation: fadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* --- CÂU HỎI DẪN NHẬP PHẦN D (HIỆN TRƯỚC KHI HIỂN THỊ 2 PHÂN SỐ) --- */
+    /* --- CÂU HỎI DẪN NHẬP PHẦN D --- */
     .d-intro-guide {
       flex: 0 0 auto;
       width: 100%;
@@ -420,7 +420,7 @@
       text-shadow: 0 1px 3px rgba(124, 45, 18, 0.5);
     }
 
-    /* --- TẦNG GIỮA KHUNG TRÁI: HAI PHÂN SỐ VÀ MŨI TÊN HỘI TỤ (ẨN BAN ĐẦU) --- */
+    /* --- TẦNG GIỮA KHUNG TRÁI: HAI PHÂN SỐ VÀ MŨI TÊN HỘI TỤ --- */
     .d-fractions-stage {
       flex: 0 0 auto;
       display: none;
@@ -1074,7 +1074,7 @@
       animation: fadePop 0.28s ease-out;
     }
 
-    /* ================= PHẦN R (ẨN WRAPPER TRƯỚC, CHỈ HIỆN KHI CLICK CHUỘT) ================= */
+    /* ================= PHẦN R ================= */
     .r-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1132,7 +1132,6 @@
       padding: 4px 0;
     }
 
-    /* Wrapper bên trái: mặc định ẩn hoàn toàn, chỉ hiện khi nhấp chuột */
     .r-step-card {
       display: none;
       flex: 1;
@@ -1196,7 +1195,6 @@
       transform: translateY(-1px);
     }
 
-    /* Wrapper bên phải: mặc định ẩn hoàn toàn, chỉ hiện khi nhấp chuột */
     .r-flashcard {
       display: none;
       flex: 1;
@@ -1676,9 +1674,8 @@
         </div>
 
         <div class="d-workspace" id="d-workspace">
-          <!-- KHUNG BÊN TRÁI: CÂU HỎI DẪN NHẬP -> HAI PHÂN SỐ -> MSC -->
+          <!-- KHUNG BÊN TRÁI -->
           <div class="d-panel-box" id="d-left-panel" onclick="handleDLeftPanelClick(event)">
-            <!-- Góc trên: Câu hỏi hiện lên trước khi hiển thị 2 phân số -->
             <div class="d-intro-guide" id="d-intro-guide" onclick="event.stopPropagation(); advanceDIntroStep()">
               <div class="d-intro-q-row">
                 <span class="d-method-badge">❓ CÂU HỎI</span>
@@ -1692,7 +1689,6 @@
               </div>
             </div>
 
-            <!-- Tầng giữa: Hai phân số phóng to & mũi tên hội tụ (hiện sau khi trả lời câu hỏi trên) -->
             <div class="d-fractions-stage" id="d-fractions-stage">
               <div class="d-frac-row" onclick="event.stopPropagation(); triggerDBeat(1)">
                 <div class="d-frac-card pulse-hint" id="d-frac-left" aria-label="Âm 7 phần 12">
@@ -1725,7 +1721,6 @@
               </svg>
             </div>
 
-            <!-- Tầng dưới: Vùng nhập MSC (hiện trước bên trái ở nhịp 1) -->
             <div class="d-msc-cluster" id="d-msc-cluster" onclick="handleDMscClusterClick(event)">
               <div class="d-msc-label">MSC</div>
               <input
@@ -1749,7 +1744,6 @@
             </div>
           </div>
 
-          <!-- MŨI TÊN TO RÕ RÀNG TRỎ THẲNG TỪ BCNN(12;18)=36 ĐẾN Ô MSC -->
           <div class="d-direct-arrow-bridge" id="d-direct-arrow-bridge" aria-hidden="true">
             <svg class="d-direct-arrow-svg" viewBox="0 0 260 54">
               <defs>
@@ -1771,24 +1765,21 @@
             </svg>
           </div>
 
-          <!-- KHUNG BÊN PHẢI: SƠ ĐỒ SUY LUẬN DỌC -->
+          <!-- KHUNG BÊN PHẢI -->
           <div class="d-panel-box d-right-panel-clickable" id="d-right-panel" onclick="handleDRightPanelClick()">
             <div class="d-right-center">
-              <!-- Hàng 1 -->
               <div class="d-flow-node" id="d-node-1" onclick="event.stopPropagation(); triggerDBeat(3)">
                 Là 1 số có thể chia hết cho 12 và 18 ⚡
               </div>
 
               <div class="d-flow-down-arrow" id="d-arr-1">↓</div>
 
-              <!-- Hàng 2 -->
               <div class="d-flow-node" id="d-node-2" onclick="event.stopPropagation(); triggerDBeat(4)">
                 BC ( 12 ; 18 ) ⚡
               </div>
 
               <div class="d-flow-down-arrow" id="d-arr-2">↓</div>
 
-              <!-- Hàng 3 -->
               <div class="d-flow-node" id="d-node-3" onclick="event.stopPropagation(); triggerDBeat(5)">
                 <div class="d-bc-node-row">
                   <span class="d-brace">&#123;</span>
@@ -1810,7 +1801,6 @@
 
               <div class="d-flow-down-arrow" id="d-arr-3">↓</div>
 
-              <!-- Hàng 4: Câu hỏi "Vậy ta chọn số nào?" + 4 ô lựa chọn -->
               <div class="d-flow-node d-choice-card" id="d-node-4" onclick="event.stopPropagation()">
                 <div class="d-choice-title">Vậy ta chọn số nào?</div>
                 <div class="d-options-row" id="d-options-row">
@@ -1822,7 +1812,6 @@
                 <div class="d-opt-feedback" id="d-opt-feedback" style="display: none;"></div>
               </div>
 
-              <!-- Hàng 5 -->
               <div class="d-why-stage" id="d-why-stage" onclick="event.stopPropagation()">
                 <button
                   type="button"
@@ -1846,7 +1835,6 @@
                 </div>
               </div>
 
-              <!-- Hàng 6 -->
               <div class="d-bcnn-result-pill" id="d-bcnn-result-pill" onclick="event.stopPropagation()">
                 BCNN(12; 18) = 36
               </div>
@@ -1855,7 +1843,7 @@
         </div>
       </section>
 
-      <!-- ==================== S ==================== -->
+      <!-- ==================== S (ĐÃ CHẶN AUTOFILL CỦA TRÌNH DUYỆT) ==================== -->
       <section id="panel-S" class="panel">
         <div class="problem-strip" aria-label="Đề bài">
           <span class="problem-tag">ĐỀ BÀI</span>
@@ -1873,19 +1861,19 @@
               <div class="bcnn-line">
                 <span>• 12 =</span>
                 <span class="pow-group">
-                  <input type="text" id="b-12-a" class="base-in" maxlength="2" />
-                  <input type="text" id="b-12-e1" class="exp-in" maxlength="1" />
+                  <input type="text" id="b-12-a" class="base-in" maxlength="2" autocomplete="off" />
+                  <input type="text" id="b-12-e1" class="exp-in" maxlength="1" autocomplete="off" />
                 </span>
                 <span>.</span>
-                <input type="text" id="b-12-b" class="base-in" maxlength="2" />
+                <input type="text" id="b-12-b" class="base-in" maxlength="2" autocomplete="off" />
               </div>
               <div class="bcnn-line">
                 <span>• 18 =</span>
-                <input type="text" id="b-18-a" class="base-in" maxlength="2" />
+                <input type="text" id="b-18-a" class="base-in" maxlength="2" autocomplete="off" />
                 <span>.</span>
                 <span class="pow-group">
-                  <input type="text" id="b-18-b" class="base-in" maxlength="2" />
-                  <input type="text" id="b-18-e2" class="exp-in" maxlength="1" />
+                  <input type="text" id="b-18-b" class="base-in" maxlength="2" autocomplete="off" />
+                  <input type="text" id="b-18-e2" class="exp-in" maxlength="1" autocomplete="off" />
                 </span>
               </div>
             </div>
@@ -1895,20 +1883,20 @@
               <div class="bcnn-line">
                 <span>• BCNN(12, 18) =</span>
                 <span class="pow-group">
-                  <input type="text" id="b-p1" class="base-in" maxlength="2" />
-                  <input type="text" id="b-pe1" class="exp-in" maxlength="1" />
+                  <input type="text" id="b-p1" class="base-in" maxlength="2" autocomplete="off" />
+                  <input type="text" id="b-pe1" class="exp-in" maxlength="1" autocomplete="off" />
                 </span>
                 <span>.</span>
                 <span class="pow-group">
-                  <input type="text" id="b-p2" class="base-in" maxlength="2" />
-                  <input type="text" id="b-pe2" class="exp-in" maxlength="1" />
+                  <input type="text" id="b-p2" class="base-in" maxlength="2" autocomplete="off" />
+                  <input type="text" id="b-pe2" class="exp-in" maxlength="1" autocomplete="off" />
                 </span>
                 <span>=</span>
-                <input type="text" id="b-res" class="xs" />
+                <input type="text" id="b-res" class="xs" autocomplete="off" />
               </div>
               <div class="bcnn-line">
                 <span>➔ MSC(12, 18) =</span>
-                <input type="text" id="b-msc" class="xs" />
+                <input type="text" id="b-msc" class="xs" autocomplete="off" />
               </div>
             </div>
           </aside>
@@ -1916,20 +1904,20 @@
           <div class="card" id="s-card">
             <div class="solve-line">
               <span>BCNN(12, 18) =</span>
-              <input type="text" id="s-bcnn" class="sm" />
+              <input type="text" id="s-bcnn" class="sm" autocomplete="off" />
             </div>
 
             <div class="solve-line">
               <span class="frac"><span class="num">-7</span><span class="den">12</span></span>
               <span>=</span>
               <span class="frac">
-                <span class="num">-7 × <input type="text" id="s-q1-m1" class="xs" /></span>
-                <span class="den">12 × <input type="text" id="s-q1-m2" class="xs" /></span>
+                <span class="num">-7 × <input type="text" id="s-q1-m1" class="xs" autocomplete="off" /></span>
+                <span class="den">12 × <input type="text" id="s-q1-m2" class="xs" autocomplete="off" /></span>
               </span>
               <span>=</span>
               <span class="frac">
-                <span class="num"><input type="text" id="s-q1-n" class="sm" /></span>
-                <span class="den"><input type="text" id="s-q1-d" class="sm" /></span>
+                <span class="num"><input type="text" id="s-q1-n" class="sm" autocomplete="off" /></span>
+                <span class="den"><input type="text" id="s-q1-d" class="sm" autocomplete="off" /></span>
               </span>
             </div>
 
@@ -1937,24 +1925,24 @@
               <span class="frac"><span class="num">-11</span><span class="den">18</span></span>
               <span>=</span>
               <span class="frac">
-                <span class="num">-11 × <input type="text" id="s-q2-m1" class="xs" /></span>
-                <span class="den">18 × <input type="text" id="s-q2-m2" class="xs" /></span>
+                <span class="num">-11 × <input type="text" id="s-q2-m1" class="xs" autocomplete="off" /></span>
+                <span class="den">18 × <input type="text" id="s-q2-m2" class="xs" autocomplete="off" /></span>
               </span>
               <span>=</span>
               <span class="frac">
-                <span class="num"><input type="text" id="s-q2-n" class="sm" /></span>
-                <span class="den"><input type="text" id="s-q2-d" class="sm" /></span>
+                <span class="num"><input type="text" id="s-q2-n" class="sm" autocomplete="off" /></span>
+                <span class="den"><input type="text" id="s-q2-d" class="sm" autocomplete="off" /></span>
               </span>
             </div>
 
             <div class="solve-line">
               <span>Vì</span>
-              <input type="text" id="s-c1" class="sm" />
+              <input type="text" id="s-c1" class="sm" autocomplete="off" />
               <span>&gt;</span>
-              <input type="text" id="s-c2" class="sm" />
+              <input type="text" id="s-c2" class="sm" autocomplete="off" />
               <span>nên</span>
               <span class="frac"><span class="num">-21</span><span class="den">36</span></span>
-              <select id="s-sign" class="sign-sel">
+              <select id="s-sign" class="sign-sel" autocomplete="off">
                 <option value=""></option>
                 <option value=">">&gt;</option>
                 <option value="<">&lt;</option>
@@ -1965,8 +1953,8 @@
             <div class="solve-line">
               <span>Phân số lớn hơn là:</span>
               <span class="frac">
-                <span class="num"><input type="text" id="s-ans-n" class="sm" /></span>
-                <span class="den"><input type="text" id="s-ans-d" class="sm" /></span>
+                <span class="num"><input type="text" id="s-ans-n" class="sm" autocomplete="one-time-code" /></span>
+                <span class="den"><input type="text" id="s-ans-d" class="sm" autocomplete="one-time-code" /></span>
               </span>
             </div>
 
@@ -2026,7 +2014,7 @@
         </div>
       </section>
 
-      <!-- ==================== R (CHỈ HIỆN WRAPPER KHI CLICK CHUỘT) ==================== -->
+      <!-- ==================== R ==================== -->
       <section id="panel-R" class="panel">
         <div class="problem-strip" aria-label="Đề bài">
           <span class="problem-tag">ĐỀ BÀI</span>
@@ -2038,7 +2026,6 @@
         </div>
 
         <div class="r-grid">
-          <!-- Cột trái: Quy trình 3 bước -->
           <div class="r-col-card r-col-left" id="r-left-col" onclick="advanceRProcess()">
             <div class="r-col-header">
               <span>🧭 QUY TRÌNH 3 BƯỚC</span>
@@ -2086,7 +2073,6 @@
             </button>
           </div>
 
-          <!-- Cột phải: Ghi nhớ nhanh -->
           <div class="r-col-card r-col-right locked-col" id="r-right-col" onclick="advanceRRightFlashcard()">
             <div class="r-col-header">
               <span>💡 GHI NHỚ NHANH</span>
@@ -2188,10 +2174,10 @@
     <div class="modal-card">
       <div class="modal-title">Cài đặt link Exercise (Chỉ dành cho Giáo viên)</div>
       <div class="modal-field">
-        <input type="password" id="gv-pin-input" placeholder="Nhập mã GV (mặc định: toan6)" />
+        <input type="password" id="gv-pin-input" autocomplete="new-password" placeholder="Nhập mã GV (mặc định: toan6)" />
       </div>
       <div class="modal-field">
-        <input type="url" id="gv-url-input" placeholder="Dán đường link Exercise (https://...)" />
+        <input type="url" id="gv-url-input" autocomplete="off" placeholder="Dán đường link Exercise (https://...)" />
       </div>
       <div class="modal-msg" id="gv-modal-msg"></div>
       <div class="modal-actions">
@@ -2212,21 +2198,25 @@
     const stepOrder = ["U", "D", "S", "C", "R"];
     let activeTab = "U";
 
-    /* Biến trạng thái tab D */
-    let dIntroStep = 0; // 0: chỉ hiện câu hỏi; 1: hiện "Quy đồng mẫu số"; 2: hiện "Tìm MSC"; 3: hiện 2 phân số
+    let dIntroStep = 0;
     let dBeat = 1;
     let dOptionPicked = false;
     let dWhyRevealed = false;
     let dBcnnRevealed = false;
     let dCompleted = false;
 
-    /* Biến trạng thái tab C */
     let cCompleted = false;
 
-    /* Biến trạng thái tab R (ẩn toàn bộ wrapper trước, chỉ hiện khi nhấp chuột) */
     let rLeftOpenedCount = 0;
     let rRightUnlocked = false;
     let rRightOpenedCount = 0;
+
+    /* Xóa sạch mọi giá trị trình duyệt tự động điền khi vừa tải trang */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("#panel-S input[type='text'], #d-msc-input").forEach(el => {
+        el.value = "";
+      });
+    });
 
     function norm(s) {
       return String(s || "").trim().replace(/\s+/g, "");
@@ -2664,7 +2654,7 @@
       updateToolbarVisibility();
     }
 
-    /* ===== PHẦN R: CHỈ HIỆN WRAPPER KHI NHẤP CHUỘT ===== */
+    /* ===== PHẦN R ===== */
     function advanceRProcess() {
       if (rLeftOpenedCount < 3) {
         rLeftOpenedCount++;
@@ -2829,5 +2819,9 @@
   </script>
 </body>
 </html>
-56U1_updated.html
-Đang hiển thị 56U1_updated.html.
+```[cite: 1]
+
+### Các thay đổi đã thực hiện:
+1. Thêm `autocomplete="off"` cho toàn bộ 26 ô nhập ở Phần S và `autocomplete="one-time-code"` riêng cho 2 ô cuối (`s-ans-n`, `s-ans-d`) nằm ngay phía trên ô mật khẩu giáo viên[cite: 1].
+2. Thêm `autocomplete="new-password"` cho ô nhập mã PIN giáo viên (`gv-pin-input`) để trình duyệt không gắn nhãn đăng nhập cho các ô văn bản đứng trước nó[cite: 1].
+3. Bổ sung sự kiện `DOMContentLoaded` tự động làm sạch toàn bộ ô trống mỗi khi tải lại trang[cite: 1].
