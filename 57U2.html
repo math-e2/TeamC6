@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Spark Math Â· ToĂ¡n 6 HK2 â€“ BĂ i 57 (UDSC 2): TĂ­nh Má»™t CĂ¡ch Há»£p LĂ­</title>
+  <title>Spark Math · Toán 6 HK2 – Bài 57 (UDSC 2): Tính Một Cách Hợp Lí</title>
   <style>
     :root {
       --spark-red: #EF2C21;
@@ -58,7 +58,7 @@
       color: var(--text-main);
     }
 
-    /* SĂ¢n kháº¥u chuáº©n 16:9 (1280x720) tá»± Ä‘á»™ng co giĂ£n mÆ°á»£t trĂªn má»i thiáº¿t bá»‹ & ClassIn */
+    /* Sân khấu chuẩn 16:9 (1280x720) tự động co giãn mượt trên mọi thiết bị & ClassIn */
     #stage {
       position: relative;
       width: 1280px;
@@ -81,7 +81,7 @@
       overflow: hidden;
     }
 
-    /* Thanh Ä‘iá»u hÆ°á»›ng trĂ¡i U-D-S-C-R */
+    /* Thanh điều hướng trái U-D-S-C-R */
     .nav-rail {
       flex: 0 0 auto;
       display: flex;
@@ -249,7 +249,7 @@
       color: var(--text-secondary);
     }
 
-    /* CĂ¡c Panel U - D - S - C - R */
+    /* Các Panel U - D - S - C - R */
     .panel {
       display: none;
       flex: 1;
@@ -267,7 +267,7 @@
       animation: none !important;
     }
 
-    /* ==================== PHĂ‚N Sá» CHUáº¨N TOĂN 6 (LUĂ”N CĂ“ Gáº CH NGANG PHĂ‚N CĂCH) ==================== */
+    /* ==================== PHÂN SỐ CHUẨN TOÁN 6 (LUÔN CÓ GẠCH NGANG PHÂN CÁCH) ==================== */
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -310,7 +310,7 @@
       font-family: Georgia, "Times New Roman", serif;
     }
 
-    /* Color-code máº«u sá»‘: chá»‰ Ä‘á»•i mĂ u chá»¯ sá»‘ trá»±c tiáº¿p, tuyá»‡t Ä‘á»‘i khĂ´ng váº½ khung vuĂ´ng */
+    /* Color-code mẫu số: chỉ đổi màu chữ số trực tiếp, tuyệt đối không vẽ khung vuông */
     .den-color-11 {
       color: var(--spark-red) !important;
       background: transparent !important;
@@ -327,7 +327,7 @@
       transition: color 0.25s ease;
     }
 
-    /* ==================== THANH CĂ‚U Há»I DáºªN Dáº®T (Cá» Äá»NH CHIá»€U CAO CHá»NG NHáº¢Y LAYOUT) ==================== */
+    /* ==================== THANH CÂU HỎI DẪN DẮT (CỐ ĐỊNH CHIỀU CAO CHỐNG NHẢY LAYOUT) ==================== */
     .guide-strip {
       flex: 0 0 84px;
       height: 84px;
@@ -365,7 +365,7 @@
       line-height: 1.25;
     }
 
-    /* DĂ nh sáºµn chá»— cho cĂ¢u chá»‘t (visibility: hidden khi chÆ°a má»Ÿ -> 0% xĂª dá»‹ch layout) */
+    /* Dành sẵn chỗ cho câu chốt (visibility: hidden khi chưa mở -> 0% xê dịch layout) */
     .guide-q-ans {
       visibility: hidden;
       opacity: 0;
@@ -445,7 +445,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== SĂ‚N KHáº¤U PHONG Cáº¢NH áº¤M Dá»U ==================== */
+    /* ==================== SÂN KHẤU PHONG CẢNH ẤM DỊU ==================== */
     .scenic-stage {
       flex: 1;
       min-height: 0;
@@ -502,7 +502,7 @@
       gap: 14px;
     }
 
-    /* ==================== TAB U: Cá» Äá»NH Vá» TRĂ THáºº VIĂN NANG + BĂ€N PHĂM POP-UP PHĂA TRĂN ==================== */
+    /* ==================== TAB U: CỐ ĐỊNH VỊ TRÍ THẺ VIÊN NANG + BÀN PHÍM POP-UP PHÍA TRÊN ==================== */
     .u-try-banner-pop {
       visibility: hidden;
       opacity: 0;
@@ -577,7 +577,7 @@
       color: var(--spark-brown-dark);
     }
 
-    /* Ă” Ä‘iá»n thá»­ káº¿t quáº£: Ä‘áº·t vá»‹ trĂ­ relative Ä‘á»ƒ bĂ n phĂ­m Pop-up má»Ÿ ngay phĂ­a trĂªn (khĂ´ng che Ă´ Ä‘iá»n) */
+    /* Ô điền thử kết quả: đặt vị trí relative để bàn phím Pop-up mở ngay phía trên (không che ô điền) */
     .u-try-input-group {
       position: relative;
       display: none;
@@ -656,7 +656,7 @@
       color: var(--error-red-dark) !important;
     }
 
-    /* BĂ n phĂ­m Pop-up má»Ÿ ngay PHĂA TRĂN Ă´ Ä‘iá»n (bottom: calc(100% + 14px)), khĂ´ng bao giá» che máº¥t chá»— Ä‘iá»n */
+    /* Bàn phím Pop-up mở ngay PHÍA TRÊN ô điền (bottom: calc(100% + 14px)), không bao giờ che mất chỗ điền */
     .u-keypad-popover {
       position: absolute;
       bottom: calc(100% + 14px);
@@ -720,7 +720,7 @@
       border-color: var(--spark-orange);
     }
 
-    /* ==================== TAB D: TRANH LUáº¬N 3 Cá»˜T -> Báº¢NG Äáº¶T TĂNH KHĂ”NG XĂ Dá»CH ==================== */
+    /* ==================== TAB D: TRANH LUẬN 3 CỘT -> BẢNG ĐẶT TÍNH KHÔNG XÊ DỊCH ==================== */
     .d-top-expr-banner {
       flex: 0 0 auto;
       width: 100%;
@@ -759,7 +759,7 @@
       transform: scale(1.07);
     }
 
-    /* Pha 1: 3 cá»™t cá»‘ Ä‘á»‹nh */
+    /* Pha 1: 3 cột cố định */
     .d-debate-grid {
       flex: 1;
       min-height: 0;
@@ -903,7 +903,7 @@
       background: var(--warn-amber-soft);
     }
 
-    /* Pha 2: Báº£ng thá»±c hiá»‡n phĂ©p tĂ­nh tá»«ng bÆ°á»›c (5 dĂ²ng + cĂ´ng thá»©c Ä‘á»‹nh vá»‹ sáºµn, 0% xĂª dá»‹ch) */
+    /* Pha 2: Bảng thực hiện phép tính từng bước (5 dòng + công thức định vị sẵn, 0% xê dịch) */
     .d-solution-board {
       flex: 1;
       min-height: 0;
@@ -1019,7 +1019,7 @@
       opacity: 1;
     }
 
-    /* ==================== TAB S: Sáº®P Xáº¾P 5 THáºº BÆ¯á»C -> Báº¢NG NHĂP CANVAS + ÄIá»€N ÄĂP ĂN ==================== */
+    /* ==================== TAB S: SẮP XẾP 5 THẺ BƯỚC -> BẢNG NHÁP CANVAS + ĐIỀN ĐÁP ÁN ==================== */
     .s-order-phase {
       flex: 1;
       min-height: 0;
@@ -1256,7 +1256,7 @@
       color: var(--error-red-dark);
     }
 
-    /* ==================== TAB C: Äáº¶T Sáº´N Vá» TRĂ ÄĂNG CHá»– (0% Äáº¨Y LAYOUT) ==================== */
+    /* ==================== TAB C: ĐẶT SẴN VỊ TRÍ ĐÚNG CHỖ (0% ĐẨY LAYOUT) ==================== */
     #panel-C .stage-foreground {
       justify-content: space-between;
       gap: 8px;
@@ -1312,7 +1312,7 @@
       font-weight: 800;
     }
 
-    /* DĂ nh sáºµn chiá»u cao cho cĂ¢u tráº£ lá»i á»Ÿ C */
+    /* Dành sẵn chiều cao cho câu trả lời ở C */
     .c-q-ans {
       visibility: hidden;
       opacity: 0;
@@ -1341,7 +1341,7 @@
       gap: 7px;
     }
 
-    /* CĂ¡c dĂ²ng checklist chiáº¿m sáºµn vá»‹ trĂ­ cá»‘ Ä‘á»‹nh, áº©n báº±ng visibility: hidden Ä‘á»ƒ khĂ´ng Ä‘áº©y tháº» khĂ¡c */
+    /* Các dòng checklist chiếm sẵn vị trí cố định, ẩn bằng visibility: hidden để không đẩy thẻ khác */
     .c-check-item {
       visibility: hidden;
       opacity: 0;
@@ -1465,7 +1465,7 @@
       opacity: 1;
     }
 
-    /* ==================== TAB R: Tá»”NG Káº¾T 2 Cá»˜T Cá» Äá»NH SLOT (0% Äáº¨Y LAYOUT) ==================== */
+    /* ==================== TAB R: TỔNG KẾT 2 CỘT CỐ ĐỊNH SLOT (0% ĐẨY LAYOUT) ==================== */
     #panel-R .stage-foreground {
       padding: 12px 20px;
     }
@@ -1508,7 +1508,7 @@
       justify-content: space-between;
     }
 
-    /* Chia 3 hĂ ng báº±ng nhau (grid-template-rows: repeat(3, 1fr)) Ä‘á»ƒ má»—i tháº» xuáº¥t hiá»‡n Ä‘Ăºng Ă´ cá»§a nĂ³ */
+    /* Chia 3 hàng bằng nhau (grid-template-rows: repeat(3, 1fr)) để mỗi thẻ xuất hiện đúng ô của nó */
     .r-cards-list {
       flex: 1;
       min-height: 0;
@@ -1582,7 +1582,7 @@
       margin-right: 4px;
     }
 
-    /* ==================== MODAL & THANH CĂ”NG Cá»¤ ÄĂY ==================== */
+    /* ==================== MODAL & THANH CÔNG CỤ ĐÁY ==================== */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -1756,11 +1756,11 @@
 </head>
 <body>
 
-  <!-- SĂ¢n kháº¥u chuáº©n 16:9 (1280x720) tá»‘i Æ°u ClassIn & Ä‘a thiáº¿t bá»‹ -->
+  <!-- Sân khấu chuẩn 16:9 (1280x720) tối ưu ClassIn & đa thiết bị -->
   <div id="stage">
     <div class="app-shell">
-      <!-- Thanh Ä‘iá»u hÆ°á»›ng trĂ¡i U-D-S-C-R -->
-      <nav class="nav-rail" aria-label="Tiáº¿n trĂ¬nh bĂ i há»c">
+      <!-- Thanh điều hướng trái U-D-S-C-R -->
+      <nav class="nav-rail" aria-label="Tiến trình bài học">
         <button class="nav-btn active" id="nav-U" onclick="switchTab('U')" title="Understand (1)">U</button>
         <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
         <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
@@ -1778,18 +1778,18 @@
               class="brand-logo-img"
               onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
             />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH Â· TOĂN 6</span>
+            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
           </div>
 
           <div class="brand-divider"></div>
 
           <div class="problem-title-area">
             <div class="problem-text">
-              <span class="problem-tag">Äá»€ BĂ€I</span>
-              TĂ­nh má»™t cĂ¡ch há»£p lĂ­
+              <span class="problem-tag">ĐỀ BÀI</span>
+              Tính một cách hợp lí
             </div>
             <div class="hud-right-cluster">
-              <div class="stage-pill-info" id="stage-subtitle">U Â· Äá»c hiá»ƒu</div>
+              <div class="stage-pill-info" id="stage-subtitle">U · Đọc hiểu</div>
             </div>
           </div>
         </header>
@@ -1798,15 +1798,15 @@
         <section id="panel-U" class="panel active" onclick="handleStageClick(event)">
           <div class="guide-strip">
             <div class="guide-q-content">
-              <div class="guide-q-title" id="u-q-text">1. Äá» bĂ i cho gĂ¬? Äá» bĂ i há»i gĂ¬?</div>
+              <div class="guide-q-title" id="u-q-text">1. Đề bài cho gì? Đề bài hỏi gì?</div>
               <div class="guide-q-ans" id="u-a-text">
-                Cho: Biá»ƒu thá»©c <strong>A</strong> (4 phĂ¢n sá»‘) &nbsp;â”&nbsp; Há»i: TĂ­nh má»™t cĂ¡ch há»£p lĂ­
+                Cho: Biểu thức <strong>A</strong> (4 phân số) &nbsp;➔&nbsp; Hỏi: Tính một cách hợp lí
               </div>
             </div>
             <div class="guide-controls interactive-zone">
               <span class="step-badge" id="u-step-badge">1/7</span>
-              <button class="ctrl-btn" id="u-prev-btn" onclick="stepU(-1)" disabled title="LĂ¹i">â—€</button>
-              <button class="ctrl-btn cta-orange" id="u-next-btn" onclick="stepU(1)" title="Tiáº¿p theo">â–¶</button>
+              <button class="ctrl-btn" id="u-prev-btn" onclick="stepU(-1)" disabled title="Lùi">◀</button>
+              <button class="ctrl-btn cta-orange" id="u-next-btn" onclick="stepU(1)" title="Tiếp theo">▶</button>
             </div>
           </div>
 
@@ -1814,39 +1814,39 @@
             <div id="u-scenic-bg" class="scenic-bg-svg"></div>
 
             <div class="stage-foreground">
-              <div class="u-try-banner-pop" id="u-try-banner">âœ¨ HĂ£y thá»­ nhĂ©!</div>
+              <div class="u-try-banner-pop" id="u-try-banner">✨ Hãy thử nhé!</div>
 
               <div class="capsule-outer-shell">
                 <div class="capsule-inner-board">
                   <div class="ribbon-a-badge">A</div>
 
                   <div class="u-expr-display">
-                    <span><span class="math-var">A</span> = âˆ’</span>
+                    <span><span class="math-var">A</span> = −</span>
                     <span class="frac xl"><span class="num">3</span><span class="den" id="u-den-1">11</span></span>
                     <span>+</span>
                     <span class="frac xl"><span class="num">11</span><span class="den" id="u-den-2">8</span></span>
-                    <span>âˆ’</span>
+                    <span>−</span>
                     <span class="frac xl"><span class="num">3</span><span class="den" id="u-den-3">8</span></span>
-                    <span>+ (âˆ’</span>
+                    <span>+ (−</span>
                     <span class="frac xl"><span class="num">8</span><span class="den" id="u-den-4">11</span></span>
                     <span>)</span>
 
-                    <!-- Ă” Ä‘iá»n thá»­ káº¿t quáº£ + BĂ n phĂ­m Pop-up má»Ÿ ngay phĂ­a trĂªn -->
+                    <!-- Ô điền thử kết quả + Bàn phím Pop-up mở ngay phía trên -->
                     <div id="u-try-zone" class="u-try-input-group interactive-zone">
                       <span>=</span>
                       <div id="u-int-slot" class="u-int-box" onclick="openUKeypad('int')">?</div>
                       <div id="u-frac-slot" class="u-frac-box">
-                        <div id="u-num-slot" class="u-sub-slot" onclick="openUKeypad('num')">Tá»­</div>
+                        <div id="u-num-slot" class="u-sub-slot" onclick="openUKeypad('num')">Tử</div>
                         <div class="u-sub-bar"></div>
-                        <div id="u-den-slot" class="u-sub-slot" onclick="openUKeypad('den')">Máº«u</div>
+                        <div id="u-den-slot" class="u-sub-slot" onclick="openUKeypad('den')">Mẫu</div>
                       </div>
-                      <button type="button" class="ctrl-btn cta-orange" onclick="checkUTryAnswer()">Kiá»ƒm tra</button>
+                      <button type="button" class="ctrl-btn cta-orange" onclick="checkUTryAnswer()">Kiểm tra</button>
 
-                      <!-- BĂ n phĂ­m Pop-up xuáº¥t hiá»‡n phĂ­a trĂªn, vÆ°á»£t qua vá»‹ trĂ­ Ä‘iá»n nĂªn khĂ´ng bao giá» che khuáº¥t -->
+                      <!-- Bàn phím Pop-up xuất hiện phía trên, vượt qua vị trí điền nên không bao giờ che khuất -->
                       <div id="u-keypad-popover" class="u-keypad-popover interactive-zone" onclick="event.stopPropagation()">
                         <div class="u-kp-top">
-                          <button type="button" id="u-kp-toggle-mode" class="u-kp-mode-btn" onclick="toggleUInputMode()">Viáº¿t phĂ¢n sá»‘</button>
-                          <button type="button" class="scratch-btn" onclick="closeUKeypad()" title="ÄĂ³ng">âœ•</button>
+                          <button type="button" id="u-kp-toggle-mode" class="u-kp-mode-btn" onclick="toggleUInputMode()">Viết phân số</button>
+                          <button type="button" class="scratch-btn" onclick="closeUKeypad()" title="Đóng">✕</button>
                         </div>
                         <div class="u-kp-grid">
                           <button type="button" class="u-kp-key" onclick="pressUKey('1')">1</button>
@@ -1854,13 +1854,13 @@
                           <button type="button" class="u-kp-key" onclick="pressUKey('3')">3</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('4')">4</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('5')">5</button>
-                          <button type="button" class="u-kp-key" onclick="pressUKey('-')">âˆ’</button>
+                          <button type="button" class="u-kp-key" onclick="pressUKey('-')">−</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('6')">6</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('7')">7</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('8')">8</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('9')">9</button>
                           <button type="button" class="u-kp-key" onclick="pressUKey('0')">0</button>
-                          <button type="button" class="u-kp-key" onclick="backspaceUKey()">âŒ«</button>
+                          <button type="button" class="u-kp-key" onclick="backspaceUKey()">⌫</button>
                         </div>
                       </div>
                     </div>
@@ -1871,17 +1871,17 @@
           </div>
         </section>
 
-        <!-- ==================== TAB D: DISCOVER (19 NHá»P Cá» Äá»NH LAYOUT) ==================== -->
+        <!-- ==================== TAB D: DISCOVER (19 NHỊP CỐ ĐỊNH LAYOUT) ==================== -->
         <section id="panel-D" class="panel" onclick="handleStageClick(event)">
           <div class="guide-strip">
             <div class="guide-q-content">
-              <div class="guide-q-title" id="d-q-text">1. Quan sĂ¡t cĂ¡ch lĂ m cá»§a Báº¡n 1:</div>
+              <div class="guide-q-title" id="d-q-text">1. Quan sát cách làm của Bạn 1:</div>
               <div class="guide-q-ans" id="d-a-text">&nbsp;</div>
             </div>
             <div class="guide-controls interactive-zone">
               <span class="step-badge" id="d-step-badge">1/19</span>
-              <button class="ctrl-btn" id="d-prev-btn" onclick="stepD(-1)" disabled title="LĂ¹i">â—€</button>
-              <button class="ctrl-btn cta-orange" id="d-next-btn" onclick="stepD(1)" title="Tiáº¿p theo">â–¶</button>
+              <button class="ctrl-btn" id="d-prev-btn" onclick="stepD(-1)" disabled title="Lùi">◀</button>
+              <button class="ctrl-btn cta-orange" id="d-next-btn" onclick="stepD(1)" title="Tiếp theo">▶</button>
             </div>
           </div>
 
@@ -1889,11 +1889,11 @@
             <div id="d-scenic-bg" class="scenic-bg-svg"></div>
 
             <div class="stage-foreground" style="padding: 10px 20px; gap: 10px;">
-              <!-- Biá»ƒu thá»©c A Ä‘á»“ng bá»™ color-code máº«u sá»‘ & hiá»‡u á»©ng highlight tá»«ng cáº·p phĂ¢n sá»‘ -->
+              <!-- Biểu thức A đồng bộ color-code mẫu số & hiệu ứng highlight từng cặp phân số -->
               <div class="d-top-expr-banner">
                 <span><span class="math-var">A</span> =</span>
                 <span class="d-top-term" id="d-term-1">
-                  <span>âˆ’</span>
+                  <span>−</span>
                   <span class="frac lg"><span class="num">3</span><span class="den den-color-11">11</span></span>
                 </span>
                 <span class="d-top-term" id="d-term-2">
@@ -1901,21 +1901,21 @@
                   <span class="frac lg"><span class="num">11</span><span class="den den-color-8">8</span></span>
                 </span>
                 <span class="d-top-term" id="d-term-3">
-                  <span>âˆ’</span>
+                  <span>−</span>
                   <span class="frac lg"><span class="num">3</span><span class="den den-color-8">8</span></span>
                 </span>
                 <span class="d-top-term" id="d-term-4">
-                  <span>+ (âˆ’</span>
+                  <span>+ (−</span>
                   <span class="frac lg"><span class="num">8</span><span class="den den-color-11">11</span></span>
                   <span>)</span>
                 </span>
               </div>
 
-              <!-- Pha 1: 3 cá»™t cá»‘ Ä‘á»‹nh -->
+              <!-- Pha 1: 3 cột cố định -->
               <div class="d-debate-grid" id="d-debate-grid">
                 <div class="d-char-card shown" id="d-char-1">
-                  <div class="d-verdict-stamp">âœ•</div>
-                  <div class="d-char-name-pill">Báº¡n HÆ°Æ¡ng</div>
+                  <div class="d-verdict-stamp">✕</div>
+                  <div class="d-char-name-pill">Bạn Hương</div>
 
                   <svg width="108" height="108" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="60" cy="60" r="56" fill="#EFF6FF" stroke="#93C5FD" stroke-width="3" />
@@ -1934,10 +1934,10 @@
                   </svg>
 
                   <div class="d-speech-visual-box">
-                    <div class="d-speech-title">â€œTĂ­nh tá»« trĂ¡i sangâ€</div>
+                    <div class="d-speech-title">“Tính từ trái sang”</div>
                     <svg width="260" height="58" viewBox="0 0 260 58" xmlns="http://www.w3.org/2000/svg">
                       <text x="130" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#512F2E">
-                        âˆ’3/11 &nbsp;+&nbsp; 11/8 &nbsp;âˆ’&nbsp; 3/8 &nbsp;+&nbsp; (âˆ’8/11)
+                        −3/11 &nbsp;+&nbsp; 11/8 &nbsp;−&nbsp; 3/8 &nbsp;+&nbsp; (−8/11)
                       </text>
                       <defs>
                         <marker id="arrLeftRight" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
@@ -1953,16 +1953,16 @@
 
                 <div class="d-vote-box interactive-zone" id="d-vote-box" onclick="event.stopPropagation()">
                   <div style="font-size: 17px; font-weight: 800; color: var(--text-main);">
-                    NĂªn chá»n cĂ¡ch cá»§a báº¡n nĂ o?
+                    Nên chọn cách của bạn nào?
                   </div>
-                  <button type="button" class="d-vote-btn" onclick="selectDebateChoice(1)">Chá»n Báº¡n 1</button>
-                  <button type="button" class="d-vote-btn" onclick="selectDebateChoice(2)">Chá»n Báº¡n 2</button>
+                  <button type="button" class="d-vote-btn" onclick="selectDebateChoice(1)">Chọn Bạn 1</button>
+                  <button type="button" class="d-vote-btn" onclick="selectDebateChoice(2)">Chọn Bạn 2</button>
                   <div id="d-vote-msg" style="font-size: 14.5px; font-weight: 800; min-height: 20px;"></div>
                 </div>
 
                 <div class="d-char-card" id="d-char-2">
-                  <div class="d-verdict-stamp">âœ“</div>
-                  <div class="d-char-name-pill">Báº¡n Lan</div>
+                  <div class="d-verdict-stamp">✓</div>
+                  <div class="d-char-name-pill">Bạn Lan</div>
 
                   <svg width="108" height="108" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="60" cy="60" r="56" fill="#FFF7ED" stroke="#FDBA74" stroke-width="3" />
@@ -1983,12 +1983,12 @@
                   </svg>
 
                   <div class="d-speech-visual-box" style="background: var(--success-soft); border-color: #86EFAC;">
-                    <div class="d-speech-title">â€œÄá»•i chá»— vĂ  nhĂ³m phĂ¢n sá»‘ cĂ¹ng máº«uâ€</div>
+                    <div class="d-speech-title">“Đổi chỗ và nhóm phân số cùng mẫu”</div>
                     <svg width="268" height="62" viewBox="0 0 268 62" xmlns="http://www.w3.org/2000/svg">
-                      <text x="44" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#EF2C21">âˆ’3/11</text>
+                      <text x="44" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#EF2C21">−3/11</text>
                       <text x="98" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">+ 11/8</text>
-                      <text x="152" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">âˆ’ 3/8</text>
-                      <text x="218" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#EF2C21">+ (âˆ’8/11)</text>
+                      <text x="152" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">− 3/8</text>
+                      <text x="218" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#EF2C21">+ (−8/11)</text>
                       <path d="M 98 26 C 98 38, 152 38, 152 26" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" />
                       <path d="M 44 26 C 44 54, 218 54, 218 26" fill="none" stroke="#EF2C21" stroke-width="2.4" stroke-linecap="round" />
                     </svg>
@@ -1996,45 +1996,45 @@
                 </div>
               </div>
 
-              <!-- Pha 2: Báº£ng thá»±c hiá»‡n phĂ©p tĂ­nh tá»«ng bÆ°á»›c (5 dĂ²ng + cĂ´ng thá»©c Ä‘á»‹nh vá»‹ sáºµn, khĂ´ng xĂª dá»‹ch) -->
+              <!-- Pha 2: Bảng thực hiện phép tính từng bước (5 dòng + công thức định vị sẵn, không xê dịch) -->
               <div class="d-solution-board" id="d-solution-board">
-                <!-- DĂ²ng 1: Giao hoĂ¡n -->
+                <!-- Dòng 1: Giao hoán -->
                 <div class="d-step-line" id="d-sol-1">
                   <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
                     <span class="d-comm-chunk" id="d-comm-11">
-                      <span><span class="math-var">A</span> = âˆ’</span>
+                      <span><span class="math-var">A</span> = −</span>
                       <span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span>
-                      <span>+ (âˆ’</span>
+                      <span>+ (−</span>
                       <span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>
                       <span>)</span>
                     </span>
                     <span class="d-comm-chunk" id="d-comm-8">
                       <span>+</span>
                       <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span>
-                      <span>âˆ’</span>
+                      <span>−</span>
                       <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span>
                     </span>
                   </div>
-                  <span class="d-prop-note">â† TĂ­nh cháº¥t giao hoĂ¡n</span>
+                  <span class="d-prop-note">← Tính chất giao hoán</span>
                 </div>
 
-                <!-- DĂ²ng 2: Káº¿t há»£p -->
+                <!-- Dòng 2: Kết hợp -->
                 <div class="d-step-line" id="d-sol-2">
                   <div>
-                    <span>= [ âˆ’</span>
+                    <span>= [ −</span>
                     <span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span>
-                    <span>+ (âˆ’</span>
+                    <span>+ (−</span>
                     <span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>
                     <span>) ] + (</span>
                     <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span>
-                    <span>âˆ’</span>
+                    <span>−</span>
                     <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span>
                     <span>)</span>
                   </div>
-                  <span class="d-prop-note">â† TĂ­nh cháº¥t káº¿t há»£p</span>
+                  <span class="d-prop-note">← Tính chất kết hợp</span>
                 </div>
 
-                <!-- DĂ²ng 3: Cá»™ng, trá»« cĂ¹ng máº«u -->
+                <!-- Dòng 3: Cộng, trừ cùng mẫu -->
                 <div class="d-step-line" id="d-sol-3">
                   <div id="d-add-frames" style="visibility: hidden; opacity: 0; display: inline-flex; align-items: center; gap: 4px; transition: opacity 0.22s ease;">
                     <span>=</span>
@@ -2048,50 +2048,50 @@
                       <span class="den den-color-8">8</span>
                     </span>
                   </div>
-                  <span class="d-prop-note">â† Cá»™ng, trá»« hai phĂ¢n sá»‘ cĂ¹ng máº«u</span>
+                  <span class="d-prop-note">← Cộng, trừ hai phân số cùng mẫu</span>
                 </div>
 
-                <!-- DĂ²ng 4: RĂºt gá»n tá»«ng ngoáº·c -->
+                <!-- Dòng 4: Rút gọn từng ngoặc -->
                 <div class="d-step-line" id="d-sol-4">
                   <div>
                     <span>=</span>
-                    <span class="frac"><span class="num">âˆ’11</span><span class="den den-color-11">11</span></span>
+                    <span class="frac"><span class="num">−11</span><span class="den den-color-11">11</span></span>
                     <span>+</span>
                     <span class="frac"><span class="num">8</span><span class="den den-color-8">8</span></span>
-                    <span>= (âˆ’1) + 1</span>
+                    <span>= (−1) + 1</span>
                   </div>
-                  <span class="d-prop-note">â† Hai sá»‘ Ä‘á»‘i nhau</span>
+                  <span class="d-prop-note">← Hai số đối nhau</span>
                 </div>
 
-                <!-- DĂ²ng 5: Káº¿t quáº£ cuá»‘i cĂ¹ng -->
+                <!-- Dòng 5: Kết quả cuối cùng -->
                 <div class="d-step-line final-row" id="d-sol-5">
                   <div>
                     <span>= <strong>0</strong></span>
                   </div>
-                  <span class="d-prop-note">â† Cá»™ng hai sá»‘ Ä‘á»‘i nhau</span>
+                  <span class="d-prop-note">← Cộng hai số đối nhau</span>
                 </div>
 
-                <!-- Khung cĂ´ng thá»©c tá»•ng quĂ¡t chuáº©n SGK -->
+                <!-- Khung công thức tổng quát chuẩn SGK -->
                 <div class="d-formula-footer" id="d-formula-footer">
-                  <span><strong>Giao hoĂ¡n:</strong> <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> = <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> + <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span></span>
+                  <span><strong>Giao hoán:</strong> <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> = <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> + <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span></span>
                   <span>|</span>
-                  <span><strong>Káº¿t há»£p:</strong> (<span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span>) + <span class="frac"><span class="num"><span class="math-var">p</span></span><span class="den"><span class="math-var">q</span></span></span> = <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + (<span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> + <span class="frac"><span class="num"><span class="math-var">p</span></span><span class="den"><span class="math-var">q</span></span></span>)</span>
+                  <span><strong>Kết hợp:</strong> (<span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span>) + <span class="frac"><span class="num"><span class="math-var">p</span></span><span class="den"><span class="math-var">q</span></span></span> = <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> + (<span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> + <span class="frac"><span class="num"><span class="math-var">p</span></span><span class="den"><span class="math-var">q</span></span></span>)</span>
                   <span>|</span>
-                  <span><strong>Sá»‘ Ä‘á»‘i:</strong> <span class="math-var">x</span> + (âˆ’<span class="math-var">x</span>) = 0</span>
+                  <span><strong>Số đối:</strong> <span class="math-var">x</span> + (−<span class="math-var">x</span>) = 0</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== TAB S: SOLVE (Xáº¾P 5 THáºº BÆ¯á»C -> Báº¢NG NHĂP CANVAS + ÄIá»€N ÄĂP ĂN) ==================== -->
+        <!-- ==================== TAB S: SOLVE (XẾP 5 THẺ BƯỚC -> BẢNG NHÁP CANVAS + ĐIỀN ĐÁP ÁN) ==================== -->
         <section id="panel-S" class="panel">
           <div class="guide-strip compact-strip">
             <div class="guide-q-content">
-              <div class="guide-q-title" id="s-guide-title">Sáº¯p xáº¿p Ä‘Ăºng thá»© tá»± 5 bÆ°á»›c giáº£i Ä‘á»ƒ má»Ÿ báº£ng lĂ m bĂ i:</div>
+              <div class="guide-q-title" id="s-guide-title">Sắp xếp đúng thứ tự 5 bước giải để mở bảng làm bài:</div>
             </div>
             <div class="guide-controls interactive-zone">
-              <span class="step-badge" id="s-phase-badge">BÆ°á»›c 1/2</span>
+              <span class="step-badge" id="s-phase-badge">Bước 1/2</span>
             </div>
           </div>
 
@@ -2099,29 +2099,29 @@
             <div id="s-scenic-bg" class="scenic-bg-svg"></div>
 
             <div class="stage-foreground" style="padding: 12px 20px; gap: 10px;">
-              <!-- Äá» bĂ i Ä‘á»“ng bá»™ color-code -->
+              <!-- Đề bài đồng bộ color-code -->
               <div class="d-top-expr-banner">
-                <span><span class="math-var">A</span> = âˆ’</span>
+                <span><span class="math-var">A</span> = −</span>
                 <span class="frac lg"><span class="num">3</span><span class="den den-color-11">11</span></span>
                 <span>+</span>
                 <span class="frac lg"><span class="num">11</span><span class="den den-color-8">8</span></span>
-                <span>âˆ’</span>
+                <span>−</span>
                 <span class="frac lg"><span class="num">3</span><span class="den den-color-8">8</span></span>
-                <span>+ (âˆ’</span>
+                <span>+ (−</span>
                 <span class="frac lg"><span class="num">8</span><span class="den den-color-11">11</span></span>
                 <span>)</span>
               </div>
 
-              <!-- Pha 1: Sáº¯p xáº¿p thá»© tá»± 5 tháº» bÆ°á»›c -->
+              <!-- Pha 1: Sắp xếp thứ tự 5 thẻ bước -->
               <div class="s-order-phase" id="s-order-phase">
                 <div class="s-order-columns">
                   <div class="s-box-pane">
-                    <div class="s-pane-head">Kho tháº» bÆ°á»›c (KĂ©o tháº£ hoáº·c báº¥m chá»n)</div>
+                    <div class="s-pane-head">Kho thẻ bước (Kéo thả hoặc bấm chọn)</div>
                     <div class="s-cards-list" id="s-pool-list"></div>
                   </div>
 
                   <div class="s-box-pane">
-                    <div class="s-pane-head">Thá»© tá»± thá»±c hiá»‡n (â‘  â” â‘¤)</div>
+                    <div class="s-pane-head">Thứ tự thực hiện (① ➔ ⑤)</div>
                     <div class="s-cards-list" id="s-slots-list"></div>
                   </div>
                 </div>
@@ -2129,22 +2129,22 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                   <div id="s-order-msg" style="font-size: 15px; font-weight: 800; min-height: 22px;"></div>
                   <div style="display: flex; gap: 8px;">
-                    <button type="button" class="ctrl-btn" onclick="resetSOrder()">â†º Xáº¿p láº¡i</button>
-                    <button type="button" class="ctrl-btn cta-orange" onclick="checkSOrder()">Kiá»ƒm tra</button>
+                    <button type="button" class="ctrl-btn" onclick="resetSOrder()">↺ Xếp lại</button>
+                    <button type="button" class="ctrl-btn cta-orange" onclick="checkSOrder()">Kiểm tra</button>
                   </div>
                 </div>
               </div>
 
-              <!-- Pha 2: Báº£ng nhĂ¡p Canvas tá»± do (~66%) + Äiá»n Ä‘Ă¡p Ă¡n (~34%) -->
+              <!-- Pha 2: Bảng nháp Canvas tự do (~66%) + Điền đáp án (~34%) -->
               <div class="s-solve-phase" id="s-solve-phase">
                 <div class="s-scratch-pane">
                   <div class="scratch-toolbar">
-                    <span style="font-size: 15.5px; font-weight: 800; color: var(--text-secondary);">Báº£ng nhĂ¡p (TrĂ¬nh bĂ y 5 bÆ°á»›c)</span>
+                    <span style="font-size: 15.5px; font-weight: 800; color: var(--text-secondary);">Bảng nháp (Trình bày 5 bước)</span>
                     <div style="display: flex; gap: 6px;">
-                      <button type="button" class="scratch-btn active" id="tool-pen-btn" onclick="setScratchTool('pen')">BĂºt máº£nh</button>
-                      <button type="button" class="scratch-btn" id="tool-bold-btn" onclick="setScratchTool('bold')">BĂºt Ä‘áº­m</button>
-                      <button type="button" class="scratch-btn" id="tool-eraser-btn" onclick="setScratchTool('eraser')">Táº©y</button>
-                      <button type="button" class="scratch-btn" onclick="clearScratchCanvas()">XĂ³a nhĂ¡p</button>
+                      <button type="button" class="scratch-btn active" id="tool-pen-btn" onclick="setScratchTool('pen')">Bút mảnh</button>
+                      <button type="button" class="scratch-btn" id="tool-bold-btn" onclick="setScratchTool('bold')">Bút đậm</button>
+                      <button type="button" class="scratch-btn" id="tool-eraser-btn" onclick="setScratchTool('eraser')">Tẩy</button>
+                      <button type="button" class="scratch-btn" onclick="clearScratchCanvas()">Xóa nháp</button>
                     </div>
                   </div>
                   <div class="scratch-canvas-wrap" id="scratch-canvas-wrap">
@@ -2153,70 +2153,70 @@
                 </div>
 
                 <div class="s-answer-pane">
-                  <div class="s-pane-head" style="width: 100%;">Káº¿t quáº£ cuá»‘i cĂ¹ng</div>
+                  <div class="s-pane-head" style="width: 100%;">Kết quả cuối cùng</div>
                   <div style="display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800;">
                     <span><span class="math-var">A</span> =</span>
                     <input type="text" id="s-final-input" class="s-ans-input" placeholder="?" autocomplete="off" onkeydown="if(event.key==='Enter') checkSFinalAnswer()" />
                   </div>
                   <div id="s-final-msg" style="font-size: 15.5px; font-weight: 800; min-height: 24px; text-align: center;"></div>
-                  <button type="button" class="ctrl-btn cta-orange" style="width: 100%;" onclick="checkSFinalAnswer()">âœ“ Ná»™p bĂ i</button>
+                  <button type="button" class="ctrl-btn cta-orange" style="width: 100%;" onclick="checkSFinalAnswer()">✓ Nộp bài</button>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== TAB C: CHECK (Vá» TRĂ Cá» Äá»NH, 0% Äáº¨Y LAYOUT) ==================== -->
+        <!-- ==================== TAB C: CHECK (VỊ TRÍ CỐ ĐỊNH, 0% ĐẨY LAYOUT) ==================== -->
         <section id="panel-C" class="panel" onclick="handleStageClick(event)">
           <div class="scenic-stage">
             <div id="c-bg-decor" class="scenic-bg-svg"></div>
 
             <div class="stage-foreground">
-              <!-- Ghim Ä‘á» bĂ i gá»‘c -->
+              <!-- Ghim đề bài gốc -->
               <div class="c-pinned-problem">
-                <span class="problem-tag">Äá»€ BĂ€I</span>
-                <span><span class="math-var">A</span> = âˆ’</span>
+                <span class="problem-tag">ĐỀ BÀI</span>
+                <span><span class="math-var">A</span> = −</span>
                 <span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span>
                 <span>+</span>
                 <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span>
-                <span>âˆ’</span>
+                <span>−</span>
                 <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span>
-                <span>+ (âˆ’</span>
+                <span>+ (−</span>
                 <span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>
                 <span>)</span>
               </div>
 
-              <!-- 2 CĂ¢u há»i má»Ÿ Ä‘áº§u -->
+              <!-- 2 Câu hỏi mở đầu -->
               <div class="c-warmup-row">
                 <div class="c-q-card" id="c-warmup-1" onclick="advanceCWarmup(1)">
-                  <div class="c-q-title">1. Ta Ä‘Ă£ dĂ¹ng nhá»¯ng tĂ­nh cháº¥t nĂ o Ä‘á»ƒ tĂ­nh há»£p lĂ­?</div>
+                  <div class="c-q-title">1. Ta đã dùng những tính chất nào để tính hợp lí?</div>
                   <div class="c-q-ans" id="c-warmup-ans-1">
-                    <strong>Giao hoĂ¡n</strong> (Ä‘á»•i chá»—) &nbsp;â”&nbsp; <strong>Káº¿t há»£p</strong> (nhĂ³m cĂ¹ng máº«u)
+                    <strong>Giao hoán</strong> (đổi chỗ) &nbsp;➔&nbsp; <strong>Kết hợp</strong> (nhóm cùng mẫu)
                   </div>
                 </div>
 
                 <div class="c-q-card locked" id="c-warmup-2" onclick="advanceCWarmup(2)">
-                  <div class="c-q-title">2. Khi Ä‘á»•i chá»— phĂ¢n sá»‘, lá»—i nĂ o dá»… máº¯c nháº¥t?</div>
+                  <div class="c-q-title">2. Khi đổi chỗ phân số, lỗi nào dễ mắc nhất?</div>
                   <div class="c-q-ans" id="c-warmup-ans-2">
-                    <strong>QuĂªn mang theo dáº¥u âˆ’</strong> cá»§a phĂ¢n sá»‘
+                    <strong>Quên mang theo dấu −</strong> của phân số
                   </div>
                 </div>
               </div>
 
-              <!-- Checklist Ä‘á»‘i chiáº¿u 2 cá»™t dá»c (má»—i pháº§n Ä‘áº·t sáºµn Ä‘Ăºng chá»—, hiá»‡n báº±ng visibility: visible) -->
+              <!-- Checklist đối chiếu 2 cột dọc (mỗi phần đặt sẵn đúng chỗ, hiện bằng visibility: visible) -->
               <div class="c-checklist-stack">
                 <label class="c-check-item" id="c-item-1">
                   <input type="checkbox" id="c-chk-1" onchange="handleCCheck(1)" />
                   <div style="flex: 1;">
-                    <div style="font-size: 15.5px; font-weight: 800;">BÆ°á»›c 1: Äá»•i chá»— &amp; NhĂ³m cĂ¹ng máº«u</div>
+                    <div style="font-size: 15.5px; font-weight: 800;">Bước 1: Đổi chỗ &amp; Nhóm cùng mẫu</div>
                     <div class="c-split-cols">
                       <div class="c-sub-col">
-                        NhĂ³m máº«u <strong style="color: var(--spark-red);">11</strong>: &nbsp;
-                        âˆ’<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (âˆ’<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>)
+                        Nhóm mẫu <strong style="color: var(--spark-red);">11</strong>: &nbsp;
+                        −<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (−<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>)
                       </div>
                       <div class="c-sub-col">
-                        NhĂ³m máº«u <strong style="color: var(--academic-blue);">8</strong>: &nbsp;
-                        +<span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> âˆ’ <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span>
+                        Nhóm mẫu <strong style="color: var(--academic-blue);">8</strong>: &nbsp;
+                        +<span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> − <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span>
                       </div>
                     </div>
                   </div>
@@ -2225,13 +2225,13 @@
                 <label class="c-check-item" id="c-item-2">
                   <input type="checkbox" id="c-chk-2" onchange="handleCCheck(2)" />
                   <div style="flex: 1;">
-                    <div style="font-size: 15.5px; font-weight: 800;">BÆ°á»›c 2: Cá»™ng, trá»« tá»­ &amp; RĂºt gá»n</div>
+                    <div style="font-size: 15.5px; font-weight: 800;">Bước 2: Cộng, trừ tử &amp; Rút gọn</div>
                     <div class="c-split-cols">
                       <div class="c-sub-col">
-                        <span class="frac"><span class="num">âˆ’3 âˆ’ 8</span><span class="den den-color-11">11</span></span> = <span class="frac"><span class="num">âˆ’11</span><span class="den den-color-11">11</span></span> = <strong>âˆ’1</strong>
+                        <span class="frac"><span class="num">−3 − 8</span><span class="den den-color-11">11</span></span> = <span class="frac"><span class="num">−11</span><span class="den den-color-11">11</span></span> = <strong>−1</strong>
                       </div>
                       <div class="c-sub-col">
-                        <span class="frac"><span class="num">11 âˆ’ 3</span><span class="den den-color-8">8</span></span> = <span class="frac"><span class="num">8</span><span class="den den-color-8">8</span></span> = <strong>1</strong>
+                        <span class="frac"><span class="num">11 − 3</span><span class="den den-color-8">8</span></span> = <span class="frac"><span class="num">8</span><span class="den den-color-8">8</span></span> = <strong>1</strong>
                       </div>
                     </div>
                   </div>
@@ -2239,50 +2239,50 @@
 
                 <div class="c-ccq-box" id="c-item-3">
                   <div style="font-size: 15.5px; font-weight: 800;">
-                    âœ“ Chá»n cĂ¡ch viáº¿t <strong>Ä‘Ăºng</strong> khi chuyá»ƒn âˆ’<span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span> lĂªn Ä‘áº§u biá»ƒu thá»©c:
+                    ✓ Chọn cách viết <strong>đúng</strong> khi chuyển −<span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span> lên đầu biểu thức:
                   </div>
                   <div class="c-ccq-grid">
                     <button type="button" class="c-opt-btn" onclick="chooseCCQ(true, this)">
-                      âˆ’<span class="frac"><span class="num">3</span><span class="den">8</span></span> âˆ’ <span class="frac"><span class="num">3</span><span class="den">11</span></span> + <span class="frac"><span class="num">11</span><span class="den">8</span></span> + (âˆ’<span class="frac"><span class="num">8</span><span class="den">11</span></span>)
+                      −<span class="frac"><span class="num">3</span><span class="den">8</span></span> − <span class="frac"><span class="num">3</span><span class="den">11</span></span> + <span class="frac"><span class="num">11</span><span class="den">8</span></span> + (−<span class="frac"><span class="num">8</span><span class="den">11</span></span>)
                     </button>
                     <button type="button" class="c-opt-btn" onclick="chooseCCQ(false, this)">
-                      +<span class="frac"><span class="num">3</span><span class="den">8</span></span> âˆ’ <span class="frac"><span class="num">3</span><span class="den">11</span></span> + <span class="frac"><span class="num">11</span><span class="den">8</span></span> + (âˆ’<span class="frac"><span class="num">8</span><span class="den">11</span></span>)
+                      +<span class="frac"><span class="num">3</span><span class="den">8</span></span> − <span class="frac"><span class="num">3</span><span class="den">11</span></span> + <span class="frac"><span class="num">11</span><span class="den">8</span></span> + (−<span class="frac"><span class="num">8</span><span class="den">11</span></span>)
                     </button>
                   </div>
                   <div id="c-choice-msg" style="font-size: 14.5px; font-weight: 700; min-height: 18px;"></div>
                 </div>
 
                 <div class="c-summary-banner" id="c-summary-banner">
-                  âœ“ Káº¿t quáº£ chuáº©n: &nbsp; (âˆ’1) + 1 = <strong>0</strong>
+                  ✓ Kết quả chuẩn: &nbsp; (−1) + 1 = <strong>0</strong>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== TAB R: REVIEW (3 Ă” GRID Cá» Äá»NH, 0% Äáº¨Y LAYOUT) ==================== -->
+        <!-- ==================== TAB R: REVIEW (3 Ô GRID CỐ ĐỊNH, 0% ĐẨY LAYOUT) ==================== -->
         <section id="panel-R" class="panel">
           <div class="scenic-stage">
             <div id="r-bg-decor" class="scenic-bg-svg"></div>
 
             <div class="stage-foreground">
               <div class="r-workspace">
-                <!-- Cá»™t trĂ¡i: Quy trĂ¬nh 3 bÆ°á»›c + Minh há»a vĂ­ dá»¥ tÆ°Æ¡ng tá»± -->
+                <!-- Cột trái: Quy trình 3 bước + Minh họa ví dụ tương tự -->
                 <div class="r-column" id="r-left-col" onclick="advanceRLeft()">
                   <div class="r-col-head">
-                    <span>Quy trĂ¬nh 3 bÆ°á»›c</span>
+                    <span>Quy trình 3 bước</span>
                     <span class="step-badge" id="r-left-badge">0/3</span>
                   </div>
 
                   <div class="r-cards-list">
                     <div class="r-card" id="r-left-1">
-                      <div class="r-card-title">â‘  Quan sĂ¡t máº«u sá»‘</div>
-                      <div class="r-card-desc">TĂ¬m cáº·p phĂ¢n sá»‘ <strong>cĂ¹ng máº«u</strong></div>
+                      <div class="r-card-title">① Quan sát mẫu số</div>
+                      <div class="r-card-desc">Tìm cặp phân số <strong>cùng mẫu</strong></div>
                       <div class="r-example-strip">
-                        <span class="r-ex-badge">VĂ­ dá»¥</span>
+                        <span class="r-ex-badge">Ví dụ</span>
                         <span><span class="math-var">B</span> =</span>
                         <span class="frac sm"><span class="num">2</span><span class="den den-color-11">5</span></span>
-                        <span>âˆ’</span>
+                        <span>−</span>
                         <span class="frac sm"><span class="num">4</span><span class="den den-color-8">9</span></span>
                         <span>+</span>
                         <span class="frac sm"><span class="num">3</span><span class="den den-color-11">5</span></span>
@@ -2292,14 +2292,14 @@
                     </div>
 
                     <div class="r-card" id="r-left-2">
-                      <div class="r-card-title">â‘¡ Giao hoĂ¡n &amp; Káº¿t há»£p</div>
-                      <div class="r-card-desc">Äá»•i chá»— kĂ¨m theo dáº¥u <strong>âˆ’</strong> &nbsp;â”&nbsp; NhĂ³m vĂ o ngoáº·c</div>
+                      <div class="r-card-title">② Giao hoán &amp; Kết hợp</div>
+                      <div class="r-card-desc">Đổi chỗ kèm theo dấu <strong>−</strong> &nbsp;➔&nbsp; Nhóm vào ngoặc</div>
                       <div class="r-example-strip">
                         <span>= (</span>
                         <span class="frac sm"><span class="num">2</span><span class="den den-color-11">5</span></span>
                         <span>+</span>
                         <span class="frac sm"><span class="num">3</span><span class="den den-color-11">5</span></span>
-                        <span>) + (âˆ’</span>
+                        <span>) + (−</span>
                         <span class="frac sm"><span class="num">4</span><span class="den den-color-8">9</span></span>
                         <span>+</span>
                         <span class="frac sm"><span class="num">4</span><span class="den den-color-8">9</span></span>
@@ -2308,8 +2308,8 @@
                     </div>
 
                     <div class="r-card" id="r-left-3">
-                      <div class="r-card-title">â‘¢ TĂ­nh gá»n</div>
-                      <div class="r-card-desc">Cá»™ng/trá»« tá»«ng ngoáº·c &nbsp;â”&nbsp; Cá»™ng hai sá»‘ Ä‘á»‘i nhau (<strong>0</strong>)</div>
+                      <div class="r-card-title">③ Tính gọn</div>
+                      <div class="r-card-desc">Cộng/trừ từng ngoặc &nbsp;➔&nbsp; Cộng hai số đối nhau (<strong>0</strong>)</div>
                       <div class="r-example-strip">
                         <span>=</span>
                         <span class="frac sm"><span class="num">5</span><span class="den den-color-11">5</span></span>
@@ -2319,20 +2319,20 @@
                   </div>
 
                   <button type="button" class="ctrl-btn cta-orange" id="r-left-btn" onclick="event.stopPropagation(); advanceRLeft()">
-                    â–¶ Tiáº¿p theo
+                    ▶ Tiếp theo
                   </button>
                 </div>
 
-                <!-- Cá»™t pháº£i: CĂ´ng thá»©c & Cáº£nh bĂ¡o báº«y -->
+                <!-- Cột phải: Công thức & Cảnh báo bẫy -->
                 <div class="r-column locked" id="r-right-col" onclick="advanceRRight()">
                   <div class="r-col-head">
-                    <span>CĂ´ng thá»©c &amp; LÆ°u Ă½</span>
+                    <span>Công thức &amp; Lưu ý</span>
                     <span class="step-badge" id="r-right-badge">0/3</span>
                   </div>
 
                   <div class="r-cards-list">
                     <div class="r-card" id="r-right-1">
-                      <div class="r-card-title">TĂ­nh cháº¥t giao hoĂ¡n</div>
+                      <div class="r-card-title">Tính chất giao hoán</div>
                       <div class="r-card-desc">
                         <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> +
                         <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> =
@@ -2342,7 +2342,7 @@
                     </div>
 
                     <div class="r-card" id="r-right-2">
-                      <div class="r-card-title">TĂ­nh cháº¥t káº¿t há»£p</div>
+                      <div class="r-card-title">Tính chất kết hợp</div>
                       <div class="r-card-desc">
                         (<span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> +
                         <span class="frac"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span>) +
@@ -2354,17 +2354,17 @@
                     </div>
 
                     <div class="r-card warn" id="r-right-3">
-                      <div class="r-card-title">â ï¸ 3 Báº«y cáº§n trĂ¡nh</div>
+                      <div class="r-card-title">⚠️ 3 Bẫy cần tránh</div>
                       <div class="r-card-desc">
-                        1) Äá»•i chá»— lĂ m rÆ¡i dáº¥u <strong>âˆ’</strong><br/>
-                        2) Quy Ä‘á»“ng cá»“ng ká»nh MSC = 88<br/>
-                        3) Nháº§m dáº¥u khi bá»/Ä‘áº·t ngoáº·c cĂ³ dáº¥u <strong>âˆ’</strong> Ä‘áº±ng trÆ°á»›c
+                        1) Đổi chỗ làm rơi dấu <strong>−</strong><br/>
+                        2) Quy đồng cồng kềnh MSC = 88<br/>
+                        3) Nhầm dấu khi bỏ/đặt ngoặc có dấu <strong>−</strong> đằng trước
                       </div>
                     </div>
                   </div>
 
                   <button type="button" class="ctrl-btn cta-orange" id="r-right-btn" style="visibility: hidden;" onclick="event.stopPropagation(); advanceRRight()">
-                    â–¶ Tiáº¿p theo
+                    ▶ Tiếp theo
                   </button>
                 </div>
               </div>
@@ -2374,66 +2374,66 @@
       </main>
     </div>
 
-    <!-- ==================== MODAL ÄĂP ĂN MáºªU PHáº¦N S (CHá»ˆ GIĂO VIĂN Má» Báº°NG PIN) ==================== -->
+    <!-- ==================== MODAL ĐÁP ÁN MẪU PHẦN S (CHỈ GIÁO VIÊN MỞ BẰNG PIN) ==================== -->
     <div class="modal-overlay" id="gv-ans-modal" onclick="if(event.target===this) closeGvAnsModal()">
       <div class="pin-modal-card">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-          <span style="font-size: 18px; font-weight: 800;">đŸ”’ ÄĂ¡p Ă¡n máº«u (Chá»‰ GiĂ¡o viĂªn)</span>
-          <button type="button" class="scratch-btn" onclick="closeGvAnsModal()">âœ•</button>
+          <span style="font-size: 18px; font-weight: 800;">🔒 Đáp án mẫu (Chỉ Giáo viên)</span>
+          <button type="button" class="scratch-btn" onclick="closeGvAnsModal()">✕</button>
         </div>
 
         <div id="gv-ans-lock-box" style="display: flex; flex-direction: column; gap: 10px;">
-          <input type="password" id="gv-ans-pin-input" class="pin-input" placeholder="Nháº­p mĂ£ PIN GiĂ¡o viĂªn (máº·c Ä‘á»‹nh: toan6)" onkeydown="if(event.key==='Enter') unlockGvSampleAnswer()" />
+          <input type="password" id="gv-ans-pin-input" class="pin-input" placeholder="Nhập mã PIN Giáo viên (mặc định: toan6)" onkeydown="if(event.key==='Enter') unlockGvSampleAnswer()" />
           <div id="gv-ans-pin-msg" style="font-size: 14.5px; font-weight: 700; color: var(--error-red-dark); min-height: 18px;"></div>
-          <button type="button" class="ctrl-btn cta-orange" onclick="unlockGvSampleAnswer()">Má»Ÿ khĂ³a Ä‘Ă¡p Ă¡n</button>
+          <button type="button" class="ctrl-btn cta-orange" onclick="unlockGvSampleAnswer()">Mở khóa đáp án</button>
         </div>
 
         <div id="gv-ans-content-box" style="display: none; flex-direction: column; gap: 8px; font-size: 18px; font-weight: 800; color: var(--spark-brown-dark);">
-          <div><span class="math-var">A</span> = âˆ’<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (âˆ’<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>) + <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> âˆ’ <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span></div>
-          <div>= [ âˆ’<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (âˆ’<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>) ] + ( <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> âˆ’ <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span> )</div>
-          <div>= <span class="frac"><span class="num">âˆ’3 âˆ’ 8</span><span class="den den-color-11">11</span></span> + <span class="frac"><span class="num">11 âˆ’ 3</span><span class="den den-color-8">8</span></span></div>
-          <div>= <span class="frac"><span class="num">âˆ’11</span><span class="den den-color-11">11</span></span> + <span class="frac"><span class="num">8</span><span class="den den-color-8">8</span></span> = (âˆ’1) + 1</div>
+          <div><span class="math-var">A</span> = −<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (−<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>) + <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> − <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span></div>
+          <div>= [ −<span class="frac"><span class="num">3</span><span class="den den-color-11">11</span></span> + (−<span class="frac"><span class="num">8</span><span class="den den-color-11">11</span></span>) ] + ( <span class="frac"><span class="num">11</span><span class="den den-color-8">8</span></span> − <span class="frac"><span class="num">3</span><span class="den den-color-8">8</span></span> )</div>
+          <div>= <span class="frac"><span class="num">−3 − 8</span><span class="den den-color-11">11</span></span> + <span class="frac"><span class="num">11 − 3</span><span class="den den-color-8">8</span></span></div>
+          <div>= <span class="frac"><span class="num">−11</span><span class="den den-color-11">11</span></span> + <span class="frac"><span class="num">8</span><span class="den den-color-8">8</span></span> = (−1) + 1</div>
           <div style="color: var(--success-green-dark);">= <strong>0</strong></div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== MODAL CĂ€I Äáº¶T LINK EXERCISE (GIĂO VIĂN) ==================== -->
+    <!-- ==================== MODAL CÀI ĐẶT LINK EXERCISE (GIÁO VIÊN) ==================== -->
     <div class="modal-overlay" id="teacher-pin-modal" onclick="if(event.target===this) closeTeacherLinkModal()">
       <div class="pin-modal-card" style="max-width: 440px;">
-        <div style="font-size: 18px; font-weight: 800;">CĂ i Ä‘áº·t link Exercise</div>
-        <input type="password" id="gv-pin-input" class="pin-input" placeholder="Nháº­p mĂ£ PIN (máº·c Ä‘á»‹nh: toan6)" />
-        <input type="url" id="gv-url-input" class="pin-input" placeholder="DĂ¡n link Exercise (https://...)" />
+        <div style="font-size: 18px; font-weight: 800;">Cài đặt link Exercise</div>
+        <input type="password" id="gv-pin-input" class="pin-input" placeholder="Nhập mã PIN (mặc định: toan6)" />
+        <input type="url" id="gv-url-input" class="pin-input" placeholder="Dán link Exercise (https://...)" />
         <div id="gv-modal-msg" style="font-size: 14.5px; font-weight: 700; min-height: 20px;"></div>
         <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <button type="button" class="ctrl-btn" onclick="closeTeacherLinkModal()">ÄĂ³ng</button>
-          <button type="button" class="ctrl-btn cta-orange" onclick="saveExerciseLink(false)">LÆ°u link</button>
-          <button type="button" class="ctrl-btn" style="background: var(--success-green); color: #fff; border-color: var(--success-green);" onclick="saveExerciseLink(true)">â†— LÆ°u &amp; Má»Ÿ</button>
+          <button type="button" class="ctrl-btn" onclick="closeTeacherLinkModal()">Đóng</button>
+          <button type="button" class="ctrl-btn cta-orange" onclick="saveExerciseLink(false)">Lưu link</button>
+          <button type="button" class="ctrl-btn" style="background: var(--success-green); color: #fff; border-color: var(--success-green);" onclick="saveExerciseLink(true)">↗ Lưu &amp; Mở</button>
         </div>
       </div>
     </div>
 
-    <!-- Thanh cĂ´ng cá»¥ Ä‘Ă¡y náº±m gá»n trong sĂ¢n kháº¥u 16:9 -->
+    <!-- Thanh công cụ đáy nằm gọn trong sân khấu 16:9 -->
     <div class="bottom-dock">
       <div class="bottom-dock-inner">
         <div class="dock-group">
-          <a class="dock-btn" href="https://math-e2.github.io/home/sparkle-teacher-toan6.html" title="Trang chá»§">đŸ </a>
-          <button type="button" class="dock-btn" id="dock-prev-tab" onclick="switchPrevTab()" disabled title="LĂ¹i tab">â†</button>
-          <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Äáº·t láº¡i tab">â†º</button>
+          <a class="dock-btn" href="https://spark-education-sparkle.ai.studio/" title="Trang chủ">🏠</a>
+          <button type="button" class="dock-btn" id="dock-prev-tab" onclick="switchPrevTab()" disabled title="Lùi tab">←</button>
+          <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Đặt lại tab">↺</button>
 
           <div class="ex-pill-group" id="ex-pill-group">
-            <button type="button" class="ex-open-btn" onclick="openExerciseDirect()">â†— Exercise</button>
-            <button type="button" class="ex-lock-btn" id="ex-lock-btn" onclick="openTeacherLinkModal()" title="KhĂ³a PIN">đŸ”’</button>
+            <button type="button" class="ex-open-btn" onclick="openExerciseDirect()">↗ Exercise</button>
+            <button type="button" class="ex-lock-btn" id="ex-lock-btn" onclick="openTeacherLinkModal()" title="Khóa PIN">🔒</button>
           </div>
 
-          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()" title="Báº­t/táº¯t hiá»‡u á»©ng Ä‘á»™ng cho ClassIn">
-            âœ¨ Hiá»‡u á»©ng
+          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()" title="Bật/tắt hiệu ứng động cho ClassIn">
+            ✨ Hiệu ứng
           </button>
         </div>
 
         <div class="dock-group">
-          <button type="button" class="dock-btn" id="gv-s-ans-btn" style="display: none;" onclick="openGvAnsModal()">đŸ”’ GV: ÄĂ¡p Ă¡n</button>
-          <button type="button" class="next-tab-cta" id="next-tab-cta-btn" onclick="goNextTab()">BÆ°á»›c D â†’</button>
+          <button type="button" class="dock-btn" id="gv-s-ans-btn" style="display: none;" onclick="openGvAnsModal()">🔒 GV: Đáp án</button>
+          <button type="button" class="next-tab-cta" id="next-tab-cta-btn" onclick="goNextTab()">Bước D →</button>
         </div>
       </div>
     </div>
@@ -2448,11 +2448,11 @@
 
     const TAB_ORDER = ["U", "D", "S", "C", "R"];
     const TAB_SUBTITLES = {
-      U: "U Â· Äá»c hiá»ƒu",
-      D: "D Â· KhĂ¡m phĂ¡",
-      S: "S Â· Thá»±c hĂ nh",
-      C: "C Â· Kiá»ƒm tra",
-      R: "R Â· Tá»•ng káº¿t"
+      U: "U · Đọc hiểu",
+      D: "D · Khám phá",
+      S: "S · Thực hành",
+      C: "C · Kiểm tra",
+      R: "R · Tổng kết"
     };
 
     function fitStageToWindow() {
@@ -2472,7 +2472,7 @@
       const btn = document.getElementById("fx-toggle-btn");
       stage.classList.toggle("reduce-fx", !effectsEnabled);
       btn.classList.toggle("fx-off", !effectsEnabled);
-      btn.textContent = effectsEnabled ? "âœ¨ Hiá»‡u á»©ng" : "âœ¨ Táº¯t hiá»‡u á»©ng";
+      btn.textContent = effectsEnabled ? "✨ Hiệu ứng" : "✨ Tắt hiệu ứng";
     }
 
     let audioCtx = null;
@@ -2580,28 +2580,28 @@
       document.getElementById("u-next-btn").disabled = s >= 7;
 
       if (s === 1) {
-        qEl.textContent = "1. Äá» bĂ i cho gĂ¬? Äá» bĂ i há»i gĂ¬?";
+        qEl.textContent = "1. Đề bài cho gì? Đề bài hỏi gì?";
         aEl.classList.remove("visible");
       } else if (s === 2) {
-        qEl.textContent = "1. Äá» bĂ i cho gĂ¬? Äá» bĂ i há»i gĂ¬?";
-        aEl.innerHTML = "Cho: Biá»ƒu thá»©c <strong>A</strong> (4 phĂ¢n sá»‘) &nbsp;â”&nbsp; Há»i: TĂ­nh má»™t cĂ¡ch há»£p lĂ­";
+        qEl.textContent = "1. Đề bài cho gì? Đề bài hỏi gì?";
+        aEl.innerHTML = "Cho: Biểu thức <strong>A</strong> (4 phân số) &nbsp;➔&nbsp; Hỏi: Tính một cách hợp lí";
         aEl.classList.add("visible");
       } else if (s === 3) {
-        qEl.textContent = "2. TĂ­nh má»™t cĂ¡ch há»£p lĂ­ cĂ³ nghÄ©a lĂ  sao?";
+        qEl.textContent = "2. Tính một cách hợp lí có nghĩa là sao?";
         aEl.classList.remove("visible");
       } else if (s === 4) {
-        qEl.textContent = "2. TĂ­nh má»™t cĂ¡ch há»£p lĂ­ cĂ³ nghÄ©a lĂ  sao?";
-        aEl.innerHTML = "<strong>â” TĂ­nh nhanh, gá»n</strong>";
+        qEl.textContent = "2. Tính một cách hợp lí có nghĩa là sao?";
+        aEl.innerHTML = "<strong>➔ Tính nhanh, gọn</strong>";
         aEl.classList.add("visible");
       } else if (s === 5) {
-        qEl.textContent = "3. CĂ¡c phĂ¢n sá»‘ cĂ³ Ä‘áº·c Ä‘iá»ƒm nhÆ° tháº¿ nĂ o?";
+        qEl.textContent = "3. Các phân số có đặc điểm như thế nào?";
         aEl.classList.remove("visible");
       } else if (s === 6) {
-        qEl.textContent = "3. CĂ¡c phĂ¢n sá»‘ cĂ³ Ä‘áº·c Ä‘iá»ƒm nhÆ° tháº¿ nĂ o?";
-        aEl.innerHTML = "CĂ³ cĂ¡c phĂ¢n sá»‘ cĂ¹ng máº«u sá»‘ (<strong>11</strong> vĂ  <strong>8</strong>)";
+        qEl.textContent = "3. Các phân số có đặc điểm như thế nào?";
+        aEl.innerHTML = "Có các phân số cùng mẫu số (<strong>11</strong> và <strong>8</strong>)";
         aEl.classList.add("visible");
       } else if (s === 7) {
-        qEl.textContent = "3. CĂ¡c phĂ¢n sá»‘ cĂ³ Ä‘áº·c Ä‘iá»ƒm nhÆ° tháº¿ nĂ o?";
+        qEl.textContent = "3. Các phân số có đặc điểm như thế nào?";
         aEl.classList.remove("visible");
       }
 
@@ -2630,8 +2630,8 @@
       const denEl = document.getElementById("u-den-slot");
 
       intEl.textContent = uInputState.values.int || "?";
-      numEl.textContent = uInputState.values.num || "Tá»­";
-      denEl.textContent = uInputState.values.den || "Máº«u";
+      numEl.textContent = uInputState.values.num || "Tử";
+      denEl.textContent = uInputState.values.den || "Mẫu";
 
       [intEl, numEl, denEl].forEach(el => el.classList.remove("u-slot-active"));
       if (document.getElementById("u-keypad-popover").classList.contains("open")) {
@@ -2658,13 +2658,13 @@
         uInputState.target = "num";
         document.getElementById("u-int-slot").style.display = "none";
         document.getElementById("u-frac-slot").style.display = "inline-flex";
-        btn.textContent = "Viáº¿t sá»‘ nguyĂªn";
+        btn.textContent = "Viết số nguyên";
       } else {
         uInputState.mode = "int";
         uInputState.target = "int";
         document.getElementById("u-frac-slot").style.display = "none";
         document.getElementById("u-int-slot").style.display = "inline-flex";
-        btn.textContent = "Viáº¿t phĂ¢n sá»‘";
+        btn.textContent = "Viết phân số";
       }
       renderUInputSlots();
     }
@@ -2723,7 +2723,7 @@
       }
     });
 
-    /* ==================== TAB D: DISCOVER (19 NHá»P Cá» Äá»NH LAYOUT) ==================== */
+    /* ==================== TAB D: DISCOVER (19 NHỊP CỐ ĐỊNH LAYOUT) ==================== */
     function stepD(delta) {
       if (!canStepNow()) return;
       const next = state.dStep + delta;
@@ -2736,7 +2736,7 @@
       const msg = document.getElementById("d-vote-msg");
       if (choice === 2) {
         msg.style.color = "var(--success-green-dark)";
-        msg.textContent = "âœ“ Há»£p lĂ­! NhĂ³m cĂ¹ng máº«u tĂ­nh nhanh hÆ¡n.";
+        msg.textContent = "✓ Hợp lí! Nhóm cùng mẫu tính nhanh hơn.";
         playSound("success");
         if (state.dStep < 4) {
           state.dStep = 4;
@@ -2744,7 +2744,7 @@
         }
       } else {
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "âœ• Quy Ä‘á»“ng MSC = 88 ráº¥t dĂ i!";
+        msg.textContent = "✕ Quy đồng MSC = 88 rất dài!";
         playSound("error");
       }
     }
@@ -2780,66 +2780,66 @@
         char1.classList.toggle("verdict-wrong", s === 4);
         char2.classList.toggle("verdict-right", s === 4);
 
-        if (s === 1) qEl.textContent = "1. Quan sĂ¡t cĂ¡ch lĂ m cá»§a Báº¡n 1:";
-        if (s === 2) qEl.textContent = "2. Quan sĂ¡t cĂ¡ch lĂ m cá»§a Báº¡n 2:";
-        if (s === 3) qEl.textContent = "3. Theo em, nĂªn chá»n cĂ¡ch cá»§a báº¡n nĂ o?";
-        if (s === 4) qEl.textContent = "4. Chá»‘t phÆ°Æ¡ng Ă¡n: TĂ­nh há»£p lĂ­ (giao hoĂ¡n & káº¿t há»£p cĂ¹ng máº«u)!";
+        if (s === 1) qEl.textContent = "1. Quan sát cách làm của Bạn 1:";
+        if (s === 2) qEl.textContent = "2. Quan sát cách làm của Bạn 2:";
+        if (s === 3) qEl.textContent = "3. Theo em, nên chọn cách của bạn nào?";
+        if (s === 4) qEl.textContent = "4. Chốt phương án: Tính hợp lí (giao hoán & kết hợp cùng mẫu)!";
       } else {
         debateGrid.classList.add("hidden");
         solBoard.classList.add("active");
 
         if (s === 5) {
-          qEl.textContent = "1. Äá»ƒ Ä‘Æ°a cĂ¡c phĂ¢n sá»‘ cĂ¹ng máº«u Ä‘á»©ng cáº¡nh nhau, ta dĂ¹ng tĂ­nh cháº¥t gĂ¬?";
+          qEl.textContent = "1. Để đưa các phân số cùng mẫu đứng cạnh nhau, ta dùng tính chất gì?";
           aEl.classList.remove("visible");
         } else if (s === 6) {
-          qEl.textContent = "1. Äá»ƒ Ä‘Æ°a cĂ¡c phĂ¢n sá»‘ cĂ¹ng máº«u Ä‘á»©ng cáº¡nh nhau, ta dĂ¹ng tĂ­nh cháº¥t gĂ¬?";
-          aEl.innerHTML = "<strong>TĂ­nh cháº¥t giao hoĂ¡n</strong>";
+          qEl.textContent = "1. Để đưa các phân số cùng mẫu đứng cạnh nhau, ta dùng tính chất gì?";
+          aEl.innerHTML = "<strong>Tính chất giao hoán</strong>";
           aEl.classList.add("visible");
         } else if (s === 7) {
-          qEl.textContent = "1a. Äá»•i chá»— cáº·p phĂ¢n sá»‘ cĂ¹ng máº«u 11 Ä‘á»©ng cáº¡nh nhau:";
-          aEl.innerHTML = "âˆ’3/11 vĂ  + (âˆ’8/11)";
+          qEl.textContent = "1a. Đổi chỗ cặp phân số cùng mẫu 11 đứng cạnh nhau:";
+          aEl.innerHTML = "−3/11 và + (−8/11)";
           aEl.classList.add("visible");
         } else if (s === 8) {
-          qEl.textContent = "1b. Tiáº¿p theo viáº¿t cáº·p phĂ¢n sá»‘ cĂ¹ng máº«u 8 Ä‘á»©ng cáº¡nh nhau:";
-          aEl.innerHTML = "+ 11/8 vĂ  âˆ’ 3/8";
+          qEl.textContent = "1b. Tiếp theo viết cặp phân số cùng mẫu 8 đứng cạnh nhau:";
+          aEl.innerHTML = "+ 11/8 và − 3/8";
           aEl.classList.add("visible");
         } else if (s === 9) {
-          qEl.textContent = "2. NhĂ³m tá»«ng cáº·p cĂ¹ng máº«u vĂ o trong ngoáº·c báº±ng tĂ­nh cháº¥t nĂ o?";
+          qEl.textContent = "2. Nhóm từng cặp cùng mẫu vào trong ngoặc bằng tính chất nào?";
           aEl.classList.remove("visible");
         } else if (s === 10) {
-          qEl.textContent = "2. NhĂ³m tá»«ng cáº·p cĂ¹ng máº«u vĂ o trong ngoáº·c báº±ng tĂ­nh cháº¥t nĂ o?";
-          aEl.innerHTML = "<strong>TĂ­nh cháº¥t káº¿t há»£p</strong>";
+          qEl.textContent = "2. Nhóm từng cặp cùng mẫu vào trong ngoặc bằng tính chất nào?";
+          aEl.innerHTML = "<strong>Tính chất kết hợp</strong>";
           aEl.classList.add("visible");
         } else if (s === 11) {
-          qEl.textContent = "3. BÆ°á»›c tiáº¿p theo ta thá»±c hiá»‡n phĂ©p tĂ­nh gĂ¬ trong tá»«ng ngoáº·c?";
+          qEl.textContent = "3. Bước tiếp theo ta thực hiện phép tính gì trong từng ngoặc?";
           aEl.classList.remove("visible");
         } else if (s === 12) {
-          qEl.textContent = "3. BÆ°á»›c tiáº¿p theo ta thá»±c hiá»‡n phĂ©p tĂ­nh gĂ¬ trong tá»«ng ngoáº·c?";
-          aEl.innerHTML = "<strong>Cá»™ng, trá»« hai phĂ¢n sá»‘ cĂ¹ng máº«u</strong>";
+          qEl.textContent = "3. Bước tiếp theo ta thực hiện phép tính gì trong từng ngoặc?";
+          aEl.innerHTML = "<strong>Cộng, trừ hai phân số cùng mẫu</strong>";
           aEl.classList.add("visible");
         } else if (s === 13) {
-          qEl.textContent = "3a. Giá»¯ nguyĂªn máº«u sá»‘ 11 vĂ  8. Tá»­ sá»‘ cá»§a má»—i phĂ¢n sá»‘ viáº¿t nhÆ° tháº¿ nĂ o?";
+          qEl.textContent = "3a. Giữ nguyên mẫu số 11 và 8. Tử số của mỗi phân số viết như thế nào?";
           aEl.classList.remove("visible");
         } else if (s === 14) {
-          qEl.textContent = "3b. Viáº¿t phĂ©p tĂ­nh cá»™ng, trá»« á»Ÿ tá»­ sá»‘:";
-          aEl.innerHTML = "Tá»­ Ä‘áº§u: <strong>âˆ’3 âˆ’ 8</strong> &nbsp;|&nbsp; Tá»­ sau: <strong>11 âˆ’ 3</strong>";
+          qEl.textContent = "3b. Viết phép tính cộng, trừ ở tử số:";
+          aEl.innerHTML = "Tử đầu: <strong>−3 − 8</strong> &nbsp;|&nbsp; Tử sau: <strong>11 − 3</strong>";
           aEl.classList.add("visible");
         } else if (s === 15) {
-          qEl.textContent = "4. TĂ­nh giĂ¡ trá»‹ tá»«ng phĂ¢n sá»‘ vá»«a tĂ¬m Ä‘Æ°á»£c:";
+          qEl.textContent = "4. Tính giá trị từng phân số vừa tìm được:";
           aEl.classList.remove("visible");
         } else if (s === 16) {
-          qEl.textContent = "4. TĂ­nh giĂ¡ trá»‹ tá»«ng phĂ¢n sá»‘ vá»«a tĂ¬m Ä‘Æ°á»£c:";
-          aEl.innerHTML = "âˆ’11/11 = <strong>âˆ’1</strong> &nbsp;vĂ &nbsp; 8/8 = <strong>1</strong>";
+          qEl.textContent = "4. Tính giá trị từng phân số vừa tìm được:";
+          aEl.innerHTML = "−11/11 = <strong>−1</strong> &nbsp;và&nbsp; 8/8 = <strong>1</strong>";
           aEl.classList.add("visible");
         } else if (s === 17) {
-          qEl.textContent = "5. Tá»•ng cá»§a hai sá»‘ Ä‘á»‘i nhau (âˆ’1) + 1 báº±ng bao nhiĂªu?";
+          qEl.textContent = "5. Tổng của hai số đối nhau (−1) + 1 bằng bao nhiêu?";
           aEl.classList.remove("visible");
         } else if (s === 18) {
-          qEl.textContent = "5. Tá»•ng cá»§a hai sá»‘ Ä‘á»‘i nhau (âˆ’1) + 1 báº±ng bao nhiĂªu?";
-          aEl.innerHTML = "<strong>(âˆ’1) + 1 = 0</strong>";
+          qEl.textContent = "5. Tổng của hai số đối nhau (−1) + 1 bằng bao nhiêu?";
+          aEl.innerHTML = "<strong>(−1) + 1 = 0</strong>";
           aEl.classList.add("visible");
         } else if (s === 19) {
-          qEl.textContent = "Tá»•ng káº¿t cĂ´ng thá»©c tĂ­nh cháº¥t phĂ©p cá»™ng phĂ¢n sá»‘:";
+          qEl.textContent = "Tổng kết công thức tính chất phép cộng phân số:";
           aEl.classList.remove("visible");
         }
 
@@ -2853,8 +2853,8 @@
         const addFrames = document.getElementById("d-add-frames");
         addFrames.style.visibility = (s >= 13) ? "visible" : "hidden";
         addFrames.style.opacity = (s >= 13) ? "1" : "0";
-        document.getElementById("d-add-num-1").innerHTML = (s >= 14) ? "âˆ’3 âˆ’ 8" : '<span class="d-num-placeholder">?</span>';
-        document.getElementById("d-add-num-2").innerHTML = (s >= 14) ? "11 âˆ’ 3" : '<span class="d-num-placeholder">?</span>';
+        document.getElementById("d-add-num-1").innerHTML = (s >= 14) ? "−3 − 8" : '<span class="d-num-placeholder">?</span>';
+        document.getElementById("d-add-num-2").innerHTML = (s >= 14) ? "11 − 3" : '<span class="d-num-placeholder">?</span>';
 
         document.getElementById("d-sol-4").classList.toggle("shown", s >= 16);
         document.getElementById("d-sol-5").classList.toggle("shown", s >= 18);
@@ -2864,13 +2864,13 @@
       checkTabCompletion();
     }
 
-    /* ==================== TAB S: Xáº¾P 5 THáºº BÆ¯á»C -> Báº¢NG NHĂP CANVAS ==================== */
+    /* ==================== TAB S: XẾP 5 THẺ BƯỚC -> BẢNG NHÁP CANVAS ==================== */
     const S_STEPS_DATA = [
-      { id: "st1", order: 1, text: "TĂ­nh cháº¥t giao hoĂ¡n (Ä‘á»•i chá»— cĂ¹ng máº«u)" },
-      { id: "st2", order: 2, text: "TĂ­nh cháº¥t káº¿t há»£p (nhĂ³m vĂ o ngoáº·c)" },
-      { id: "st3", order: 3, text: "Cá»™ng, trá»« tá»­ sá»‘, giá»¯ nguyĂªn máº«u" },
-      { id: "st4", order: 4, text: "RĂºt gá»n tá»«ng ngoáº·c vá» sá»‘ nguyĂªn" },
-      { id: "st5", order: 5, text: "Cá»™ng hai sá»‘ Ä‘á»‘i nhau â” Káº¿t quáº£" }
+      { id: "st1", order: 1, text: "Tính chất giao hoán (đổi chỗ cùng mẫu)" },
+      { id: "st2", order: 2, text: "Tính chất kết hợp (nhóm vào ngoặc)" },
+      { id: "st3", order: 3, text: "Cộng, trừ tử số, giữ nguyên mẫu" },
+      { id: "st4", order: 4, text: "Rút gọn từng ngoặc về số nguyên" },
+      { id: "st5", order: 5, text: "Cộng hai số đối nhau ➔ Kết quả" }
     ];
 
     let sSlotsState = [null, null, null, null, null];
@@ -2897,7 +2897,7 @@
              ondrop="onSSlotDrop(event, ${idx})"
              onclick="onSSlotClick(${idx})">
           <span class="s-slot-num">${idx + 1}</span>
-          <span id="slot-label-${idx}" style="flex: 1; color: var(--text-secondary);">Cháº¡m hoáº·c tháº£ tháº» bÆ°á»›c ${idx + 1} vĂ o Ä‘Ă¢y</span>
+          <span id="slot-label-${idx}" style="flex: 1; color: var(--text-secondary);">Chạm hoặc thả thẻ bước ${idx + 1} vào đây</span>
         </div>
       `).join("");
     }
@@ -2956,7 +2956,7 @@
         } else {
           slotEl.classList.remove("filled");
           labelEl.style.color = "var(--text-secondary)";
-          labelEl.textContent = `Cháº¡m hoáº·c tháº£ tháº» bÆ°á»›c ${idx + 1} vĂ o Ä‘Ă¢y`;
+          labelEl.textContent = `Chạm hoặc thả thẻ bước ${idx + 1} vào đây`;
         }
       });
     }
@@ -2970,7 +2970,7 @@
       const msg = document.getElementById("s-order-msg");
       if (sSlotsState.includes(null)) {
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "âœ• HĂ£y xáº¿p Ä‘á»§ cáº£ 5 bÆ°á»›c trÆ°á»›c khi kiá»ƒm tra!";
+        msg.textContent = "✕ Hãy xếp đủ cả 5 bước trước khi kiểm tra!";
         playSound("error");
         return;
       }
@@ -2990,13 +2990,13 @@
         setTimeout(() => {
           document.getElementById("s-order-phase").classList.add("hidden");
           document.getElementById("s-solve-phase").classList.add("active");
-          document.getElementById("s-guide-title").textContent = "TrĂ¬nh bĂ y cĂ¡c bÆ°á»›c ra báº£ng nhĂ¡p vĂ  nháº­p káº¿t quáº£ cuá»‘i cĂ¹ng:";
-          document.getElementById("s-phase-badge").textContent = "BÆ°á»›c 2/2";
+          document.getElementById("s-guide-title").textContent = "Trình bày các bước ra bảng nháp và nhập kết quả cuối cùng:";
+          document.getElementById("s-phase-badge").textContent = "Bước 2/2";
           requestAnimationFrame(initScratchCanvas);
         }, 450);
       } else {
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "âœ• Thá»© tá»± chÆ°a chĂ­nh xĂ¡c, Ä‘iá»u chá»‰nh láº¡i cĂ¡c tháº» mĂ u Ä‘á» nhĂ©!";
+        msg.textContent = "✕ Thứ tự chưa chính xác, điều chỉnh lại các thẻ màu đỏ nhé!";
         playSound("error");
       }
     }
@@ -3010,14 +3010,14 @@
       if (val !== "" && !Number.isNaN(Number(val)) && Number(val) === 0) {
         inp.classList.add("valid");
         msg.style.color = "var(--success-green-dark)";
-        msg.textContent = "âœ“ ChĂ­nh xĂ¡c! A = 0";
+        msg.textContent = "✓ Chính xác! A = 0";
         state.sSolvedDone = true;
         playSound("success");
         checkTabCompletion();
       } else {
         inp.classList.add("invalid");
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "âœ• ChÆ°a Ä‘Ăºng, kiá»ƒm tra láº¡i phĂ©p tĂ­nh nhĂ©!";
+        msg.textContent = "✕ Chưa đúng, kiểm tra lại phép tính nhé!";
         playSound("error");
       }
     }
@@ -3114,7 +3114,7 @@
     function unlockGvSampleAnswer() {
       const pin = document.getElementById("gv-ans-pin-input").value.trim();
       if (pin !== GV_PIN) {
-        document.getElementById("gv-ans-pin-msg").textContent = "Sai mĂ£ PIN GiĂ¡o viĂªn!";
+        document.getElementById("gv-ans-pin-msg").textContent = "Sai mã PIN Giáo viên!";
         return;
       }
       document.getElementById("gv-ans-lock-box").style.display = "none";
@@ -3166,7 +3166,7 @@
       if (isRight) {
         btnEl.classList.add("selected-ok");
         msgEl.style.color = "var(--success-green-dark)";
-        msgEl.textContent = "âœ“ ÄĂºng! Khi Ä‘á»•i chá»— pháº£i mang theo dáº¥u âˆ’.";
+        msgEl.textContent = "✓ Đúng! Khi đổi chỗ phải mang theo dấu −.";
         document.getElementById("c-summary-banner").classList.add("visible");
         state.cAllDone = true;
         playSound("success");
@@ -3174,7 +3174,7 @@
       } else {
         btnEl.classList.add("selected-err");
         msgEl.style.color = "var(--error-red-dark)";
-        msgEl.textContent = "âœ• Sai dáº¥u! PhĂ¢n sá»‘ 3/8 mang dáº¥u trá»« phĂ­a trÆ°á»›c.";
+        msgEl.textContent = "✕ Sai dấu! Phân số 3/8 mang dấu trừ phía trước.";
         playSound("error");
       }
     }
@@ -3208,7 +3208,7 @@
       }
     }
 
-    /* ==================== ÄIá»€U HÆ¯á»NG & QUáº¢N LĂ LINK EXERCISE ==================== */
+    /* ==================== ĐIỀU HƯỚNG & QUẢN LÝ LINK EXERCISE ==================== */
     function checkTabCompletion() {
       const t = state.activeTab;
       let done = false;
@@ -3223,7 +3223,7 @@
       const nextCta = document.getElementById("next-tab-cta-btn");
       const idx = TAB_ORDER.indexOf(t);
       if (done && idx < TAB_ORDER.length - 1) {
-        nextCta.textContent = `BÆ°á»›c ${TAB_ORDER[idx + 1]} â†’`;
+        nextCta.textContent = `Bước ${TAB_ORDER[idx + 1]} →`;
         nextCta.style.display = "inline-flex";
       } else {
         nextCta.style.display = "none";
@@ -3280,8 +3280,8 @@
         state.sSolvedDone = false;
         document.getElementById("s-order-phase").classList.remove("hidden");
         document.getElementById("s-solve-phase").classList.remove("active");
-        document.getElementById("s-guide-title").textContent = "Sáº¯p xáº¿p Ä‘Ăºng thá»© tá»± 5 bÆ°á»›c giáº£i Ä‘á»ƒ má»Ÿ báº£ng lĂ m bĂ i:";
-        document.getElementById("s-phase-badge").textContent = "BÆ°á»›c 1/2";
+        document.getElementById("s-guide-title").textContent = "Sắp xếp đúng thứ tự 5 bước giải để mở bảng làm bài:";
+        document.getElementById("s-phase-badge").textContent = "Bước 1/2";
         document.getElementById("s-final-input").value = "";
         document.getElementById("s-final-input").classList.remove("valid", "invalid");
         document.getElementById("s-final-msg").textContent = "";
@@ -3342,7 +3342,7 @@
       if (url) {
         window.open(url, "_blank", "noopener,noreferrer");
       } else {
-        openTeacherLinkModal("Nháº­p PIN Ä‘á»ƒ dĂ¡n link Exercise:", "var(--error-red-dark)");
+        openTeacherLinkModal("Nhập PIN để dán link Exercise:", "var(--error-red-dark)");
       }
     }
 
@@ -3366,12 +3366,12 @@
 
       if (pin !== GV_PIN) {
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "Sai mĂ£ PIN!";
+        msg.textContent = "Sai mã PIN!";
         return;
       }
       if (!url || !/^https?:\/\//i.test(url)) {
         msg.style.color = "var(--error-red-dark)";
-        msg.textContent = "Link pháº£i báº¯t Ä‘áº§u báº±ng http:// hoáº·c https://";
+        msg.textContent = "Link phải bắt đầu bằng http:// hoặc https://";
         return;
       }
 
@@ -3380,7 +3380,7 @@
       } catch (err) {}
 
       msg.style.color = "var(--success-green-dark)";
-      msg.textContent = "âœ“ ÄĂ£ lÆ°u link!";
+      msg.textContent = "✓ Đã lưu link!";
 
       if (andOpen) {
         closeTeacherLinkModal();
