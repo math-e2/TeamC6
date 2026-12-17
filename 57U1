@@ -1,0 +1,3064 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Spark Math Â· ToĂ¡n 6 HK2 â€“ Cá»™ng, Trá»« PhĂ¢n Sá»‘ (16:9 ClassIn Optimized)</title>
+  <style>
+    :root {
+      --spark-red: #EF2C21;
+      --spark-orange: #FF7A00;
+      --spark-gradient: linear-gradient(90deg, #EF2C21 0%, #FF7A00 100%);
+      --spark-brown-dark: #512F2E;
+      --spark-brown-warm: #522E24;
+      --spark-white: #FFFFFF;
+      --spark-gray: #606060;
+      --spark-black: #000000;
+
+      --bg-canvas: #FCF9F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F7FA;
+      --text-main: #1E293B;
+      --text-secondary: #475569;
+      --border-subtle: #E2E8F0;
+
+      --academic-blue: #1D4ED8;
+      --academic-blue-soft: #EFF6FF;
+      --success-green: #16A34A;
+      --success-green-dark: #166534;
+      --success-soft: #ECFDF3;
+      --error-red-dark: #B91C1C;
+      --error-soft: #FEF2F2;
+      --warn-amber-soft: #FFF7ED;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background-color: #1A202C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* SĂ¢n kháº¥u 16:9 (1280x720) tá»± Ä‘á»™ng co giĂ£n mÆ°á»£t trĂªn MacBook, Windows, iPad, Android & ClassIn */
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      background-color: var(--bg-canvas);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      padding: 12px 20px 52px 0;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Thanh Ä‘iá»u hÆ°á»›ng trĂ¡i U-D-S-C-R */
+    .nav-rail {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+      z-index: 45;
+    }
+
+    .nav-btn {
+      width: 52px;
+      height: 50px;
+      border: 1.5px solid var(--border-subtle);
+      border-left: 0;
+      border-radius: 0 14px 14px 0;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.16s ease, background-color 0.16s ease, width 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--text-main);
+      transform: translateX(3px);
+    }
+
+    .nav-btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--academic-blue);
+      outline-offset: 2px;
+    }
+
+    .nav-btn.active {
+      width: 62px;
+      background: var(--spark-orange);
+      color: var(--text-main);
+      border-color: var(--spark-orange);
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.28);
+    }
+
+    .nav-btn.done:not(.active) {
+      background: var(--success-soft);
+      color: var(--success-green-dark);
+      border-color: #86EFAC;
+    }
+
+    .stage-container {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header HUD Game & Logo Spark Math */
+    .top-header-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 6px 18px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-header-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--spark-gradient);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--spark-gradient);
+      color: var(--spark-white);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 28px;
+      background: var(--border-subtle);
+    }
+
+    .problem-title-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .problem-text {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .problem-tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 8px;
+      background: var(--spark-orange);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 800;
+      margin-right: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .hud-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .egg-hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: var(--warn-amber-soft);
+      border: 1.5px solid #FED7AA;
+      color: var(--spark-brown-dark);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .stage-pill-info {
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* CĂ¡c Panel U - D - S - C - R */
+    .panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* Cháº¿ Ä‘á»™ Táº¯t hiá»‡u á»©ng Ä‘á»™ng cho mĂ¡y ClassIn cáº¥u hĂ¬nh yáº¿u */
+    #stage.reduce-fx .cloud-drift,
+    #stage.reduce-fx .foliage-sway,
+    #stage.reduce-fx .bird-body-bob,
+    #stage.reduce-fx .egg-whole-group {
+      animation: none !important;
+    }
+
+    /* ==================== PHĂ‚N Sá» CHUáº¨N TOĂN 6 (CĂ“ ÄÆ¯á»œNG Gáº CH PHĂ‚N CĂCH Sáº®C NĂ‰T) ==================== */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-weight: 800;
+      line-height: 1.08;
+    }
+
+    .frac .num {
+      display: block;
+      padding: 0 6px 3px;
+      border-bottom: 2.5px solid currentColor;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .frac .den {
+      display: block;
+      padding: 3px 6px 0;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .frac.lg { font-size: 21px; }
+    .frac.lg .num { padding: 0 8px 3px; border-bottom-width: 2.8px; min-width: 28px; }
+    .frac.lg .den { padding: 3px 8px 0; min-width: 28px; }
+
+    .frac.xl { font-size: 26px; }
+    .frac.xl .num { padding: 0 11px 4px; border-bottom-width: 3.2px; min-width: 34px; }
+    .frac.xl .den { padding: 4px 11px 0; min-width: 34px; }
+
+    .math-var {
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* ==================== THANH CĂ‚U Há»I DáºªN Dáº®T (U, D, S) ==================== */
+    .guide-strip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      z-index: 15;
+    }
+
+    .guide-q-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .guide-q-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .guide-q-ans {
+      display: none;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--academic-blue);
+      background: var(--academic-blue-soft);
+      padding: 5px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--academic-blue);
+    }
+
+    .guide-q-ans.visible {
+      display: inline-block;
+      animation: fadeUp 0.24s ease-out forwards;
+    }
+
+    .guide-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--warn-amber-soft);
+      border: 1px solid #FED7AA;
+      color: var(--spark-brown-dark);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .ctrl-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.cta-orange {
+      background: var(--spark-orange);
+      border-color: var(--spark-orange);
+      color: var(--text-main);
+    }
+
+    /* ==================== SĂ‚N KHáº¤U PHONG Cáº¢NH áº¤M Dá»U + 4 á»” TRá»¨NG SO LE CĂ‚N Äá»I ==================== */
+    .scenic-egg-stage {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      border: 1.5px solid #E2D5BE;
+      box-shadow: 0 8px 24px rgba(81, 47, 46, 0.08);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #F3EFE6 0%, #F9F5EC 60%, #F4EBDC 100%);
+    }
+
+    .scenic-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cloud-drift {
+      animation: cloudFloat 28s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .foliage-sway {
+      transform-origin: bottom center;
+      animation: leafSway 5s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes cloudFloat {
+      from { transform: translateX(-14px); }
+      to { transform: translateX(20px); }
+    }
+
+    @keyframes leafSway {
+      from { transform: rotate(-2.5deg); }
+      to { transform: rotate(2.5deg); }
+    }
+
+    /* Bá»‘ cá»¥c 4 á»• trá»©ng xáº¿p so le cĂ¢n Ä‘á»‘i toĂ n chiá»u ngang sĂ¢n kháº¥u */
+    .egg-arena-grid {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      padding: 10px 24px 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+
+    .egg-slot-0 { transform: translateY(-14px); }
+    .egg-slot-1 { transform: translateY(14px); }
+    .egg-slot-2 { transform: translateY(-10px); }
+    .egg-slot-3 { transform: translateY(16px); }
+
+    .egg-station {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .egg-station.clickable { cursor: pointer; }
+    .egg-station.clickable:hover .nest-visual-wrap { transform: translateY(-4px) scale(1.03); }
+
+    .type-badge {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(6px) scale(0.85);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+
+    .type-badge.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .type-badge.same {
+      background: #FFFFFF;
+      color: var(--academic-blue);
+      border: 1.5px solid #93C5FD;
+    }
+
+    .type-badge.diff {
+      background: #FFFFFF;
+      color: #C2410C;
+      border: 1.5px solid #FDBA74;
+    }
+
+    .nest-visual-wrap {
+      width: 164px;
+      height: 154px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .egg-svg { width: 100%; height: 100%; overflow: visible; }
+
+    .egg-whole-group {
+      transform-origin: 88px 105px;
+      transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+
+    .crack-flash-group {
+      opacity: 0;
+      transform-origin: 88px 82px;
+      pointer-events: none;
+    }
+
+    .egg-station.cracking .egg-whole-group {
+      animation: eggSmashShake 0.42s ease both;
+    }
+
+    .egg-station.cracking .crack-flash-group {
+      animation: sparkBurst 0.42s ease-out both;
+    }
+
+    .shell-left-piece { transform-origin: 64px 108px; transition: transform 0.38s ease; }
+    .shell-right-piece { transform-origin: 112px 108px; transition: transform 0.38s ease; }
+
+    .bird-hatched-group {
+      opacity: 0;
+      transform: translateY(18px) scale(0.7);
+      transform-origin: 88px 92px;
+      transition: opacity 0.28s ease, transform 0.38s ease;
+      pointer-events: none;
+    }
+
+    .egg-station.hatched .egg-whole-group {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .egg-station.hatched .bird-hatched-group {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .egg-station.hatched .shell-left-piece { transform: rotate(-16deg) translate(-5px, 2px); }
+    .egg-station.hatched .shell-right-piece { transform: rotate(16deg) translate(5px, 2px); }
+    .egg-station.hatched .bird-body-bob { animation: birdHappyBob 2.6s ease-in-out infinite; }
+
+    @keyframes eggSmashShake {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1, 0.92) rotate(-9deg); }
+      60% { transform: scale(0.95, 1.08) rotate(10deg); }
+    }
+
+    @keyframes sparkBurst {
+      0% { opacity: 0; transform: scale(0.6); }
+      40% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.3); }
+    }
+
+    @keyframes birdHappyBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3.5px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tháº» viĂªn nang kem áº¥m dÆ°á»›i má»—i á»• trá»©ng */
+    .capsule-card {
+      width: 100%;
+      max-width: 274px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FEF5E4 100%);
+      border: 2px solid #E8C794;
+      border-radius: 18px;
+      padding: 6px 12px;
+      box-shadow: 0 5px 14px rgba(81, 47, 46, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 70px;
+    }
+
+    .egg-station.hatched .capsule-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF3 100%);
+      border-color: #86EFAC;
+    }
+
+    .capsule-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--spark-orange);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .egg-station.hatched .capsule-letter {
+      background: var(--success-green);
+      color: #FFFFFF;
+    }
+
+    .capsule-math {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--spark-brown-dark);
+    }
+
+    .u-ans-inputs {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-left: 2px;
+    }
+
+    .mini-frac-input {
+      width: 44px;
+      height: 28px;
+      border: 2px solid #E5B977;
+      border-radius: 8px;
+      background: #FFF7ED;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .mini-frac-input:focus { border-color: var(--spark-orange); background: #FFFFFF; }
+    .mini-frac-bar { width: 44px; height: 2.5px; background: var(--spark-brown-dark); border-radius: 2px; }
+    .mini-frac-input.valid { border-color: var(--success-green); background: var(--success-soft); color: var(--success-green-dark); }
+    .mini-frac-input.invalid { border-color: var(--spark-red); background: var(--error-soft); color: var(--error-red-dark); }
+
+    .u-capsule-check-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: none;
+      background: var(--spark-orange);
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .u-capsule-check-btn.done {
+      background: var(--success-green);
+      color: #FFFFFF;
+      cursor: default;
+    }
+
+    .u-station-hint {
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 20px;
+      padding: 0 10px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    /* ==================== POPUP PHĂ“NG TO TRONG KHUNG 16:9 (KHĂ”NG DĂ™NG BLUR Äá»‚ MÆ¯á»¢T CLASSIN) ==================== */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .egg-popup-card {
+      width: 100%;
+      max-width: 1080px;
+      height: 91%;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FCF7EC 100%);
+      border: 2px solid #E8C794;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.32);
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      position: relative;
+      animation: popupEggZoom 0.26s ease-out forwards;
+    }
+
+    /* Popup S TOĂ€N MĂ€N HĂŒNH SĂ‚N KHáº¤U (98.5% x 96.5%) */
+    .egg-popup-card.full-stage-popup {
+      max-width: 1244px;
+      width: 98.5%;
+      height: 96.5%;
+    }
+
+    @keyframes popupEggZoom {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .popup-bookmark-ribbon {
+      position: absolute;
+      top: -6px;
+      left: 26px;
+      width: 52px;
+      height: 64px;
+      background: var(--spark-gradient);
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 10px 10px 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 8px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      z-index: 10;
+    }
+
+    .popup-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 22px 10px 94px;
+      background: #FFFFFF;
+      border-bottom: 1.5px solid #F3E5CE;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .popup-title-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .popup-expr-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--spark-brown-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .popup-close-x {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .popup-close-x:hover {
+      background: var(--error-soft);
+      color: var(--error-red-dark);
+      border-color: #FECACA;
+    }
+
+    .popup-body {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .popup-footer {
+      flex: 0 0 auto;
+      padding: 10px 22px;
+      background: #FFFFFF;
+      border-top: 1.5px solid #F3E5CE;
+      border-radius: 0 0 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==================== POPUP D: CHIA 2 Cá»˜T (TRĂI: Äáº¶T TĂNH & KĂ HIá»†U - PHáº¢I: CĂ‚U Há»I Gá»¢I Má») ==================== */
+    .d-popup-two-col {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .d-calc-pane {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .d-pane-header-tag {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 9px;
+      background: var(--academic-blue-soft);
+      color: var(--academic-blue);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .d-pane-header-tag.orange {
+      background: var(--warn-amber-soft);
+      color: #C2410C;
+    }
+
+    .d-calc-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 2px 4px;
+    }
+
+    .d-calc-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--spark-brown-dark);
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .d-calc-row.step-hidden { display: none; }
+    .d-calc-row.step-shown { display: flex; animation: fadeUp 0.24s ease forwards; }
+    .d-calc-row.step-final {
+      background: var(--success-soft);
+      border-color: #86EFAC;
+      color: var(--success-green-dark);
+    }
+
+    .d-sign-pill {
+      margin-left: auto;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--academic-blue);
+      background: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #BFDBFE;
+      white-space: nowrap;
+    }
+
+    .d-formula-box {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #FEF9E7;
+      border: 1.5px solid #F7DC6F;
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .d-formula-box.visible { display: flex; animation: fadeUp 0.24s ease forwards; }
+
+    .d-question-pane {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .d-q-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .d-q-bubble {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--warn-amber-soft);
+      border: 1.5px solid #FED7AA;
+      border-left: 5px solid var(--spark-orange);
+      color: var(--text-main);
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .d-q-bubble.visible { display: block; animation: fadeUp 0.24s ease forwards; }
+
+    /* ==================== POPUP S TOĂ€N MĂ€N HĂŒNH: 34% ÄIá»€N ÄĂP ĂN - 66% Báº¢NG NHĂP SIĂU Rá»˜NG ==================== */
+    .s-popup-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.52fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .s-fill-pane {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .s-pane-label {
+      align-self: flex-start;
+      padding: 5px 13px;
+      border-radius: 9px;
+      background: var(--academic-blue-soft);
+      color: var(--academic-blue);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .s-equation-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--spark-brown-dark);
+    }
+
+    .s-big-frac-input {
+      width: 84px;
+      height: 54px;
+      border: 2px solid #E5B977;
+      border-radius: 14px;
+      background: #FFF7ED;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .s-big-frac-input:focus { border-color: var(--spark-orange); background: #FFFFFF; }
+    .s-big-frac-bar { width: 84px; height: 3.5px; background: var(--spark-brown-dark); border-radius: 2px; margin: 5px 0; }
+    .s-big-frac-input.valid { border-color: var(--success-green); background: var(--success-soft); color: var(--success-green-dark); }
+    .s-big-frac-input.invalid { border-color: var(--spark-red); background: var(--error-soft); color: var(--error-red-dark); }
+
+    .s-popup-feedback {
+      min-height: 48px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s-scratch-pane {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .scratch-toolbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scratch-tools-group { display: flex; align-items: center; gap: 8px; }
+
+    .scratch-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scratch-btn.active {
+      background: var(--academic-blue-soft);
+      border-color: var(--academic-blue);
+      color: var(--academic-blue);
+    }
+
+    .scratch-canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px dashed #94A3B8;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+      background-size: 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #scratch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* ==================== TRANG TRĂ SĂ‚N KHáº¤U CHO C & R ==================== */
+    .cr-decorated-shell {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      border: 1.5px solid #E2D5BE;
+      background: linear-gradient(180deg, #F3EFE6 0%, #FAF6EE 100%);
+      box-shadow: 0 8px 24px rgba(81, 47, 46, 0.07);
+      position: relative;
+      overflow: hidden;
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cr-foreground {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==================== PHáº¦N C (Má» Äáº¦U Há»I ÄĂP + 2 TICK CHIA 2 Cá»˜T Vá»ªA KHĂT 1280x720) ==================== */
+    #panel-C .cr-decorated-shell {
+      padding: 10px 18px;
+      gap: 8px;
+    }
+
+    #panel-C .cr-foreground {
+      gap: 8px;
+      overflow-y: auto;
+      padding-bottom: 4px;
+    }
+
+    .c-warmup-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .c-q-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-left: 5px solid var(--spark-orange);
+      border-radius: 14px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .c-q-card.locked { opacity: 0.6; cursor: default; }
+    .c-q-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
+
+    .c-q-ans {
+      display: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--academic-blue);
+      background: var(--academic-blue-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .c-q-ans.visible { display: block; animation: fadeUp 0.22s ease forwards; }
+
+    .c-checklist-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .c-check-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .c-check-item.visible { display: flex; animation: fadeUp 0.22s ease forwards; }
+    .c-check-item.checked { background: var(--success-soft); border-color: #86EFAC; color: var(--success-green-dark); }
+    .c-check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--success-green); flex-shrink: 0; cursor: pointer; }
+
+    .c-tick-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .c-tick-heading {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .c-split-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .c-sub-col {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .c-check-item.checked .c-sub-col {
+      background: #FFFFFF;
+      border-color: #86EFAC;
+    }
+
+    .c-sub-col-badge {
+      align-self: flex-start;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .c-sub-col-badge.same {
+      background: var(--academic-blue-soft);
+      color: var(--academic-blue);
+      border: 1px solid #93C5FD;
+    }
+
+    .c-sub-col-badge.diff {
+      background: var(--warn-amber-soft);
+      color: #C2410C;
+      border: 1px solid #FDBA74;
+    }
+
+    .c-calc-step-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .c-sub-col .frac {
+      font-size: 14.5px;
+    }
+
+    .c-sub-col .frac .num {
+      padding: 0 5px 2px;
+      border-bottom-width: 2px;
+      min-width: 20px;
+    }
+
+    .c-sub-col .frac .den {
+      padding: 2px 5px 0;
+      min-width: 20px;
+    }
+
+    .c-simplify-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+    }
+
+    .c-simplify-box.visible { display: flex; animation: fadeUp 0.22s ease forwards; }
+
+    .c-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .c-opt-btn {
+      min-height: 38px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .c-opt-btn.selected-ok { background: var(--success-soft); border-color: var(--success-green); color: var(--success-green-dark); }
+    .c-opt-btn.selected-err { background: var(--error-soft); border-color: var(--spark-red); color: var(--error-red-dark); }
+
+    .c-summary-banner {
+      display: none;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1.5px solid #86EFAC;
+      color: var(--success-green-dark);
+      font-size: 15.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .c-summary-banner.visible { display: block; animation: fadeUp 0.22s ease forwards; }
+
+    /* ==================== PHáº¦N R (REVIEW - SÆ  Äá»’ ĂT CHá»®, NHIá»€U KĂ HIá»†U) ==================== */
+    .r-workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .r-column {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .r-column.locked { opacity: 0.65; cursor: default; }
+
+    .r-col-head {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .r-cards-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 10px;
+    }
+
+    .r-card {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 15px;
+      border-radius: 14px;
+      background: var(--academic-blue-soft);
+      border: 1px solid #BFDBFE;
+      color: var(--text-main);
+    }
+
+    .r-card.visible { display: flex; animation: fadeUp 0.22s ease forwards; }
+    .r-card.warn { background: var(--warn-amber-soft); border-color: #FED7AA; }
+    .r-card-title { font-size: 17px; font-weight: 800; color: var(--academic-blue); }
+    .r-card.warn .r-card-title { color: #C2410C; }
+    .r-card-desc { font-size: 16px; font-weight: 700; color: var(--text-main); }
+
+    /* ==================== THANH CĂ”NG Cá»¤ ÄĂY TRONG KHUNG 16:9 ==================== */
+    .bottom-dock {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      padding: 0 20px 0 74px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .bottom-dock-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dock-group {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      color: var(--text-main);
+      border-color: #94A3B8;
+      background: var(--surface-soft);
+    }
+
+    .dock-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .dock-btn.fx-off {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .ex-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--academic-blue);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ex-pill-group.unlocked {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+
+    .ex-open-btn {
+      height: 34px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--academic-blue);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ex-pill-group.unlocked .ex-open-btn { color: var(--success-green-dark); }
+
+    .ex-lock-btn {
+      height: 34px;
+      padding: 0 9px;
+      border: none;
+      border-left: 1px solid #BFDBFE;
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .next-tab-cta {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--success-green);
+      color: var(--spark-white);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bottom-brand-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--spark-gradient);
+      z-index: 70;
+    }
+
+    .pin-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pin-input {
+      width: 100%;
+      height: 44px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SĂ¢n kháº¥u chuáº©n tá»· lá»‡ 16:9 (1280x720) tá»‘i Æ°u ClassIn & Ä‘a thiáº¿t bá»‹ -->
+  <div id="stage">
+    <div class="app-shell">
+      <!-- Thanh Ä‘iá»u hÆ°á»›ng trĂ¡i U-D-S-C-R -->
+      <nav class="nav-rail" aria-label="Tiáº¿n trĂ¬nh bĂ i há»c">
+        <button class="nav-btn active" id="nav-U" onclick="switchTab('U')" title="Understand (1)">U</button>
+        <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
+        <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
+        <button class="nav-btn" id="nav-C" onclick="switchTab('C')" title="Check (4)">C</button>
+        <button class="nav-btn" id="nav-R" onclick="switchTab('R')" title="Review (5)">R</button>
+      </nav>
+
+      <main class="stage-container">
+        <!-- Header chung -->
+        <header class="top-header-bar">
+          <div class="brand-box">
+            <img
+              src="[SPARK MATH] NEW LOGO.jpg"
+              alt="Spark Math"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
+            />
+            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH Â· TOĂN 6</span>
+          </div>
+
+          <div class="brand-divider"></div>
+
+          <div class="problem-title-area">
+            <div class="problem-text">
+              <span class="problem-tag">Äá»€ BĂ€I</span>
+              TĂ­nh vĂ  viáº¿t phĂ¢n sá»‘ dÆ°á»›i dáº¡ng tá»‘i giáº£n nháº¥t.
+            </div>
+            <div class="hud-right-cluster">
+              <div class="egg-hud-pill" id="egg-hud-counter">đŸ¥ 0/4</div>
+              <div class="stage-pill-info" id="stage-subtitle">U Â· Äá»c hiá»ƒu</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ==================== TAB U: UNDERSTAND ==================== -->
+        <section id="panel-U" class="panel active" onclick="handleStageClick(event)">
+          <div class="guide-strip">
+            <div class="guide-q-content">
+              <div class="guide-q-title" id="u-q-text">1. Äá» bĂ i yĂªu cáº§u tĂ­nh nhá»¯ng phĂ©p tĂ­nh gĂ¬?</div>
+              <div class="guide-q-ans" id="u-a-text">
+                Cá»™ng (<strong>a, c</strong>) vĂ  trá»« (<strong>b, d</strong>) cĂ¡c phĂ¢n sá»‘.
+              </div>
+            </div>
+            <div class="guide-controls interactive-zone">
+              <span class="step-badge" id="u-step-badge">1/5</span>
+              <button class="ctrl-btn" id="u-prev-btn" onclick="stepU(-1)" disabled title="LĂ¹i">â—€</button>
+              <button class="ctrl-btn cta-orange" id="u-next-btn" onclick="stepU(1)" title="Tiáº¿p theo">â–¶</button>
+            </div>
+          </div>
+
+          <div class="scenic-egg-stage">
+            <div id="u-scenic-bg" class="scenic-bg-svg"></div>
+            <div class="egg-arena-grid" id="u-egg-arena"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB D: DISCOVER ==================== -->
+        <section id="panel-D" class="panel">
+          <div class="guide-strip">
+            <div class="guide-q-content">
+              <div class="guide-q-title">Äáº­p tá»«ng trá»©ng Ä‘á»ƒ khĂ¡m phĂ¡ cĂ¡ch giáº£i!</div>
+            </div>
+            <div class="guide-controls interactive-zone">
+              <span class="step-badge" id="d-progress-badge">đŸ¥ 0/4</span>
+            </div>
+          </div>
+
+          <div class="scenic-egg-stage">
+            <div id="d-scenic-bg" class="scenic-bg-svg"></div>
+            <div class="egg-arena-grid" id="d-egg-arena"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB S: SOLVE ==================== -->
+        <section id="panel-S" class="panel">
+          <div class="guide-strip">
+            <div class="guide-q-content">
+              <div class="guide-q-title">Äáº­p trá»©ng, nhĂ¡p vĂ  Ä‘iá»n phĂ¢n sá»‘ tá»‘i giáº£n!</div>
+            </div>
+            <div class="guide-controls interactive-zone">
+              <span class="step-badge" id="s-progress-badge">đŸ¥ 0/4</span>
+            </div>
+          </div>
+
+          <div class="scenic-egg-stage">
+            <div id="s-scenic-bg" class="scenic-bg-svg"></div>
+            <div class="egg-arena-grid" id="s-egg-arena"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB C: CHECK (2 Cá»˜T Äá»I CHIáº¾U CĂ™NG MáºªU / KHĂC MáºªU) ==================== -->
+        <section id="panel-C" class="panel" onclick="handleStageClick(event)">
+          <div class="cr-decorated-shell">
+            <div id="c-bg-decor" class="scenic-bg-svg"></div>
+
+            <div class="cr-foreground">
+              <!-- 2 CĂ¢u há»i má»Ÿ Ä‘áº§u Ă­t chá»¯, nhiá»u kĂ½ hiá»‡u -->
+              <div class="c-warmup-row">
+                <div class="c-q-card" id="c-warmup-1" onclick="advanceCWarmup(1)">
+                  <div class="c-q-title">1. Ta Ä‘Ă£ hoĂ n thĂ nh bĂ i nĂ y nhÆ° tháº¿ nĂ o?</div>
+                  <div class="c-q-ans" id="c-warmup-ans-1">
+                    <strong>CĂ¹ng máº«u (a, b)</strong> â” Cá»™ng/trá»« tá»­ &nbsp;|&nbsp; <strong>KhĂ¡c máº«u (c, d)</strong> â” Quy Ä‘á»“ng MSC
+                  </div>
+                </div>
+
+                <div class="c-q-card locked" id="c-warmup-2" onclick="advanceCWarmup(2)">
+                  <div class="c-q-title">2. Hai Ä‘iá»ƒm dá»… sai nháº¥t cáº§n kiá»ƒm tra lĂ  gĂ¬?</div>
+                  <div class="c-q-ans" id="c-warmup-ans-2">
+                    <strong>Äá»•i dáº¥u âˆ’ (âˆ’) â” +</strong> &nbsp;vĂ &nbsp; <strong>RĂºt gá»n tá»‘i giáº£n</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checklist kiá»ƒm tra chĂ©o 2 cá»™t dá»c xuyĂªn suá»‘t -->
+              <div class="c-checklist-stack">
+                <!-- Tick 1: BÆ°á»›c 1 - Quy Ä‘á»“ng Ä‘á»ƒ tĂ¬m MSC (Chia 2 cá»™t: TrĂ¡i CĂ¹ng máº«u a, b | Pháº£i KhĂ¡c máº«u c, d) -->
+                <label class="c-check-item c-two-col-card" id="c-item-1">
+                  <input type="checkbox" id="c-chk-1" onchange="handleCCheck(1)" />
+                  <div class="c-tick-body">
+                    <div class="c-tick-heading">BÆ°á»›c 1: Quy Ä‘á»“ng Ä‘á»ƒ tĂ¬m MSC (náº¿u cáº§n)</div>
+                    <div class="c-split-cols">
+                      <div class="c-sub-col">
+                        <span class="c-sub-col-badge same">CĂ¹ng máº«u â” Giá»¯ nguyĂªn</span>
+                        <div class="c-calc-step-line">
+                          <strong>a)</strong>
+                          <span class="frac"><span class="num">-3</span><span class="den">7</span></span> +
+                          <span class="frac"><span class="num">5</span><span class="den">7</span></span>
+                          <span>(MSC = <strong>7</strong>)</span>
+                        </div>
+                        <div class="c-calc-step-line">
+                          <strong>b)</strong>
+                          <span class="frac"><span class="num">4</span><span class="den">9</span></span> âˆ’ (<span class="frac"><span class="num">-2</span><span class="den">9</span></span>)
+                          <span>(MSC = <strong>9</strong>)</span>
+                        </div>
+                      </div>
+
+                      <div class="c-sub-col">
+                        <span class="c-sub-col-badge diff">KhĂ¡c máº«u â” Quy Ä‘á»“ng</span>
+                        <div class="c-calc-step-line">
+                          <strong>c)</strong>
+                          <span class="frac"><span class="num">-1</span><span class="den">4</span></span> +
+                          <span class="frac"><span class="num">2</span><span class="den">5</span></span> =
+                          <span class="frac"><span class="num">-5</span><span class="den">20</span></span> +
+                          <span class="frac"><span class="num">8</span><span class="den">20</span></span>
+                          <span>(MSC = <strong>20</strong>)</span>
+                        </div>
+                        <div class="c-calc-step-line">
+                          <strong>d)</strong>
+                          <span class="frac"><span class="num">5</span><span class="den">6</span></span> âˆ’ (<span class="frac"><span class="num">-3</span><span class="den">10</span></span>) =
+                          <span class="frac"><span class="num">25</span><span class="den">30</span></span> âˆ’ (<span class="frac"><span class="num">-9</span><span class="den">30</span></span>)
+                          <span>(MSC = <strong>30</strong>)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Tick 2: BÆ°á»›c 2 - Äá»•i dáº¥u vĂ  Viáº¿t láº¡i phĂ©p tĂ­nh (Ná»‘i tiáº¿p theo chiá»u dá»c cá»§a 2 cá»™t trĂªn) -->
+                <label class="c-check-item c-two-col-card" id="c-item-2">
+                  <input type="checkbox" id="c-chk-2" onchange="handleCCheck(2)" />
+                  <div class="c-tick-body">
+                    <div class="c-tick-heading">BÆ°á»›c 2: Äá»•i dáº¥u vĂ  Viáº¿t láº¡i phĂ©p tĂ­nh</div>
+                    <div class="c-split-cols">
+                      <div class="c-sub-col">
+                        <div class="c-calc-step-line">
+                          <strong>a)</strong>
+                          <span>=</span>
+                          <span class="frac"><span class="num">(-3) + 5</span><span class="den">7</span></span> =
+                          <span class="frac"><span class="num">2</span><span class="den">7</span></span>
+                        </div>
+                        <div class="c-calc-step-line">
+                          <strong>b)</strong>
+                          <span>=</span>
+                          <span class="frac"><span class="num">4</span><span class="den">9</span></span> +
+                          <span class="frac"><span class="num">2</span><span class="den">9</span></span> =
+                          <span class="frac"><span class="num">6</span><span class="den">9</span></span>
+                        </div>
+                      </div>
+
+                      <div class="c-sub-col">
+                        <div class="c-calc-step-line">
+                          <strong>c)</strong>
+                          <span>=</span>
+                          <span class="frac"><span class="num">(-5) + 8</span><span class="den">20</span></span> =
+                          <span class="frac"><span class="num">3</span><span class="den">20</span></span>
+                        </div>
+                        <div class="c-calc-step-line">
+                          <strong>d)</strong>
+                          <span>=</span>
+                          <span class="frac"><span class="num">25</span><span class="den">30</span></span> +
+                          <span class="frac"><span class="num">9</span><span class="den">30</span></span> =
+                          <span class="frac"><span class="num">34</span><span class="den">30</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Chá»n 2 cĂ¢u rĂºt gá»n & Banner tá»•ng káº¿t -->
+                <div class="c-simplify-box" id="c-item-3">
+                  <div style="font-size: 15.5px; font-weight: 800;">
+                    âœ“ Chá»n <strong>2 cĂ¢u</strong> cáº§n rĂºt gá»n vá» phĂ¢n sá»‘ tá»‘i giáº£n:
+                  </div>
+                  <div class="c-choice-grid">
+                    <button type="button" class="c-opt-btn" onclick="toggleCSimplifyChoice('a', this)">a) 2/7</button>
+                    <button type="button" class="c-opt-btn" onclick="toggleCSimplifyChoice('b', this)">b) 6/9 = 2/3</button>
+                    <button type="button" class="c-opt-btn" onclick="toggleCSimplifyChoice('c', this)">c) 3/20</button>
+                    <button type="button" class="c-opt-btn" onclick="toggleCSimplifyChoice('d', this)">d) 34/30 = 17/15</button>
+                  </div>
+                  <div id="c-choice-msg" style="font-size: 14.5px; font-weight: 700; min-height: 18px;"></div>
+                </div>
+
+                <div class="c-summary-banner" id="c-summary-banner">
+                  âœ“ ÄĂ¡p Ă¡n chuáº©n: &nbsp;
+                  a) <span class="frac"><span class="num">2</span><span class="den">7</span></span> &nbsp;Â·&nbsp;
+                  b) <span class="frac"><span class="num">2</span><span class="den">3</span></span> &nbsp;Â·&nbsp;
+                  c) <span class="frac"><span class="num">3</span><span class="den">20</span></span> &nbsp;Â·&nbsp;
+                  d) <span class="frac"><span class="num">17</span><span class="den">15</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB R: REVIEW ==================== -->
+        <section id="panel-R" class="panel">
+          <div class="cr-decorated-shell">
+            <div id="r-bg-decor" class="scenic-bg-svg"></div>
+
+            <div class="cr-foreground">
+              <div class="r-workspace">
+                <!-- Cá»™t trĂ¡i: Quy trĂ¬nh 3 bÆ°á»›c -->
+                <div class="r-column" id="r-left-col" onclick="advanceRLeft()">
+                  <div class="r-col-head">
+                    <span>Quy trĂ¬nh 3 bÆ°á»›c</span>
+                    <span class="step-badge" id="r-left-badge">0/3</span>
+                  </div>
+
+                  <div class="r-cards-list">
+                    <div class="r-card" id="r-left-1">
+                      <div class="r-card-title">â‘  Máº«u sá»‘</div>
+                      <div class="r-card-desc">CĂ¹ng máº«u vs. KhĂ¡c máº«u (<strong>BCNN â” MSC â” Quy Ä‘á»“ng</strong>)</div>
+                    </div>
+
+                    <div class="r-card" id="r-left-2">
+                      <div class="r-card-title">â‘¡ Tá»­ sá»‘</div>
+                      <div class="r-card-desc">Cá»™ng/trá»« tá»­, giá»¯ nguyĂªn máº«u: <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">m</span></span></span> âˆ’ <span class="frac"><span class="num"><span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span> = <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">m</span></span></span> + <span class="frac"><span class="num">-<span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span></div>
+                    </div>
+
+                    <div class="r-card" id="r-left-3">
+                      <div class="r-card-title">â‘¢ RĂºt gá»n</div>
+                      <div class="r-card-desc">ÄÆ°a vá» <strong>phĂ¢n sá»‘ tá»‘i giáº£n</strong> (máº«u dÆ°Æ¡ng)</div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="ctrl-btn cta-orange" id="r-left-btn" onclick="event.stopPropagation(); advanceRLeft()">
+                    â–¶ Tiáº¿p theo
+                  </button>
+                </div>
+
+                <!-- Cá»™t pháº£i: CĂ´ng thá»©c & Cáº£nh bĂ¡o lá»—i sai -->
+                <div class="r-column locked" id="r-right-col" onclick="advanceRRight()">
+                  <div class="r-col-head">
+                    <span>CĂ´ng thá»©c &amp; LÆ°u Ă½</span>
+                    <span class="step-badge" id="r-right-badge">0/3</span>
+                  </div>
+
+                  <div class="r-cards-list">
+                    <div class="r-card" id="r-right-1">
+                      <div class="r-card-title">CĂ¹ng máº«u</div>
+                      <div class="r-card-desc">
+                        <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">m</span></span></span> +
+                        <span class="frac"><span class="num"><span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span> =
+                        <span class="frac"><span class="num"><span class="math-var">a</span> + <span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span>
+                        &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <span class="frac"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">m</span></span></span> âˆ’
+                        <span class="frac"><span class="num"><span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span> =
+                        <span class="frac"><span class="num"><span class="math-var">a</span> âˆ’ <span class="math-var">b</span></span><span class="den"><span class="math-var">m</span></span></span>
+                      </div>
+                    </div>
+
+                    <div class="r-card" id="r-right-2">
+                      <div class="r-card-title">KhĂ¡c máº«u</div>
+                      <div class="r-card-desc">
+                        Quy Ä‘á»“ng vá» cĂ¹ng máº«u dÆ°Æ¡ng â” Cá»™ng/trá»« nhÆ° cĂ¹ng máº«u
+                      </div>
+                    </div>
+
+                    <div class="r-card warn" id="r-right-3">
+                      <div class="r-card-title">â ï¸ 3 Báº«y cáº§n trĂ¡nh</div>
+                      <div class="r-card-desc">
+                        1) Nháº§m dáº¥u <strong>âˆ’ (âˆ’) â” +</strong><br/>
+                        2) KhĂ´ng cá»™ng/trá»« hai máº«u sá»‘<br/>
+                        3) QuĂªn <strong>rĂºt gá»n tá»‘i giáº£n</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="ctrl-btn cta-orange" id="r-right-btn" style="display: none;" onclick="event.stopPropagation(); advanceRRight()">
+                    â–¶ Tiáº¿p theo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== POPUP PHáº¦N D (2 Cá»˜T: TRĂI Äáº¶T TĂNH & KĂ HIá»†U - PHáº¢I CĂ‚U Há»I Gá»¢I Má») ==================== -->
+    <div class="modal-overlay" id="d-popup-modal" onclick="if(event.target===this) closeDPopup(false)">
+      <div class="egg-popup-card">
+        <div class="popup-bookmark-ribbon" id="d-pop-letter">a</div>
+
+        <div class="popup-header">
+          <div class="popup-title-left">
+            <div class="popup-expr-title" id="d-pop-expr"></div>
+            <span class="type-badge shown" id="d-pop-type-badge"></span>
+          </div>
+          <button type="button" class="popup-close-x" onclick="closeDPopup(false)" title="ÄĂ³ng">âœ•</button>
+        </div>
+
+        <div class="popup-body">
+          <div class="d-popup-two-col">
+            <!-- Cá»™t trĂ¡i: CĂ¡c bÆ°á»›c Ä‘áº·t tĂ­nh & kĂ½ hiá»‡u -->
+            <div class="d-calc-pane">
+              <div class="d-pane-header-tag">Äáº·t tĂ­nh tá»«ng bÆ°á»›c</div>
+
+              <div class="d-calc-lines" id="d-calc-lines-container"></div>
+
+              <!-- BÆ°á»›c cuá»‘i: CĂ´ng thá»©c tá»•ng quĂ¡t chuáº©n SGK -->
+              <div class="d-formula-box" id="d-beat-formula"></div>
+            </div>
+
+            <!-- Cá»™t pháº£i: CĂ¢u há»i dáº«n dáº¯t -->
+            <div class="d-question-pane">
+              <div class="d-pane-header-tag orange">CĂ¢u há»i gá»£i má»Ÿ</div>
+
+              <div class="d-q-list">
+                <div class="d-q-bubble visible" id="d-q-bubble-1"></div>
+                <div class="d-q-bubble" id="d-q-bubble-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="popup-footer">
+          <span class="step-badge" id="d-pop-step-tag">1/5</span>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="ctrl-btn" id="d-pop-prev-btn" onclick="stepDPopup(-1)" disabled title="LĂ¹i">â—€</button>
+            <button type="button" class="ctrl-btn cta-orange" id="d-pop-next-btn" onclick="stepDPopup(1)" title="Tiáº¿p theo">â–¶</button>
+            <button type="button" class="ctrl-btn" id="d-pop-return-btn" style="display: none; background: var(--success-green); color: #fff; border-color: var(--success-green);" onclick="closeDPopup(true)">âœ“ Quay láº¡i</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== POPUP PHáº¦N S TOĂ€N MĂ€N HĂŒNH (34% ÄIá»€N ÄĂP ĂN + 66% Báº¢NG NHĂP Rá»˜NG) ==================== -->
+    <div class="modal-overlay" id="s-popup-modal" onclick="if(event.target===this) closeSPopup(false)">
+      <div class="egg-popup-card full-stage-popup">
+        <div class="popup-bookmark-ribbon" id="s-pop-letter">a</div>
+
+        <div class="popup-header">
+          <div class="popup-title-left">
+            <div class="popup-expr-title" id="s-pop-expr"></div>
+          </div>
+          <button type="button" class="popup-close-x" onclick="closeSPopup(false)" title="ÄĂ³ng">âœ•</button>
+        </div>
+
+        <div class="popup-body">
+          <div class="s-popup-grid">
+            <!-- Cá»™t trĂ¡i (~34%): Äiá»n káº¿t quáº£ rĂºt gá»n cuá»‘i cĂ¹ng -->
+            <div class="s-fill-pane">
+              <div class="s-pane-label">Káº¿t quáº£ tá»‘i giáº£n</div>
+
+              <div class="s-equation-stage">
+                <span id="s-pop-eq-left"></span>
+                <span>=</span>
+                <div style="display: inline-flex; flex-direction: column; align-items: center;">
+                  <input type="text" id="s-pop-num-input" class="s-big-frac-input" placeholder="..." autocomplete="off" onkeydown="if(event.key==='Enter') submitSPopup()" />
+                  <div class="s-big-frac-bar"></div>
+                  <input type="text" id="s-pop-den-input" class="s-big-frac-input" placeholder="..." autocomplete="off" onkeydown="if(event.key==='Enter') submitSPopup()" />
+                </div>
+              </div>
+
+              <div class="s-popup-feedback" id="s-pop-feedback"></div>
+            </div>
+
+            <!-- Cá»™t pháº£i (~66%): Báº£ng nhĂ¡p tá»± do Canvas siĂªu rá»™ng -->
+            <div class="s-scratch-pane">
+              <div class="scratch-toolbar">
+                <span style="font-size: 15.5px; font-weight: 800; color: var(--text-secondary);">Báº£ng nhĂ¡p</span>
+                <div class="scratch-tools-group">
+                  <button type="button" class="scratch-btn active" id="tool-pen-btn" onclick="setScratchTool('pen')">BĂºt máº£nh</button>
+                  <button type="button" class="scratch-btn" id="tool-bold-btn" onclick="setScratchTool('bold')">BĂºt Ä‘áº­m</button>
+                  <button type="button" class="scratch-btn" id="tool-eraser-btn" onclick="setScratchTool('eraser')">Táº©y</button>
+                  <button type="button" class="scratch-btn" onclick="clearScratchCanvas()">XĂ³a nhĂ¡p</button>
+                </div>
+              </div>
+              <div class="scratch-canvas-wrap" id="scratch-canvas-wrap">
+                <canvas id="scratch-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="popup-footer">
+          <button type="button" class="dock-btn" onclick="openExerciseDirect()" style="border-color: var(--academic-blue); color: var(--academic-blue);">
+            â†— Exercise
+          </button>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="ctrl-btn" onclick="closeSPopup(false)">âœ• Quay láº¡i</button>
+            <button type="button" class="ctrl-btn cta-orange" onclick="submitSPopup()">âœ“ Ná»™p bĂ i</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL CĂ€I Äáº¶T LINK EXERCISE (GIĂO VIĂN) ==================== -->
+    <div class="modal-overlay" id="teacher-pin-modal" onclick="if(event.target===this) closeTeacherLinkModal()">
+      <div class="pin-modal-card">
+        <div style="font-size: 18px; font-weight: 800;">CĂ i Ä‘áº·t link Exercise</div>
+        <input type="password" id="gv-pin-input" class="pin-input" placeholder="Nháº­p mĂ£ PIN (máº·c Ä‘á»‹nh: toan6)" />
+        <input type="url" id="gv-url-input" class="pin-input" placeholder="DĂ¡n link Exercise (https://...)" />
+        <div id="gv-modal-msg" style="font-size: 14.5px; font-weight: 700; min-height: 20px;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="ctrl-btn" onclick="closeTeacherLinkModal()">ÄĂ³ng</button>
+          <button type="button" class="ctrl-btn cta-orange" onclick="saveExerciseLink(false)">LÆ°u link</button>
+          <button type="button" class="ctrl-btn" style="background: var(--success-green); color: #fff; border-color: var(--success-green);" onclick="saveExerciseLink(true)">â†— LÆ°u &amp; Má»Ÿ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh cĂ´ng cá»¥ Ä‘Ă¡y náº±m gá»n trong sĂ¢n kháº¥u 16:9 -->
+    <div class="bottom-dock">
+      <div class="bottom-dock-inner">
+        <div class="dock-group">
+          <a class="dock-btn" href="https://math-e2.github.io/home/sparkle-teacher-toan6.html" title="Trang chá»§">đŸ </a>
+          <button type="button" class="dock-btn" id="dock-prev-tab" onclick="switchPrevTab()" disabled title="LĂ¹i tab">â†</button>
+          <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Äáº·t láº¡i tab">â†º</button>
+
+          <div class="ex-pill-group" id="ex-pill-group">
+            <button type="button" class="ex-open-btn" onclick="openExerciseDirect()">â†— Exercise</button>
+            <button type="button" class="ex-lock-btn" id="ex-lock-btn" onclick="openTeacherLinkModal()" title="KhĂ³a PIN">đŸ”’</button>
+          </div>
+
+          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()" title="Báº­t/táº¯t hiá»‡u á»©ng Ä‘á»™ng Ä‘á»ƒ mÆ°á»£t hÆ¡n trĂªn ClassIn">
+            âœ¨ Hiá»‡u á»©ng
+          </button>
+        </div>
+
+        <div class="dock-group">
+          <button type="button" class="dock-btn" id="gv-s-ans-btn" style="display: none;" onclick="revealAllSForTeacher()">GV: ÄĂ¡p Ă¡n</button>
+          <button type="button" class="next-tab-cta" id="next-tab-cta-btn" onclick="goNextTab()">BÆ°á»›c D â†’</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-brand-line"></div>
+  </div>
+
+  <script>
+    const GV_PIN = "toan6";
+    const DEFAULT_EXERCISE_URL = "";
+    const STORAGE_KEY_EX = "sparkmath_toan6_congtru_phanso_ex_url";
+
+    const TAB_ORDER = ["U", "D", "S", "C", "R"];
+    const TAB_SUBTITLES = {
+      U: "U Â· Äá»c hiá»ƒu",
+      D: "D Â· KhĂ¡m phĂ¡",
+      S: "S Â· Thá»±c hĂ nh",
+      C: "C Â· Kiá»ƒm tra",
+      R: "R Â· Tá»•ng káº¿t"
+    };
+
+    /* CÆ¡ cháº¿ co giĂ£n tá»· lá»‡ 16:9 (1280x720) chuáº©n trĂªn má»i thiáº¿t bá»‹ & ClassIn */
+    function fitStageToWindow() {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitStageToWindow);
+    window.addEventListener("orientationchange", () => setTimeout(fitStageToWindow, 120));
+    fitStageToWindow();
+
+    /* Báº­t/Táº¯t hiá»‡u á»©ng Ä‘á»™ng cho ClassIn x-way browser */
+    let effectsEnabled = true;
+    function toggleEffectsMode() {
+      effectsEnabled = !effectsEnabled;
+      const stage = document.getElementById("stage");
+      const btn = document.getElementById("fx-toggle-btn");
+      stage.classList.toggle("reduce-fx", !effectsEnabled);
+      btn.classList.toggle("fx-off", !effectsEnabled);
+      btn.textContent = effectsEnabled ? "âœ¨ Hiá»‡u á»©ng" : "âœ¨ Táº¯t hiá»‡u á»©ng";
+    }
+
+    /* Helper táº¡o HTML phĂ¢n sá»‘ chuáº©n cĂ³ gáº¡ch ngang */
+    function fracHtml(num, den, sizeClass = "") {
+      return `<span class="frac ${sizeClass}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
+    /* Ă‚m thanh Web Audio API (offline 100%, khĂ´ng lag) */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === "crack") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.09);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === "success") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            const start = now + i * 0.065;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.16, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.26);
+          });
+        } else if (type === "error") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        }
+      } catch (e) {}
+    }
+
+    /* Dá»¯ liá»‡u 4 cĂ¢u a, b, c, d â€” KĂ½ hiá»‡u trá»±c quan, Ă­t chá»¯, há»i trÆ°á»›c -> Ä‘áº·t tĂ­nh sau */
+    const QUESTIONS = [
+      {
+        id: "a",
+        type: "same",
+        typeLabel: "CĂ¹ng máº«u",
+        birdColor: "#FF7A00",
+        birdWing: "#EA580C",
+        birdBelly: "#FFEDD5",
+        exprHtml: `${fracHtml("-3", "7", "lg")} + ${fracHtml("5", "7", "lg")}`,
+        exprXlHtml: `${fracHtml("-3", "7", "xl")} + ${fracHtml("5", "7", "xl")}`,
+        ansNum: "2",
+        ansDen: "7",
+        dQ1: "1. LĂ m sao Ä‘á»ƒ giáº£i Ä‘Æ°á»£c bĂ i nĂ y?",
+        dCalcStep1: `= ${fracHtml("(-3) + 5", "7", "lg")} <span class="d-sign-pill">Máº«u chung = 7</span>`,
+        dQ2: "2. PhĂ©p tĂ­nh (-3) + 5 = ? Sau Ä‘Ă³ ta lĂ m gĂ¬ tiáº¿p?",
+        dCalcStep2: `= ${fracHtml("2", "7", "lg")} <span class="d-sign-pill">âœ“ Tá»‘i giáº£n</span>`,
+        dFormulaHtml: `${fracHtml("<span class='math-var'>a</span>", "<span class='math-var'>m</span>", "lg")} + ${fracHtml("<span class='math-var'>b</span>", "<span class='math-var'>m</span>", "lg")} = ${fracHtml("<span class='math-var'>a</span> + <span class='math-var'>b</span>", "<span class='math-var'>m</span>", "lg")}`
+      },
+      {
+        id: "b",
+        type: "same",
+        typeLabel: "CĂ¹ng máº«u",
+        birdColor: "#2563EB",
+        birdWing: "#1D4ED8",
+        birdBelly: "#DBEAFE",
+        exprHtml: `${fracHtml("4", "9", "lg")} âˆ’ (${fracHtml("-2", "9", "lg")})`,
+        exprXlHtml: `${fracHtml("4", "9", "xl")} âˆ’ (${fracHtml("-2", "9", "xl")})`,
+        ansNum: "2",
+        ansDen: "3",
+        unreducedNum: "6",
+        unreducedDen: "9",
+        dQ1: "1. BĂ i nĂ y ta giáº£i tÆ°Æ¡ng tá»± nhÆ° tháº¿ nĂ o? Tá»­ sá»‘ cĂ³ gĂ¬ cáº§n chĂº Ă½?",
+        dCalcStep1: `= ${fracHtml("4", "9", "lg")} + ${fracHtml("2", "9", "lg")} <span class="d-sign-pill">âˆ’ (âˆ’) â” +</span>`,
+        dQ2: "2. BÆ°á»›c tiáº¿p theo lĂ  gĂ¬?",
+        dCalcStep2: `= ${fracHtml("6", "9", "lg")} = ${fracHtml("2", "3", "lg")} <span class="d-sign-pill">Ă· 3</span>`,
+        dFormulaHtml: `${fracHtml("<span class='math-var'>a</span>", "<span class='math-var'>m</span>", "lg")} âˆ’ ${fracHtml("<span class='math-var'>b</span>", "<span class='math-var'>m</span>", "lg")} = ${fracHtml("<span class='math-var'>a</span>", "<span class='math-var'>m</span>", "lg")} + ${fracHtml("-<span class='math-var'>b</span>", "<span class='math-var'>m</span>", "lg")} = ${fracHtml("<span class='math-var'>a</span> âˆ’ <span class='math-var'>b</span>", "<span class='math-var'>m</span>", "lg")}`
+      },
+      {
+        id: "c",
+        type: "diff",
+        typeLabel: "KhĂ¡c máº«u",
+        birdColor: "#16A34A",
+        birdWing: "#15803D",
+        birdBelly: "#DCFCE7",
+        exprHtml: `${fracHtml("-1", "4", "lg")} + ${fracHtml("2", "5", "lg")}`,
+        exprXlHtml: `${fracHtml("-1", "4", "xl")} + ${fracHtml("2", "5", "xl")}`,
+        ansNum: "3",
+        ansDen: "20",
+        dQ1: "1. Máº«u sá»‘ khĂ¡c nhau, ta cáº§n lĂ m gĂ¬ má»›i tĂ­nh Ä‘Æ°á»£c?",
+        dCalcStep1: `= ${fracHtml("-5", "20", "lg")} + ${fracHtml("8", "20", "lg")} <span class="d-sign-pill">MSC = 20</span>`,
+        dQ2: "2. ÄĂ£ cĂ¹ng máº«u 20, ta lĂ m gĂ¬ tiáº¿p?",
+        dCalcStep2: `= ${fracHtml("3", "20", "lg")} <span class="d-sign-pill">(-5) + 8 = 3</span>`,
+        dFormulaHtml: `${fracHtml("<span class='math-var'>a</span>", "<span class='math-var'>b</span>", "lg")} + ${fracHtml("<span class='math-var'>c</span>", "<span class='math-var'>d</span>", "lg")} = ${fracHtml("<span class='math-var'>a</span> Â· <span class='math-var'>d</span>", "<span class='math-var'>b</span> Â· <span class='math-var'>d</span>", "lg")} + ${fracHtml("<span class='math-var'>b</span> Â· <span class='math-var'>c</span>", "<span class='math-var'>b</span> Â· <span class='math-var'>d</span>", "lg")}`
+      },
+      {
+        id: "d",
+        type: "diff",
+        typeLabel: "KhĂ¡c máº«u",
+        birdColor: "#EF2C21",
+        birdWing: "#B91C1C",
+        birdBelly: "#FEE2E2",
+        exprHtml: `${fracHtml("5", "6", "lg")} âˆ’ (${fracHtml("-3", "10", "lg")})`,
+        exprXlHtml: `${fracHtml("5", "6", "xl")} âˆ’ (${fracHtml("-3", "10", "xl")})`,
+        ansNum: "17",
+        ansDen: "15",
+        unreducedNum: "34",
+        unreducedDen: "30",
+        dQ1: "1. MSC bĂ i nĂ y báº±ng bao nhiĂªu?",
+        dCalcStep1: `= ${fracHtml("25", "30", "lg")} âˆ’ (${fracHtml("-9", "30", "lg")}) <span class="d-sign-pill">MSC = 30</span>`,
+        dQ2: "2. Káº¿t quáº£ phĂ©p tĂ­nh rĂºt gá»n lĂ  máº¥y?",
+        dCalcStep2: `= ${fracHtml("25", "30", "lg")} + ${fracHtml("9", "30", "lg")} = ${fracHtml("34", "30", "lg")} = ${fracHtml("17", "15", "lg")} <span class="d-sign-pill">Ă· 2</span>`,
+        dFormulaHtml: `${fracHtml("<span class='math-var'>a</span>", "<span class='math-var'>b</span>", "lg")} âˆ’ ${fracHtml("<span class='math-var'>c</span>", "<span class='math-var'>d</span>", "lg")} = ${fracHtml("<span class='math-var'>a</span> Â· <span class='math-var'>d</span>", "<span class='math-var'>b</span> Â· <span class='math-var'>d</span>", "lg")} âˆ’ ${fracHtml("<span class='math-var'>b</span> Â· <span class='math-var'>c</span>", "<span class='math-var'>b</span> Â· <span class='math-var'>d</span>", "lg")}`
+      }
+    ];
+
+    /* Tráº¡ng thĂ¡i á»©ng dá»¥ng + Debounce chá»‘ng cháº¡m kĂ©p trĂªn ClassIn */
+    const state = {
+      activeTab: "U",
+      uStep: 1,
+      uHatched: { a: false, b: false, c: false, d: false },
+
+      dExplored: { a: false, b: false, c: false, d: false },
+      dCurrentId: null,
+      dPopupStep: 1,
+
+      sSolved: { a: false, b: false, c: false, d: false },
+      sCurrentId: null,
+
+      cWarmupStep: 0,
+      cSimplifySelected: { a: false, b: false, c: false, d: false },
+      cAllDone: false,
+
+      rLeftCount: 0,
+      rRightCount: 0,
+      lastStepTime: 0
+    };
+
+    function canStepNow() {
+      const now = Date.now();
+      if (now - state.lastStepTime < 180) return false;
+      state.lastStepTime = now;
+      return true;
+    }
+
+    /* Háº­u cáº£nh SVG áº¥m dá»‹u, nháº¹ GPU (tá»‘i Æ°u cho x-way browser ClassIn) */
+    function buildWarmScenicSvg() {
+      return `
+        <svg viewBox="0 0 1280 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="1280" height="540" fill="#F8F4EA" />
+          <circle cx="1160" cy="75" r="95" fill="#FFEDD5" opacity="0.6" />
+          <g class="cloud-drift" opacity="0.7">
+            <path d="M160 85 Q180 60 212 66 Q238 45 268 66 Q296 64 306 85 Z" fill="#FFFFFF" />
+            <path d="M820 68 Q838 46 866 52 Q890 34 918 52 Q944 50 954 68 Z" fill="#FFFFFF" />
+          </g>
+          <path d="M0 285 Q320 215 640 275 T1280 245 L1280 540 L0 540 Z" fill="#EFE6D5" opacity="0.75" />
+          <path d="M0 375 Q380 315 760 375 T1280 345 L1280 540 L0 540 Z" fill="#E8DCC6" opacity="0.65" />
+          <g class="foliage-sway">
+            <path d="M1230 540 Q1212 475 1194 454 Q1222 475 1238 540 Z" fill="#86EFAC" opacity="0.65" />
+            <path d="M1248 540 Q1260 486 1274 468 Q1268 494 1256 540 Z" fill="#4ADE80" opacity="0.55" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /* Dá»±ng SVG á»” trá»©ng 3D má»m + hiá»‡u á»©ng ná»©t tia sĂ¡ng Spark + chĂº chim ná»Ÿ */
+    function buildNestSvg(q, uidSuffix) {
+      const gradId = `eggGrad-${q.id}-${uidSuffix}`;
+      return `
+        <svg class="egg-svg" viewBox="0 0 176 168" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="${gradId}" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="65%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="88" cy="148" rx="54" ry="11" fill="#78350F" opacity="0.18" />
+          <path d="M30 112 C30 90, 146 90, 146 112 C146 135, 30 135, 30 112 Z" fill="#9A3412" />
+
+          <g class="egg-whole-group">
+            <path d="M88 22 C56 22, 40 66, 40 100 C40 126, 60 138, 88 138 C116 138, 136 126, 136 100 C136 66, 120 22, 88 22 Z"
+                  fill="url(#${gradId})" stroke="#CBD5E1" stroke-width="2" />
+            <ellipse cx="68" cy="54" rx="9" ry="18" transform="rotate(-20 68 54)" fill="#FFFFFF" opacity="0.9" />
+            <circle cx="98" cy="92" r="4.5" fill="#CBD5E1" opacity="0.55" />
+            <circle cx="72" cy="96" r="5.5" fill="#CBD5E1" opacity="0.55" />
+            <path d="M66 78 L78 86 L89 77 L101 86 L112 79" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          </g>
+
+          <g class="crack-flash-group">
+            <polygon points="88,46 95,68 118,64 100,80 114,98 92,90 88,112 82,90 60,98 74,80 56,64 79,68"
+                     fill="#FF7A00" stroke="#EF2C21" stroke-width="2" />
+          </g>
+
+          <g class="bird-hatched-group">
+            <g class="bird-body-bob">
+              <ellipse cx="53" cy="80" rx="10" ry="16" transform="rotate(-24 53 80)" fill="${q.birdWing}" />
+              <ellipse cx="123" cy="80" rx="10" ry="16" transform="rotate(24 123 80)" fill="${q.birdWing}" />
+              <circle cx="88" cy="76" r="32" fill="${q.birdColor}" />
+              <ellipse cx="88" cy="87" rx="20" ry="16" fill="${q.birdBelly}" opacity="0.9" />
+              <path d="M81 45 C78 32, 88 29, 90 42 C95 31, 104 36, 97 46" fill="${q.birdColor}" />
+              <circle cx="76" cy="70" r="5.5" fill="#1E293B" />
+              <circle cx="100" cy="70" r="5.5" fill="#1E293B" />
+              <circle cx="77.8" cy="68" r="2" fill="#FFFFFF" />
+              <circle cx="101.8" cy="68" r="2" fill="#FFFFFF" />
+              <polygon points="82,78 94,78 88,88" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2" stroke-linejoin="round" />
+            </g>
+
+            <path class="shell-left-piece" d="M42 96 L56 104 L71 95 L88 106 L88 136 C61 136, 42 124, 42 96 Z"
+                  fill="url(#${gradId})" stroke="#CBD5E1" stroke-width="2" />
+            <path class="shell-right-piece" d="M88 106 L105 95 L120 104 L134 96 C134 124, 115 136, 88 136 Z"
+                  fill="url(#${gradId})" stroke="#CBD5E1" stroke-width="2" />
+          </g>
+
+          <path d="M26 110 C26 146, 150 146, 150 110 C128 122, 48 122, 26 110 Z" fill="#D97706" />
+          <path d="M32 117 C60 128, 116 128, 144 117" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M38 126 C64 136, 112 136, 138 126" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function normalizeNumStr(val) {
+      return String(val || "").trim().replace(/\s+/g, "").replace(/[âˆ’â€“â€”]/g, "-");
+    }
+
+    function updateEggHudCounter() {
+      const hud = document.getElementById("egg-hud-counter");
+      let count = 0;
+      if (state.activeTab === "U") count = Object.values(state.uHatched).filter(Boolean).length;
+      else if (state.activeTab === "D") count = Object.values(state.dExplored).filter(Boolean).length;
+      else if (state.activeTab === "S") count = Object.values(state.sSolved).filter(Boolean).length;
+      else count = 4;
+      hud.textContent = `đŸ¥ ${count}/4`;
+    }
+
+    /* ==================== TAB U: UNDERSTAND ==================== */
+    function stepU(delta) {
+      if (!canStepNow()) return;
+      const next = state.uStep + delta;
+      if (next < 1 || next > 5) return;
+      state.uStep = next;
+      updateUUI();
+    }
+
+    function updateUUI() {
+      const qEl = document.getElementById("u-q-text");
+      const aEl = document.getElementById("u-a-text");
+      const badge = document.getElementById("u-step-badge");
+      const prevBtn = document.getElementById("u-prev-btn");
+      const nextBtn = document.getElementById("u-next-btn");
+
+      badge.textContent = `${state.uStep}/5`;
+      prevBtn.disabled = state.uStep <= 1;
+      nextBtn.disabled = state.uStep >= 5;
+
+      if (state.uStep === 1) {
+        qEl.textContent = "1. Äá» bĂ i yĂªu cáº§u tĂ­nh nhá»¯ng phĂ©p tĂ­nh gĂ¬?";
+        aEl.classList.remove("visible");
+      } else if (state.uStep === 2) {
+        qEl.textContent = "1. Äá» bĂ i yĂªu cáº§u tĂ­nh nhá»¯ng phĂ©p tĂ­nh gĂ¬?";
+        aEl.innerHTML = "Cá»™ng (<strong>a, c</strong>) vĂ  trá»« (<strong>b, d</strong>) cĂ¡c phĂ¢n sá»‘.";
+        aEl.classList.add("visible");
+      } else if (state.uStep === 3) {
+        qEl.textContent = "2. CĂ¢u a, b lĂ  cá»™ng trá»« phĂ¢n sá»‘ nhÆ° tháº¿ nĂ o? CĂ¢u c, d thĂ¬ sao?";
+        aEl.classList.remove("visible");
+      } else if (state.uStep === 4) {
+        qEl.textContent = "2. CĂ¢u a, b lĂ  cá»™ng trá»« phĂ¢n sá»‘ nhÆ° tháº¿ nĂ o? CĂ¢u c, d thĂ¬ sao?";
+        aEl.innerHTML = "<strong>a, b:</strong> CĂ¹ng máº«u &nbsp;|&nbsp; <strong>c, d:</strong> KhĂ¡c máº«u";
+        aEl.classList.add("visible");
+      } else if (state.uStep === 5) {
+        qEl.textContent = "3. HĂ£y thá»­ nhĂ©! Nháº­p káº¿t quáº£ tá»‘i giáº£n Ä‘á»ƒ Ä‘áº­p trá»©ng:";
+        aEl.classList.remove("visible");
+      }
+
+      const container = document.getElementById("u-egg-arena");
+      const showLabels = state.uStep >= 4;
+      const showInputs = state.uStep >= 5;
+
+      container.innerHTML = QUESTIONS.map((q, idx) => {
+        const hatched = state.uHatched[q.id];
+        return `
+          <div class="egg-station egg-slot-${idx} ${showInputs && !hatched ? "clickable" : ""} ${hatched ? "hatched" : ""}" id="u-station-${q.id}">
+            <span class="type-badge ${q.type} ${showLabels ? "shown" : ""}">${q.typeLabel}</span>
+
+            <div class="nest-visual-wrap" onclick="if(${showInputs}) checkSingleUEgg('${q.id}')" title="${showInputs ? "Kiá»ƒm tra" : ""}">
+              ${buildNestSvg(q, "u")}
+            </div>
+
+            <div class="capsule-card">
+              <span class="capsule-letter">${q.id}</span>
+              <div class="capsule-math">
+                ${q.exprHtml}
+                ${showInputs ? `
+                  <span>=</span>
+                  <div class="u-ans-inputs interactive-zone">
+                    <input type="text" id="u-num-${q.id}" class="mini-frac-input ${hatched ? "valid" : ""}" value="${hatched ? q.ansNum : ""}" ${hatched ? "disabled" : ""} placeholder="?" autocomplete="off" onkeydown="if(event.key==='Enter') checkSingleUEgg('${q.id}')" />
+                    <div class="mini-frac-bar"></div>
+                    <input type="text" id="u-den-${q.id}" class="mini-frac-input ${hatched ? "valid" : ""}" value="${hatched ? q.ansDen : ""}" ${hatched ? "disabled" : ""} placeholder="?" autocomplete="off" onkeydown="if(event.key==='Enter') checkSingleUEgg('${q.id}')" />
+                  </div>
+                ` : ""}
+              </div>
+              ${showInputs ? `
+                <button type="button" class="u-capsule-check-btn interactive-zone ${hatched ? "done" : ""}" onclick="checkSingleUEgg('${q.id}')" ${hatched ? "disabled" : ""} title="Kiá»ƒm tra">
+                  ${hatched ? "âœ“" : "â¡"}
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="u-station-hint" id="u-hint-${q.id}"></div>
+          </div>
+        `;
+      }).join("");
+
+      updateEggHudCounter();
+    }
+
+    function checkSingleUEgg(id) {
+      if (state.uStep < 5 || state.uHatched[id]) return;
+      const q = QUESTIONS.find(item => item.id === id);
+      const numEl = document.getElementById(`u-num-${id}`);
+      const denEl = document.getElementById(`u-den-${id}`);
+      const hintEl = document.getElementById(`u-hint-${id}`);
+      const stationEl = document.getElementById(`u-station-${id}`);
+
+      const numVal = normalizeNumStr(numEl.value);
+      const denVal = normalizeNumStr(denEl.value);
+
+      if (!numVal || !denVal) {
+        numEl.classList.add("invalid");
+        denEl.classList.add("invalid");
+        hintEl.style.background = "var(--error-soft)";
+        hintEl.style.color = "var(--error-red-dark)";
+        hintEl.textContent = "Nháº­p Ä‘á»§ tá»­, máº«u!";
+        playSound("error");
+        return;
+      }
+
+      if (numVal === q.ansNum && denVal === q.ansDen) {
+        numEl.classList.remove("invalid");
+        denEl.classList.remove("invalid");
+        numEl.classList.add("valid");
+        denEl.classList.add("valid");
+        hintEl.textContent = "";
+        hintEl.style.background = "transparent";
+
+        playSound("crack");
+        stationEl.classList.add("cracking");
+        setTimeout(() => {
+          stationEl.classList.remove("cracking");
+          state.uHatched[id] = true;
+          playSound("success");
+          updateUUI();
+          checkTabCompletion();
+        }, 420);
+      } else {
+        numEl.classList.add("invalid");
+        denEl.classList.add("invalid");
+        hintEl.style.background = "var(--error-soft)";
+        hintEl.style.color = "var(--error-red-dark)";
+        playSound("error");
+        hintEl.textContent = (q.unreducedNum && numVal === q.unreducedNum && denVal === q.unreducedDen)
+          ? "ChÆ°a rĂºt gá»n!"
+          : "Thá»­ láº¡i nhĂ©!";
+      }
+    }
+
+    /* ==================== TAB D: DISCOVER ==================== */
+    function renderDEggArena() {
+      const container = document.getElementById("d-egg-arena");
+      const exploredCount = Object.values(state.dExplored).filter(Boolean).length;
+      document.getElementById("d-progress-badge").textContent = `đŸ¥ ${exploredCount}/4`;
+
+      container.innerHTML = QUESTIONS.map((q, idx) => {
+        const hatched = state.dExplored[q.id];
+        return `
+          <div class="egg-station egg-slot-${idx} clickable ${hatched ? "hatched" : ""}" id="d-station-${q.id}" onclick="openDEggPopup('${q.id}')">
+            <span class="type-badge ${q.type} shown">${q.typeLabel}</span>
+
+            <div class="nest-visual-wrap">
+              ${buildNestSvg(q, "d")}
+            </div>
+
+            <div class="capsule-card">
+              <span class="capsule-letter">${q.id}</span>
+              <div class="capsule-math">${q.exprHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateEggHudCounter();
+    }
+
+    function openDEggPopup(id) {
+      const q = QUESTIONS.find(item => item.id === id);
+      const stationEl = document.getElementById(`d-station-${id}`);
+      if (stationEl && !state.dExplored[id]) {
+        playSound("crack");
+        stationEl.classList.add("cracking");
+      }
+
+      setTimeout(() => {
+        if (stationEl) stationEl.classList.remove("cracking");
+        state.dCurrentId = id;
+        state.dPopupStep = 1;
+
+        document.getElementById("d-pop-letter").textContent = q.id;
+        document.getElementById("d-pop-expr").innerHTML = q.exprXlHtml;
+        const typeBadge = document.getElementById("d-pop-type-badge");
+        typeBadge.textContent = q.typeLabel;
+        typeBadge.className = `type-badge ${q.type} shown`;
+
+        document.getElementById("d-calc-lines-container").innerHTML = `
+          <div class="d-calc-row step-shown">${q.exprXlHtml}</div>
+          <div class="d-calc-row step-hidden" id="d-calc-line-1">${q.dCalcStep1}</div>
+          <div class="d-calc-row step-hidden step-final" id="d-calc-line-2">${q.dCalcStep2}</div>
+        `;
+
+        document.getElementById("d-q-bubble-1").innerHTML = q.dQ1;
+        document.getElementById("d-q-bubble-2").innerHTML = q.dQ2;
+        document.getElementById("d-beat-formula").innerHTML = q.dFormulaHtml;
+
+        updateDPopupUI();
+        document.getElementById("d-popup-modal").classList.add("open");
+      }, state.dExplored[id] ? 0 : 400);
+    }
+
+    function stepDPopup(delta) {
+      if (!canStepNow()) return;
+      const next = state.dPopupStep + delta;
+      if (next < 1 || next > 5) return;
+      state.dPopupStep = next;
+      updateDPopupUI();
+    }
+
+    function updateDPopupUI() {
+      const s = state.dPopupStep;
+      document.getElementById("d-pop-step-tag").textContent = `${s}/5`;
+
+      document.getElementById("d-q-bubble-1").classList.toggle("visible", s >= 1);
+
+      const line1 = document.getElementById("d-calc-line-1");
+      if (line1) line1.className = `d-calc-row ${s >= 2 ? "step-shown" : "step-hidden"}`;
+
+      document.getElementById("d-q-bubble-2").classList.toggle("visible", s >= 3);
+
+      const line2 = document.getElementById("d-calc-line-2");
+      if (line2) line2.className = `d-calc-row step-final ${s >= 4 ? "step-shown" : "step-hidden"}`;
+
+      document.getElementById("d-beat-formula").classList.toggle("visible", s >= 5);
+
+      document.getElementById("d-pop-prev-btn").disabled = s <= 1;
+      document.getElementById("d-pop-next-btn").style.display = s < 5 ? "inline-flex" : "none";
+      document.getElementById("d-pop-return-btn").style.display = s >= 5 ? "inline-flex" : "none";
+    }
+
+    function closeDPopup(markCompleted) {
+      document.getElementById("d-popup-modal").classList.remove("open");
+      if (markCompleted && state.dCurrentId) {
+        if (!state.dExplored[state.dCurrentId]) {
+          playSound("success");
+        }
+        state.dExplored[state.dCurrentId] = true;
+        renderDEggArena();
+        checkTabCompletion();
+      }
+    }
+
+    /* ==================== TAB S: SOLVE (POPUP TOĂ€N MĂ€N HĂŒNH 16:9) ==================== */
+    function renderSEggArena() {
+      const container = document.getElementById("s-egg-arena");
+      const solvedCount = Object.values(state.sSolved).filter(Boolean).length;
+      document.getElementById("s-progress-badge").textContent = `đŸ¥ ${solvedCount}/4`;
+
+      container.innerHTML = QUESTIONS.map((q, idx) => {
+        const hatched = state.sSolved[q.id];
+        return `
+          <div class="egg-station egg-slot-${idx} clickable ${hatched ? "hatched" : ""}" id="s-station-${q.id}" onclick="openSEggPopup('${q.id}')">
+            <span class="type-badge ${q.type} shown">${q.typeLabel}</span>
+
+            <div class="nest-visual-wrap">
+              ${buildNestSvg(q, "s")}
+            </div>
+
+            <div class="capsule-card">
+              <span class="capsule-letter">${q.id}</span>
+              <div class="capsule-math">
+                ${q.exprHtml}
+                ${hatched ? `
+                  <span>=</span>
+                  ${fracHtml(q.ansNum, q.ansDen, "lg")}
+                ` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateEggHudCounter();
+    }
+
+    function openSEggPopup(id) {
+      const q = QUESTIONS.find(item => item.id === id);
+      const stationEl = document.getElementById(`s-station-${id}`);
+      if (stationEl && !state.sSolved[id]) {
+        playSound("crack");
+        stationEl.classList.add("cracking");
+      }
+
+      setTimeout(() => {
+        if (stationEl) stationEl.classList.remove("cracking");
+        state.sCurrentId = id;
+
+        document.getElementById("s-pop-letter").textContent = q.id;
+        document.getElementById("s-pop-expr").innerHTML = q.exprXlHtml;
+        document.getElementById("s-pop-eq-left").innerHTML = q.exprXlHtml;
+
+        const numIn = document.getElementById("s-pop-num-input");
+        const denIn = document.getElementById("s-pop-den-input");
+        const fb = document.getElementById("s-pop-feedback");
+
+        numIn.classList.remove("valid", "invalid");
+        denIn.classList.remove("valid", "invalid");
+        fb.textContent = "";
+        fb.style.background = "transparent";
+
+        if (state.sSolved[id]) {
+          numIn.value = q.ansNum;
+          denIn.value = q.ansDen;
+          numIn.classList.add("valid");
+          denIn.classList.add("valid");
+        } else {
+          numIn.value = "";
+          denIn.value = "";
+        }
+
+        document.getElementById("s-popup-modal").classList.add("open");
+        requestAnimationFrame(() => {
+          initScratchCanvas();
+          if (!state.sSolved[id]) numIn.focus();
+        });
+      }, state.sSolved[id] ? 0 : 400);
+    }
+
+    function submitSPopup() {
+      if (!state.sCurrentId) return;
+      const q = QUESTIONS.find(item => item.id === state.sCurrentId);
+      const numIn = document.getElementById("s-pop-num-input");
+      const denIn = document.getElementById("s-pop-den-input");
+      const fb = document.getElementById("s-pop-feedback");
+
+      const numVal = normalizeNumStr(numIn.value);
+      const denVal = normalizeNumStr(denIn.value);
+
+      numIn.classList.remove("valid", "invalid");
+      denIn.classList.remove("valid", "invalid");
+
+      if (!numVal || !denVal) {
+        numIn.classList.add("invalid");
+        denIn.classList.add("invalid");
+        fb.style.background = "var(--error-soft)";
+        fb.style.color = "var(--error-red-dark)";
+        fb.textContent = "âœ• Nháº­p Ä‘á»§ tá»­ sá»‘ vĂ  máº«u sá»‘!";
+        playSound("error");
+        return;
+      }
+
+      if (numVal === q.ansNum && denVal === q.ansDen) {
+        numIn.classList.add("valid");
+        denIn.classList.add("valid");
+        fb.style.background = "var(--success-soft)";
+        fb.style.color = "var(--success-green-dark)";
+        fb.textContent = "âœ“ ChĂ­nh xĂ¡c!";
+        playSound("success");
+
+        setTimeout(() => {
+          state.sSolved[q.id] = true;
+          closeSPopup(true);
+        }, 500);
+      } else {
+        numIn.classList.add("invalid");
+        denIn.classList.add("invalid");
+        fb.style.background = "var(--error-soft)";
+        fb.style.color = "var(--error-red-dark)";
+        playSound("error");
+
+        fb.textContent = (q.unreducedNum && numVal === q.unreducedNum && denVal === q.unreducedDen)
+          ? `âœ• ${numVal}/${denVal} chÆ°a rĂºt gá»n tá»‘i giáº£n!`
+          : "âœ• ChÆ°a Ä‘Ăºng, kiá»ƒm tra láº¡i nhĂ©!";
+      }
+    }
+
+    function closeSPopup(completed) {
+      document.getElementById("s-popup-modal").classList.remove("open");
+      if (completed) {
+        renderSEggArena();
+        checkTabCompletion();
+      }
+    }
+
+    function revealAllSForTeacher() {
+      QUESTIONS.forEach(q => { state.sSolved[q.id] = true; });
+      playSound("success");
+      renderSEggArena();
+      checkTabCompletion();
+    }
+
+    /* ==================== Báº¢NG NHĂP CANVAS Tá»I Æ¯U CLASSIN X-WAY BROWSER ==================== */
+    let scratchCtx = null;
+    let isDrawing = false;
+    let scratchTool = "pen";
+
+    function initScratchCanvas() {
+      const wrap = document.getElementById("scratch-canvas-wrap");
+      const canvas = document.getElementById("scratch-canvas");
+      if (!canvas || !wrap) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = wrap.offsetWidth || 720;
+      const h = wrap.offsetHeight || 480;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+
+      scratchCtx = canvas.getContext("2d");
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scratchCtx.lineCap = "round";
+      scratchCtx.lineJoin = "round";
+
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * w,
+          y: ((e.clientY - rect.top) / rect.height) * h
+        };
+      }
+
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        isDrawing = true;
+        const pos = getCanvasCoords(e);
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(pos.x, pos.y);
+      };
+      canvas.onpointermove = (e) => {
+        if (!isDrawing) return;
+        const pos = getCanvasCoords(e);
+        if (scratchTool === "eraser") {
+          scratchCtx.globalCompositeOperation = "destination-out";
+          scratchCtx.lineWidth = 22;
+        } else if (scratchTool === "bold") {
+          scratchCtx.globalCompositeOperation = "source-over";
+          scratchCtx.strokeStyle = "#1D4ED8";
+          scratchCtx.lineWidth = 4;
+        } else {
+          scratchCtx.globalCompositeOperation = "source-over";
+          scratchCtx.strokeStyle = "#1E293B";
+          scratchCtx.lineWidth = 2.2;
+        }
+        scratchCtx.lineTo(pos.x, pos.y);
+        scratchCtx.stroke();
+      };
+      canvas.onpointerup = (e) => {
+        isDrawing = false;
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      };
+      canvas.onpointercancel = () => { isDrawing = false; };
+    }
+
+    function setScratchTool(tool) {
+      scratchTool = tool;
+      document.getElementById("tool-pen-btn").classList.toggle("active", tool === "pen");
+      document.getElementById("tool-bold-btn").classList.toggle("active", tool === "bold");
+      document.getElementById("tool-eraser-btn").classList.toggle("active", tool === "eraser");
+    }
+
+    function clearScratchCanvas() {
+      const canvas = document.getElementById("scratch-canvas");
+      if (canvas && scratchCtx) {
+        scratchCtx.save();
+        scratchCtx.setTransform(1, 0, 0, 1, 0, 0);
+        scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+        scratchCtx.restore();
+      }
+    }
+
+    /* ==================== TAB C: CHECK ==================== */
+    function advanceCWarmup(idx) {
+      if (!canStepNow()) return;
+      if (idx === 1 && state.cWarmupStep === 0) {
+        state.cWarmupStep = 1;
+        document.getElementById("c-warmup-ans-1").classList.add("visible");
+        document.getElementById("c-warmup-2").classList.remove("locked");
+      } else if (idx === 2 && state.cWarmupStep === 1) {
+        state.cWarmupStep = 2;
+        document.getElementById("c-warmup-ans-2").classList.add("visible");
+        document.getElementById("c-item-1").classList.add("visible");
+      }
+    }
+
+    function handleCCheck(step) {
+      if (step === 1) {
+        const checked = document.getElementById("c-chk-1").checked;
+        document.getElementById("c-item-1").classList.toggle("checked", checked);
+        document.getElementById("c-item-2").classList.toggle("visible", checked);
+        if (!checked) {
+          document.getElementById("c-chk-2").checked = false;
+          document.getElementById("c-item-2").classList.remove("checked");
+          document.getElementById("c-item-3").classList.remove("visible");
+          document.getElementById("c-summary-banner").classList.remove("visible");
+          state.cAllDone = false;
+          checkTabCompletion();
+        }
+      } else if (step === 2) {
+        const checked = document.getElementById("c-chk-2").checked;
+        document.getElementById("c-item-2").classList.toggle("checked", checked);
+        document.getElementById("c-item-3").classList.toggle("visible", checked);
+        if (!checked) {
+          document.getElementById("c-summary-banner").classList.remove("visible");
+          state.cAllDone = false;
+          checkTabCompletion();
+        }
+      }
+    }
+
+    function toggleCSimplifyChoice(id, btnEl) {
+      const msgEl = document.getElementById("c-choice-msg");
+      if (id === "b" || id === "d") {
+        state.cSimplifySelected[id] = !state.cSimplifySelected[id];
+        btnEl.classList.toggle("selected-ok", state.cSimplifySelected[id]);
+        msgEl.style.color = "var(--success-green-dark)";
+        msgEl.textContent = "âœ“ ÄĂºng! Cáº§n rĂºt gá»n tiáº¿p.";
+      } else {
+        btnEl.classList.add("selected-err");
+        msgEl.style.color = "var(--error-red-dark)";
+        msgEl.textContent = "âœ• ÄĂ£ tá»‘i giáº£n rá»“i!";
+        playSound("error");
+        setTimeout(() => btnEl.classList.remove("selected-err"), 650);
+      }
+
+      if (state.cSimplifySelected.b && state.cSimplifySelected.d) {
+        document.getElementById("c-summary-banner").classList.add("visible");
+        state.cAllDone = true;
+        playSound("success");
+        checkTabCompletion();
+      }
+    }
+
+    /* ==================== TAB R: REVIEW ==================== */
+    function advanceRLeft() {
+      if (!canStepNow() || state.rLeftCount >= 3) return;
+      state.rLeftCount++;
+      document.getElementById(`r-left-${state.rLeftCount}`).classList.add("visible");
+      document.getElementById("r-left-badge").textContent = `${state.rLeftCount}/3`;
+
+      if (state.rLeftCount === 3) {
+        document.getElementById("r-left-btn").style.display = "none";
+        document.getElementById("r-right-col").classList.remove("locked");
+        document.getElementById("r-right-btn").style.display = "inline-flex";
+      }
+    }
+
+    function advanceRRight() {
+      if (!canStepNow() || state.rLeftCount < 3 || state.rRightCount >= 3) return;
+      state.rRightCount++;
+      document.getElementById(`r-right-${state.rRightCount}`).classList.add("visible");
+      document.getElementById("r-right-badge").textContent = `${state.rRightCount}/3`;
+
+      if (state.rRightCount === 3) {
+        document.getElementById("r-right-btn").style.display = "none";
+        document.getElementById("ex-pill-group").classList.add("unlocked");
+        document.getElementById("ex-lock-btn").style.display = "none";
+        playSound("success");
+        checkTabCompletion();
+      }
+    }
+
+    /* ==================== ÄIá»€U HÆ¯á»NG & HOĂ€N Táº¤T ==================== */
+    function checkTabCompletion() {
+      const t = state.activeTab;
+      let done = false;
+
+      if (t === "U") done = Object.values(state.uHatched).every(Boolean);
+      if (t === "D") done = Object.values(state.dExplored).every(Boolean);
+      if (t === "S") done = Object.values(state.sSolved).every(Boolean);
+      if (t === "C") done = state.cAllDone;
+      if (t === "R") done = state.rRightCount >= 3;
+
+      document.getElementById(`nav-${t}`).classList.toggle("done", done);
+
+      const nextCta = document.getElementById("next-tab-cta-btn");
+      const idx = TAB_ORDER.indexOf(t);
+      if (done && idx < TAB_ORDER.length - 1) {
+        const nextTab = TAB_ORDER[idx + 1];
+        nextCta.textContent = `BÆ°á»›c ${nextTab} â†’`;
+        nextCta.style.display = "inline-flex";
+      } else {
+        nextCta.style.display = "none";
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      TAB_ORDER.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+
+      document.getElementById("stage-subtitle").textContent = TAB_SUBTITLES[tab];
+      document.getElementById("dock-prev-tab").disabled = TAB_ORDER.indexOf(tab) <= 0;
+      document.getElementById("gv-s-ans-btn").style.display = tab === "S" ? "inline-flex" : "none";
+
+      updateEggHudCounter();
+      checkTabCompletion();
+    }
+
+    function switchPrevTab() {
+      const idx = TAB_ORDER.indexOf(state.activeTab);
+      if (idx > 0) switchTab(TAB_ORDER[idx - 1]);
+    }
+
+    function goNextTab() {
+      const idx = TAB_ORDER.indexOf(state.activeTab);
+      if (idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1]);
+    }
+
+    function resetActiveTab() {
+      const t = state.activeTab;
+      document.getElementById(`nav-${t}`).classList.remove("done");
+
+      if (t === "U") {
+        state.uStep = 1;
+        state.uHatched = { a: false, b: false, c: false, d: false };
+        updateUUI();
+      } else if (t === "D") {
+        state.dExplored = { a: false, b: false, c: false, d: false };
+        renderDEggArena();
+      } else if (t === "S") {
+        state.sSolved = { a: false, b: false, c: false, d: false };
+        renderSEggArena();
+      } else if (t === "C") {
+        state.cWarmupStep = 0;
+        state.cSimplifySelected = { a: false, b: false, c: false, d: false };
+        state.cAllDone = false;
+        document.getElementById("c-warmup-ans-1").classList.remove("visible");
+        document.getElementById("c-warmup-ans-2").classList.remove("visible");
+        document.getElementById("c-warmup-2").classList.add("locked");
+        document.getElementById("c-chk-1").checked = false;
+        document.getElementById("c-chk-2").checked = false;
+        document.getElementById("c-item-1").classList.remove("checked", "visible");
+        document.getElementById("c-item-2").classList.remove("checked", "visible");
+        document.getElementById("c-item-3").classList.remove("visible");
+        document.getElementById("c-summary-banner").classList.remove("visible");
+        document.querySelectorAll(".c-opt-btn").forEach(b => b.classList.remove("selected-ok", "selected-err"));
+        document.getElementById("c-choice-msg").textContent = "";
+      } else if (t === "R") {
+        state.rLeftCount = 0;
+        state.rRightCount = 0;
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById(`r-left-${i}`).classList.remove("visible");
+          document.getElementById(`r-right-${i}`).classList.remove("visible");
+        }
+        document.getElementById("r-left-badge").textContent = "0/3";
+        document.getElementById("r-right-badge").textContent = "0/3";
+        document.getElementById("r-left-btn").style.display = "inline-flex";
+        document.getElementById("r-right-btn").style.display = "none";
+        document.getElementById("r-right-col").classList.add("locked");
+      }
+
+      updateEggHudCounter();
+      checkTabCompletion();
+    }
+
+    function handleStageClick(e) {
+      if (e.target.closest("button, input, select, textarea, label, a, canvas, .interactive-zone, .c-q-card")) return;
+      if (state.activeTab === "U" && state.uStep < 5) {
+        stepU(1);
+      } else if (state.activeTab === "C" && state.cWarmupStep < 2) {
+        advanceCWarmup(state.cWarmupStep + 1);
+      }
+    }
+
+    /* ==================== QUáº¢N LĂ LINK EXERCISE (SAFE LOCALSTORAGE) ==================== */
+    function getExerciseUrl() {
+      try {
+        return (localStorage.getItem(STORAGE_KEY_EX) || DEFAULT_EXERCISE_URL || "").trim();
+      } catch (err) {
+        return (DEFAULT_EXERCISE_URL || "").trim();
+      }
+    }
+
+    function openExerciseDirect() {
+      const url = getExerciseUrl();
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        openTeacherLinkModal("Nháº­p PIN Ä‘á»ƒ dĂ¡n link Exercise:", "var(--error-red-dark)");
+      }
+    }
+
+    function openTeacherLinkModal(notice, color) {
+      document.getElementById("gv-pin-input").value = "";
+      document.getElementById("gv-url-input").value = getExerciseUrl();
+      const msg = document.getElementById("gv-modal-msg");
+      msg.style.color = color || "var(--text-secondary)";
+      msg.textContent = notice || "";
+      document.getElementById("teacher-pin-modal").classList.add("open");
+    }
+
+    function closeTeacherLinkModal() {
+      document.getElementById("teacher-pin-modal").classList.remove("open");
+    }
+
+    function saveExerciseLink(andOpen) {
+      const pin = document.getElementById("gv-pin-input").value.trim();
+      const url = document.getElementById("gv-url-input").value.trim();
+      const msg = document.getElementById("gv-modal-msg");
+
+      if (pin !== GV_PIN) {
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = "Sai mĂ£ PIN!";
+        return;
+      }
+      if (!url || !/^https?:\/\//i.test(url)) {
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = "Link pháº£i báº¯t Ä‘áº§u báº±ng http:// hoáº·c https://";
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_EX, url);
+      } catch (err) {}
+
+      msg.style.color = "var(--success-green-dark)";
+      msg.textContent = "âœ“ ÄĂ£ lÆ°u link!";
+
+      if (andOpen) {
+        closeTeacherLinkModal();
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    /* PhĂ­m táº¯t toĂ n cá»¥c */
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+
+      if (e.key === "Escape") {
+        closeDPopup(false);
+        closeSPopup(false);
+        closeTeacherLinkModal();
+        return;
+      }
+
+      if (document.getElementById("d-popup-modal").classList.contains("open")) {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          stepDPopup(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepDPopup(-1);
+        }
+        return;
+      }
+
+      if (document.querySelector(".modal-overlay.open")) return;
+
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (state.activeTab === "U" && state.uStep < 5) {
+          e.preventDefault();
+          stepU(1);
+        } else if (state.activeTab === "C" && state.cWarmupStep < 2) {
+          e.preventDefault();
+          advanceCWarmup(state.cWarmupStep + 1);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (state.activeTab === "U" && state.uStep > 1) {
+          e.preventDefault();
+          stepU(-1);
+        }
+      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        switchTab(TAB_ORDER[Number(e.key) - 1]);
+      }
+    });
+
+    /* Khá»Ÿi táº¡o cáº£nh ná»n áº¥m dá»‹u & sĂ¢n kháº¥u */
+    const warmBg = buildWarmScenicSvg();
+    document.getElementById("u-scenic-bg").innerHTML = warmBg;
+    document.getElementById("d-scenic-bg").innerHTML = warmBg;
+    document.getElementById("s-scenic-bg").innerHTML = warmBg;
+    document.getElementById("c-bg-decor").innerHTML = warmBg;
+    document.getElementById("r-bg-decor").innerHTML = warmBg;
+
+    updateUUI();
+    renderDEggArena();
+    renderSEggArena();
+  </script>
+</body>
+</html>
