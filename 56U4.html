@@ -36,6 +36,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     html, body {
       width: 100%;
       height: 100vh;
@@ -366,7 +371,7 @@
       transform: rotate(24deg);
     }
 
-    /* ==================== MỤC U (BÁM SÁT ẢNH 1) ==================== */
+    /* ==================== MỤC U ==================== */
     .u-top-bar {
       display: flex;
       align-items: center;
@@ -425,7 +430,7 @@
       padding-left: 8px;
     }
 
-    /* ==================== MỤC D (BÁM SÁT ẢNH 2 - 7 BƯỚC CLICK-TO-REVEAL) ==================== */
+    /* ==================== MỤC D ==================== */
     .d-header-bar {
       display: flex;
       align-items: center;
@@ -477,7 +482,6 @@
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
     }
 
-    /* Hai khung Số âm và Số dương song song */
     .d-groups-row {
       display: flex;
       align-items: stretch;
@@ -513,7 +517,6 @@
       color: #0f172a;
     }
 
-    /* Hai thẻ kết quả BCNN phía dưới */
     .d-bcnn-row {
       display: flex;
       align-items: center;
@@ -554,19 +557,44 @@
       box-shadow: 0 5px 12px rgba(126, 34, 206, 0.12);
     }
 
-    /* ==================== MỤC S (ĐỂ TRỐNG CHO HS TỰ LÀM + NÚT MẮT XEM ĐÁP ÁN MẪU) ==================== */
+    /* ==================== MỤC S (Ô PHÂN SỐ TRỐNG CHO HỌC SINH TỰ NHẬP) ==================== */
     .s-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .s-actions-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .s-action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: Tahoma, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .s-action-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .s-action-btn.check {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(21, 128, 61, 0.28);
+    }
+    .s-action-btn.clear {
+      background: #ffffff;
+      color: #475569;
+      border: 2px solid #cbd5e1;
     }
 
     .s-ans-toggle-btn {
@@ -574,11 +602,12 @@
       color: #92400e;
       border: 1.5px solid #f59e0b;
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 5px 10px;
       font-family: Tahoma, sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .s-ans-toggle-btn:hover { background: #fde68a; }
@@ -586,9 +615,10 @@
     .s-steps-col {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 9px;
       flex: 1;
       justify-content: center;
+      margin-top: 6px;
     }
 
     .s-step-card {
@@ -596,12 +626,13 @@
       border: 2.5px solid #cbd5e1;
       border-left: 10px solid #7c3aed;
       border-radius: 15px;
-      padding: 10px 18px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .s-step-card.b1 { border-left-color: #7e22ce; }
@@ -609,61 +640,223 @@
     .s-step-card.b3 { border-left-color: #2563eb; }
     .s-step-card.b4 { border-left-color: #16a34a; }
 
+    .s-step-card.is-correct {
+      border-color: #22c55e;
+      background-color: #f0fdf4;
+    }
+
+    .s-step-card.is-wrong {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+
     .s-step-title-group {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      width: 390px;
+      width: 285px;
       flex-shrink: 0;
     }
 
     .s-step-main-title {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 18px;
+      gap: 8px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .s-step-sub-hint {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #64748b;
     }
 
     .s-tag {
       color: #ffffff;
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 3px 11px;
+      padding: 3px 9px;
       border-radius: 8px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .student-work-blank {
       flex: 1;
-      min-height: 62px;
+      min-height: 76px;
       border-radius: 12px;
-      border: 2.5px dashed #94a3b8;
-      background: repeating-linear-gradient(
-        to bottom,
-        #f8fafc 0px,
-        #f8fafc 29px,
-        #e2e8f0 30px
-      );
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 6px 16px;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 12px;
+      cursor: default;
+      min-width: 0;
     }
 
-    .student-work-label {
+    .s-step-card.is-correct .student-work-blank {
+      border-color: #22c55e;
+      background: #ffffff;
+    }
+
+    .s-step-card.is-wrong .student-work-blank {
+      border-color: #ef4444;
+      background: #ffffff;
+    }
+
+    .student-input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .student-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    .row-label {
       font-size: 14px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+
+    /* Ô phân số tự nhập */
+    .frac-input-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .frac-num,
+    .frac-den {
+      width: 44px;
+      height: 26px;
+      text-align: center;
+      font-family: Tahoma, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.8px solid #94a3b8;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .frac-input-box.tall .frac-num,
+    .frac-input-box.tall .frac-den {
+      width: 48px;
+      height: 29px;
+      font-size: 17.5px;
+    }
+
+    .frac-num:focus,
+    .frac-den:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.2);
+    }
+
+    .frac-input-bar {
+      width: 48px;
+      height: 2.5px;
+      background: #1e293b;
+      border-radius: 2px;
+    }
+
+    .frac-input-box.tall .frac-input-bar {
+      width: 52px;
+    }
+
+    .s-math-sym {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .s-sep-sym {
+      font-size: 19px;
+      font-weight: 700;
+      color: #64748b;
+      margin: 0 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .s-divider-sym {
+      font-size: 22px;
+      font-weight: 700;
       color: #94a3b8;
-      font-style: italic;
+      margin: 0 10px;
+      flex-shrink: 0;
+    }
+
+    /* Ô chọn dấu so sánh */
+    .cmp-select {
+      width: 34px;
+      height: 32px;
+      text-align: center;
+      text-align-last: center;
+      font-family: Tahoma, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fff7ed;
+      border: 1.8px solid #f59e0b;
+      border-radius: 7px;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+    }
+
+    .cmp-select.tall {
+      width: 38px;
+      height: 36px;
+      font-size: 21px;
+    }
+
+    .cmp-select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.2);
+    }
+
+    .s-status-badge {
+      font-size: 19px;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    #s-feedback-bar {
+      min-height: 22px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 2px;
     }
 
     .teacher-sample-ans {
@@ -674,9 +867,12 @@
       font-size: 16.5px;
       font-weight: 700;
       color: #1e3a8a;
+      justify-content: center;
+      flex: 1;
     }
 
-    #panel-S.show-sample .student-work-label { display: none; }
+    #panel-S.show-sample .student-input-area,
+    #panel-S.show-sample .s-status-badge { display: none; }
     #panel-S.show-sample .teacher-sample-ans { display: flex; }
     #panel-S.show-sample .student-work-blank {
       border-style: solid;
@@ -684,7 +880,7 @@
       background: #eff6ff;
     }
 
-    /* ==================== MỤC C (TRỤC SỐ TRỰC QUAN + KIỂM TRA 3 TIÊU CHÍ + CHỐT QUY TẮC) ==================== */
+    /* ==================== MỤC C ==================== */
     .c-header-bar {
       display: flex;
       align-items: center;
@@ -701,7 +897,6 @@
       margin-top: 6px;
     }
 
-    /* Thẻ Trục số trực quan */
     .c-numberline-card {
       background: #ffffff;
       border: 2.5px solid #cbd5e1;
@@ -721,7 +916,6 @@
       font-weight: 700;
     }
 
-    /* Thẻ 3 tiêu chí kiểm tra */
     .c-criteria-card {
       background: var(--blue-soft);
       border: 2.5px solid #3b82f6;
@@ -757,7 +951,6 @@
       line-height: 1.38;
     }
 
-    /* Thẻ chốt quy tắc ghi nhớ */
     .c-rule-card {
       background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
       border: 3px solid #f97316;
@@ -800,10 +993,8 @@
         </linearGradient>
       </defs>
 
-      <!-- Giấy da nền -->
       <rect width="1280" height="720" fill="url(#parchmentGrad)" />
 
-      <!-- Trụ gỗ & tiểu cảnh lá cây -->
       <rect x="24" y="0" width="24" height="690" fill="#7c4418" />
       <rect x="30" y="0" width="8" height="690" fill="#9c5923" />
       <ellipse cx="62" cy="692" rx="34" ry="16" fill="#7f8c8d" />
@@ -861,10 +1052,9 @@
     <!-- Vùng sân khấu nội dung chính -->
     <div id="content-area" onclick="nextStep(event)">
 
-      <!-- ==================== MỤC U (UNDERSTAND - BÁM SÁT ẢNH 1) ==================== -->
+      <!-- ==================== MỤC U ==================== -->
       <div id="panel-U" class="mode-panel active">
         <div class="paper-board">
-          <!-- Bước 1: Tiêu đề đề bài + thanh điều khiển góc trên -->
           <div class="u-top-bar step-reveal shown" data-step="1">
             <div class="u-prompt-heading">
               Sắp xếp dãy phân số sau theo thứ tự tăng dần:
@@ -878,7 +1068,6 @@
             </div>
           </div>
 
-          <!-- Bước 1 (dãy phân số lớn) + Bước 2 (bóng thoại hồng bên phải) -->
           <div class="u-middle-row">
             <div class="u-fractions-display step-reveal shown" data-step="1">
               <span class="frac xl"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
@@ -897,7 +1086,6 @@
             </div>
           </div>
 
-          <!-- Bước 3: Thẻ gợi ý quan sát đặc điểm dãy phân số -->
           <div class="u-observe-card step-reveal" data-step="3">
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
               <span>🔍 <strong>Quan sát dãy số:</strong> Dãy gồm <span class="txt-red">3 phân số âm</span> (</span>
@@ -917,7 +1105,6 @@
             </div>
           </div>
 
-          <!-- Bước 4: Bóng thoại vàng góc dưới trái "Hãy thử nhé!" -->
           <div class="u-bottom-row">
             <div class="oval-yellow-bubble step-reveal" data-step="4">
               Hãy thử<br/>nhé!
@@ -926,10 +1113,9 @@
         </div>
       </div>
 
-      <!-- ==================== MỤC D (DIRECTION - BÁM SÁT ẢNH 2, 7 BƯỚC CLICK-TO-REVEAL) ==================== -->
+      <!-- ==================== MỤC D ==================== -->
       <div id="panel-D" class="mode-panel">
         <div class="paper-board">
-          <!-- Bước 1: Đề bài trên cùng + nút điều khiển -->
           <div class="d-header-bar step-reveal shown" data-step="1">
             <div class="d-title-txt">
               Sắp xếp dãy phân số sau theo thứ tự tăng dần:
@@ -944,9 +1130,7 @@
           </div>
 
           <div class="d-layout-grid">
-            <!-- Cột trái: Luồng phân tích 2 bước -->
             <div class="d-left-flow">
-              <!-- Bước 1: Dãy phân số đề bài + Thẻ Bước 1 -->
               <div class="d-seq-inline step-reveal shown" data-step="1">
                 <span class="frac md"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
                 <span>;</span>
@@ -963,7 +1147,6 @@
                 Bước 1: Chia làm 2 nhóm <span class="txt-red">số âm</span> và <span class="txt-blue">số dương</span>
               </div>
 
-              <!-- Bước 2: Hai khung phân loại song song Số âm & Số dương -->
               <div class="d-groups-row step-reveal" data-step="2">
                 <div class="d-group-box">
                   <div class="d-group-title txt-red">Số âm</div>
@@ -986,31 +1169,25 @@
                 </div>
               </div>
 
-              <!-- Bước 4: Thẻ Bước 2 -->
               <div class="d-step-banner step-reveal" data-step="4">
                 Bước 2: <span class="txt-green">Quy đồng</span> và so sánh trên <span style="color:#d946ef; font-weight:700;">trục số</span>
               </div>
 
-              <!-- Bước 7: Hai thẻ kết quả BCNN phía dưới -->
               <div class="d-bcnn-row step-reveal" data-step="7">
                 <div class="d-bcnn-card txt-red">BCNN(8, 24, 9) = 72</div>
                 <div class="d-bcnn-card txt-blue">BCNN(2, 18) = 18</div>
               </div>
             </div>
 
-            <!-- Cột phải: Các bóng thoại gợi mở & Thẻ Tìm BCNN -->
             <div class="d-right-prompts">
-              <!-- Bước 3: Bóng thoại hồng 1 -->
               <div class="oval-pink-bubble step-reveal" data-step="3" style="width:100%;">
                 Tiếp theo chúng<br/>ta sẽ làm gì?
               </div>
 
-              <!-- Bước 5: Bóng thoại hồng 2 -->
               <div class="oval-pink-bubble step-reveal" data-step="5" style="width:100%;">
                 Để quy đồng<br/>phân số, chúng<br/>ta phải tìm gì?
               </div>
 
-              <!-- Bước 6: Thẻ Tìm BCNN -->
               <div class="d-bcnn-badge step-reveal" data-step="6">
                 Tìm BCNN
               </div>
@@ -1019,24 +1196,22 @@
         </div>
       </div>
 
-      <!-- ==================== MỤC S (SOLVE - TRÌNH BÀY BÀI GIẢI, ĐỂ TRỐNG CHO HS + NÚT MẮT ĐÁP ÁN MẪU) ==================== -->
+      <!-- ==================== MỤC S (Ô PHÂN SỐ TRỐNG CHO HỌC SINH TỰ NHẬP) ==================== -->
       <div id="panel-S" class="mode-panel">
         <div class="paper-board">
           <div class="s-header-bar step-reveal shown" data-step="1">
-            <div style="font-size:24px; font-weight:700; color:#0f172a; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-              <span>Trình bày bài giải: Sắp xếp tăng dần</span>
-              <span class="frac sm"><span>−1</span><span class="frac-bar"></span><span>8</span></span>
-              <span>;</span>
-              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>24</span></span>
-              <span>;</span>
-              <span class="frac sm"><span>7</span><span class="frac-bar"></span><span>18</span></span>
-              <span>;</span>
-              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
-              <span>;</span>
+            <div style="font-size:21px; font-weight:700; color:#0f172a; display:flex; align-items:center; flex-wrap:nowrap; gap:3px;">
+              <span>Sắp xếp tăng dần:</span>
+              <span class="frac sm"><span>−1</span><span class="frac-bar"></span><span>8</span></span><span>;</span>
+              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>24</span></span><span>;</span>
+              <span class="frac sm"><span>7</span><span class="frac-bar"></span><span>18</span></span><span>;</span>
+              <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>9</span></span><span>;</span>
               <span class="frac sm"><span>1</span><span class="frac-bar"></span><span>2</span></span>
             </div>
 
             <div class="s-actions-right" onclick="event.stopPropagation()">
+              <button class="s-action-btn check" onclick="checkSAnswers(event)">✔ Kiểm tra</button>
+              <button class="s-action-btn clear" onclick="clearSInputs(event)">↺ Xóa bài</button>
               <button id="s-btn-sample" class="s-ans-toggle-btn" onclick="toggleSampleAnswer(event)" title="Giáo viên: Xem hoặc ẩn đáp án mẫu">👁 Đáp án mẫu</button>
               <span id="s-step-counter" class="mini-step-tag">1/4</span>
               <button class="icon-nav-btn secondary" onclick="prevStep(event)" title="Lùi lại">◀</button>
@@ -1046,17 +1221,54 @@
           </div>
 
           <div class="s-steps-col">
-            <!-- Bước 1 -->
-            <div class="s-step-card b1 step-reveal shown" data-step="1">
+            <!-- Bước 1: Chia hai nhóm âm và dương -->
+            <div id="s-card-b1" class="s-step-card b1 step-reveal shown" data-step="1">
               <div class="s-step-title-group">
                 <div class="s-step-main-title">
                   <span class="s-tag" style="background:#7e22ce;">Bước 1</span>
-                  <span>Chia dãy phân số thành hai nhóm</span>
+                  <span>Chia thành hai nhóm</span>
                 </div>
-                <div class="s-step-sub-hint">(Tách riêng nhóm phân số âm và nhóm phân số dương)</div>
+                <div class="s-step-sub-hint">(Tách riêng phân số âm và dương)</div>
               </div>
-              <div class="student-work-blank">
-                <span class="student-work-label">Phần trình bày của học sinh...</span>
+              <div class="student-work-blank" onclick="event.stopPropagation()">
+                <div class="student-input-area">
+                  <div class="student-input-row">
+                    <span class="row-label txt-red">Âm:</span>
+                    <div class="frac-input-box tall">
+                      <input id="s-b1-nn1" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b1-nd1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm 1" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box tall">
+                      <input id="s-b1-nn2" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b1-nd2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm 2" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box tall">
+                      <input id="s-b1-nn3" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm 3" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b1-nd3" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm 3" />
+                    </div>
+
+                    <span class="s-divider-sym">|</span>
+
+                    <span class="row-label txt-blue">Dương:</span>
+                    <div class="frac-input-box tall">
+                      <input id="s-b1-pn1" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b1-pd1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương 1" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box tall">
+                      <input id="s-b1-pn2" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b1-pd2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương 2" />
+                    </div>
+                  </div>
+                </div>
+                <span id="s-status-b1" class="s-status-badge"></span>
                 <div class="teacher-sample-ans">
                   <span>• <span class="txt-red">Nhóm âm:</span></span>
                   <span class="frac sm txt-red"><span>−1</span><span class="frac-bar"></span><span>8</span></span><span>;</span>
@@ -1069,17 +1281,88 @@
               </div>
             </div>
 
-            <!-- Bước 2 -->
-            <div class="s-step-card b2 step-reveal" data-step="2">
+            <!-- Bước 2: Quy đồng & sắp xếp nhóm phân số âm -->
+            <div id="s-card-b2" class="s-step-card b2 step-reveal" data-step="2">
               <div class="s-step-title-group">
                 <div class="s-step-main-title">
                   <span class="s-tag" style="background:#dc2626;">Bước 2</span>
-                  <span>Quy đồng &amp; sắp xếp nhóm phân số âm</span>
+                  <span>Quy đồng &amp; xếp nhóm âm</span>
                 </div>
-                <div class="s-step-sub-hint">(Chọn MSC = BCNN(8, 24, 9) = 72)</div>
+                <div class="s-step-sub-hint">(MSC = BCNN(8, 24, 9) = 72)</div>
               </div>
-              <div class="student-work-blank">
-                <span class="student-work-label">Phần trình bày của học sinh...</span>
+              <div class="student-work-blank" onclick="event.stopPropagation()">
+                <div class="student-input-area">
+                  <div class="student-input-row">
+                    <span class="row-label txt-red">Quy đồng:</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-on1" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm gốc 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-od1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm gốc 1" />
+                    </div>
+                    <span class="s-math-sym">=</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-en1" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm QĐ 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-ed1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm QĐ 1" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-on2" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm gốc 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-od2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm gốc 2" />
+                    </div>
+                    <span class="s-math-sym">=</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-en2" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm QĐ 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-ed2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm QĐ 2" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-on3" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm gốc 3" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-od3" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm gốc 3" />
+                    </div>
+                    <span class="s-math-sym">=</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-en3" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử âm QĐ 3" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-ed3" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu âm QĐ 3" />
+                    </div>
+                  </div>
+
+                  <div class="student-input-row">
+                    <span class="row-label txt-red">Sắp xếp:</span>
+                    <div class="frac-input-box">
+                      <input id="s-b2-sn1" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử xếp âm 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-sd1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu xếp âm 1" />
+                    </div>
+                    <select id="s-b2-op1" class="cmp-select" aria-label="Dấu âm 1">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box">
+                      <input id="s-b2-sn2" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử xếp âm 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-sd2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu xếp âm 2" />
+                    </div>
+                    <select id="s-b2-op2" class="cmp-select" aria-label="Dấu âm 2">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box">
+                      <input id="s-b2-sn3" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử xếp âm 3" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b2-sd3" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu xếp âm 3" />
+                    </div>
+                  </div>
+                </div>
+                <span id="s-status-b2" class="s-status-badge"></span>
                 <div class="teacher-sample-ans">
                   <span class="frac sm"><span>−1</span><span class="frac-bar"></span><span>8</span></span><span>=</span><span class="frac sm txt-red"><span>−9</span><span class="frac-bar"></span><span>72</span></span><span>;</span>
                   <span class="frac sm"><span>−5</span><span class="frac-bar"></span><span>24</span></span><span>=</span><span class="frac sm txt-red"><span>−15</span><span class="frac-bar"></span><span>72</span></span><span>;</span>
@@ -1092,17 +1375,65 @@
               </div>
             </div>
 
-            <!-- Bước 3 -->
-            <div class="s-step-card b3 step-reveal" data-step="3">
+            <!-- Bước 3: Quy đồng & sắp xếp nhóm phân số dương -->
+            <div id="s-card-b3" class="s-step-card b3 step-reveal" data-step="3">
               <div class="s-step-title-group">
                 <div class="s-step-main-title">
                   <span class="s-tag" style="background:#2563eb;">Bước 3</span>
-                  <span>Quy đồng &amp; sắp xếp nhóm phân số dương</span>
+                  <span>Quy đồng &amp; xếp nhóm dương</span>
                 </div>
-                <div class="s-step-sub-hint">(Chọn MSC = BCNN(2, 18) = 18)</div>
+                <div class="s-step-sub-hint">(MSC = BCNN(2, 18) = 18)</div>
               </div>
-              <div class="student-work-blank">
-                <span class="student-work-label">Phần trình bày của học sinh...</span>
+              <div class="student-work-blank" onclick="event.stopPropagation()">
+                <div class="student-input-area">
+                  <div class="student-input-row">
+                    <span class="row-label txt-blue">Quy đồng:</span>
+                    <div class="frac-input-box">
+                      <input id="s-b3-on1" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương gốc 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-od1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương gốc 1" />
+                    </div>
+                    <span class="s-math-sym">=</span>
+                    <div class="frac-input-box">
+                      <input id="s-b3-en1" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương QĐ 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-ed1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương QĐ 1" />
+                    </div>
+                    <span class="s-sep-sym">;</span>
+                    <div class="frac-input-box">
+                      <input id="s-b3-on2" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương gốc 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-od2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương gốc 2" />
+                    </div>
+                    <span class="s-math-sym">=</span>
+                    <div class="frac-input-box">
+                      <input id="s-b3-en2" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử dương QĐ 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-ed2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu dương QĐ 2" />
+                    </div>
+                  </div>
+
+                  <div class="student-input-row">
+                    <span class="row-label txt-blue">Sắp xếp:</span>
+                    <div class="frac-input-box">
+                      <input id="s-b3-sn1" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử xếp dương 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-sd1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu xếp dương 1" />
+                    </div>
+                    <select id="s-b3-op" class="cmp-select" aria-label="Dấu dương">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box">
+                      <input id="s-b3-sn2" class="frac-num" type="text" inputmode="numeric" maxlength="4" aria-label="Tử xếp dương 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b3-sd2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu xếp dương 2" />
+                    </div>
+                  </div>
+                </div>
+                <span id="s-status-b3" class="s-status-badge"></span>
                 <div class="teacher-sample-ans">
                   <span class="frac sm"><span>1</span><span class="frac-bar"></span><span>2</span></span><span>=</span><span class="frac sm txt-blue"><span>9</span><span class="frac-bar"></span><span>18</span></span><span>;</span>
                   <span>giữ nguyên</span>
@@ -1114,17 +1445,70 @@
               </div>
             </div>
 
-            <!-- Bước 4 -->
-            <div class="s-step-card b4 step-reveal" data-step="4">
+            <!-- Bước 4: Kết luận dãy phân số theo thứ tự tăng dần -->
+            <div id="s-card-b4" class="s-step-card b4 step-reveal" data-step="4">
               <div class="s-step-title-group">
                 <div class="s-step-main-title">
                   <span class="s-tag" style="background:#16a34a;">Bước 4</span>
-                  <span>Kết luận dãy phân số theo thứ tự tăng dần</span>
+                  <span>Kết luận tăng dần</span>
                 </div>
-                <div class="s-step-sub-hint">(Ghép hai nhóm theo chiều từ bé đến lớn)</div>
+                <div class="s-step-sub-hint">(Ghép hai nhóm từ bé đến lớn)</div>
               </div>
-              <div class="student-work-blank">
-                <span class="student-work-label">Phần trình bày của học sinh...</span>
+              <div class="student-work-blank" onclick="event.stopPropagation()">
+                <div class="student-input-area">
+                  <div class="student-input-row">
+                    <div class="frac-input-box tall">
+                      <input id="s-b4-n1" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử kết luận 1" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b4-d1" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu kết luận 1" />
+                    </div>
+                    <select id="s-b4-op1" class="cmp-select tall" aria-label="Dấu kết luận 1">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box tall">
+                      <input id="s-b4-n2" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử kết luận 2" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b4-d2" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu kết luận 2" />
+                    </div>
+                    <select id="s-b4-op2" class="cmp-select tall" aria-label="Dấu kết luận 2">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box tall">
+                      <input id="s-b4-n3" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử kết luận 3" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b4-d3" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu kết luận 3" />
+                    </div>
+                    <select id="s-b4-op3" class="cmp-select tall" aria-label="Dấu kết luận 3">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box tall">
+                      <input id="s-b4-n4" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử kết luận 4" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b4-d4" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu kết luận 4" />
+                    </div>
+                    <select id="s-b4-op4" class="cmp-select tall" aria-label="Dấu kết luận 4">
+                      <option value=""></option>
+                      <option value="<">&lt;</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <div class="frac-input-box tall">
+                      <input id="s-b4-n5" class="frac-num" type="text" inputmode="text" maxlength="4" aria-label="Tử kết luận 5" />
+                      <span class="frac-input-bar"></span>
+                      <input id="s-b4-d5" class="frac-den" type="text" inputmode="numeric" maxlength="3" aria-label="Mẫu kết luận 5" />
+                    </div>
+                  </div>
+                </div>
+                <span id="s-status-b4" class="s-status-badge"></span>
                 <div class="teacher-sample-ans">
                   <span>Thứ tự tăng dần:</span>
                   <span class="frac sm txt-red"><span>−5</span><span class="frac-bar"></span><span>9</span></span>
@@ -1140,10 +1524,12 @@
               </div>
             </div>
           </div>
+
+          <div id="s-feedback-bar"></div>
         </div>
       </div>
 
-      <!-- ==================== MỤC C (CHECK - TRỤC SỐ TRỰC QUAN & KIỂM TRA) ==================== -->
+      <!-- ==================== MỤC C ==================== -->
       <div id="panel-C" class="mode-panel">
         <div class="paper-board">
           <div class="c-header-bar step-reveal shown" data-step="1">
@@ -1160,7 +1546,6 @@
           </div>
 
           <div class="c-body-col">
-            <!-- Bước 1: Trục số trực quan đầy đủ -->
             <div class="c-numberline-card step-reveal shown" data-step="1">
               <div class="c-nl-legend">
                 <span class="txt-red">◀ Phía trái số 0: Nhóm phân số âm (càng xa 0 càng bé)</span>
@@ -1174,18 +1559,14 @@
                   </marker>
                 </defs>
 
-                <!-- Đường trục chính -->
                 <line x1="35" y1="92" x2="965" y2="92" stroke="#1e293b" stroke-width="4" stroke-linecap="round" marker-end="url(#nlArrow)" />
 
-                <!-- Vùng nền nhẹ phân biệt âm và dương -->
                 <rect x="45" y="78" width="545" height="28" rx="6" fill="rgba(220, 38, 38, 0.08)" />
                 <rect x="590" y="78" width="350" height="28" rx="6" fill="rgba(29, 78, 216, 0.08)" />
 
-                <!-- Mốc -1 -->
                 <line x1="80" y1="80" x2="80" y2="104" stroke="#475569" stroke-width="3" />
                 <text x="80" y="130" font-family="Tahoma, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">−1</text>
 
-                <!-- Điểm 1: -5/9 (-40/72) -->
                 <circle cx="195" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
                 <text x="195" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−5</text>
                 <line x1="176" y1="41" x2="214" y2="41" stroke="#dc2626" stroke-width="2.8" />
@@ -1193,7 +1574,6 @@
                 <rect x="148" y="114" width="94" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
                 <text x="195" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−40/72)</text>
 
-                <!-- Điểm 2: -5/24 (-15/72) -->
                 <circle cx="355" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
                 <text x="355" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−5</text>
                 <line x1="336" y1="41" x2="374" y2="41" stroke="#dc2626" stroke-width="2.8" />
@@ -1201,7 +1581,6 @@
                 <rect x="308" y="114" width="94" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
                 <text x="355" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−15/72)</text>
 
-                <!-- Điểm 3: -1/8 (-9/72) -->
                 <circle cx="485" cy="92" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
                 <text x="485" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#dc2626" text-anchor="middle">−1</text>
                 <line x1="467" y1="41" x2="503" y2="41" stroke="#dc2626" stroke-width="2.8" />
@@ -1209,13 +1588,11 @@
                 <rect x="442" y="114" width="86" height="28" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
                 <text x="485" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#991b1b" text-anchor="middle">(−9/72)</text>
 
-                <!-- Mốc 0 ở giữa -->
                 <line x1="590" y1="74" x2="590" y2="110" stroke="#0f172a" stroke-width="4" />
                 <circle cx="590" cy="92" r="7" fill="#0f172a" />
                 <rect x="572" y="118" width="36" height="30" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" />
                 <text x="590" y="139" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">0</text>
 
-                <!-- Điểm 4: 7/18 -->
                 <circle cx="725" cy="92" r="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
                 <text x="725" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">7</text>
                 <line x1="707" y1="41" x2="743" y2="41" stroke="#1d4ed8" stroke-width="2.8" />
@@ -1223,7 +1600,6 @@
                 <rect x="686" y="114" width="78" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
                 <text x="725" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#1e40af" text-anchor="middle">(7/18)</text>
 
-                <!-- Điểm 5: 1/2 (9/18) -->
                 <circle cx="855" cy="92" r="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
                 <text x="855" y="34" font-family="Tahoma, sans-serif" font-size="20" font-weight="bold" fill="#1d4ed8" text-anchor="middle">1</text>
                 <line x1="837" y1="41" x2="873" y2="41" stroke="#1d4ed8" stroke-width="2.8" />
@@ -1231,18 +1607,15 @@
                 <rect x="816" y="114" width="78" height="28" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
                 <text x="855" y="133" font-family="Tahoma, sans-serif" font-size="15.5" font-weight="bold" fill="#1e40af" text-anchor="middle">(9/18)</text>
 
-                <!-- Mốc +1 -->
                 <line x1="935" y1="80" x2="935" y2="104" stroke="#475569" stroke-width="3" />
                 <text x="935" y="130" font-family="Tahoma, sans-serif" font-size="18" font-weight="bold" fill="#475569" text-anchor="middle">1</text>
 
-                <!-- Mũi tên chiều tăng dần dưới đáy -->
                 <text x="500" y="175" font-family="Tahoma, sans-serif" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">
                   Chiều tăng dần từ trái sang phải:  −5/9  &lt;  −5/24  &lt;  −1/8  &lt;  7/18  &lt;  1/2
                 </text>
               </svg>
             </div>
 
-            <!-- Bước 2: Thẻ kiểm tra nhanh 3 tiêu chí -->
             <div class="c-criteria-card step-reveal" data-step="2">
               <div class="c-criteria-title">✅ Kiểm tra nhanh 3 tiêu chí trước khi nộp bài:</div>
               <div class="c-criteria-grid">
@@ -1258,7 +1631,6 @@
               </div>
             </div>
 
-            <!-- Bước 3: Thẻ chốt quy tắc ghi nhớ -->
             <div class="c-rule-card step-reveal" data-step="3">
               <span class="c-rule-badge">📌 GHI NHỚ CHIẾN THUẬT</span>
               Khi sắp xếp hỗn hợp phân số âm và dương, luôn <strong>tách riêng 2 nhóm trước</strong> rồi quy đồng từng nhóm sẽ gọn nhẹ hơn nhiều so với tìm BCNN chung của cả 5 mẫu số (72 và 18 gọn hơn nhiều so với BCNN(8, 24, 9, 18, 2) = 72 cho cả 5 số!).
@@ -1382,6 +1754,159 @@
       }
     }
 
+    /* ==================== KIỂM TRA BÀI LÀM MỤC S ==================== */
+    function normNum(val) {
+      return val.trim().replace(/\u2212/g, "-").replace(/\s+/g, "");
+    }
+
+    function fracStr(nId, dId) {
+      const n = normNum(document.getElementById(nId).value);
+      const d = normNum(document.getElementById(dId).value);
+      if (!n || !d) return "";
+      return `${n}/${d}`;
+    }
+
+    function setCardState(stepKey, isCorrect) {
+      const card = document.getElementById("s-card-" + stepKey);
+      const badge = document.getElementById("s-status-" + stepKey);
+      card.classList.remove("is-correct", "is-wrong");
+      if (isCorrect) {
+        card.classList.add("is-correct");
+        badge.textContent = "✅";
+      } else {
+        card.classList.add("is-wrong");
+        badge.textContent = "❌";
+      }
+    }
+
+    function sameSet(arr, target) {
+      if (arr.some(x => !x)) return false;
+      const a = [...arr].sort();
+      const b = [...target].sort();
+      return a.length === b.length && a.every((v, i) => v === b[i]);
+    }
+
+    function checkSAnswers(e) {
+      if (e) e.stopPropagation();
+      document.getElementById("panel-S").classList.remove("show-sample");
+      document.getElementById("s-btn-sample").textContent = "👁 Đáp án mẫu";
+      stageState.steps.S = stageState.maxSteps.S;
+      renderSteps();
+
+      // Bước 1: Nhóm âm {-1/8, -5/24, -5/9} & Nhóm dương {7/18, 1/2} (không phân biệt thứ tự trong từng nhóm)
+      const negGroup = [
+        fracStr("s-b1-nn1", "s-b1-nd1"),
+        fracStr("s-b1-nn2", "s-b1-nd2"),
+        fracStr("s-b1-nn3", "s-b1-nd3")
+      ];
+      const posGroup = [
+        fracStr("s-b1-pn1", "s-b1-pd1"),
+        fracStr("s-b1-pn2", "s-b1-pd2")
+      ];
+      const b1Ok = sameSet(negGroup, ["-1/8", "-5/24", "-5/9"]) &&
+                   sameSet(posGroup, ["7/18", "1/2"]);
+
+      // Bước 2: Quy đồng MSC = 72 và sắp xếp tăng dần
+      const negEqs = [
+        `${fracStr("s-b2-on1", "s-b2-od1")}=${fracStr("s-b2-en1", "s-b2-ed1")}`,
+        `${fracStr("s-b2-on2", "s-b2-od2")}=${fracStr("s-b2-en2", "s-b2-ed2")}`,
+        `${fracStr("s-b2-on3", "s-b2-od3")}=${fracStr("s-b2-en3", "s-b2-ed3")}`
+      ];
+      const b2EqOk = sameSet(negEqs, ["-1/8=-9/72", "-5/24=-15/72", "-5/9=-40/72"]);
+
+      const b2op1 = document.getElementById("s-b2-op1").value;
+      const b2op2 = document.getElementById("s-b2-op2").value;
+      const s2f = [
+        fracStr("s-b2-sn1", "s-b2-sd1"),
+        fracStr("s-b2-sn2", "s-b2-sd2"),
+        fracStr("s-b2-sn3", "s-b2-sd3")
+      ];
+      const b2SortOk =
+        (b2op1 === "<" && b2op2 === "<" && (
+          sameExact(s2f, ["-5/9", "-5/24", "-1/8"]) ||
+          sameExact(s2f, ["-40/72", "-15/72", "-9/72"])
+        ));
+      const b2Ok = b2EqOk && b2SortOk;
+
+      // Bước 3: Quy đồng MSC = 18 và sắp xếp tăng dần
+      const posEqs = [
+        `${fracStr("s-b3-on1", "s-b3-od1")}=${fracStr("s-b3-en1", "s-b3-ed1")}`,
+        `${fracStr("s-b3-on2", "s-b3-od2")}=${fracStr("s-b3-en2", "s-b3-ed2")}`
+      ];
+      const b3EqOk = sameSet(posEqs, ["1/2=9/18", "7/18=7/18"]);
+
+      const b3op = document.getElementById("s-b3-op").value;
+      const s3f = [
+        fracStr("s-b3-sn1", "s-b3-sd1"),
+        fracStr("s-b3-sn2", "s-b3-sd2")
+      ];
+      const b3SortOk =
+        b3op === "<" && (
+          sameExact(s3f, ["7/18", "1/2"]) ||
+          sameExact(s3f, ["7/18", "9/18"])
+        );
+      const b3Ok = b3EqOk && b3SortOk;
+
+      // Bước 4: Kết luận tăng dần
+      const b4ops = [
+        document.getElementById("s-b4-op1").value,
+        document.getElementById("s-b4-op2").value,
+        document.getElementById("s-b4-op3").value,
+        document.getElementById("s-b4-op4").value
+      ];
+      const b4f = [
+        fracStr("s-b4-n1", "s-b4-d1"),
+        fracStr("s-b4-n2", "s-b4-d2"),
+        fracStr("s-b4-n3", "s-b4-d3"),
+        fracStr("s-b4-n4", "s-b4-d4"),
+        fracStr("s-b4-n5", "s-b4-d5")
+      ];
+      const b4Ok = b4ops.every(op => op === "<") &&
+                   sameExact(b4f, ["-5/9", "-5/24", "-1/8", "7/18", "1/2"]);
+
+      setCardState("b1", b1Ok);
+      setCardState("b2", b2Ok);
+      setCardState("b3", b3Ok);
+      setCardState("b4", b4Ok);
+
+      const fb = document.getElementById("s-feedback-bar");
+      if (b1Ok && b2Ok && b3Ok && b4Ok) {
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Xuất sắc! Bạn đã hoàn thành đúng cả 4 bước.";
+      } else {
+        fb.style.color = "#b91c1c";
+        fb.textContent = "Kiểm tra lại các bước có dấu ❌.";
+      }
+    }
+
+    function sameExact(arr, target) {
+      return arr.length === target.length && arr.every((v, i) => v === target[i]);
+    }
+
+    function clearSInputs(e) {
+      if (e) e.stopPropagation();
+      document.querySelectorAll("#panel-S input").forEach(el => { el.value = ""; });
+      document.querySelectorAll("#panel-S select").forEach(el => { el.value = ""; });
+      ["b1", "b2", "b3", "b4"].forEach(k => {
+        const card = document.getElementById("s-card-" + k);
+        card.classList.remove("is-correct", "is-wrong");
+        document.getElementById("s-status-" + k).textContent = "";
+      });
+      document.getElementById("s-feedback-bar").textContent = "";
+    }
+
+    // Lọc ký tự: tử số cho phép dấu âm (- hoặc −) và chữ số; mẫu số chỉ cho phép chữ số
+    document.querySelectorAll("#panel-S .frac-num").forEach(input => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9\-\u2212]/g, "");
+      });
+    });
+    document.querySelectorAll("#panel-S .frac-den").forEach(input => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9]/g, "");
+      });
+    });
+
     // Hỗ trợ thao tác vuốt (Swipe trái/phải) trên màn hình cảm ứng & bảng tương tác
     let touchStartX = 0;
     let touchStartY = 0;
@@ -1409,6 +1934,9 @@
 
     // Hỗ trợ phím tắt trình chiếu (Mũi tên, Space, Enter, 1-4, U-D-S-C)
     document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
       if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
         e.preventDefault();
         nextStep();
