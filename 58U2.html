@@ -1,0 +1,4361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Spark Math · Toán 6 – Phép Chia Phân Số (UDSC 2)</title>
+  <style>
+    :root {
+      /* Theme chính: Deep Forest Teal (đậm hơn UDSC 1 để phân biệt) */
+      --brand-teal: #005B4F;
+      --brand-teal-dark: #004038;
+      --brand-teal-deep: #002E28;
+      --brand-gradient: linear-gradient(90deg, #005B4F 0%, #004038 100%);
+
+      /* Bề mặt bạc hà & trung tính sạch */
+      --mint-soft: #C7EBE4;
+      --mint-subtle: #E4F2EF;
+      --mint-border: #88CEC2;
+
+      --bg-canvas: #F3F7F6;
+      --surface: #FFFFFF;
+      --surface-soft: #ECF2F0;
+      --border-subtle: #D0DFDC;
+
+      /* Typography */
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+
+      /* Màu ngữ nghĩa toán học (Color-Code) & Trạng thái */
+      --math-teal: #005B4F;
+      --math-blue: #1D4ED8;
+      --math-coral: #DC2626;
+      --math-amber: #B45309;
+
+      --success-green: #16A34A;
+      --success-green-dark: #166534;
+      --success-soft: #ECFDF3;
+      --error-red: #DC2626;
+      --error-red-dark: #991B1B;
+      --error-soft: #FEF2F2;
+      --warn-amber-soft: #FEF3C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background-color: #081816;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    /* Sân khấu chuẩn 16:9 (1280x720) */
+    #stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      background-color: var(--bg-canvas);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #stage.reduce-fx .bulb-blink,
+    #stage.reduce-fx .bg-float,
+    #stage.reduce-fx .ball-bounce,
+    #stage.reduce-fx .ball-glow-pulse {
+      animation: none !important;
+    }
+
+    .app-shell {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      padding: 12px 20px 52px 0;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Thanh điều hướng trái U-D-S-C-R */
+    .nav-rail {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+      z-index: 45;
+    }
+
+    .nav-btn {
+      width: 52px;
+      height: 50px;
+      border: 1.5px solid var(--border-subtle);
+      border-left: 0;
+      border-radius: 0 14px 14px 0;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 46, 40, 0.08);
+      transition: transform 0.16s ease, background-color 0.16s ease, width 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: var(--mint-subtle);
+      color: var(--brand-teal-deep);
+      transform: translateX(3px);
+    }
+
+    .nav-btn.active {
+      width: 62px;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      border-color: var(--brand-teal-dark);
+      box-shadow: 0 4px 12px rgba(0, 91, 79, 0.36);
+    }
+
+    .nav-btn.done:not(.active) {
+      background: var(--mint-soft);
+      color: var(--brand-teal-deep);
+      border-color: var(--mint-border);
+    }
+
+    .stage-container {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header trắng chuẩn logo Spark Math */
+    .top-header-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 6px 18px;
+      box-shadow: 0 3px 12px rgba(0, 46, 40, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-header-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--brand-gradient);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 28px;
+      background: var(--border-subtle);
+    }
+
+    .problem-title-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .problem-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .problem-tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 8px;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      margin-right: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .stage-pill-info {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint-border);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--brand-teal-deep);
+      white-space: nowrap;
+    }
+
+    /* Các Panel U-D-S-C-R */
+    .panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* Phân số đứng 100% chuẩn Toán 6 (không vẽ hộp nền che gạch ngang) */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 800;
+      line-height: 1.1;
+      position: relative;
+    }
+
+    .frac .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px 3px;
+      border-bottom: 2.5px solid currentColor;
+      min-width: 28px;
+      text-align: center;
+      position: relative;
+      gap: 2px;
+    }
+
+    .frac .den {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px 0;
+      min-width: 28px;
+      text-align: center;
+      position: relative;
+      gap: 2px;
+    }
+
+    .frac.sm { font-size: 15.5px; }
+    .frac.sm .num { padding: 0 5px 2px; border-bottom-width: 2px; min-width: 22px; }
+    .frac.sm .den { padding: 2px 5px 0; min-width: 22px; }
+
+    .frac.xs { font-size: 13.5px; }
+    .frac.xs .num { padding: 0 4px 1px; border-bottom-width: 1.8px; min-width: 18px; }
+    .frac.xs .den { padding: 1px 4px 0; min-width: 18px; }
+
+    .math-var {
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Color-code trực tiếp lên chữ số */
+    .cc-teal { color: var(--math-teal) !important; background: transparent !important; }
+    .cc-blue { color: var(--math-blue) !important; background: transparent !important; }
+    .cc-coral { color: var(--math-coral) !important; background: transparent !important; }
+
+    /* Thanh câu hỏi dẫn dắt cố định chiều cao (Zero Layout Shift) */
+    .guide-strip {
+      flex: 0 0 80px;
+      height: 80px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 3px 10px rgba(0, 46, 40, 0.04);
+      z-index: 15;
+    }
+
+    .guide-strip.compact {
+      flex: 0 0 52px;
+      height: 52px;
+    }
+
+    .guide-q-content {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .guide-q-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .guide-q-ans {
+      visibility: hidden;
+      opacity: 0;
+      min-height: 28px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-teal-deep);
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      padding: 2px 12px;
+      border-radius: 10px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .guide-q-ans.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .guide-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint-border);
+      color: var(--brand-teal-deep);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn {
+      min-width: 40px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: var(--mint-subtle);
+      border-color: var(--mint-border);
+      transform: translateY(-1px);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.cta-teal {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal-dark);
+      color: #FFFFFF;
+    }
+
+    .ctrl-btn.cta-teal:hover:not(:disabled) {
+      background: var(--brand-teal-dark);
+    }
+
+    /* Sân khấu nội dung chính */
+    .scenic-stage {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(0, 46, 40, 0.06);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scenic-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatSlow {
+      from { transform: translateY(-5px); }
+      to { transform: translateY(6px); }
+    }
+
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.38; }
+    }
+
+    .bg-float {
+      animation: floatSlow 8s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .bulb-blink {
+      animation: bulbTwinkle 1.6s ease-in-out infinite;
+    }
+
+    .bulb-blink.alt {
+      animation-delay: 0.8s;
+    }
+
+    .stage-foreground {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      min-height: 0;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==================== MÁY BÁN VÉ CÀO HỘI CHỢ (DEEP FOREST TEAL) ==================== */
+    .fair-booth-shell {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      border: 2px solid var(--brand-teal-dark);
+      background: #FFFFFF;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 46, 40, 0.12);
+    }
+
+    .fair-awning {
+      flex: 0 0 34px;
+      position: relative;
+      background: repeating-linear-gradient(
+        90deg,
+        #005B4F 0px,
+        #005B4F 48px,
+        #C7EBE4 48px,
+        #C7EBE4 96px
+      );
+      border-bottom: 2.5px solid var(--brand-teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 18px;
+    }
+
+    .fair-light {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FEF08A;
+      border: 1.5px solid #B45309;
+    }
+
+    .fair-booth-body {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 18px;
+      background: linear-gradient(180deg, #E4F2EF 0%, #F3F7F6 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Dùng chung cho thẻ vé cào */
+    .ticket-slot-lip {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--brand-teal-deep);
+      margin: 0 26px;
+      opacity: 0.82;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .letter-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scratch-pct-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--brand-teal-deep);
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .scratch-box {
+      position: relative;
+      flex: 1;
+      min-height: 140px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px dashed var(--mint-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .scratch-math-under {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .scratch-canvas-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      z-index: 6;
+      transition: opacity 0.3s ease;
+    }
+
+    .scratch-canvas-layer.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ans-slot-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .int-box-btn {
+      min-width: 56px;
+      height: 42px;
+      padding: 0 10px;
+      border: 2px solid var(--mint-border);
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 19px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .frac-box-group {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .sub-slot-btn {
+      min-width: 52px;
+      height: 28px;
+      padding: 0 7px;
+      border: 2px solid var(--mint-border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sub-slot-bar {
+      width: 52px;
+      height: 2.5px;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+
+    .slot-active {
+      border-color: var(--brand-teal) !important;
+      box-shadow: 0 0 0 3px rgba(0, 91, 79, 0.24);
+    }
+
+    .slot-valid {
+      border-color: var(--success-green) !important;
+      background: var(--success-soft) !important;
+      color: var(--success-green-dark) !important;
+    }
+
+    .slot-invalid {
+      border-color: var(--error-red) !important;
+      background: var(--error-soft) !important;
+      color: var(--error-red-dark) !important;
+    }
+
+    /* === [MODULE U - CSS] COPY_START === */
+    .u-try-banner {
+      visibility: hidden;
+      opacity: 0;
+      height: 36px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 2px solid var(--brand-teal);
+      color: var(--brand-teal-deep);
+      font-size: 16.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: center;
+      transition: opacity 0.22s ease;
+    }
+
+    .u-try-banner.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .u-cards-grid {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .u-card-slot {
+      background: #FFFFFF;
+      border: 2px solid var(--mint-border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+
+    .u-card-slot.solved {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+
+    .u-card-slot.solved .letter-pill {
+      background: var(--success-green);
+    }
+
+    .u-try-row {
+      visibility: hidden;
+      opacity: 0;
+      position: relative;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.22s ease;
+    }
+
+    .u-try-row.visible {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .u-card-msg {
+      min-height: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+    /* === [MODULE U - CSS] COPY_END === */
+
+    /* ==================== BÀN PHÍM NỔI KÉO DI CHUYỂN TỰ DO TRONG #stage ==================== */
+    .floating-keypad {
+      position: absolute;
+      left: 500px;
+      top: 190px;
+      z-index: 320;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--brand-teal);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+      width: 268px;
+      user-select: none;
+    }
+
+    .floating-keypad.open {
+      display: flex;
+    }
+
+    .fk-drag-handle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      cursor: move;
+      touch-action: none;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-teal-deep);
+    }
+
+    .kp-mode-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--brand-teal);
+      background: var(--mint-subtle);
+      color: var(--brand-teal-deep);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .kp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .kp-key {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .kp-key:hover {
+      background: var(--mint-soft);
+      border-color: var(--brand-teal);
+    }
+
+    /* ==================== TAB D: CÀO VÉ (>65%) + BÓNG ĐÈN LẬT + KÉO \ TỰ DO ==================== */
+    .d-tickets-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      flex: 0 0 76px;
+    }
+
+    .d-ticket {
+      position: relative;
+      border-radius: 14px;
+      border: 2px dashed var(--mint-border);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 4px 12px;
+    }
+
+    .d-ticket.active-ticket {
+      border-style: solid;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(0, 91, 79, 0.22);
+    }
+
+    .d-ticket.done-ticket {
+      border-style: solid;
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+
+    .d-ticket-under {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      user-select: none;
+    }
+
+    .d-board-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 252px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .d-explain-board {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      min-height: 0;
+    }
+
+    .d-board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+
+    .slash-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: 11px;
+      background: var(--bg-canvas);
+      border: 1.5px dashed var(--math-coral);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--math-coral);
+    }
+
+    .slash-dock.drag-over {
+      background: var(--error-soft);
+      border-style: solid;
+    }
+
+    .slash-token {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 2px solid var(--math-coral);
+      background: var(--error-soft);
+      color: var(--math-coral);
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .slash-token.selected {
+      background: var(--math-coral);
+      color: #FFFFFF;
+    }
+
+    .d-steps-stack {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 5px;
+      padding: 4px 0 2px;
+      align-items: stretch;
+    }
+
+    .d-step-row {
+      visibility: hidden;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 14px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 18.5px;
+      font-weight: 800;
+      transition: opacity 0.22s ease;
+    }
+
+    .d-step-row.shown {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .d-step-row.final-row {
+      background: var(--success-soft);
+      border-color: #86EFAC;
+      color: var(--success-green-dark);
+    }
+
+    .d-note-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-teal-deep);
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .d-note-pill.sign-alert {
+      background: var(--warn-amber-soft);
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .d-rewrite-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 2px dashed var(--brand-teal);
+      background: var(--mint-subtle);
+      color: var(--brand-teal-deep);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .cancel-wrap {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      padding: 1px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cancel-val {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+    }
+
+    .cancel-slash-mark {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 3px;
+      background: var(--math-coral);
+      border-radius: 2px;
+      transform: translateY(-50%) rotate(58deg);
+      visibility: hidden;
+      opacity: 0;
+      cursor: grab;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .cancel-wrap.slashed .cancel-slash-mark {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cancel-circle-input {
+      width: 0;
+      height: 28px;
+      margin-left: 0;
+      padding: 0;
+      border-radius: 50%;
+      border: 0 solid var(--math-coral);
+      background: #FFFFFF;
+      color: var(--math-coral);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: width 0.22s ease, margin-left 0.22s ease, opacity 0.2s ease, border-width 0.15s ease;
+    }
+
+    .cancel-wrap.slashed .cancel-circle-input {
+      width: 30px;
+      margin-left: 4px;
+      border-width: 2.2px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cancel-circle-input.ok {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+      color: var(--success-green-dark);
+    }
+
+    .cancel-circle-input.err {
+      background: var(--error-soft);
+    }
+
+    .d-empty-hint {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Cột bóng đèn công thức 2 mặt */
+    .d-bulb-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .bulb-trigger-btn {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2.5px solid #F59E0B;
+      background: var(--warn-amber-soft);
+      font-size: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .bulb-trigger-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .formula-flip-card {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border-radius: 16px;
+      border: 2.5px solid #F59E0B;
+      background: #FFFBEB;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .formula-flip-card.open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .formula-flip-card.pulse-card {
+      border-color: var(--math-coral);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+    }
+
+    .flip-card-head {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #92400E;
+      padding-bottom: 4px;
+      border-bottom: 1.5px dashed #FCD34D;
+    }
+
+    .flip-card-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sign-rule-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .sign-rule-pill {
+      padding: 5px 3px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+    }
+
+    .flip-card-foot {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      border-top: 1.5px dashed #FCD34D;
+    }
+
+    /* === [MODULE S - CSS] COPY_START === */
+    .s-cards-grid {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+      padding: 4px 0;
+    }
+
+    .s-ticket-card {
+      background: #FFFFFF;
+      border: 2px solid var(--mint-border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s-ticket-card.solved {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+
+    .s-ticket-card.solved .letter-pill {
+      background: var(--success-green);
+    }
+
+    .s-open-btn {
+      min-height: 44px;
+      padding: 4px 12px;
+    }
+
+    .s-popup-card-full {
+      width: 98.5%;
+      height: 96.5%;
+      background: #FFFFFF;
+      border: 2px solid var(--mint-border);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .s-popup-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      background: var(--bg-canvas);
+    }
+
+    .s-popup-body {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 0.56fr 1fr;
+      gap: 16px;
+    }
+
+    .s-fill-pane {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .s-eq-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .s-scratch-pane {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .s-scratch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s-scratch-canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px dashed #94A3B8;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(208, 223, 220, 0.72) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(208, 223, 220, 0.72) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+    }
+
+    #s-scratch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .s-popup-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-top: 1.5px solid var(--border-subtle);
+      background: var(--bg-canvas);
+    }
+
+    .s-shell-modal-card {
+      width: 780px;
+      max-width: 96%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--brand-teal);
+      border-radius: 24px;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .s-shell-steps-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .s-shell-step-pill {
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .s-shell-step-pill.active {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal-dark);
+      color: #FFFFFF;
+    }
+
+    .s-shell-step-pill.passed {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+      color: var(--brand-teal-deep);
+    }
+
+    .s-shell-arena {
+      position: relative;
+      width: 660px;
+      height: 310px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #E4F2EF 0%, #F3F7F6 72%, #D7E7E4 72%, #C9DDD9 100%);
+      border: 1.5px solid var(--mint-border);
+      overflow: hidden;
+    }
+
+    .s-shell-table-line {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 30px;
+      height: 6px;
+      border-radius: 4px;
+      background: #94A3B8;
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    .s-shell-ball-pos {
+      position: absolute;
+      bottom: 36px;
+      left: 0;
+      width: 48px;
+      height: 48px;
+      transform: translate3d(306px, 0, 0);
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .s-shell-ball-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.72) 0%, rgba(250, 204, 21, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+      transition: opacity 0.2s ease;
+    }
+
+    @keyframes ballGlowPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.24); opacity: 1; }
+    }
+
+    .ball-glow-pulse {
+      animation: ballGlowPulse 0.9s ease-in-out infinite;
+    }
+
+    .s-shell-ball-sphere {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FEF9C3 0%, #FACC15 35%, #F59E0B 72%, #B45309 100%);
+      box-shadow: inset -4px -5px 8px rgba(120, 53, 15, 0.35), 0 4px 10px rgba(180, 83, 9, 0.28);
+      transform-origin: center bottom;
+    }
+
+    @keyframes ballBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35% { transform: translateY(-16px) scale(0.96, 1.05); }
+      70% { transform: translateY(0) scale(1.06, 0.93); }
+    }
+
+    .ball-bounce {
+      animation: ballBounce 0.72s ease-in-out infinite;
+    }
+
+    .s-shell-ball-shadow {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: -5px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.22);
+      z-index: -1;
+    }
+
+    .s-shell-cup {
+      position: absolute;
+      bottom: 32px;
+      left: 0;
+      width: 120px;
+      height: 142px;
+      cursor: pointer;
+      z-index: 5;
+      transform-origin: center bottom;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .s-shell-cup-inner {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      transition: transform 0.16s ease;
+    }
+
+    .s-shell-cup.can-pick:hover .s-shell-cup-inner {
+      transform: translateY(-8px);
+    }
+
+    .s-shell-cup.settle-squash .s-shell-cup-inner {
+      transform: scaleX(1.06) scaleY(0.93);
+    }
+
+    .s-shell-cup svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .s-shell-cup-shadow {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -6px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.22);
+      z-index: -1;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #s-confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+    /* === [MODULE S - CSS] COPY_END === */
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .scratch-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scratch-btn.active {
+      background: var(--mint-soft);
+      border-color: var(--brand-teal);
+      color: var(--brand-teal-deep);
+    }
+
+    /* ==================== TAB C: CHECK ==================== */
+    .c-pinned-problem {
+      width: 100%;
+      background: var(--mint-subtle);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 14px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .c-warmup-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .c-q-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-left: 5px solid var(--brand-teal);
+      border-radius: 14px;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-height: 70px;
+    }
+
+    .c-q-card.locked { opacity: 0.6; cursor: default; }
+    .c-q-title { font-size: 15.5px; font-weight: 800; }
+
+    .c-q-ans {
+      visibility: hidden;
+      opacity: 0;
+      min-height: 26px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-teal-deep);
+      background: var(--mint-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .c-q-ans.visible { visibility: visible; opacity: 1; }
+
+    .c-checklist-stack {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto auto auto auto;
+      gap: 8px;
+      align-content: space-between;
+    }
+
+    .c-check-item {
+      visibility: hidden;
+      opacity: 0;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+
+    .c-check-item.visible { visibility: visible; opacity: 1; }
+    .c-check-item.checked { background: var(--success-soft); border-color: #86EFAC; color: var(--success-green-dark); }
+    .c-check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--success-green); flex-shrink: 0; }
+
+    .c-split-cols {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .c-sub-col {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .c-check-item.checked .c-sub-col { background: #FFFFFF; border-color: #86EFAC; }
+
+    .c-ccq-box {
+      visibility: hidden;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 14px;
+      background: #FFFFFF;
+      transition: opacity 0.22s ease;
+    }
+
+    .c-ccq-box.visible { visibility: visible; opacity: 1; }
+
+    .c-ccq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .c-opt-btn {
+      min-height: 44px;
+      padding: 4px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .c-opt-btn.selected-ok { background: var(--success-soft); border-color: var(--success-green); color: var(--success-green-dark); }
+    .c-opt-btn.selected-err { background: var(--error-soft); border-color: var(--error-red); color: var(--error-red-dark); }
+
+    .c-summary-banner {
+      visibility: hidden;
+      opacity: 0;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1.5px solid #86EFAC;
+      color: var(--success-green-dark);
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      transition: opacity 0.22s ease;
+    }
+
+    .c-summary-banner.visible { visibility: visible; opacity: 1; }
+
+    /* ==================== TAB R: 2 CỘT CỐ ĐỊNH GRID ==================== */
+    .r-workspace {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 16px;
+    }
+
+    .r-column {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 0;
+    }
+
+    .r-column.locked { opacity: 0.65; cursor: default; }
+
+    .r-col-head {
+      font-size: 18px;
+      font-weight: 800;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .r-cards-list {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .r-card {
+      visibility: hidden;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--mint-border);
+      transition: opacity 0.22s ease;
+    }
+
+    .r-card.visible { visibility: visible; opacity: 1; }
+    .r-card.warn { background: var(--warn-amber-soft); border-color: #FCD34D; }
+
+    .r-card-title { font-size: 16px; font-weight: 800; color: var(--brand-teal-dark); }
+    .r-card.warn .r-card-title { color: #92400E; }
+    .r-card-desc { font-size: 15px; font-weight: 700; }
+
+    .r-example-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--mint-subtle);
+      border: 1px dashed var(--brand-teal);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .r-ex-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      margin-right: 4px;
+    }
+
+    /* Thanh công cụ đáy trong sân khấu 16:9 */
+    .bottom-dock {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      padding: 0 20px 0 74px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .bottom-dock-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dock-group {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-btn:hover:not(:disabled) {
+      color: var(--brand-teal-deep);
+      border-color: var(--brand-teal);
+      background: var(--mint-subtle);
+    }
+
+    .dock-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .dock-btn.fx-off {
+      background: var(--warn-amber-soft);
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    .ex-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--brand-teal);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ex-pill-group.unlocked {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+
+    .ex-open-btn {
+      height: 34px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--brand-teal-dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ex-pill-group.unlocked .ex-open-btn { color: var(--success-green-dark); }
+
+    .ex-lock-btn {
+      height: 34px;
+      padding: 0 9px;
+      border: none;
+      border-left: 1px solid var(--mint-border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .next-tab-cta {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bottom-brand-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--brand-gradient);
+      z-index: 70;
+    }
+
+    .pin-modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border: 2px solid var(--mint-border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pin-input {
+      width: 100%;
+      height: 44px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="app-shell">
+      <!-- 5 Tab điều hướng U-D-S-C-R -->
+      <nav class="nav-rail" aria-label="Tiến trình bài học">
+        <button class="nav-btn active" id="nav-U" onclick="switchTab('U')" title="Understand (1)">U</button>
+        <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
+        <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
+        <button class="nav-btn" id="nav-C" onclick="switchTab('C')" title="Check (4)">C</button>
+        <button class="nav-btn" id="nav-R" onclick="switchTab('R')" title="Review (5)">R</button>
+      </nav>
+
+      <main class="stage-container">
+        <!-- Header chung -->
+        <header class="top-header-bar">
+          <div class="brand-box">
+            <img
+              src="[SPARK MATH] NEW LOGO.jpg"
+              alt="Spark Math"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
+            />
+            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
+          </div>
+
+          <div class="brand-divider"></div>
+
+          <div class="problem-title-area">
+            <div class="problem-text">
+              <span class="problem-tag">ĐỀ BÀI</span>
+              Tính và viết đáp án dưới dạng tối giản.
+            </div>
+            <div class="stage-pill-info" id="stage-subtitle">U · Đọc hiểu</div>
+          </div>
+        </header>
+
+        <!-- === [MODULE U - HTML] COPY_START === -->
+        <section id="panel-U" class="panel active" onclick="PartUModule.onStageClick(event)">
+          <div class="guide-strip">
+            <div class="guide-q-content">
+              <div class="guide-q-title" id="u-q-text">Cào đủ &gt;65% mỗi vé a, b, c để mở phép tính!</div>
+              <div class="guide-q-ans" id="u-a-text">&nbsp;</div>
+            </div>
+            <div class="guide-controls interactive-zone">
+              <button class="ctrl-btn" onclick="PartUModule.resetScratch()" title="Cào lại">↺</button>
+              <span class="step-badge" id="u-step-badge">0/7</span>
+              <button class="ctrl-btn" id="u-prev-btn" onclick="PartUModule.step(-1)" disabled title="Lùi">◀</button>
+              <button class="ctrl-btn cta-teal" id="u-next-btn" onclick="PartUModule.step(1)" title="Tiếp theo">▶</button>
+            </div>
+          </div>
+
+          <div class="scenic-stage">
+            <div class="fair-booth-shell">
+              <div class="fair-awning" id="u-fair-awning"></div>
+              <div class="fair-booth-body">
+                <div class="u-try-banner" id="u-try-banner">✨ Hãy thử nhé!</div>
+                <div class="u-cards-grid" id="u-cards-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- === [MODULE U - HTML] COPY_END === -->
+
+        <!-- ==================== TAB D: CÀO VÉ (>65%) + BÓNG ĐÈN LẬT + KÉO \ TỰ DO ==================== -->
+        <section id="panel-D" class="panel" onclick="handleStageClick(event)">
+          <div class="guide-strip">
+            <div class="guide-q-content">
+              <div class="guide-q-title" id="d-q-text">Cào đủ &gt;65% một vé (a, b, c) để mở bảng giải thích!</div>
+              <div class="guide-q-ans" id="d-a-text">&nbsp;</div>
+            </div>
+            <div class="guide-controls interactive-zone">
+              <span class="step-badge" id="d-step-badge">0/5</span>
+              <button class="ctrl-btn" id="d-prev-btn" onclick="stepD(-1)" disabled title="Lùi">◀</button>
+              <button class="ctrl-btn cta-teal" id="d-next-btn" onclick="stepD(1)" disabled title="Tiếp theo">▶</button>
+            </div>
+          </div>
+
+          <div class="scenic-stage">
+            <div class="fair-booth-shell">
+              <div class="fair-awning" id="d-fair-awning"></div>
+              <div class="fair-booth-body" style="padding: 8px 14px; gap: 8px;">
+                <div class="d-tickets-row" id="d-tickets-row"></div>
+
+                <div class="d-board-wrap">
+                  <div class="d-explain-board" id="d-explain-board">
+                    <div class="d-board-top">
+                      <div id="d-board-title" style="font-size: 16px; font-weight: 800; color: var(--brand-teal-deep);">
+                        Bảng giải thích
+                      </div>
+
+                      <div class="slash-dock" id="slash-dock"
+                           ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                           ondragleave="this.classList.remove('drag-over');"
+                           ondrop="onDropReturnSlash(event)">
+                        <span>Rút gọn:</span>
+                        <div class="slash-token" id="slash-source" draggable="true"
+                             ondragstart="onDragStartSlash(event)"
+                             onclick="toggleSlashTool()"
+                             title="Kéo hoặc bấm chọn rồi chạm vào số cần rút gọn">\</div>
+                        <span style="font-size: 12px; color: var(--text-secondary);">Kéo vào / trả lại</span>
+                      </div>
+
+                      <button type="button" class="ctrl-btn" style="height: 28px; padding: 0 9px;" onclick="closeDBoard()" title="Đóng bảng">✕</button>
+                    </div>
+
+                    <div id="d-empty-hint" class="d-empty-hint">
+                      👆 Mở vé cào để thực hiện phép tính.
+                    </div>
+
+                    <div class="d-steps-stack" id="d-steps-stack" style="display: none;"></div>
+                  </div>
+
+                  <!-- Cột bóng đèn công thức 2 mặt -->
+                  <div class="d-bulb-side">
+                    <button type="button" class="bulb-trigger-btn" onclick="toggleFormulaCard()" title="Bật/tắt công thức">💡</button>
+
+                    <div class="formula-flip-card" id="formula-flip-card">
+                      <div class="flip-card-head">
+                        <span id="flip-card-title">Quy tắc chia</span>
+                        <button type="button" class="scratch-btn" style="height: 24px; padding: 0 7px;" onclick="toggleFormulaCard(false)">✕</button>
+                      </div>
+
+                      <div class="flip-card-body" id="flip-card-body"></div>
+
+                      <div class="flip-card-foot">
+                        <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(-1)">◀</button>
+                        <span id="flip-page-tag" style="font-size: 12.5px; font-weight: 800; color: #92400E;">1/2</span>
+                        <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(1)">▶</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- === [MODULE S - HTML] COPY_START === -->
+        <section id="panel-S" class="panel">
+          <div class="guide-strip compact">
+            <div class="guide-q-content">
+              <div class="guide-q-title">Mở vé cào, giải và nhận thưởng Mini game</div>
+            </div>
+            <div class="guide-controls">
+              <button class="ctrl-btn" onclick="PartSModule.resetScratch()" title="Cào lại">↺</button>
+              <span class="step-badge" id="s-progress-badge">✓ 0/3</span>
+            </div>
+          </div>
+
+          <div class="scenic-stage">
+            <div class="fair-booth-shell">
+              <div class="fair-awning" id="s-fair-awning"></div>
+              <div class="fair-booth-body">
+                <div class="s-cards-grid" id="s-cards-grid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- === [MODULE S - HTML] COPY_END === -->
+
+        <!-- ==================== TAB C: CHECK ==================== -->
+        <section id="panel-C" class="panel" onclick="handleStageClick(event)">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="c-bg-svg"></div>
+            <div class="stage-foreground" style="padding: 12px 20px; gap: 10px; justify-content: space-between;">
+              <div class="c-pinned-problem">
+                <span class="problem-tag">ĐỀ BÀI</span>
+                <span><strong>a)</strong> <span class="frac sm"><span class="num cc-coral">−8</span><span class="den cc-blue">9</span></span> : <span class="frac sm"><span class="num cc-teal">4</span><span class="den cc-blue">3</span></span></span>
+                <span>|</span>
+                <span><strong>b)</strong> <span class="cc-coral">(−2)</span> : <span class="frac sm"><span class="num cc-teal">2</span><span class="den">5</span></span></span>
+                <span>|</span>
+                <span><strong>c)</strong> <span class="frac sm"><span class="num cc-coral">(−4)</span><span class="den">7</span></span> : <span class="cc-coral">(−2)</span></span>
+              </div>
+
+              <div class="c-warmup-row">
+                <div class="c-q-card" id="c-w-1" onclick="advanceCWarmup(1)">
+                  <div class="c-q-title">1. Ta đã thực hiện phép chia phân số theo thứ tự nào?</div>
+                  <div class="c-q-ans" id="c-wa-1">
+                    <strong>Nhân nghịch đảo</strong> &nbsp;➔&nbsp; Xử lý dấu &amp; rút gọn &nbsp;➔&nbsp; Tối giản
+                  </div>
+                </div>
+                <div class="c-q-card locked" id="c-w-2" onclick="advanceCWarmup(2)">
+                  <div class="c-q-title">2. Hai lỗi dễ mắc nhất khi chia phân số là gì?</div>
+                  <div class="c-q-ans" id="c-wa-2">
+                    <strong>Nghịch đảo nhầm số bị chia</strong> &amp; <strong>Nhầm dấu âm</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="c-checklist-stack">
+                <label class="c-check-item" id="c-item-1">
+                  <input type="checkbox" id="c-chk-1" onchange="handleCCheck(1)" />
+                  <div style="flex: 1;">
+                    <div style="font-size: 15.5px; font-weight: 800;">Bước 1: Nhân với nghịch đảo phân số thứ hai</div>
+                    <div class="c-split-cols">
+                      <div class="c-sub-col">
+                        <strong>a)</strong> <span class="frac sm"><span class="num">−8</span><span class="den">9</span></span> · <span class="frac sm"><span class="num">3</span><span class="den">4</span></span>
+                        &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <strong>b)</strong> <span class="frac sm"><span class="num">−2</span><span class="den">1</span></span> · <span class="frac sm"><span class="num">5</span><span class="den">2</span></span>
+                      </div>
+                      <div class="c-sub-col">
+                        <strong>c)</strong> <span class="frac sm"><span class="num">−4</span><span class="den">7</span></span> · <span class="frac sm"><span class="num">1</span><span class="den">−2</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="c-check-item" id="c-item-2">
+                  <input type="checkbox" id="c-chk-2" onchange="handleCCheck(2)" />
+                  <div style="flex: 1;">
+                    <div style="font-size: 15.5px; font-weight: 800;">Bước 2: Quy tắc dấu &amp; Rút gọn</div>
+                    <div class="c-split-cols">
+                      <div class="c-sub-col">
+                        <strong>a)</strong> (−)·(+) = (−) ⇒ <span class="frac sm"><span class="num">−2</span><span class="den">3</span></span>
+                        &nbsp;&nbsp;|&nbsp;&nbsp;
+                        <strong>b)</strong> (−)·(+) = (−) ⇒ <strong>−5</strong>
+                      </div>
+                      <div class="c-sub-col">
+                        <strong>c)</strong> (−)·(−) = (+) ⇒ <span class="frac sm"><span class="num">2</span><span class="den">7</span></span>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+
+                <div class="c-ccq-box" id="c-item-3">
+                  <div style="font-size: 15.5px; font-weight: 800;">
+                    ✓ Trong câu <strong>(b)</strong> (−2) : <span class="frac sm"><span class="num">2</span><span class="den">5</span></span>, cách đổi sang phép nhân nào <strong>đúng</strong>?
+                  </div>
+                  <div class="c-ccq-grid" id="c-ccq-grid"></div>
+                  <div id="c-ccq-msg" style="font-size: 14.5px; font-weight: 800; min-height: 18px;"></div>
+                </div>
+
+                <div class="c-summary-banner" id="c-summary-banner">
+                  ✓ Đáp án: &nbsp; a) <span class="frac sm"><span class="num">−2</span><span class="den">3</span></span> &nbsp;·&nbsp; b) <strong>−5</strong> &nbsp;·&nbsp; c) <span class="frac sm"><span class="num">2</span><span class="den">7</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB R: REVIEW ==================== -->
+        <section id="panel-R" class="panel">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="r-bg-svg"></div>
+            <div class="stage-foreground" style="padding: 12px 20px;">
+              <div class="r-workspace">
+                <div class="r-column" id="r-left-col" onclick="advanceRLeft()">
+                  <div class="r-col-head">
+                    <span>Quy trình 3 bước</span>
+                    <span class="step-badge" id="r-left-badge">0/3</span>
+                  </div>
+                  <div class="r-cards-list">
+                    <div class="r-card" id="r-left-1">
+                      <div class="r-card-title">① Đưa về phân số &amp; Đổi sang nhân nghịch đảo</div>
+                      <div class="r-card-desc">Giữ nguyên số bị chia, nghịch đảo số chia</div>
+                      <div class="r-example-strip">
+                        <span class="r-ex-badge">Ví dụ</span>
+                        <span>(−3) : <span class="frac sm"><span class="num">6</span><span class="den">5</span></span> = <span class="frac sm"><span class="num">−3</span><span class="den">1</span></span> · <span class="frac sm"><span class="num">5</span><span class="den">6</span></span></span>
+                      </div>
+                    </div>
+
+                    <div class="r-card" id="r-left-2">
+                      <div class="r-card-title">② Xử lý dấu &amp; Rút gọn</div>
+                      <div class="r-card-desc">Rút gọn tử – mẫu cùng chia hết cho 1 số</div>
+                      <div class="r-example-strip">
+                        <span>= <span class="frac sm"><span class="num">(<span class="cc-coral">−3</span>) · 5</span><span class="den">1 · <span class="cc-teal">6</span></span></span> = <span class="frac sm"><span class="num">(<span class="cc-coral">−1</span>) · 5</span><span class="den">1 · <span class="cc-teal">2</span></span></span></span>
+                      </div>
+                    </div>
+
+                    <div class="r-card" id="r-left-3">
+                      <div class="r-card-title">③ Nhân tử · tử, mẫu · mẫu</div>
+                      <div class="r-card-desc">Viết kết quả dạng <strong>tối giản</strong></div>
+                      <div class="r-example-strip">
+                        <span>= <span class="frac sm"><span class="num">−5</span><span class="den">2</span></span></span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="ctrl-btn cta-teal" id="r-left-btn" onclick="event.stopPropagation(); advanceRLeft()">▶ Tiếp theo</button>
+                </div>
+
+                <div class="r-column locked" id="r-right-col" onclick="advanceRRight()">
+                  <div class="r-col-head">
+                    <span>Công thức &amp; Bẫy cần tránh</span>
+                    <span class="step-badge" id="r-right-badge">0/3</span>
+                  </div>
+                  <div class="r-cards-list">
+                    <div class="r-card" id="r-right-1">
+                      <div class="r-card-title">Công thức chia phân số</div>
+                      <div class="r-card-desc">
+                        <span class="frac sm"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> :
+                        <span class="frac sm"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> =
+                        <span class="frac sm"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> ·
+                        <span class="frac sm"><span class="num"><span class="math-var">d</span></span><span class="den"><span class="math-var">c</span></span></span>
+                        &nbsp;(<span class="math-var">b, c, d</span> ≠ 0)
+                      </div>
+                    </div>
+
+                    <div class="r-card" id="r-right-2">
+                      <div class="r-card-title">Quy tắc nhân / chia dấu</div>
+                      <div class="r-card-desc">
+                        (+) · (+) = (+) &nbsp;|&nbsp; (−) · (−) = (+)<br/>
+                        (+) · (−) = (−) &nbsp;|&nbsp; (−) · (+) = (−)
+                      </div>
+                    </div>
+
+                    <div class="r-card warn" id="r-right-3">
+                      <div class="r-card-title">⚠️ 3 Bẫy cần tránh</div>
+                      <div class="r-card-desc">
+                        1) Nghịch đảo nhầm số bị chia thay vì số chia<br/>
+                        2) Quên nghịch đảo số nguyên (<span class="math-var">n</span> thành <span class="frac xs"><span class="num">1</span><span class="den"><span class="math-var">n</span></span></span>)<br/>
+                        3) Nhầm dấu (−) : (−) thành âm hoặc quên tối giản
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="ctrl-btn cta-teal" id="r-right-btn" style="visibility: hidden;" onclick="event.stopPropagation(); advanceRRight()">▶ Tiếp theo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== BÀN PHÍM NỔI KÉO DI CHUYỂN TỰ DO (DÙNG CHUNG U, D, S) ==================== -->
+    <div id="floating-keypad" class="floating-keypad" onclick="event.stopPropagation()">
+      <div class="fk-drag-handle" id="fk-drag-handle" title="Kéo để di chuyển bàn phím">
+        <span>⋮⋮ Bàn phím (Kéo thả)</span>
+        <button type="button" class="scratch-btn" style="height:24px;padding:0 7px;" onclick="closeKeypad()">✕</button>
+      </div>
+      <div id="fk-body"></div>
+    </div>
+
+    <!-- === [MODULE S - POPUPS HTML] COPY_START === -->
+    <div class="modal-overlay" id="s-popup-modal" onclick="if(event.target===this) PartSModule.closePopup(false)">
+      <div class="s-popup-card-full">
+        <div class="s-popup-header">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="letter-pill" id="s-pop-letter">a</span>
+            <div id="s-pop-expr" style="font-size: 24px; font-weight: 800; color: var(--text-main);"></div>
+          </div>
+          <button type="button" class="ctrl-btn" onclick="PartSModule.closePopup(false)" title="Đóng">✕</button>
+        </div>
+
+        <div class="s-popup-body">
+          <div class="s-fill-pane">
+            <div class="step-badge" style="align-self: flex-start;">Kết quả tối giản</div>
+
+            <div class="s-eq-area">
+              <span id="s-pop-left"></span>
+              <span>=</span>
+              <div class="ans-slot-wrap" id="s-ans-wrap">
+                <div id="s-int-slot" class="int-box-btn" onclick="PartSModule.openKeypad('int', event)">?</div>
+                <div id="s-frac-slot" class="frac-box-group">
+                  <div id="s-num-slot" class="sub-slot-btn" onclick="PartSModule.openKeypad('num', event)">Tử</div>
+                  <div class="sub-slot-bar"></div>
+                  <div id="s-den-slot" class="sub-slot-btn" onclick="PartSModule.openKeypad('den', event)">Mẫu</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="s-pop-msg" style="min-height: 28px; font-size: 16px; font-weight: 800; text-align: center;"></div>
+          </div>
+
+          <div class="s-scratch-pane">
+            <div class="s-scratch-toolbar">
+              <span style="font-size: 15px; font-weight: 800; color: var(--text-secondary);">Bảng nháp</span>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="scratch-btn active" id="s-tool-pen-btn" onclick="PartSModule.setTool('pen')">Bút mảnh</button>
+                <button type="button" class="scratch-btn" id="s-tool-bold-btn" onclick="PartSModule.setTool('bold')">Bút đậm</button>
+                <button type="button" class="scratch-btn" id="s-tool-eraser-btn" onclick="PartSModule.setTool('eraser')">Tẩy</button>
+                <button type="button" class="scratch-btn" onclick="PartSModule.clearScratch()">Xóa nháp</button>
+              </div>
+            </div>
+            <div class="s-scratch-canvas-wrap" id="s-scratch-wrap">
+              <canvas id="s-scratch-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-popup-footer">
+          <button type="button" class="ctrl-btn" onclick="PartSModule.closePopup(false)">✓ Quay lại</button>
+          <button type="button" class="ctrl-btn cta-teal" onclick="PartSModule.submitPopup()">✓ Nộp bài</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="s-shell-game-modal">
+      <div class="s-shell-modal-card">
+        <canvas id="s-confetti-canvas"></canvas>
+
+        <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; z-index: 30;">
+          <div style="font-size: 20px; font-weight: 800; color: var(--brand-teal-deep);">🎯 Mini Game: Tìm bóng vàng!</div>
+          <button type="button" class="scratch-btn" onclick="PartSModule.closeShellGame()">Bỏ qua</button>
+        </div>
+
+        <div class="s-shell-steps-bar" aria-label="Tiến trình trò chơi">
+          <span class="s-shell-step-pill" id="s-shell-pill-1">① Hiện bóng</span>
+          <span class="s-shell-step-pill" id="s-shell-pill-2">② Úp cốc</span>
+          <span class="s-shell-step-pill" id="s-shell-pill-3">③ Tráo cốc</span>
+          <span class="s-shell-step-pill" id="s-shell-pill-4">④ Chọn cốc</span>
+        </div>
+
+        <div id="s-shell-status" style="font-size: 16.5px; font-weight: 800; color: var(--text-main); z-index: 30; min-height: 24px;">
+          Chuẩn bị quan sát...
+        </div>
+
+        <div class="s-shell-arena" id="s-shell-arena">
+          <div class="s-shell-table-line"></div>
+          <div class="s-shell-ball-pos" id="s-shell-ball">
+            <div class="s-shell-ball-glow" id="s-shell-ball-glow"></div>
+            <div class="s-shell-ball-sphere" id="s-shell-ball-sphere">
+              <div class="s-shell-ball-shadow"></div>
+            </div>
+          </div>
+          <div class="s-shell-cup" id="s-shell-cup-0" onclick="PartSModule.pickShellCup(0)"></div>
+          <div class="s-shell-cup" id="s-shell-cup-1" onclick="PartSModule.pickShellCup(1)"></div>
+          <div class="s-shell-cup" id="s-shell-cup-2" onclick="PartSModule.pickShellCup(2)"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; z-index: 30; min-height: 36px;">
+          <button type="button" class="ctrl-btn" id="s-shell-replay-btn" style="display: none;" onclick="PartSModule.replayShellGame()">↺ Chơi lại</button>
+          <button type="button" class="ctrl-btn cta-teal" id="s-shell-continue-btn" style="display: none;" onclick="PartSModule.closeShellGame()">✓ Tiếp tục</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="s-gv-ans-modal" onclick="if(event.target===this) PartSModule.closeGvAnswer()">
+      <div class="pin-modal-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 18px; font-weight: 800;">🔒 Đáp án mẫu (Giáo viên)</span>
+          <button type="button" class="scratch-btn" onclick="PartSModule.closeGvAnswer()">✕</button>
+        </div>
+
+        <div id="s-gv-ans-lock-box" style="display: flex; flex-direction: column; gap: 10px;">
+          <input type="password" id="s-gv-ans-pin-input" class="pin-input" placeholder="Nhập mã PIN Giáo viên" onkeydown="if(event.key==='Enter') PartSModule.unlockGvAnswer()" />
+          <div id="s-gv-ans-pin-msg" style="font-size: 14px; font-weight: 700; color: var(--error-red-dark); min-height: 18px;"></div>
+          <button type="button" class="ctrl-btn cta-teal" onclick="PartSModule.unlockGvAnswer()">Mở khóa đáp án</button>
+        </div>
+
+        <div id="s-gv-ans-content-box" style="display: none; flex-direction: column; gap: 10px; font-size: 16.5px; font-weight: 800;">
+          <div style="background: var(--bg-canvas); padding: 8px 12px; border-radius: 12px;">
+            <div><strong>a)</strong> <span class="frac sm"><span class="num">−8</span><span class="den">9</span></span> : <span class="frac sm"><span class="num">4</span><span class="den">3</span></span></div>
+            <div>= <span class="frac sm"><span class="num">−8</span><span class="den">9</span></span> · <span class="frac sm"><span class="num">3</span><span class="den">4</span></span></div>
+            <div>= <span class="frac sm"><span class="num">(−8) · 3</span><span class="den">9 · 4</span></span></div>
+            <div>= <span class="frac sm"><span class="num">(−2) · 1</span><span class="den">3 · 1</span></span></div>
+            <div style="color: var(--success-green-dark);">= <span class="frac sm"><span class="num">−2</span><span class="den">3</span></span></div>
+          </div>
+          <div style="background: var(--bg-canvas); padding: 8px 12px; border-radius: 12px;">
+            <div><strong>b)</strong> (−2) : <span class="frac sm"><span class="num">2</span><span class="den">5</span></span></div>
+            <div>= <span class="frac sm"><span class="num">−2</span><span class="den">1</span></span> · <span class="frac sm"><span class="num">5</span><span class="den">2</span></span></div>
+            <div>= <span class="frac sm"><span class="num">(−2) · 5</span><span class="den">1 · 2</span></span></div>
+            <div>= <span class="frac sm"><span class="num">(−1) · 5</span><span class="den">1 · 1</span></span></div>
+            <div style="color: var(--success-green-dark);">= <strong>−5</strong></div>
+          </div>
+          <div style="background: var(--bg-canvas); padding: 8px 12px; border-radius: 12px;">
+            <div><strong>c)</strong> <span class="frac sm"><span class="num">(−4)</span><span class="den">7</span></span> : (−2)</div>
+            <div>= <span class="frac sm"><span class="num">−4</span><span class="den">7</span></span> · <span class="frac sm"><span class="num">1</span><span class="den">−2</span></span></div>
+            <div>= <span class="frac sm"><span class="num">4 · 1</span><span class="den">7 · 2</span></span></div>
+            <div>= <span class="frac sm"><span class="num">2 · 1</span><span class="den">7 · 1</span></span></div>
+            <div style="color: var(--success-green-dark);">= <span class="frac sm"><span class="num">2</span><span class="den">7</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- === [MODULE S - POPUPS HTML] COPY_END === -->
+
+    <!-- ==================== MODAL CÀI ĐẶT LINK EXERCISE ==================== -->
+    <div class="modal-overlay" id="teacher-pin-modal" onclick="if(event.target===this) closeTeacherLinkModal()">
+      <div class="pin-modal-card" style="max-width: 440px;">
+        <div style="font-size: 18px; font-weight: 800;">Cài đặt link Exercise</div>
+        <input type="password" id="gv-pin-input" class="pin-input" placeholder="Nhập mã PIN" />
+        <input type="url" id="gv-url-input" class="pin-input" placeholder="Dán link Exercise (https://...)" />
+        <div id="gv-modal-msg" style="font-size: 14px; font-weight: 700; min-height: 18px;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="ctrl-btn" onclick="closeTeacherLinkModal()">Đóng</button>
+          <button type="button" class="ctrl-btn cta-teal" onclick="saveExerciseLink(false)">Lưu link</button>
+          <button type="button" class="ctrl-btn" style="background: var(--success-green); color: #fff; border-color: var(--success-green);" onclick="saveExerciseLink(true)">↗ Lưu &amp; Mở</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh công cụ đáy -->
+    <div class="bottom-dock">
+      <div class="bottom-dock-inner">
+        <div class="dock-group">
+          <a class="dock-btn" href="https://math-e2.github.io/home/sparkle-teacher-toan6.html" title="Trang chủ">🏠</a>
+          <button type="button" class="dock-btn" id="dock-prev-tab" onclick="switchPrevTab()" disabled title="Lùi tab">←</button>
+          <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Đặt lại tab">↺</button>
+
+          <div class="ex-pill-group" id="ex-pill-group">
+            <button type="button" class="ex-open-btn" onclick="openExerciseDirect()">↗ Exercise</button>
+            <button type="button" class="ex-lock-btn" id="ex-lock-btn" onclick="openTeacherLinkModal()" title="Khóa PIN">🔒</button>
+          </div>
+
+          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()">✨ Hiệu ứng</button>
+        </div>
+
+        <div class="dock-group">
+          <button type="button" class="dock-btn" id="gv-s-ans-btn" style="display: none;" onclick="PartSModule.openGvAnswer()">🔒 GV: Đáp án</button>
+          <button type="button" class="next-tab-cta" id="next-tab-cta-btn" onclick="goNextTab()">Bước D →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-brand-line"></div>
+  </div>
+
+  <script>
+    const GV_PIN = "toan6";
+    const DEFAULT_EXERCISE_URL = "";
+    const STORAGE_KEY_EX = "sparkmath_toan6_phepchia_phanso_ex_url";
+    const SCRATCH_THRESHOLD = 0.65;
+
+    const TAB_ORDER = ["U", "D", "S", "C", "R"];
+    const TAB_SUBTITLES = {
+      U: "U · Đọc hiểu",
+      D: "D · Khám phá",
+      S: "S · Thực hành",
+      C: "C · Kiểm tra",
+      R: "R · Tổng kết"
+    };
+
+    function fracHtml(num, den, sizeClass = "") {
+      return `<span class="frac ${sizeClass}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
+    const ITEMS = [
+      {
+        id: "a",
+        ansNum: -2,
+        ansDen: 3,
+        exprPlain: `<span class="frac"><span class="num">−8</span><span class="den">9</span></span> : <span class="frac"><span class="num">4</span><span class="den">3</span></span>`,
+        exprColor: `<span class="frac"><span class="num cc-coral">−8</span><span class="den cc-blue">9</span></span> : <span class="frac"><span class="num cc-teal">4</span><span class="den cc-blue">3</span></span>`,
+        exprSm: `<span class="frac sm"><span class="num cc-coral">−8</span><span class="den cc-blue">9</span></span> : <span class="frac sm"><span class="num cc-teal">4</span><span class="den cc-blue">3</span></span>`,
+        reduceKeys: { a1: "-2", a2: "1", a3: "3", a4: "1" },
+        level: 1
+      },
+      {
+        id: "b",
+        ansNum: -5,
+        ansDen: 1,
+        exprPlain: `(−2) : <span class="frac"><span class="num">2</span><span class="den">5</span></span>`,
+        exprColor: `<span class="cc-coral">(−2)</span> : <span class="frac"><span class="num cc-teal">2</span><span class="den">5</span></span>`,
+        exprSm: `<span class="cc-coral">(−2)</span> : <span class="frac sm"><span class="num cc-teal">2</span><span class="den">5</span></span>`,
+        reduceKeys: { b1: "-1", b2: "1" },
+        level: 2
+      },
+      {
+        id: "c",
+        ansNum: 2,
+        ansDen: 7,
+        exprPlain: `<span class="frac"><span class="num">(−4)</span><span class="den">7</span></span> : (−2)`,
+        exprColor: `<span class="frac"><span class="num cc-coral">(−4)</span><span class="den">7</span></span> : <span class="cc-coral">(−2)</span>`,
+        exprSm: `<span class="frac sm"><span class="num cc-coral">(−4)</span><span class="den">7</span></span> : <span class="cc-coral">(−2)</span>`,
+        reduceKeys: { c1: "2", c2: "1" },
+        level: 3
+      }
+    ];
+
+    const state = {
+      activeTab: "U",
+      dScratched: { a: false, b: false, c: false },
+      dActiveId: null,
+      dStep: 0,
+      dDone: { a: false, b: false, c: false },
+      dSlashed: {},
+      dSlashVals: {},
+      formulaOpen: false,
+      formulaPage: 0,
+      slashToolActive: false,
+      cWarmup: 0,
+      cAllDone: false,
+      rLeft: 0,
+      rRight: 0,
+      lastStepTime: 0
+    };
+
+    /* Fit stage 16:9 */
+    function fitStageToWindow() {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", fitStageToWindow);
+    window.addEventListener("orientationchange", () => setTimeout(fitStageToWindow, 120));
+    fitStageToWindow();
+
+    let effectsEnabled = true;
+    function toggleEffectsMode() {
+      effectsEnabled = !effectsEnabled;
+      document.getElementById("stage").classList.toggle("reduce-fx", !effectsEnabled);
+      const btn = document.getElementById("fx-toggle-btn");
+      btn.classList.toggle("fx-off", !effectsEnabled);
+      btn.textContent = effectsEnabled ? "✨ Hiệu ứng" : "✨ Tắt hiệu ứng";
+      if (!effectsEnabled) PartSModule.stopConfetti();
+    }
+
+    function canStepNow() {
+      const now = Date.now();
+      if (now - state.lastStepTime < 180) return false;
+      state.lastStepTime = now;
+      return true;
+    }
+
+    /* Web Audio API offline */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playApplause() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const duration = 1.65;
+        const sampleRate = ctx.sampleRate;
+        const totalSamples = Math.floor(sampleRate * duration);
+        const buffer = ctx.createBuffer(1, totalSamples, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < totalSamples; i++) {
+          const t = i / sampleRate;
+          const env = Math.sin(Math.min(1, t / 0.12) * Math.PI * 0.5) * Math.pow(Math.max(0, 1 - t / duration), 1.3);
+          const burst = (Math.sin(t * 95) * 0.5 + 0.5) * (Math.random() * 2 - 1);
+          data[i] = burst * env * 0.28;
+        }
+
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1450;
+        filter.Q.value = 0.7;
+
+        src.connect(filter);
+        filter.connect(ctx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === "success") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + i * 0.06);
+            g.gain.setValueAtTime(0.14, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.26);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.28);
+          });
+        } else if (type === "win_big") {
+          playSound("success");
+          playApplause();
+        } else if (type === "ting") {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1174.66, now + 0.11);
+          g.gain.setValueAtTime(0.13, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === "thud") {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.09);
+          g.gain.setValueAtTime(0.24, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === "whoosh") {
+          const len = Math.floor(ctx.sampleRate * 0.14);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const p = i / len;
+            ch[i] = (Math.random() * 2 - 1) * Math.sin(p * Math.PI) * 0.18;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(420, now);
+          bp.frequency.exponentialRampToValueAtTime(1150, now + 0.12);
+          bp.Q.value = 1.6;
+          src.connect(bp); bp.connect(ctx.destination);
+          src.start(now);
+        } else if (type === "error") {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.16);
+          g.gain.setValueAtTime(0.1, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === "pop") {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function fillFairAwnings() {
+      const lightsHtml = Array.from({ length: 12 }, (_, i) =>
+        `<span class="fair-light bulb-blink ${i % 2 === 1 ? "alt" : ""}"></span>`
+      ).join("");
+      ["u-fair-awning", "d-fair-awning", "s-fair-awning"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = lightsHtml;
+      });
+    }
+
+    function buildDeepEmeraldBg() {
+      return `
+        <svg viewBox="0 0 1280 540" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+          <rect width="1280" height="540" fill="#F3F7F6" />
+          <circle class="bg-float" cx="1160" cy="80" r="110" fill="#C7EBE4" opacity="0.72" />
+          <circle class="bg-float" cx="95" cy="465" r="85" fill="#C7EBE4" opacity="0.55" />
+          <path d="M0 365 Q360 315 720 370 T1280 340 L1280 540 L0 540 Z" fill="#E4F2EF" />
+        </svg>
+      `;
+    }
+
+    /* Cào > 65% diện tích thực tế (màu xanh đậm #005B4F -> #004038) */
+    function attachScratchCanvas(canvasEl, labelText, pctEl, onCleared) {
+      if (!canvasEl) return;
+      const parent = canvasEl.parentElement;
+      const w = parent.offsetWidth || 300;
+      const h = parent.offsetHeight || 150;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvasEl.width = Math.round(w * dpr);
+      canvasEl.height = Math.round(h * dpr);
+      const ctx = canvasEl.getContext("2d", { willReadFrequently: true });
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1E7F72");
+      grad.addColorStop(0.5, "#005B4F");
+      grad.addColorStop(1, "#004038");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      for (let i = 0; i < 8; i++) {
+        ctx.beginPath();
+        ctx.arc(((i * 73) % (w - 20)) + 10, ((i * 41) % (h - 20)) + 10, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = "rgba(255,255,255,0.48)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([7, 5]);
+      ctx.strokeRect(7, 7, w - 14, h - 14);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = '900 36px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(labelText, w / 2, h / 2);
+
+      let scratching = false;
+      let moveCount = 0;
+      let done = false;
+
+      function getPos(e) {
+        const rect = canvasEl.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * w,
+          y: ((e.clientY - rect.top) / rect.height) * h
+        };
+      }
+
+      function computeRatio() {
+        const cw = canvasEl.width;
+        const ch = canvasEl.height;
+        const data = ctx.getImageData(0, 0, cw, ch).data;
+        let total = 0;
+        let transparent = 0;
+        const step = 16;
+        for (let y = 0; y < ch; y += step) {
+          for (let x = 0; x < cw; x += step) {
+            total++;
+            if (data[(y * cw + x) * 4 + 3] < 128) transparent++;
+          }
+        }
+        return total > 0 ? transparent / total : 0;
+      }
+
+      function eraseAt(p) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function checkDone() {
+        if (done) return;
+        const ratio = computeRatio();
+        const pct = Math.min(100, Math.round(ratio * 100));
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (ratio > SCRATCH_THRESHOLD) {
+          done = true;
+          if (pctEl) pctEl.textContent = "✓";
+          canvasEl.classList.add("cleared");
+          playSound("pop");
+          if (onCleared) onCleared();
+        }
+      }
+
+      canvasEl.onpointerdown = (e) => {
+        if (done) return;
+        e.stopPropagation();
+        canvasEl.setPointerCapture(e.pointerId);
+        scratching = true;
+        eraseAt(getPos(e));
+        checkDone();
+      };
+      canvasEl.onpointermove = (e) => {
+        if (!scratching || done) return;
+        e.stopPropagation();
+        eraseAt(getPos(e));
+        moveCount++;
+        if (moveCount % 4 === 0) checkDone();
+      };
+      canvasEl.onpointerup = (e) => {
+        scratching = false;
+        if (canvasEl.hasPointerCapture(e.pointerId)) canvasEl.releasePointerCapture(e.pointerId);
+        checkDone();
+      };
+    }
+
+    /* ==================== BÀN PHÍM NỔI KÉO DI CHUYỂN TỰ DO ==================== */
+    const keypadState = {
+      context: null,
+      mode: {},
+      target: "frac",
+      values: {},
+      userMoved: false
+    };
+
+    function getKpData(ctx) {
+      if (!keypadState.mode[ctx]) keypadState.mode[ctx] = "frac";
+      if (!keypadState.values[ctx]) keypadState.values[ctx] = { int: "", num: "", den: "" };
+      return { mode: keypadState.mode[ctx], values: keypadState.values[ctx] };
+    }
+
+    function buildKeypadBodyHtml(ctx) {
+      const data = getKpData(ctx);
+      const toggleLabel = data.mode === "int" ? "Viết phân số" : "Viết số nguyên";
+      return `
+        <div style="display:flex;justify-content:center;margin-bottom:6px;">
+          <button type="button" class="kp-mode-btn" onclick="toggleKeypadMode('${ctx}')">${toggleLabel}</button>
+        </div>
+        <div class="kp-grid">
+          <button type="button" class="kp-key" onclick="pressKpKey('1')">1</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('2')">2</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('3')">3</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('4')">4</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('5')">5</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('-')">−</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('6')">6</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('7')">7</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('8')">8</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('9')">9</button>
+          <button type="button" class="kp-key" onclick="pressKpKey('0')">0</button>
+          <button type="button" class="kp-key" onclick="backspaceKpKey()">⌫</button>
+        </div>
+      `;
+    }
+
+    function openKeypad(ctx, slot, evt) {
+      if (evt) evt.stopPropagation();
+      keypadState.context = ctx;
+      keypadState.target = slot;
+      const kp = document.getElementById("floating-keypad");
+      document.getElementById("fk-body").innerHTML = buildKeypadBodyHtml(ctx);
+
+      if (!keypadState.userMoved) {
+        if (ctx === "DFINAL") {
+          kp.style.left = "560px";
+          kp.style.top = "320px";
+        } else if (ctx === "S") {
+          kp.style.left = "560px";
+          kp.style.top = "190px";
+        } else {
+          kp.style.left = "506px";
+          kp.style.top = "185px";
+        }
+      }
+      kp.classList.add("open");
+      renderKeypadSlots(ctx);
+    }
+
+    function closeKeypad() {
+      document.getElementById("floating-keypad").classList.remove("open");
+      document.querySelectorAll(".slot-active").forEach(el => el.classList.remove("slot-active"));
+      keypadState.context = null;
+    }
+
+    function toggleKeypadMode(ctx) {
+      const data = getKpData(ctx);
+      if (data.mode === "int") {
+        keypadState.mode[ctx] = "frac";
+        keypadState.target = "num";
+      } else {
+        keypadState.mode[ctx] = "int";
+        keypadState.target = "int";
+      }
+      renderKeypadSlots(ctx);
+      document.getElementById("fk-body").innerHTML = buildKeypadBodyHtml(ctx);
+    }
+
+    function pressKpKey(ch) {
+      const ctx = keypadState.context;
+      if (!ctx) return;
+      const data = getKpData(ctx);
+      let cur = data.values[keypadState.target];
+      if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+      else if (cur.length < 5) cur += ch;
+      data.values[keypadState.target] = cur;
+      renderKeypadSlots(ctx);
+    }
+
+    function backspaceKpKey() {
+      const ctx = keypadState.context;
+      if (!ctx) return;
+      const data = getKpData(ctx);
+      data.values[keypadState.target] = data.values[keypadState.target].slice(0, -1);
+      renderKeypadSlots(ctx);
+    }
+
+    function renderKeypadSlots(ctx) {
+      const data = getKpData(ctx);
+      const intEl = document.getElementById(ctx === "S" ? "s-int-slot" : (ctx === "DFINAL" ? "d-final-int" : `u-int-${ctx}`));
+      const fracGroup = document.getElementById(ctx === "S" ? "s-frac-slot" : (ctx === "DFINAL" ? "d-final-frac" : `u-frac-${ctx}`));
+      const numEl = document.getElementById(ctx === "S" ? "s-num-slot" : (ctx === "DFINAL" ? "d-final-num" : `u-num-${ctx}`));
+      const denEl = document.getElementById(ctx === "S" ? "s-den-slot" : (ctx === "DFINAL" ? "d-final-den" : `u-den-${ctx}`));
+      if (!intEl || !fracGroup) return;
+
+      intEl.style.display = data.mode === "int" ? "inline-flex" : "none";
+      fracGroup.style.display = data.mode === "frac" ? "inline-flex" : "none";
+      intEl.textContent = data.values.int || "?";
+      numEl.textContent = data.values.num || " ";
+      denEl.textContent = data.values.den || " ";
+
+      [intEl, numEl, denEl].forEach(el => el.classList.remove("slot-active"));
+      if (keypadState.context === ctx) {
+        const targetEl = keypadState.target === "int" ? intEl : (keypadState.target === "num" ? numEl : denEl);
+        if (targetEl) targetEl.classList.add("slot-active");
+      }
+    }
+
+    (function initFloatingKeypadDrag() {
+      const kp = document.getElementById("floating-keypad");
+      const handle = document.getElementById("fk-drag-handle");
+      let dragging = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      function getStageScale() {
+        const rect = document.getElementById("stage").getBoundingClientRect();
+        return rect.width / 1280;
+      }
+
+      handle.onpointerdown = (e) => {
+        if (e.target.closest("button")) return;
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+        dragging = true;
+        keypadState.userMoved = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = kp.offsetLeft;
+        origTop = kp.offsetTop;
+      };
+      handle.onpointermove = (e) => {
+        if (!dragging) return;
+        const sc = getStageScale();
+        let nextL = origLeft + (e.clientX - startX) / sc;
+        let nextT = origTop + (e.clientY - startY) / sc;
+        nextL = Math.max(10, Math.min(1280 - kp.offsetWidth - 10, nextL));
+        nextT = Math.max(10, Math.min(720 - kp.offsetHeight - 10, nextT));
+        kp.style.left = `${nextL}px`;
+        kp.style.top = `${nextT}px`;
+      };
+      handle.onpointerup = (e) => {
+        dragging = false;
+        if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      };
+    })();
+
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    function gradeFractionInput(ctx, item) {
+      const data = getKpData(ctx);
+      if (data.mode === "int") {
+        const v = Number(data.values.int);
+        if (data.values.int === "" || Number.isNaN(v)) return { ok: false, msg: "✕ Nhập kết quả!" };
+        if (item.ansDen === 1 && v === item.ansNum) return { ok: true, msg: "✓ Chính xác!" };
+        return { ok: false, msg: "✕ Chưa đúng! Hãy thử phân số." };
+      }
+      const nStr = data.values.num;
+      const dStr = data.values.den;
+      if (nStr === "" || dStr === "") return { ok: false, msg: "✕ Nhập đủ tử và mẫu!" };
+      const n = Number(nStr);
+      const d = Number(dStr);
+      if (Number.isNaN(n) || Number.isNaN(d) || d === 0) return { ok: false, msg: "✕ Mẫu số phải khác 0!" };
+      if (n * item.ansDen === item.ansNum * d) {
+        if (d < 0) return { ok: false, msg: "✕ Đưa dấu − lên tử nhé!" };
+        if (gcd(n, d) > 1) return { ok: false, msg: "✕ Chưa tối giản!" };
+        if (item.ansDen === 1) return { ok: false, msg: "✕ Viết gọn thành số nguyên!" };
+        return { ok: true, msg: "✓ Đúng!" };
+      }
+      return { ok: false, msg: "✕ Chưa đúng, kiểm tra dấu nhé!" };
+    }
+
+    // === [MODULE U - JS] COPY_START ===
+    const PartUModule = (() => {
+      let bridge = null;
+      let uStep = 0;
+      let uScratched = { a: false, b: false, c: false };
+      let uSolved = { a: false, b: false, c: false };
+
+      function renderCards() {
+        const grid = document.getElementById("u-cards-grid");
+        if (!grid) return;
+        grid.innerHTML = bridge.items.map(item => `
+          <div class="u-card-slot ${uSolved[item.id] ? "solved" : ""}" id="u-card-${item.id}">
+            <div class="ticket-slot-lip"></div>
+            <div class="card-header-row">
+              <span class="letter-pill">${item.id}</span>
+              <span class="scratch-pct-pill" id="u-pct-${item.id}">${uScratched[item.id] ? "✓" : "0%"}</span>
+            </div>
+            <div class="scratch-box">
+              <div class="scratch-math-under" id="u-expr-${item.id}">${uStep >= 6 ? item.exprColor : item.exprPlain}</div>
+              <canvas class="scratch-canvas-layer ${uScratched[item.id] ? "cleared" : ""}" id="u-canvas-${item.id}"></canvas>
+            </div>
+            <div class="u-try-row ${uStep >= 7 ? "visible" : ""}" id="u-try-${item.id}">
+              <span style="font-weight:800;font-size:20px;">=</span>
+              <div class="ans-slot-wrap" onclick="event.stopPropagation()">
+                <div id="u-int-${item.id}" class="int-box-btn" onclick="PartUModule.openKeypad('${item.id}', 'int', event)">?</div>
+                <div id="u-frac-${item.id}" class="frac-box-group">
+                  <div id="u-num-${item.id}" class="sub-slot-btn" onclick="PartUModule.openKeypad('${item.id}', 'num', event)">Tử</div>
+                  <div class="sub-slot-bar"></div>
+                  <div id="u-den-${item.id}" class="sub-slot-btn" onclick="PartUModule.openKeypad('${item.id}', 'den', event)">Mẫu</div>
+                </div>
+              </div>
+              <button type="button" class="ctrl-btn cta-teal" style="height:36px;padding:0 11px;font-size:13.5px;" onclick="PartUModule.checkTry('${item.id}')">Kiểm tra</button>
+            </div>
+            <div class="u-card-msg" id="u-msg-${item.id}"></div>
+          </div>
+        `).join("");
+
+        requestAnimationFrame(() => {
+          bridge.items.forEach(item => {
+            if (!uScratched[item.id]) {
+              bridge.attachScratchCanvas(
+                document.getElementById(`u-canvas-${item.id}`),
+                item.id,
+                document.getElementById(`u-pct-${item.id}`),
+                () => { uScratched[item.id] = true; }
+              );
+            }
+            bridge.renderKeypadSlots(item.id);
+          });
+        });
+      }
+
+      function updateUI() {
+        const s = uStep;
+        const qEl = document.getElementById("u-q-text");
+        const aEl = document.getElementById("u-a-text");
+        document.getElementById("u-step-badge").textContent = `${s}/7`;
+        document.getElementById("u-prev-btn").disabled = s <= 0;
+        document.getElementById("u-next-btn").disabled = s >= 7;
+
+        if (s === 0) { qEl.textContent = "Cào đủ >65% mỗi vé a, b, c để mở phép tính!"; aEl.classList.remove("visible"); }
+        else if (s === 1) { qEl.textContent = "1. Đề bài yêu cầu gì?"; aEl.classList.remove("visible"); }
+        else if (s === 2) { qEl.textContent = "1. Đề bài yêu cầu gì?"; aEl.innerHTML = "<strong>Tính phép chia ➔ Viết tối giản</strong>"; aEl.classList.add("visible"); }
+        else if (s === 3) { qEl.textContent = "2. Muốn chia hai phân số, ta làm thế nào?"; aEl.classList.remove("visible"); }
+        else if (s === 4) { qEl.textContent = "2. Muốn chia hai phân số, ta làm thế nào?"; aEl.innerHTML = `<strong>Nhân nghịch đảo:</strong> ${fracHtml("a","b","sm")} : ${fracHtml("c","d","sm")} = ${fracHtml("a","b","sm")} · ${fracHtml("d","c","sm")}`; aEl.classList.add("visible"); }
+        else if (s === 5) { qEl.textContent = "3. Ba phép tính có gì đặc biệt?"; aEl.classList.remove("visible"); }
+        else if (s === 6) { qEl.textContent = "3. Ba phép tính có gì đặc biệt?"; aEl.innerHTML = "<strong>Có dấu âm · Có số nguyên (b, c) · Rút gọn được</strong>"; aEl.classList.add("visible"); }
+        else if (s === 7) { qEl.textContent = "Nhập kết quả tối giản cho cả 3 câu a, b, c:"; aEl.classList.remove("visible"); }
+
+        document.getElementById("u-try-banner").classList.toggle("visible", s >= 7);
+        bridge.items.forEach(item => {
+          const expr = document.getElementById(`u-expr-${item.id}`);
+          if (expr) expr.innerHTML = s >= 6 ? item.exprColor : item.exprPlain;
+          const row = document.getElementById(`u-try-${item.id}`);
+          if (row) row.classList.toggle("visible", s >= 7);
+        });
+        bridge.onProgressChange();
+      }
+
+      return {
+        mount(b) {
+          bridge = b;
+          renderCards();
+          updateUI();
+        },
+        resetScratch() {
+          uScratched = { a: false, b: false, c: false };
+          renderCards();
+        },
+        reset() {
+          uStep = 0;
+          uScratched = { a: false, b: false, c: false };
+          uSolved = { a: false, b: false, c: false };
+          bridge.items.forEach(item => bridge.resetKeypadContext(item.id));
+          renderCards();
+          updateUI();
+        },
+        step(delta) {
+          if (!bridge.canStepNow()) return;
+          const next = uStep + delta;
+          if (next < 0 || next > 7) return;
+          uStep = next;
+          updateUI();
+        },
+        openKeypad(id, slot, evt) {
+          bridge.openKeypad(id, slot, evt);
+        },
+        checkTry(id) {
+          const item = bridge.items.find(x => x.id === id);
+          const res = bridge.gradeInput(id, item);
+          const msg = document.getElementById(`u-msg-${id}`);
+          const intEl = document.getElementById(`u-int-${id}`);
+          const numEl = document.getElementById(`u-num-${id}`);
+          const denEl = document.getElementById(`u-den-${id}`);
+          [intEl, numEl, denEl].forEach(el => el.classList.remove("slot-valid", "slot-invalid"));
+
+          msg.textContent = res.msg;
+          msg.style.color = res.ok ? "var(--success-green-dark)" : "var(--error-red-dark)";
+          const cls = res.ok ? "slot-valid" : "slot-invalid";
+          if (bridge.getKpMode(id) === "int") intEl.classList.add(cls);
+          else { numEl.classList.add(cls); denEl.classList.add(cls); }
+
+          if (res.ok) {
+            uSolved[id] = true;
+            document.getElementById(`u-card-${id}`).classList.add("solved");
+            bridge.closeKeypad();
+            bridge.playSound("success");
+            bridge.onProgressChange();
+          } else {
+            bridge.playSound("error");
+          }
+        },
+        onStageClick(e) {
+          if (e.target.closest("button, input, label, a, canvas, .interactive-zone, .ans-slot-wrap, #floating-keypad")) return;
+          if (uStep < 7) this.step(1);
+        },
+        isDone() {
+          return uStep >= 7 && Object.values(uSolved).every(Boolean);
+        },
+        onKeydown(e) {
+          if (e.key === "ArrowRight" || e.key === " ") {
+            if (uStep < 7) { e.preventDefault(); this.step(1); }
+          } else if (e.key === "ArrowLeft") {
+            if (uStep > 0) { e.preventDefault(); this.step(-1); }
+          }
+        }
+      };
+    })();
+    // === [MODULE U - JS] COPY_END ===
+
+    /* ==================== TAB D: CÀO >65% + ĐỔI NHÂN NGHỊCH ĐẢO + RÚT GỌN CHÉO ==================== */
+    function isAllReducedCorrect(id) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return false;
+      return Object.entries(item.reduceKeys).every(([k, expected]) =>
+        state.dSlashed[k] && state.dSlashVals[k] === expected
+      );
+    }
+
+    function syncDReductionState() {
+      const id = state.dActiveId;
+      if (!id) return;
+      const ok = isAllReducedCorrect(id);
+      if (ok && state.dStep === 3) {
+        state.dStep = 4;
+      } else if (!ok && state.dStep >= 4) {
+        state.dStep = 3;
+      }
+      renderDBoard();
+      updateDGuide();
+    }
+
+    function renderDTickets() {
+      const row = document.getElementById("d-tickets-row");
+      row.innerHTML = ITEMS.map(item => `
+        <div class="d-ticket ${state.dActiveId === item.id ? "active-ticket" : ""} ${state.dDone[item.id] ? "done-ticket" : ""}"
+             id="d-ticket-${item.id}" onclick="if(state.dScratched['${item.id}']||state.dDone['${item.id}']) selectDTicket('${item.id}')">
+          <div class="d-ticket-under">
+            <span class="letter-pill" style="width:26px;height:26px;font-size:13.5px;">${item.id}</span>
+            <span>${item.exprSm}</span>
+          </div>
+          <canvas class="scratch-canvas-layer ${state.dScratched[item.id] || state.dDone[item.id] ? "cleared" : ""}" id="d-tcanvas-${item.id}"></canvas>
+        </div>
+      `).join("");
+
+      requestAnimationFrame(() => {
+        ITEMS.forEach(item => {
+          if (!state.dScratched[item.id] && !state.dDone[item.id]) {
+            attachScratchCanvas(document.getElementById(`d-tcanvas-${item.id}`), item.id, null, () => {
+              state.dScratched[item.id] = true;
+              selectDTicket(item.id);
+            });
+          }
+        });
+      });
+    }
+
+    function selectDTicket(id) {
+      state.dActiveId = id;
+      state.dStep = 1;
+      closeKeypad();
+      keypadState.values.DFINAL = { int: "", num: "", den: "" };
+      keypadState.mode.DFINAL = id === "b" ? "int" : "frac";
+      renderDTickets();
+      renderDBoard();
+      updateDGuide();
+    }
+
+    function closeDBoard() {
+      state.dActiveId = null;
+      state.dStep = 0;
+      closeKeypad();
+      document.getElementById("d-empty-hint").style.display = "flex";
+      document.getElementById("d-steps-stack").style.display = "none";
+      document.getElementById("d-board-title").textContent = "Bảng giải thích";
+      renderDTickets();
+      updateDGuide();
+    }
+
+    function cancelSpan(key, val, expected) {
+      const slashed = !!state.dSlashed[key];
+      const saved = state.dSlashVals[key] || "";
+      const isOk = saved !== "" && saved === expected;
+      return `
+        <span class="cancel-wrap ${slashed ? "slashed" : ""}"
+              id="cw-${key}"
+              ondragover="event.preventDefault();"
+              ondrop="onDropSlashOnNum(event, '${key}')"
+              onclick="onClickCancelWrap(event, '${key}')">
+          <span class="cancel-val">${val}<span class="cancel-slash-mark" draggable="true" ondragstart="onDragStartReturn(event, '${key}')" onclick="undoSlash(event, '${key}')" title="Kéo trả lại kho hoặc chạm hoàn tác"></span></span>
+          <input type="text"
+                 class="cancel-circle-input ${saved ? (isOk ? "ok" : "err") : ""}"
+                 id="ci-${key}"
+                 value="${saved}"
+                 maxlength="3"
+                 onclick="event.stopPropagation()"
+                 oninput="onInputSlashVal('${key}', '${expected}', this)" />
+        </span>
+      `;
+    }
+
+    function onDragStartSlash(e) { e.dataTransfer.setData("text/plain", "ADD_SLASH"); }
+    function onDragStartReturn(e, key) { e.stopPropagation(); e.dataTransfer.setData("text/plain", "RETURN_SLASH:" + key); }
+
+    function toggleSlashTool() {
+      state.slashToolActive = !state.slashToolActive;
+      document.getElementById("slash-source").classList.toggle("selected", state.slashToolActive);
+    }
+
+    function onDropSlashOnNum(e, key) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.dataTransfer.getData("text/plain") === "ADD_SLASH") applySlash(key);
+    }
+
+    function onDropReturnSlash(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      const payload = e.dataTransfer.getData("text/plain");
+      if (payload && payload.startsWith("RETURN_SLASH:")) removeSlash(payload.replace("RETURN_SLASH:", ""));
+    }
+
+    function onClickCancelWrap(e, key) {
+      e.stopPropagation();
+      if (!state.dSlashed[key]) applySlash(key);
+    }
+
+    function applySlash(key) {
+      state.dSlashed[key] = true;
+      playSound("pop");
+      renderDBoard();
+      setTimeout(() => {
+        const inp = document.getElementById(`ci-${key}`);
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function undoSlash(e, key) {
+      e.stopPropagation();
+      removeSlash(key);
+    }
+
+    function removeSlash(key) {
+      delete state.dSlashed[key];
+      delete state.dSlashVals[key];
+      syncDReductionState();
+    }
+
+    function onInputSlashVal(key, expected, inputEl) {
+      const val = inputEl.value.trim().replace(/[−–—]/g, "-");
+      state.dSlashVals[key] = val;
+      inputEl.classList.remove("ok", "err");
+      if (val === expected) {
+        inputEl.classList.add("ok");
+        playSound("success");
+        syncDReductionState();
+      } else {
+        if (val !== "") inputEl.classList.add("err");
+        if (state.dStep >= 4) syncDReductionState();
+        else updateDGuide();
+      }
+    }
+
+    function buildDFinalRowHtml(shown) {
+      return `
+        <div class="d-step-row final-row ${shown ? "shown" : ""}">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span>=</span>
+            <div class="ans-slot-wrap" onclick="event.stopPropagation()">
+              <div id="d-final-int" class="int-box-btn" onclick="openKeypad('DFINAL', 'int', event)">?</div>
+              <div id="d-final-frac" class="frac-box-group">
+                <div id="d-final-num" class="sub-slot-btn" onclick="openKeypad('DFINAL', 'num', event)">Tử</div>
+                <div class="sub-slot-bar"></div>
+                <div id="d-final-den" class="sub-slot-btn" onclick="openKeypad('DFINAL', 'den', event)">Mẫu</div>
+              </div>
+            </div>
+            <button type="button" class="ctrl-btn cta-teal" style="height:34px;padding:0 12px;" onclick="checkDFinalAnswer()">Kiểm tra</button>
+            <span id="d-final-msg" style="font-size:14px;font-weight:800;"></span>
+          </div>
+          <span class="d-note-pill">Điền đáp án tối giản</span>
+        </div>
+      `;
+    }
+
+    function checkDFinalAnswer() {
+      const id = state.dActiveId;
+      if (!id) return;
+      const item = ITEMS.find(x => x.id === id);
+      const res = gradeFractionInput("DFINAL", item);
+      const msg = document.getElementById("d-final-msg");
+      const intEl = document.getElementById("d-final-int");
+      const numEl = document.getElementById("d-final-num");
+      const denEl = document.getElementById("d-final-den");
+      [intEl, numEl, denEl].forEach(el => el.classList.remove("slot-valid", "slot-invalid"));
+
+      msg.textContent = res.msg;
+      msg.style.color = res.ok ? "var(--success-green-dark)" : "var(--error-red-dark)";
+      const cls = res.ok ? "slot-valid" : "slot-invalid";
+      if (getKpData("DFINAL").mode === "int") intEl.classList.add(cls);
+      else { numEl.classList.add(cls); denEl.classList.add(cls); }
+
+      if (res.ok) {
+        state.dDone[id] = true;
+        closeKeypad();
+        playSound("success");
+        renderDTickets();
+        checkTabCompletion();
+      } else {
+        playSound("error");
+      }
+    }
+
+    function renderDBoard() {
+      const id = state.dActiveId;
+      if (!id) return;
+      document.getElementById("d-empty-hint").style.display = "none";
+      const stack = document.getElementById("d-steps-stack");
+      stack.style.display = "grid";
+      document.getElementById("d-board-title").textContent = `Giải chi tiết câu (${id})`;
+      const s = state.dStep;
+      const reducedOk = isAllReducedCorrect(id);
+
+      if (id === "a") {
+        stack.innerHTML = `
+          <div class="d-step-row ${s >= 1 ? "shown" : ""}">
+            <div>
+              <span class="frac"><span class="num cc-coral">−8</span><span class="den cc-blue">9</span></span> : <span class="frac"><span class="num cc-teal">4</span><span class="den cc-blue">3</span></span> =
+              ${s === 1 ? `<span class="d-rewrite-q">?</span>` : `<span class="frac"><span class="num cc-coral">−8</span><span class="den cc-blue">9</span></span> · <span class="frac"><span class="num cc-blue">3</span><span class="den cc-teal">4</span></span>`}
+            </div>
+            <span class="d-note-pill">${s === 1 ? "← Chia thế nào?" : "← Nhân nghịch đảo"}</span>
+          </div>
+          <div class="d-step-row ${s >= 3 ? "shown" : ""}">
+            <div>
+              = <span class="frac"><span class="num">(${cancelSpan("a1", "−8", "-2")}) · ${cancelSpan("a2", "3", "1")}</span><span class="den">${cancelSpan("a3", "9", "3")} · ${cancelSpan("a4", "4", "1")}</span></span>
+            </div>
+            <span class="d-note-pill ${s === 3 ? "sign-alert" : ""}">${reducedOk ? "✓ Rút gọn đúng!" : "Kéo \\ rút gọn & điền đúng"}</span>
+          </div>
+          <div class="d-step-row ${s >= 4 && reducedOk ? "shown" : ""}">
+            <div>= <span class="frac"><span class="num">(−2) · 1</span><span class="den">3 · 1</span></span></div>
+            <span class="d-note-pill">← Bước rút gọn xong</span>
+          </div>
+          ${buildDFinalRowHtml(s >= 5 && reducedOk)}
+        `;
+      } else if (id === "b") {
+        stack.innerHTML = `
+          <div class="d-step-row ${s >= 1 ? "shown" : ""}">
+            <div>
+              <span class="cc-coral">(−2)</span> : <span class="frac"><span class="num cc-teal">2</span><span class="den">5</span></span> =
+              ${s === 1 ? `<span class="d-rewrite-q">?</span>` : `<span class="frac"><span class="num cc-coral">−2</span><span class="den">1</span></span> · <span class="frac"><span class="num">5</span><span class="den cc-teal">2</span></span>`}
+            </div>
+            <span class="d-note-pill">${s === 1 ? "← Viết lại (−2)?" : "← Chỉ nghịch đảo 2/5"}</span>
+          </div>
+          <div class="d-step-row ${s >= 3 ? "shown" : ""}">
+            <div>
+              = <span class="frac"><span class="num">(${cancelSpan("b1", "−2", "-1")}) · 5</span><span class="den">1 · ${cancelSpan("b2", "2", "1")}</span></span>
+            </div>
+            <span class="d-note-pill ${s === 3 ? "sign-alert" : ""}">${reducedOk ? "✓ Rút gọn đúng!" : "Kéo \\ rút gọn & điền đúng"}</span>
+          </div>
+          <div class="d-step-row ${s >= 4 && reducedOk ? "shown" : ""}">
+            <div>= <span class="frac"><span class="num">(−1) · 5</span><span class="den">1 · 1</span></span></div>
+            <span class="d-note-pill">← Bước rút gọn xong</span>
+          </div>
+          ${buildDFinalRowHtml(s >= 5 && reducedOk)}
+        `;
+      } else {
+        stack.innerHTML = `
+          <div class="d-step-row ${s >= 1 ? "shown" : ""}">
+            <div>
+              <span class="frac"><span class="num cc-coral">(−4)</span><span class="den">7</span></span> : <span class="cc-coral">(−2)</span> =
+              ${s === 1 ? `<span class="d-rewrite-q">?</span>` : `<span class="frac"><span class="num cc-coral">−4</span><span class="den">7</span></span> · <span class="frac"><span class="num">1</span><span class="den cc-coral">−2</span></span>`}
+            </div>
+            <span class="d-note-pill ${s >= 2 ? "sign-alert" : ""}">${s === 1 ? "← Nghịch đảo (−2)?" : "⚠ (−)·(−)=(+)"}</span>
+          </div>
+          <div class="d-step-row ${s >= 3 ? "shown" : ""}">
+            <div>
+              = <span class="frac"><span class="num">${cancelSpan("c1", "4", "2")} · 1</span><span class="den">7 · ${cancelSpan("c2", "2", "1")}</span></span>
+            </div>
+            <span class="d-note-pill ${s === 3 ? "sign-alert" : ""}">${reducedOk ? "✓ Rút gọn đúng!" : "⚠ (−)·(−)=(+) · Tự rút gọn"}</span>
+          </div>
+          <div class="d-step-row ${s >= 4 && reducedOk ? "shown" : ""}">
+            <div>= <span class="frac"><span class="num">2 · 1</span><span class="den">7 · 1</span></span></div>
+            <span class="d-note-pill">← Bước rút gọn xong</span>
+          </div>
+          ${buildDFinalRowHtml(s >= 5 && reducedOk)}
+        `;
+      }
+
+      if (s >= 5 && reducedOk) {
+        renderKeypadSlots("DFINAL");
+      }
+    }
+
+    function stepD(delta) {
+      if (!canStepNow() || !state.dActiveId) return;
+      const next = state.dStep + delta;
+      if (next < 1 || next > 5) return;
+      if (next >= 4 && !isAllReducedCorrect(state.dActiveId)) {
+        playSound("error");
+        document.getElementById("d-a-text").innerHTML = "<strong>Hãy kéo \\ rút gọn &amp; điền đúng số mới trước!</strong>";
+        document.getElementById("d-a-text").classList.add("visible");
+        return;
+      }
+      state.dStep = next;
+      renderDBoard();
+      updateDGuide();
+    }
+
+    function updateDGuide() {
+      const id = state.dActiveId;
+      const s = state.dStep;
+      const qEl = document.getElementById("d-q-text");
+      const aEl = document.getElementById("d-a-text");
+      document.getElementById("d-step-badge").textContent = `${s}/5`;
+      document.getElementById("d-prev-btn").disabled = !id || s <= 1;
+      const canNext = id && s < 5 && (s < 3 || isAllReducedCorrect(id));
+      document.getElementById("d-next-btn").disabled = !canNext;
+
+      document.getElementById("formula-flip-card").classList.toggle("pulse-card", s === 3 || (id === "c" && s === 2));
+
+      if (!id) {
+        qEl.textContent = "Cào đủ >65% một vé (a, b, c) để mở bảng giải thích!";
+        aEl.classList.remove("visible");
+        return;
+      }
+
+      if (id === "a") {
+        if (s === 1) { qEl.textContent = "1. Muốn chia hai phân số này, ta đổi thành phép tính gì?"; aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.textContent = "2. Giữ nguyên số bị chia, nhân với số nghịch đảo:"; aEl.innerHTML = `${fracHtml("−8","9","sm")} · ${fracHtml("3","4","sm")}`; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.textContent = "3. Kéo \\ rút gọn & điền số mới!"; aEl.innerHTML = "<strong>(−) · (+) = (−)</strong>"; aEl.classList.add("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (a):"; aEl.classList.remove("visible"); }
+      } else if (id === "b") {
+        if (s === 1) { qEl.textContent = "1. Số nguyên (−2) viết lại dạng phân số thế nào?"; aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.innerHTML = `2. Viết (−2) = ${fracHtml("−2","1","sm")} rồi nhân nghịch đảo số chia:`; aEl.innerHTML = `<strong>Không nghịch đảo (−2)</strong>`; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ rút gọn và điền số mới!"; aEl.innerHTML = "<strong>(−) · (+) = (−)</strong>"; aEl.classList.add("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản (số nguyên) của câu (b):"; aEl.classList.remove("visible"); }
+      } else {
+        if (s === 1) { qEl.textContent = "1. Nghịch đảo của số nguyên (−2) là phân số nào?"; aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.innerHTML = `2. Nghịch đảo (−2) là ${fracHtml("1","−2","sm")}. Hai dấu âm thành dấu gì?`; aEl.innerHTML = "<strong>(−) · (−) = (+)</strong>"; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ vào cặp số rút gọn và điền số mới!"; aEl.classList.remove("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (c):"; aEl.classList.remove("visible"); }
+      }
+    }
+
+    function toggleFormulaCard(forceVal) {
+      state.formulaOpen = typeof forceVal === "boolean" ? forceVal : !state.formulaOpen;
+      const card = document.getElementById("formula-flip-card");
+      card.classList.toggle("open", state.formulaOpen);
+      if (state.formulaOpen) renderFormulaCard();
+    }
+
+    function flipFormulaPage(delta) {
+      const next = state.formulaPage + delta;
+      if (next < 0 || next > 1) return;
+      state.formulaPage = next;
+      renderFormulaCard();
+    }
+
+    function renderFormulaCard() {
+      const title = document.getElementById("flip-card-title");
+      const body = document.getElementById("flip-card-body");
+      document.getElementById("flip-page-tag").textContent = `${state.formulaPage + 1}/2`;
+      if (state.formulaPage === 0) {
+        title.textContent = "Quy tắc chia";
+        body.innerHTML = `
+          <div style="font-size:18px;">
+            <span class="frac sm"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> :
+            <span class="frac sm"><span class="num"><span class="math-var">c</span></span><span class="den"><span class="math-var">d</span></span></span> =
+            <span class="frac sm"><span class="num"><span class="math-var">a</span></span><span class="den"><span class="math-var">b</span></span></span> ·
+            <span class="frac sm"><span class="num"><span class="math-var">d</span></span><span class="den"><span class="math-var">c</span></span></span>
+          </div>
+          <div style="font-size:12.5px;color:var(--math-coral);background:var(--error-soft);padding:5px 8px;border-radius:9px;">
+            Chỉ <strong>nghịch đảo số chia</strong>!
+          </div>
+        `;
+      } else {
+        title.textContent = "Quy tắc dấu";
+        body.innerHTML = `
+          <div class="sign-rule-grid">
+            <div class="sign-rule-pill">(+)·(+) = (+)</div>
+            <div class="sign-rule-pill">(−)·(−) = (+)</div>
+            <div class="sign-rule-pill">(+)·(−) = (−)</div>
+            <div class="sign-rule-pill">(−)·(+) = (−)</div>
+          </div>
+        `;
+      }
+    }
+
+    // === [MODULE S - JS] COPY_START ===
+    const PartSModule = (() => {
+      let bridge = null;
+      let sScratched = { a: false, b: false, c: false };
+      let sSolved = { a: false, b: false, c: false };
+      let sCurrentId = null;
+
+      /* Bảng nháp Canvas */
+      let sCtx = null;
+      let sDrawing = false;
+      let sTool = "pen";
+
+      function initScratchCanvas() {
+        const wrap = document.getElementById("s-scratch-wrap");
+        const canvas = document.getElementById("s-scratch-canvas");
+        if (!wrap || !canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = wrap.offsetWidth || 680;
+        const h = wrap.offsetHeight || 420;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        sCtx = canvas.getContext("2d");
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sCtx.lineCap = "round";
+        sCtx.lineJoin = "round";
+
+        function getCoords(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: ((e.clientX - r.left) / r.width) * w, y: ((e.clientY - r.top) / r.height) * h };
+        }
+
+        canvas.onpointerdown = (e) => {
+          canvas.setPointerCapture(e.pointerId);
+          sDrawing = true;
+          const p = getCoords(e);
+          sCtx.beginPath();
+          sCtx.moveTo(p.x, p.y);
+        };
+        canvas.onpointermove = (e) => {
+          if (!sDrawing) return;
+          const p = getCoords(e);
+          if (sTool === "eraser") { sCtx.globalCompositeOperation = "destination-out"; sCtx.lineWidth = 22; }
+          else if (sTool === "bold") { sCtx.globalCompositeOperation = "source-over"; sCtx.strokeStyle = "#005B4F"; sCtx.lineWidth = 4; }
+          else { sCtx.globalCompositeOperation = "source-over"; sCtx.strokeStyle = "#0F172A"; sCtx.lineWidth = 2.2; }
+          sCtx.lineTo(p.x, p.y);
+          sCtx.stroke();
+        };
+        canvas.onpointerup = (e) => {
+          sDrawing = false;
+          if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+        };
+      }
+
+      /* Shell Game */
+      const CUP_SLOTS = [90, 270, 450];
+      const SLOT_NAMES = ["cốc trái", "cốc giữa", "cốc phải"];
+      const ALL_SHELL_ROUTES = [[0, 2], [1, 0], [2, 1], [0, 1], [1, 2], [2, 0]];
+      const SHELL_CONFIG = {
+        1: { swaps: 5, dur: 470 },
+        2: { swaps: 7, dur: 390 },
+        3: { swaps: 9, dur: 330 }
+      };
+
+      function shuffleArr(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function generateRandomShellRoutes() {
+        const starts = shuffleArr([0, 1, 2]);
+        const shift = Math.random() < 0.5 ? 1 : 2; // derangement: đảm bảo start != target và không trùng giữa a, b, c
+        const routes = {};
+        [1, 2, 3].forEach((lvl, i) => {
+          routes[lvl] = { startSlot: starts[i], targetSlot: starts[(i + shift) % 3] };
+        });
+        return routes;
+      }
+
+      let roundShellRoutes = generateRandomShellRoutes();
+      let lastShellRoute = { 1: null, 2: null, 3: null };
+      let cupOrder = [0, 1, 2];
+      let ballCup = 1;
+      let shellTargetSlot = 0;
+      let shellPhase = "idle";
+      let shellLevel = 1;
+      let shellTimers = [];
+      let shellSwapRaf = null;
+      let shellRunId = 0;
+      let confettiRaf = null;
+
+      function chooseShellRoute(level, isReplay) {
+        const prev = lastShellRoute[level];
+        if (!isReplay) {
+          return roundShellRoutes[level];
+        }
+        let candidates = ALL_SHELL_ROUTES.filter(([s, t]) => !prev || (s !== prev.startSlot && t !== prev.targetSlot));
+        if (candidates.length === 0) {
+          candidates = ALL_SHELL_ROUTES.filter(([s, t]) => !prev || (s !== prev.startSlot || t !== prev.targetSlot));
+        }
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        return { startSlot: picked[0], targetSlot: picked[1] };
+      }
+
+      function getLiftRotation(slotIdx) { return slotIdx === 0 ? 15 : -15; }
+
+      function clearShellTimers() {
+        shellTimers.forEach(t => clearTimeout(t));
+        shellTimers = [];
+        if (shellSwapRaf) { cancelAnimationFrame(shellSwapRaf); shellSwapRaf = null; }
+      }
+
+      function setShellStepPill(activeIdx) {
+        for (let i = 1; i <= 4; i++) {
+          const el = document.getElementById(`s-shell-pill-${i}`);
+          if (!el) continue;
+          el.classList.toggle("active", i === activeIdx);
+          el.classList.toggle("passed", i < activeIdx);
+        }
+      }
+
+      function buildRedCupHtml(cupIdx) {
+        const gid = `sRedCupGrad-${cupIdx}`;
+        return `
+          <div class="s-shell-cup-inner">
+            <div class="s-shell-cup-shadow"></div>
+            <svg viewBox="0 0 120 142" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#991B1B"/>
+                  <stop offset="28%" stop-color="#EF4444"/>
+                  <stop offset="68%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#7F1D1D"/>
+                </linearGradient>
+              </defs>
+              <path d="M24 12 L96 12 L110 128 Q60 139 10 128 Z" fill="url(#${gid})" stroke="#7F1D1D" stroke-width="2"/>
+              <ellipse cx="60" cy="12" rx="36" ry="7" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.6"/>
+              <ellipse cx="60" cy="130" rx="51" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M35 28 L41 117" stroke="rgba(255,255,255,0.34)" stroke-width="6.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        `;
+      }
+
+      function applyCupTransform(cupIdx, opts) {
+        const el = document.getElementById(`s-shell-cup-${cupIdx}`);
+        if (!el) return;
+        const x = opts.x ?? 0, y = opts.y ?? 0, rot = opts.rot ?? 0, scale = opts.scale ?? 1, dur = opts.dur ?? 0;
+        const ease = opts.ease || "cubic-bezier(0.25, 0.8, 0.3, 1)";
+        if (opts.z !== undefined) el.style.zIndex = String(opts.z);
+        el.style.transition = dur > 0 ? `transform ${dur}ms ${ease}` : "none";
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0px) rotate(${rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        const shadow = el.querySelector(".s-shell-cup-shadow");
+        if (shadow) {
+          const liftFactor = Math.min(1, Math.max(0, -y / 96));
+          shadow.style.opacity = (1 - liftFactor * 0.65).toFixed(2);
+          shadow.style.transform = `scaleX(${(1 - liftFactor * 0.18).toFixed(2)})`;
+        }
+      }
+
+      function placeBallAtSlot(slotIdx) {
+        const ball = document.getElementById("s-shell-ball");
+        if (ball) ball.style.transform = `translate3d(${CUP_SLOTS[slotIdx] + 36}px, 0px, 0px)`;
+      }
+
+      function setBallVisual(visible, bounce, glow) {
+        const ball = document.getElementById("s-shell-ball");
+        const sphere = document.getElementById("s-shell-ball-sphere");
+        const glowEl = document.getElementById("s-shell-ball-glow");
+        if (ball) ball.style.opacity = visible ? "1" : "0";
+        if (sphere) sphere.classList.toggle("ball-bounce", !!bounce);
+        if (glowEl) {
+          glowEl.style.opacity = glow ? "1" : "0";
+          glowEl.classList.toggle("ball-glow-pulse", !!glow);
+        }
+      }
+
+      function updateCupPickable(canPick) {
+        for (let i = 0; i < 3; i++) {
+          const el = document.getElementById(`s-shell-cup-${i}`);
+          if (el) el.classList.toggle("can-pick", !!canPick);
+        }
+      }
+
+      function launchConfetti() {
+        if (!bridge.getEffectsEnabled()) return;
+        const canvas = document.getElementById("s-confetti-canvas");
+        if (!canvas) return;
+        const w = canvas.parentElement.offsetWidth || 780;
+        const h = canvas.parentElement.offsetHeight || 480;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#005B4F", "#10B981", "#F59E0B", "#EF4444", "#3B82F6", "#FACC15", "#EC4899"];
+        const particles = Array.from({ length: 115 }, () => ({
+          x: w / 2 + (Math.random() - 0.5) * 140,
+          y: h * 0.54,
+          vx: (Math.random() - 0.5) * 13.5,
+          vy: -Math.random() * 11.5 - 4.5,
+          size: Math.random() * 7 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          alpha: 1
+        }));
+
+        let frames = 0;
+        function frame() {
+          ctx.clearRect(0, 0, w, h);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.rot += p.vrot;
+            if (frames > 75) p.alpha = Math.max(0, p.alpha - 0.024);
+            ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65); ctx.restore();
+          });
+          frames++;
+          if (frames < 135) confettiRaf = requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, w, h);
+        }
+        if (confettiRaf) cancelAnimationFrame(confettiRaf);
+        confettiRaf = requestAnimationFrame(frame);
+      }
+
+      function stopConfetti() {
+        if (confettiRaf) { cancelAnimationFrame(confettiRaf); confettiRaf = null; }
+        const canvas = document.getElementById("s-confetti-canvas");
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+        }
+      }
+
+      function animateShellSwap(slotA, slotB, dur, runId, onDone) {
+        const cupFront = cupOrder[slotA];
+        const cupBack = cupOrder[slotB];
+        const startXF = CUP_SLOTS[slotA], endXF = CUP_SLOTS[slotB];
+        const startXB = CUP_SLOTS[slotB], endXB = CUP_SLOTS[slotA];
+        const t0 = performance.now();
+        bridge.playSound("whoosh");
+
+        function tick(now) {
+          if (runId !== shellRunId) return;
+          const p = Math.min(1, (now - t0) / dur);
+          const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          const arc = Math.sin(Math.PI * p);
+          const fx = bridge.getEffectsEnabled();
+          applyCupTransform(cupFront, { x: startXF + (endXF - startXF) * e, y: fx ? 16 * arc : 0, rot: 0, scale: fx ? 1 + 0.055 * arc : 1, z: 8, dur: 0 });
+          applyCupTransform(cupBack, { x: startXB + (endXB - startXB) * e, y: fx ? -26 * arc : 0, rot: 0, scale: fx ? 1 - 0.055 * arc : 1, z: 4, dur: 0 });
+          if (p < 1) {
+            shellSwapRaf = requestAnimationFrame(tick);
+          } else {
+            shellSwapRaf = null;
+            [cupOrder[slotA], cupOrder[slotB]] = [cupOrder[slotB], cupOrder[slotA]];
+            applyCupTransform(cupFront, { x: endXF, y: 0, rot: 0, scale: 1, z: 5, dur: 0 });
+            applyCupTransform(cupBack, { x: endXB, y: 0, rot: 0, scale: 1, z: 5, dur: 0 });
+            placeBallAtSlot(cupOrder.indexOf(ballCup));
+            if (onDone) onDone();
+          }
+        }
+        shellSwapRaf = requestAnimationFrame(tick);
+      }
+
+      function runShellSwaps(remaining, dur, runId, prevPairKey) {
+        if (runId !== shellRunId) return;
+        if (remaining <= 0) {
+          shellPhase = "pick";
+          setShellStepPill(4);
+          updateCupPickable(true);
+          document.getElementById("s-shell-status").textContent = "④ Quả bóng vàng đang ở cốc nào? Chạm để mở!";
+          return;
+        }
+        let a = 0, b = 1;
+        if (remaining === 1) {
+          const curBallSlot = cupOrder.indexOf(ballCup);
+          if (curBallSlot !== shellTargetSlot) { a = curBallSlot; b = shellTargetSlot; }
+          else {
+            const others = [0, 1, 2].filter(s => s !== curBallSlot);
+            a = others[0]; b = others[1];
+          }
+        } else {
+          const pairs = [[0, 1], [1, 2], [0, 2]];
+          const validPairs = pairs.filter(([x, y]) => `${x}-${y}` !== prevPairKey);
+          const chosen = validPairs[Math.floor(Math.random() * validPairs.length)];
+          if (Math.random() < 0.5) { a = chosen[0]; b = chosen[1]; }
+          else { a = chosen[1]; b = chosen[0]; }
+        }
+        const nextPairKey = `${Math.min(a, b)}-${Math.max(a, b)}`;
+        animateShellSwap(a, b, dur, runId, () => {
+          shellTimers.push(setTimeout(() => runShellSwaps(remaining - 1, dur, runId, nextPairKey), 85));
+        });
+      }
+
+      function startShellGame(level = 1, isReplay = false) {
+        clearShellTimers();
+        stopConfetti();
+        shellRunId++;
+        const runId = shellRunId;
+        shellLevel = level;
+        const route = chooseShellRoute(level, isReplay);
+        lastShellRoute[level] = route;
+        const startSlot = route.startSlot;
+        shellTargetSlot = route.targetSlot;
+        cupOrder = [0, 1, 2];
+        ballCup = startSlot;
+        shellPhase = "show";
+        updateCupPickable(false);
+
+        for (let i = 0; i < 3; i++) {
+          const cup = document.getElementById(`s-shell-cup-${i}`);
+          cup.innerHTML = buildRedCupHtml(i);
+          cup.classList.remove("settle-squash");
+          applyCupTransform(i, { x: CUP_SLOTS[i], y: 0, rot: 0, scale: 1, z: 5, dur: 0 });
+        }
+
+        placeBallAtSlot(startSlot);
+        setBallVisual(true, false, false);
+        document.getElementById("s-shell-replay-btn").style.display = "none";
+        document.getElementById("s-shell-continue-btn").style.display = "none";
+        setShellStepPill(1);
+        document.getElementById("s-shell-status").textContent = `① Quả bóng vàng đang ở ${SLOT_NAMES[startSlot]}!`;
+        document.getElementById("s-shell-game-modal").classList.add("open");
+        void document.getElementById("s-shell-arena").offsetWidth;
+
+        shellTimers.push(setTimeout(() => {
+          if (runId !== shellRunId) return;
+          bridge.playSound("ting");
+          applyCupTransform(ballCup, { x: CUP_SLOTS[startSlot], y: -98, rot: getLiftRotation(startSlot), scale: 1, z: 6, dur: 500, ease: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          setBallVisual(true, true, true);
+        }, 120));
+
+        shellTimers.push(setTimeout(() => {
+          if (runId !== shellRunId) return;
+          shellPhase = "cover";
+          setShellStepPill(2);
+          document.getElementById("s-shell-status").textContent = `② Úp ${SLOT_NAMES[startSlot]} giấu bóng — ghi nhớ nhé!`;
+          setBallVisual(true, false, false);
+          applyCupTransform(ballCup, { x: CUP_SLOTS[startSlot], y: 0, rot: 0, scale: 1, z: 6, dur: 560, ease: "cubic-bezier(0.32, 0.04, 0.4, 1)" });
+        }, 1620));
+
+        shellTimers.push(setTimeout(() => {
+          if (runId !== shellRunId) return;
+          bridge.playSound("thud");
+          setBallVisual(false, false, false);
+          const cupEl = document.getElementById(`s-shell-cup-${ballCup}`);
+          if (cupEl) {
+            cupEl.classList.add("settle-squash");
+            shellTimers.push(setTimeout(() => cupEl.classList.remove("settle-squash"), 130));
+          }
+        }, 2180));
+
+        shellTimers.push(setTimeout(() => {
+          if (runId !== shellRunId) return;
+          shellPhase = "shuffling";
+          setShellStepPill(3);
+          document.getElementById("s-shell-status").textContent = "③ Theo dõi kỹ khi tráo cốc!";
+          const cfg = SHELL_CONFIG[level] || SHELL_CONFIG[1];
+          runShellSwaps(cfg.swaps, cfg.dur, runId, "");
+        }, 2680));
+      }
+
+      function renderCards() {
+        const grid = document.getElementById("s-cards-grid");
+        if (!grid) return;
+        const doneCount = Object.values(sSolved).filter(Boolean).length;
+        document.getElementById("s-progress-badge").textContent = `✓ ${doneCount}/3`;
+
+        grid.innerHTML = bridge.items.map(item => {
+          const solvedText = item.ansDen === 1
+            ? `✓ = ${item.ansNum < 0 ? "−" + Math.abs(item.ansNum) : item.ansNum}`
+            : `✓ = ${bridge.fracHtml(item.ansNum < 0 ? "−" + Math.abs(item.ansNum) : item.ansNum, item.ansDen, "xs")}`;
+          return `
+            <div class="s-ticket-card ${sSolved[item.id] ? "solved" : ""}" id="s-card-${item.id}">
+              <div class="ticket-slot-lip"></div>
+              <div class="card-header-row">
+                <span class="letter-pill">${item.id}</span>
+                <span class="scratch-pct-pill" id="s-pct-${item.id}">${sScratched[item.id] ? "✓" : "0%"}</span>
+              </div>
+              <div class="scratch-box" style="cursor:pointer;" onclick="if(PartSModule.isScratched('${item.id}')) PartSModule.openPopup('${item.id}')">
+                <div class="scratch-math-under" style="color: var(--text-main);">${item.exprPlain}</div>
+                <canvas class="scratch-canvas-layer ${sScratched[item.id] ? "cleared" : ""}" id="s-canvas-${item.id}"></canvas>
+              </div>
+              <button type="button" class="ctrl-btn s-open-btn ${sSolved[item.id] ? "" : "cta-teal"}"
+                      id="s-open-btn-${item.id}"
+                      ${sScratched[item.id] ? "" : "disabled"}
+                      onclick="PartSModule.openPopup('${item.id}')">
+                ${sSolved[item.id] ? solvedText : "Mở làm bài"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        requestAnimationFrame(() => {
+          bridge.items.forEach(item => {
+            if (!sScratched[item.id]) {
+              bridge.attachScratchCanvas(
+                document.getElementById(`s-canvas-${item.id}`),
+                item.id,
+                document.getElementById(`s-pct-${item.id}`),
+                () => {
+                  sScratched[item.id] = true;
+                  const btn = document.getElementById(`s-open-btn-${item.id}`);
+                  if (btn) btn.disabled = false;
+                  this.openPopup(item.id);
+                }
+              );
+            }
+          });
+        });
+      }
+
+      return {
+        mount(b) {
+          bridge = b;
+        },
+        renderCards,
+        isScratched(id) { return !!sScratched[id]; },
+        resetScratch() {
+          sScratched = { a: false, b: false, c: false };
+          renderCards();
+        },
+        reset() {
+          sScratched = { a: false, b: false, c: false };
+          sSolved = { a: false, b: false, c: false };
+          roundShellRoutes = generateRandomShellRoutes();
+          lastShellRoute = { 1: null, 2: null, 3: null };
+          renderCards();
+        },
+        openPopup(id) {
+          const item = bridge.items.find(x => x.id === id);
+          sCurrentId = id;
+          bridge.closeKeypad();
+          document.getElementById("s-pop-letter").textContent = id;
+          document.getElementById("s-pop-expr").innerHTML = item.exprPlain;
+          document.getElementById("s-pop-left").innerHTML = item.exprPlain;
+          document.getElementById("s-pop-msg").textContent = "";
+          bridge.resetKeypadContext("S");
+          bridge.setKpMode("S", item.ansDen === 1 ? "int" : "frac");
+          if (sSolved[id]) {
+            if (item.ansDen === 1) bridge.setKpValues("S", { int: String(item.ansNum), num: "", den: "" });
+            else bridge.setKpValues("S", { int: "", num: String(item.ansNum), den: String(item.ansDen) });
+          }
+          bridge.renderKeypadSlots("S");
+          document.getElementById("s-popup-modal").classList.add("open");
+          requestAnimationFrame(initScratchCanvas);
+        },
+        closePopup(completed) {
+          bridge.closeKeypad();
+          document.getElementById("s-popup-modal").classList.remove("open");
+          if (completed) {
+            renderCards();
+            bridge.onProgressChange();
+          }
+        },
+        openKeypad(slot, evt) {
+          bridge.openKeypad("S", slot, evt);
+        },
+        submitPopup() {
+          const item = bridge.items.find(x => x.id === sCurrentId);
+          const res = bridge.gradeInput("S", item);
+          const msg = document.getElementById("s-pop-msg");
+          msg.textContent = res.msg;
+          msg.style.color = res.ok ? "var(--success-green-dark)" : "var(--error-red-dark)";
+          if (res.ok) {
+            sSolved[item.id] = true;
+            bridge.playSound("success");
+            setTimeout(() => {
+              this.closePopup(true);
+              startShellGame(item.level, false);
+            }, 420);
+          } else {
+            bridge.playSound("error");
+          }
+        },
+        setTool(tool) {
+          sTool = tool;
+          document.getElementById("s-tool-pen-btn").classList.toggle("active", tool === "pen");
+          document.getElementById("s-tool-bold-btn").classList.toggle("active", tool === "bold");
+          document.getElementById("s-tool-eraser-btn").classList.toggle("active", tool === "eraser");
+        },
+        clearScratch() {
+          const c = document.getElementById("s-scratch-canvas");
+          if (c && sCtx) {
+            sCtx.save(); sCtx.setTransform(1, 0, 0, 1, 0, 0); sCtx.clearRect(0, 0, c.width, c.height); sCtx.restore();
+          }
+        },
+        pickShellCup(cupIdx) {
+          if (shellPhase !== "pick") return;
+          shellPhase = "done";
+          updateCupPickable(false);
+          const runId = shellRunId;
+          const ballSlot = cupOrder.indexOf(ballCup);
+          const pickedSlot = cupOrder.indexOf(cupIdx);
+          placeBallAtSlot(ballSlot);
+          setBallVisual(true, cupIdx === ballCup, cupIdx === ballCup);
+          applyCupTransform(cupIdx, { x: CUP_SLOTS[pickedSlot], y: -98, rot: getLiftRotation(pickedSlot), scale: 1, z: 7, dur: 440, ease: "cubic-bezier(0.22, 1, 0.36, 1)" });
+
+          if (cupIdx !== ballCup) {
+            bridge.playSound("error");
+            document.getElementById("s-shell-status").textContent = `Ôi, bóng vàng nằm ở ${SLOT_NAMES[ballSlot]} rồi!`;
+            shellTimers.push(setTimeout(() => {
+              if (runId !== shellRunId) return;
+              applyCupTransform(ballCup, { x: CUP_SLOTS[ballSlot], y: -98, rot: getLiftRotation(ballSlot), scale: 1, z: 7, dur: 440, ease: "cubic-bezier(0.22, 1, 0.36, 1)" });
+            }, 360));
+          } else {
+            document.getElementById("s-shell-status").textContent = "🎉 XUẤT SẮC! Tìm đúng bóng vàng!";
+            bridge.playSound("win_big");
+            launchConfetti();
+          }
+          document.getElementById("s-shell-replay-btn").style.display = "inline-flex";
+          document.getElementById("s-shell-continue-btn").style.display = "inline-flex";
+        },
+        replayShellGame() { startShellGame(shellLevel, true); },
+        closeShellGame() {
+          shellRunId++;
+          clearShellTimers();
+          stopConfetti();
+          updateCupPickable(false);
+          document.getElementById("s-shell-game-modal").classList.remove("open");
+        },
+        stopConfetti,
+        openGvAnswer() {
+          document.getElementById("s-gv-ans-pin-input").value = "";
+          document.getElementById("s-gv-ans-pin-msg").textContent = "";
+          document.getElementById("s-gv-ans-lock-box").style.display = "flex";
+          document.getElementById("s-gv-ans-content-box").style.display = "none";
+          document.getElementById("s-gv-ans-modal").classList.add("open");
+        },
+        closeGvAnswer() {
+          document.getElementById("s-gv-ans-modal").classList.remove("open");
+        },
+        unlockGvAnswer() {
+          if (document.getElementById("s-gv-ans-pin-input").value.trim() !== bridge.gvPin) {
+            document.getElementById("s-gv-ans-pin-msg").textContent = "Sai mã PIN Giáo viên!";
+            return;
+          }
+          document.getElementById("s-gv-ans-lock-box").style.display = "none";
+          document.getElementById("s-gv-ans-content-box").style.display = "flex";
+        },
+        isDone() {
+          return Object.values(sSolved).every(Boolean);
+        },
+        onKeydown(e) {
+          if (e.key === "Escape") {
+            this.closeGvAnswer();
+            this.closePopup(false);
+            this.closeShellGame();
+          }
+        }
+      };
+    })();
+    // === [MODULE S - JS] COPY_END ===
+
+    /* ==================== TAB C & R ==================== */
+    function advanceCWarmup(idx) {
+      if (!canStepNow()) return;
+      if (idx === 1 && state.cWarmup === 0) {
+        state.cWarmup = 1;
+        document.getElementById("c-wa-1").classList.add("visible");
+        document.getElementById("c-w-2").classList.remove("locked");
+      } else if (idx === 2 && state.cWarmup === 1) {
+        state.cWarmup = 2;
+        document.getElementById("c-wa-2").classList.add("visible");
+        document.getElementById("c-item-1").classList.add("visible");
+      }
+    }
+
+    function handleCCheck(step) {
+      if (step === 1) {
+        const ok = document.getElementById("c-chk-1").checked;
+        document.getElementById("c-item-1").classList.toggle("checked", ok);
+        document.getElementById("c-item-2").classList.toggle("visible", ok);
+      } else {
+        const ok = document.getElementById("c-chk-2").checked;
+        document.getElementById("c-item-2").classList.toggle("checked", ok);
+        document.getElementById("c-item-3").classList.toggle("visible", ok);
+      }
+    }
+
+    function renderCCQOptions() {
+      const grid = document.getElementById("c-ccq-grid");
+      if (!grid) return;
+      const opts = [
+        {
+          isRight: true,
+          html: `<span class="frac sm"><span class="num">−2</span><span class="den">1</span></span> · <span class="frac sm"><span class="num">5</span><span class="den">2</span></span>`
+        },
+        {
+          isRight: false,
+          html: `<span class="frac sm"><span class="num">1</span><span class="den">−2</span></span> · <span class="frac sm"><span class="num">2</span><span class="den">5</span></span>`
+        }
+      ];
+      if (Math.random() < 0.5) opts.reverse();
+      grid.innerHTML = opts.map(o =>
+        `<button type="button" class="c-opt-btn" onclick="chooseCCQ(${o.isRight}, this)">${o.html}</button>`
+      ).join("");
+    }
+
+    function chooseCCQ(isRight, btn) {
+      const msg = document.getElementById("c-ccq-msg");
+      document.querySelectorAll("#c-item-3 .c-opt-btn").forEach(b => b.classList.remove("selected-ok", "selected-err"));
+      if (isRight) {
+        btn.classList.add("selected-ok");
+        msg.style.color = "var(--success-green-dark)";
+        msg.textContent = "✓ Đúng! Giữ nguyên (−2) và chỉ nghịch đảo số chia 2/5.";
+        document.getElementById("c-summary-banner").classList.add("visible");
+        state.cAllDone = true;
+        playSound("success");
+        checkTabCompletion();
+      } else {
+        btn.classList.add("selected-err");
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = "✕ Sai! Không nghịch đảo số bị chia.";
+        playSound("error");
+      }
+    }
+
+    function advanceRLeft() {
+      if (!canStepNow() || state.rLeft >= 3) return;
+      state.rLeft++;
+      document.getElementById(`r-left-${state.rLeft}`).classList.add("visible");
+      document.getElementById("r-left-badge").textContent = `${state.rLeft}/3`;
+      if (state.rLeft === 3) {
+        document.getElementById("r-left-btn").style.visibility = "hidden";
+        document.getElementById("r-right-col").classList.remove("locked");
+        document.getElementById("r-right-btn").style.visibility = "visible";
+      }
+    }
+
+    function advanceRRight() {
+      if (!canStepNow() || state.rLeft < 3 || state.rRight >= 3) return;
+      state.rRight++;
+      document.getElementById(`r-right-${state.rRight}`).classList.add("visible");
+      document.getElementById("r-right-badge").textContent = `${state.rRight}/3`;
+      if (state.rRight === 3) {
+        document.getElementById("r-right-btn").style.visibility = "hidden";
+        document.getElementById("ex-pill-group").classList.add("unlocked");
+        document.getElementById("ex-lock-btn").style.display = "none";
+        playSound("success");
+        checkTabCompletion();
+      }
+    }
+
+    /* ==================== ĐIỀU HƯỚNG & MODAL EXERCISE ==================== */
+    function checkTabCompletion() {
+      const t = state.activeTab;
+      let done = false;
+      if (t === "U") done = PartUModule.isDone();
+      if (t === "D") done = Object.values(state.dDone).every(Boolean);
+      if (t === "S") done = PartSModule.isDone();
+      if (t === "C") done = state.cAllDone;
+      if (t === "R") done = state.rRight >= 3;
+
+      document.getElementById(`nav-${t}`).classList.toggle("done", done);
+      const nextBtn = document.getElementById("next-tab-cta-btn");
+      const idx = TAB_ORDER.indexOf(t);
+      if (done && idx < TAB_ORDER.length - 1) {
+        nextBtn.textContent = `Bước ${TAB_ORDER[idx + 1]} →`;
+        nextBtn.style.display = "inline-flex";
+      } else {
+        nextBtn.style.display = "none";
+      }
+    }
+
+    function switchTab(tab) {
+      closeKeypad();
+      state.activeTab = tab;
+      TAB_ORDER.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      document.getElementById("stage-subtitle").textContent = TAB_SUBTITLES[tab];
+      document.getElementById("dock-prev-tab").disabled = TAB_ORDER.indexOf(tab) <= 0;
+      document.getElementById("gv-s-ans-btn").style.display = tab === "S" ? "inline-flex" : "none";
+      if (tab === "D") renderDTickets();
+      if (tab === "S") PartSModule.renderCards();
+      checkTabCompletion();
+    }
+
+    function switchPrevTab() { const i = TAB_ORDER.indexOf(state.activeTab); if (i > 0) switchTab(TAB_ORDER[i - 1]); }
+    function goNextTab() { const i = TAB_ORDER.indexOf(state.activeTab); if (i < TAB_ORDER.length - 1) switchTab(TAB_ORDER[i + 1]); }
+
+    function resetActiveTab() {
+      const t = state.activeTab;
+      document.getElementById(`nav-${t}`).classList.remove("done");
+      if (t === "U") {
+        PartUModule.reset();
+      } else if (t === "D") {
+        state.dScratched = { a: false, b: false, c: false }; state.dActiveId = null; state.dStep = 0;
+        state.dDone = { a: false, b: false, c: false }; state.dSlashed = {}; state.dSlashVals = {};
+        closeDBoard();
+      } else if (t === "S") {
+        PartSModule.reset();
+      } else if (t === "C") {
+        state.cWarmup = 0; state.cAllDone = false;
+        ["c-wa-1", "c-wa-2", "c-item-1", "c-item-2", "c-item-3", "c-summary-banner"].forEach(id => {
+          document.getElementById(id).classList.remove("visible", "checked");
+        });
+        document.getElementById("c-w-2").classList.add("locked");
+        document.getElementById("c-chk-1").checked = false;
+        document.getElementById("c-chk-2").checked = false;
+        document.getElementById("c-ccq-msg").textContent = "";
+        renderCCQOptions();
+      } else if (t === "R") {
+        state.rLeft = 0; state.rRight = 0;
+        for (let i = 1; i <= 3; i++) {
+          document.getElementById(`r-left-${i}`).classList.remove("visible");
+          document.getElementById(`r-right-${i}`).classList.remove("visible");
+        }
+        document.getElementById("r-left-badge").textContent = "0/3";
+        document.getElementById("r-right-badge").textContent = "0/3";
+        document.getElementById("r-left-btn").style.visibility = "visible";
+        document.getElementById("r-right-btn").style.visibility = "hidden";
+        document.getElementById("r-right-col").classList.add("locked");
+      }
+      checkTabCompletion();
+    }
+
+    function handleStageClick(e) {
+      if (e.target.closest("button, input, label, a, canvas, .interactive-zone, .c-q-card, .d-ticket, .cancel-wrap, .ans-slot-wrap, #floating-keypad")) return;
+      if (state.activeTab === "D" && state.dActiveId && state.dStep < 5) stepD(1);
+      else if (state.activeTab === "C" && state.cWarmup < 2) advanceCWarmup(state.cWarmup + 1);
+    }
+
+    function getExerciseUrl() {
+      try { return (localStorage.getItem(STORAGE_KEY_EX) || DEFAULT_EXERCISE_URL || "").trim(); }
+      catch (e) { return (DEFAULT_EXERCISE_URL || "").trim(); }
+    }
+    function openExerciseDirect() {
+      const url = getExerciseUrl();
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      else openTeacherLinkModal("Nhập PIN để dán link Exercise:", "var(--error-red-dark)");
+    }
+    function openTeacherLinkModal(notice, color) {
+      document.getElementById("gv-pin-input").value = "";
+      document.getElementById("gv-url-input").value = getExerciseUrl();
+      const msg = document.getElementById("gv-modal-msg");
+      msg.style.color = color || "var(--text-secondary)";
+      msg.textContent = notice || "";
+      document.getElementById("teacher-pin-modal").classList.add("open");
+    }
+    function closeTeacherLinkModal() { document.getElementById("teacher-pin-modal").classList.remove("open"); }
+    function saveExerciseLink(andOpen) {
+      const pin = document.getElementById("gv-pin-input").value.trim();
+      const url = document.getElementById("gv-url-input").value.trim();
+      const msg = document.getElementById("gv-modal-msg");
+      if (pin !== GV_PIN) { msg.style.color = "var(--error-red-dark)"; msg.textContent = "Sai mã PIN!"; return; }
+      if (!url || !/^https?:\/\//i.test(url)) { msg.style.color = "var(--error-red-dark)"; msg.textContent = "Link phải bắt đầu bằng http:// hoặc https://"; return; }
+      try { localStorage.setItem(STORAGE_KEY_EX, url); } catch (e) {}
+      msg.style.color = "var(--success-green-dark)";
+      msg.textContent = "✓ Đã lưu link!";
+      if (andOpen) { closeTeacherLinkModal(); window.open(url, "_blank", "noopener,noreferrer"); }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea, select")) return;
+      if (e.key === "Escape") {
+        closeTeacherLinkModal();
+        closeKeypad();
+        PartSModule.onKeydown(e);
+        return;
+      }
+      if (document.querySelector(".modal-overlay.open")) return;
+      if (["1", "2", "3", "4", "5"].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); return; }
+      if (state.activeTab === "U") PartUModule.onKeydown(e);
+      if (state.activeTab === "S") PartSModule.onKeydown(e);
+    });
+
+    /* Bridge dùng chung & Khởi tạo Module độc lập U, S */
+    const sharedBridge = {
+      items: ITEMS,
+      gvPin: GV_PIN,
+      fracHtml,
+      playSound,
+      canStepNow,
+      getEffectsEnabled: () => effectsEnabled,
+      attachScratchCanvas,
+      openKeypad,
+      closeKeypad,
+      renderKeypadSlots,
+      gradeInput: gradeFractionInput,
+      getKpMode: (ctx) => getKpData(ctx).mode,
+      setKpMode: (ctx, mode) => { keypadState.mode[ctx] = mode; },
+      setKpValues: (ctx, vals) => { keypadState.values[ctx] = { ...vals }; },
+      resetKeypadContext: (ctx) => { keypadState.values[ctx] = { int: "", num: "", den: "" }; },
+      onProgressChange: checkTabCompletion
+    };
+
+    fillFairAwnings();
+    const bgSvg = buildDeepEmeraldBg();
+    ["c-bg-svg", "r-bg-svg"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = bgSvg;
+    });
+
+    renderCCQOptions();
+    PartUModule.mount(sharedBridge);
+    PartSModule.mount(sharedBridge);
+  </script>
+  <!--
+    HƯỚNG DẪN TÁCH MODULE ĐỘC LẬP (v3.5):
+    1. Copy 3 khối CSS/HTML/JS có ranh giới [MODULE U - ...] COPY_START / COPY_END (hoặc [MODULE S - ...] + [MODULE S - POPUPS HTML]).
+    2. Đặt vào khung vỏ tối thiểu: #stage (1280×720), biến :root (Deep Forest Teal), fitStageToWindow(), playSound(), canStepNow(), floating-keypad & attachScratchCanvas().
+    3. Khởi tạo ở cuối script bằng PartUModule.mount(sharedBridge) hoặc PartSModule.mount(sharedBridge).
+    4. Mỗi module hoàn toàn độc lập, dùng tiền tố u- / s-, không phụ thuộc chéo vào tab D, C hay R.
+  -->
+</body>
+</html>
