@@ -643,6 +643,107 @@
   .filter-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 13.5px; font-weight: 700; }
   .filter-btn.active { background: var(--academic-blue); border-color: var(--academic-blue); color: #FFFFFF; }
 
+  /* ==================== THÔNG BÁO SAI & KHUNG THEO TỪNG HS ==================== */
+  .gv-alert-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--error-soft);
+    border: 2px solid #FCA5A5;
+    color: var(--error-red-dark);
+    font-weight: 800;
+    font-size: 15px;
+    animation: popUp 0.2s ease-out;
+  }
+  .gv-alert-banner .alert-close {
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1.5px solid #FCA5A5;
+    background: #FFFFFF;
+    color: var(--error-red-dark);
+    font-weight: 800;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .gv-student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .gv-student-box {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-canvas);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gv-student-box.has-wrong {
+    border-color: #FCA5A5;
+    background: #FFFDFD;
+  }
+  .gv-student-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px dashed var(--border-subtle);
+  }
+  .gv-st-name {
+    font-weight: 800;
+    font-size: 15.5px;
+    color: var(--spark-brown-dark);
+  }
+  .gv-st-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .badge-mini {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+  .badge-mini.ok { background: var(--success-soft); border-color: #86EFAC; color: var(--success-green-dark); }
+  .badge-mini.err { background: var(--error-soft); border-color: #FCA5A5; color: var(--error-red-dark); }
+  .gv-st-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .gv-st-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+  }
+  .gv-st-row.wrong {
+    background: var(--error-soft);
+    border-color: #FECACA;
+  }
+  .gv-st-row.correct {
+    background: var(--success-soft);
+    border-color: #BBF7D0;
+  }
+
   .modal-overlay {
     position: fixed; inset: 0; z-index: 140;
     background: rgba(15, 23, 42, 0.55);
@@ -862,6 +963,11 @@
         </div>
       </div>
 
+      <div id="gv-alert-banner" class="gv-alert-banner hidden">
+        <span id="gv-alert-text"></span>
+        <button type="button" class="alert-close" onclick="dismissGvAlert()">Đã xem</button>
+      </div>
+
       <div class="gv-grid">
         <div>
           <div class="gv-card">
@@ -902,21 +1008,14 @@
           </div>
 
           <div class="gv-card">
-            <h3>Lịch sử nộp bài</h3>
+            <h3>Lịch sử nộp bài theo từng học sinh (Tối đa 10 HS)</h3>
             <div class="filter-row">
               <button type="button" class="filter-btn active" data-f="all" onclick="setGvFilter('all')">Tất cả</button>
               <button type="button" class="filter-btn" data-f="wrong" onclick="setGvFilter('wrong')">Chỉ câu Sai</button>
               <button type="button" class="filter-btn" data-f="correct" onclick="setGvFilter('correct')">Chỉ câu Đúng</button>
             </div>
-            <div style="overflow-x:auto;">
-              <table class="gv-table">
-                <thead>
-                  <tr><th>Học sinh</th><th>Câu</th><th>Kết quả</th><th>Điểm</th></tr>
-                </thead>
-                <tbody id="gv-answers-tbody">
-                  <tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">Chưa có lượt nộp bài</td></tr>
-                </tbody>
-              </table>
+            <div id="gv-answers-by-student" class="gv-student-grid">
+              <div style="color:var(--text-secondary); font-size:14px;">Chưa có học sinh nào nộp bài</div>
             </div>
           </div>
         </div>
@@ -1095,6 +1194,8 @@
 
   let gvRoomCode = "", gvRoomStatus = "OPEN", gvFilter = "all";
   let gvLastData = { students: {}, answers: [] };
+  let gvInitialLoaded = false;
+  let gvLastSeenAnswerTs = 0;
   let gvUnsub = null, lastClickTime = 0, vpadOpen = false;
 
   function canAct() {
@@ -1508,6 +1609,13 @@
         msg.textContent = "Phòng này hiện đã đóng!";
         return;
       }
+      const maxStudents = Number(meta.max_students) || 10;
+      const currentStudents = await window.FirebaseBridge.loadRoomStudents(code);
+      if (Object.keys(currentStudents).length >= maxStudents) {
+        msg.textContent = `Phòng "${code}" đã đủ tối đa ${maxStudents} học sinh!`;
+        return;
+      }
+
       isOffline = false;
       roomCode = code;
       studentName = name;
@@ -1516,7 +1624,6 @@
       document.getElementById("ip-session-badge").textContent = `IP phiên: ${sessionIp}`;
       document.getElementById("portal-footer-ip").textContent = `Phiên làm việc: ${sessionIp}`;
 
-      // Ghi danh học sinh lên Firebase NGAY khi vào phòng để giao diện GV thấy liền
       await window.FirebaseBridge.saveStudentProgress(roomCode, {
         student_id: studentId,
         name: studentName,
@@ -1698,6 +1805,18 @@
     const list = [code, ...safeGetStorage(STORAGE_KEY_RECENT, []).filter(x => x !== code)].slice(0, 6);
     safeSetStorage(STORAGE_KEY_RECENT, list); renderRecentRooms();
   }
+  function showGvWrongAlert(text) {
+    const box = document.getElementById("gv-alert-banner");
+    const txt = document.getElementById("gv-alert-text");
+    if (!box || !txt) return;
+    txt.textContent = text;
+    box.classList.remove("hidden");
+    playTone("err");
+  }
+  function dismissGvAlert() {
+    const box = document.getElementById("gv-alert-banner");
+    if (box) box.classList.add("hidden");
+  }
   async function gvCreateRoom() {
     const msg = document.getElementById("gv-msg");
     if (!window.FirebaseBridge) {
@@ -1745,9 +1864,27 @@
         return;
       }
       gvRoomCode = code;
+      gvInitialLoaded = false;
+      gvLastSeenAnswerTs = 0;
+      dismissGvAlert();
       document.getElementById("gv-room-code").textContent = code;
       if (gvUnsub) { try { gvUnsub(); } catch (e) {} }
       gvUnsub = window.FirebaseBridge.watchRoom(code, (data) => {
+        const allAns = Array.isArray(data.answers) ? data.answers : [];
+        const maxTs = allAns.reduce((m, a) => Math.max(m, Number(a.answered_at) || 0), 0);
+
+        if (gvInitialLoaded) {
+          const newWrongs = allAns
+            .filter(a => !a.is_correct && (Number(a.answered_at) || 0) > gvLastSeenAnswerTs)
+            .sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
+          if (newWrongs.length > 0) {
+            const latest = newWrongs[0];
+            showGvWrongAlert(`⚠️ Học sinh "${latest.name || "HS"}" vừa trả lời SAI ${latest.question || ""}! (Đã cập nhật trong khung riêng bên dưới)`);
+          }
+        }
+        gvInitialLoaded = true;
+        if (maxTs > gvLastSeenAnswerTs) gvLastSeenAnswerTs = maxTs;
+
         gvLastData = data;
         gvRoomStatus = (data.meta && data.meta.status) ? data.meta.status : "OPEN";
         document.getElementById("gv-room-status").textContent = gvRoomStatus === "CLOSED" ? "🔴 Đã đóng" : "🟢 Đang mở";
@@ -1756,7 +1893,7 @@
       });
       if (msg) {
         msg.style.color = "var(--success-green-dark)";
-        msg.textContent = `✓ Đang theo dõi phòng ${code}`;
+        msg.textContent = `✓ Đang theo dõi phòng ${code} (tối đa ${Number(meta.max_students) || 10} HS)`;
       }
     } catch (e) {
       console.error("gvWatchRoom error:", e);
@@ -1783,20 +1920,69 @@
     gvFilter = f; document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f)); renderGvTables();
   }
   function renderGvTables() {
-    const stList = Object.values(gvLastData.students || {});
+    const stList = Object.values(gvLastData.students || {}).slice(0, 10);
     document.getElementById("gv-student-count").textContent = stList.length;
     document.getElementById("gv-students-tbody").innerHTML = !stList.length
       ? `<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Chưa có học sinh nào</td></tr>`
       : stList.sort((a, b) => ((b.math_score || 0) - (a.math_score || 0)) || ((b.mole_score || 0) - (a.mole_score || 0)))
           .map(s => `<tr><td><b>${s.name || "HS"}</b></td><td>${s.math_score || 0}/10</td><td>${s.mole_score || 0}đ</td><td>${s.done_count || 0}/4</td><td>${s.elapsed || "--"}</td></tr>`).join("");
 
-    let ansList = Array.isArray(gvLastData.answers) ? [...gvLastData.answers] : [];
-    if (gvFilter === "correct") ansList = ansList.filter(a => a.is_correct);
-    if (gvFilter === "wrong") ansList = ansList.filter(a => !a.is_correct);
-    ansList.sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
-    document.getElementById("gv-answers-tbody").innerHTML = !ansList.length
-      ? `<tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">Chưa có dữ liệu</td></tr>`
-      : ansList.map(a => `<tr><td>${a.name || "HS"}</td><td>${a.question || ""}</td><td style="font-weight:800; color:${a.is_correct ? 'var(--success-green-dark)' : 'var(--error-red-dark)'};">${a.is_correct ? '✓ Đúng' : '✕ Sai'}</td><td>${a.points || 0}đ</td></tr>`).join("");
+    const gridBox = document.getElementById("gv-answers-by-student");
+    if (!gridBox) return;
+
+    const allAns = Array.isArray(gvLastData.answers) ? [...gvLastData.answers] : [];
+    const grouped = new Map();
+
+    stList.forEach(s => {
+      grouped.set(s.student_id, { name: s.name || "HS", math_score: s.math_score || 0, items: [] });
+    });
+    allAns.forEach(a => {
+      const key = a.student_id || a.name || "HS";
+      if (!grouped.has(key)) {
+        if (grouped.size >= 10) return;
+        grouped.set(key, { name: a.name || "HS", math_score: 0, items: [] });
+      }
+      grouped.get(key).items.push(a);
+    });
+
+    if (grouped.size === 0) {
+      gridBox.innerHTML = `<div style="color:var(--text-secondary); font-size:14px;">Chưa có dữ liệu nộp bài</div>`;
+      return;
+    }
+
+    gridBox.innerHTML = Array.from(grouped.values()).map(g => {
+      const wrongCount = g.items.filter(x => !x.is_correct).length;
+      const okCount = g.items.filter(x => x.is_correct).length;
+      let filtered = g.items;
+      if (gvFilter === "correct") filtered = g.items.filter(x => x.is_correct);
+      if (gvFilter === "wrong") filtered = g.items.filter(x => !x.is_correct);
+      filtered.sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
+
+      const rowsHtml = !filtered.length
+        ? `<div style="font-size:13px; color:var(--text-secondary); text-align:center; padding:6px 0;">Chưa có lượt nộp khớp bộ lọc</div>`
+        : filtered.map(a => `
+            <div class="gv-st-row ${a.is_correct ? 'correct' : 'wrong'}">
+              <span><b>${a.question || ""}</b></span>
+              <span style="font-weight:800; color:${a.is_correct ? 'var(--success-green-dark)' : 'var(--error-red-dark)'};">
+                ${a.is_correct ? '✓ Đúng' : '✕ Sai'} (${a.points || 0}đ)
+              </span>
+            </div>
+          `).join("");
+
+      return `
+        <div class="gv-student-box ${wrongCount > 0 ? 'has-wrong' : ''}">
+          <div class="gv-student-box-head">
+            <span class="gv-st-name">👤 ${g.name}</span>
+            <span class="badge-mini">${g.math_score}/10đ</span>
+          </div>
+          <div class="gv-st-badges">
+            <span class="badge-mini ok">✓ Đúng: ${okCount}</span>
+            <span class="badge-mini err">✕ Sai: ${wrongCount}</span>
+          </div>
+          <div class="gv-st-list">${rowsHtml}</div>
+        </div>
+      `;
+    }).join("");
   }
 
   (function init() {
@@ -1870,6 +2056,11 @@
       await this.ensureAuth();
       const snap = await get(ref(db, `rooms/${roomCode}/meta`));
       return snap.exists() ? snap.val() : null;
+    },
+    async loadRoomStudents(roomCode) {
+      await this.ensureAuth();
+      const snap = await get(ref(db, `rooms/${roomCode}/students`));
+      return snap.exists() ? (snap.val() || {}) : {};
     },
     async saveStudentProgress(roomCode, studentObj) {
       await this.ensureAuth();
