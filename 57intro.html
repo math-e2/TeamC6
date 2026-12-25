@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Truy Tìm Kho Báu Phân Số | Spark Math</title>
+  <style>
+    :root {
+      --emerald-deep: #075B50;
+      --jungle-green: #008F78;
+      --mint: #65CDB0;
+      --treasure-gold: #F4C65B;
+      --ancient-sand: #F3E6C8;
+      --canvas: #F5F7F2;
+
+      --bg-main: #F5F7F2;
+      --header-bg: #FFFFFF;
+      --btn-primary: #008F78;
+      --reward: #F4C65B;
+      --card-bg: #FFFFFF;
+      --text-main: #183B35;
+      --error: #D95D50;
+
+      --font-sys: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sys);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: #075B50;
+      color: #FFFFFF;
+      padding: calc(8px + var(--safe-top)) calc(14px + var(--safe-right)) 8px calc(14px + var(--safe-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #043e36;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #65CDB0;
+    }
+    .fb-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #65CDB0;
+      display: inline-block;
+    }
+    .ip-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F3E6C8;
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .top-btn {
+      font-family: var(--font-sys);
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid #075B50;
+      cursor: pointer;
+      touch-action: manipulation;
+      background: #FFFFFF;
+      color: #075B50;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .top-btn-gold {
+      background: #F4C65B;
+      color: #183B35;
+      border-color: #c99728;
+    }
+
+    button {
+      font-family: var(--font-sys);
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== VIEW 1: LOGIN ===== */
+    #view-lobby {
+      min-height: calc(100dvh - 58px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px calc(24px + var(--safe-bottom)) 14px;
+      background:
+        radial-gradient(circle at 18% 22%, #65CDB0 0%, transparent 38%),
+        radial-gradient(circle at 82% 80%, #008F78 0%, transparent 36%),
+        #075B50;
+    }
+    .lobby-card {
+      width: 100%;
+      max-width: 560px;
+      background: #F3E6C8;
+      border: 4px solid #008F78;
+      border-radius: 24px;
+      padding: 24px 22px 18px 22px;
+      text-align: center;
+    }
+    .lobby-logo-wrap {
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 2px solid #075B50;
+      margin-bottom: 10px;
+    }
+    .lobby-logo { height: 36px; width: auto; object-fit: contain; display: block; }
+    .lobby-fallback { display: none; font-weight: 800; color: #075B50; font-size: 14px; }
+    .lobby-badge {
+      display: inline-block;
+      background: #075B50;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lobby-title { margin: 0 0 8px 0; font-size: 28px; font-weight: 900; color: #075B50; letter-spacing: 0.3px; }
+    .lobby-desc { margin: 0 0 18px 0; font-size: 14.5px; color: #183B35; font-weight: 600; }
+    .lobby-field { text-align: left; margin-bottom: 12px; }
+    .lobby-field label { display: block; font-size: 14px; font-weight: 800; color: #183B35; margin-bottom: 5px; }
+    .lobby-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font-sys);
+      color: #183B35;
+      background: #FFFFFF;
+      border: 2.5px solid #075B50;
+      border-radius: 12px;
+    }
+    .lobby-input::placeholder { color: #7a948e; }
+    .lobby-input-code { text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+    .lobby-btn-main {
+      width: 100%;
+      min-height: 52px;
+      background: #008F78;
+      color: #FFFFFF;
+      border: 2.5px solid #075B50;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 900;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+    .lobby-row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lobby-btn-sub { min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 800; border: 2.5px solid #075B50; }
+    .lobby-btn-blue { background: #075B50; color: #FFFFFF; }
+    .lobby-btn-gold { background: #F4C65B; color: #183B35; }
+    .lobby-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #075B50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #075B50;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* ===== VIEW 2: BẢN ĐỒ KHO BÁU ===== */
+    #view-map {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px calc(14px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    }
+    .hud-bar {
+      background: #075B50;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .hearts-row { font-size: 20px; display: inline-flex; gap: 3px; }
+    .heart-off { opacity: 0.25; }
+
+    .map-stage {
+      background: #FFFFFF;
+      border: 3px solid #075B50;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .map-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 2px solid #075B50;
+      background: #65CDB0;
+    }
+
+    /* Nhân vật ngôi sao di chuyển mượt bằng transform */
+    #explorer-group {
+      transition: transform 0.85s cubic-bezier(0.25, 0.85, 0.3, 1);
+    }
+    @keyframes starBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+    body:not(.no-fx) .explorer-bob {
+      animation: starBob 1.35s ease-in-out infinite;
+    }
+
+    /* Tách nhóm định vị và nhóm hiệu ứng để Rương KHÔNG BAO GIỜ bị nhảy góc */
+    .chest-node { cursor: pointer; }
+    .chest-node.locked-node { cursor: not-allowed; opacity: 0.68; }
+    .chest-inner { transform-box: fill-box; transform-origin: center; }
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    body:not(.no-fx) .chest-node.is-current .chest-inner {
+      animation: pulseScale 1.2s ease-in-out infinite;
+    }
+
+    .map-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .chest-btn-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .chest-btn-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .chest-pill {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid #075B50;
+      font-size: 14px;
+      font-weight: 800;
+      background: #F5F7F2;
+      color: #183B35;
+    }
+    .chest-pill.current { background: #F4C65B; border-width: 3px; }
+    .chest-pill.done { background: #65CDB0; color: #183B35; }
+
+    /* ===== VIEW 3: GAMEPLAY ===== */
+    #view-game {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px calc(14px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    }
+    .card {
+      background: #FFFFFF;
+      border: 2.5px solid #075B50;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.1;
+      font-weight: 800;
+      color: #075B50;
+    }
+    .frac > .num { padding: 0 6px 2px 6px; border-bottom: 2.5px solid #183B35; min-width: 26px; text-align: center; }
+    .frac > .den { padding: 2px 6px 0 6px; min-width: 26px; text-align: center; }
+    .frac-input-group { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 6px; }
+    .frac-box {
+      width: 68px; height: 52px;
+      font-size: 22px; font-weight: 800;
+      color: #183B35;
+      background: #F5F7F2;
+      border: 2.5px solid #075B50;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .frac-box.active { background: #F3E6C8; border-color: #F4C65B; outline: 3px solid #008F78; }
+    .frac-box.is-placeholder { color: #008F78; }
+    .frac-bar { width: 78px; height: 3px; background: #183B35; margin: 5px 0; border-radius: 2px; }
+    .math-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 24px; font-weight: 800; padding: 12px 4px; }
+    .keypad-panel { background: #075B50; border-radius: 14px; padding: 10px; margin-top: 12px; }
+    .keypad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kp-btn { min-height: 48px; background: #FFFFFF; color: #183B35; border: 2px solid #65CDB0; border-radius: 10px; font-size: 20px; font-weight: 800; }
+    .kp-fn { background: #F3E6C8; border-color: #F4C65B; font-size: 15px; }
+    .kp-del { background: #D95D50; color: #FFFFFF; border-color: #FFFFFF; font-size: 15px; }
+
+    .feedback-slot {
+      min-height: 50px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .feedback-slot.show { visibility: visible; opacity: 1; }
+    .feedback-slot.ok { background: #65CDB0; color: #183B35; border: 2px solid #075B50; }
+    .feedback-slot.warn { background: #F3E6C8; color: #183B35; border: 2px solid #F4C65B; }
+    .feedback-slot.err { background: #D95D50; color: #FFFFFF; border: 2px solid #075B50; }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+    body:not(.no-fx) .fx-shake { animation: shakeX 0.25s ease; }
+
+    /* ===== VIEW 4: RESULT + HIỆU ỨNG HOÀN THÀNH ===== */
+    #view-result { max-width: 680px; margin: 24px auto; padding: 0 14px; }
+    .celebration-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 160px;
+      height: 120px;
+      margin: 0 auto 8px auto;
+    }
+    .trophy-pop {
+      font-size: 64px;
+      display: inline-block;
+    }
+    body:not(.no-fx) .trophy-pop {
+      animation: trophyBounce 0.9s ease-out infinite alternate;
+    }
+    @keyframes trophyBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-10px) scale(1.08); }
+    }
+    .sparkle-burst {
+      position: absolute;
+      font-size: 26px;
+      opacity: 0;
+    }
+    body:not(.no-fx) .sparkle-burst {
+      animation: sparkPop 1.4s ease-out infinite;
+    }
+    .sp1 { top: 6px; left: 8px; animation-delay: 0s !important; }
+    .sp2 { top: 0px; right: 12px; animation-delay: 0.25s !important; }
+    .sp3 { bottom: 10px; left: 14px; animation-delay: 0.5s !important; }
+    .sp4 { bottom: 14px; right: 8px; animation-delay: 0.75s !important; }
+    @keyframes sparkPop {
+      0% { transform: scale(0.4) rotate(0deg); opacity: 0; }
+      45% { transform: scale(1.25) rotate(20deg); opacity: 1; }
+      100% { transform: scale(0.6) rotate(40deg); opacity: 0; }
+    }
+
+    /* ===== VIEW 5: DASHBOARD GIÁO VIÊN ===== */
+    #view-teacher {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px calc(12px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(12px + var(--safe-left));
+    }
+    .gv-header-box {
+      background: #FFFFFF;
+      border: 3px solid #075B50;
+      border-radius: 18px;
+      padding: 12px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .gv-header-title { font-size: 20px; font-weight: 900; color: #075B50; margin: 0; }
+    .gv-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gv-main-grid { display: grid; grid-template-columns: 330px 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 860px) { .gv-main-grid { grid-template-columns: 1fr; } }
+    .gv-panel { background: #FFFFFF; border: 3px solid #075B50; border-radius: 18px; padding: 16px; }
+    .gv-panel-title { font-size: 16px; font-weight: 900; color: #075B50; margin: 0 0 10px 0; }
+    .gv-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--font-sys);
+      border: 2px solid #075B50;
+      border-radius: 10px;
+      color: #183B35;
+      background: #FFFFFF;
+    }
+    .gv-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .gv-btn { min-height: 46px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 2px solid #075B50; padding: 6px 10px; }
+    .gv-btn-green { background: #008F78; color: #FFFFFF; }
+    .gv-btn-red { background: #D95D50; color: #FFFFFF; }
+    .gv-btn-blue { background: #075B50; color: #FFFFFF; }
+    .gv-btn-gold { background: #F4C65B; color: #183B35; }
+    .gv-btn-outline { background: #FFFFFF; color: #075B50; }
+    .gv-divider { border: none; border-top: 1.5px dashed #65CDB0; margin: 14px 0; }
+    .gv-old-row { display: grid; grid-template-columns: 1fr 78px; gap: 8px; margin-top: 6px; }
+    .gv-room-card { margin-top: 14px; background: #F3E6C8; border: 2px solid #F4C65B; border-radius: 14px; padding: 12px; }
+    .gv-room-code-big { font-size: 26px; font-weight: 900; color: #075B50; letter-spacing: 2px; }
+    .gv-link-box { margin-top: 8px; background: #FFFFFF; border: 1.5px dashed #075B50; border-radius: 10px; padding: 8px; font-size: 12px; color: #183B35; word-break: break-all; }
+    .recent-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1.5px solid #65CDB0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #F5F7F2; color: #075B50; font-weight: 800; padding: 10px 8px; text-align: left; border-bottom: 2px solid #075B50; white-space: nowrap; }
+    td { padding: 10px 8px; border-bottom: 1px solid #e0e8e4; vertical-align: middle; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .badge-ok { background: #65CDB0; color: #183B35; }
+    .badge-lock { background: #D95D50; color: #FFFFFF; }
+    .badge-gold { background: #F4C65B; color: #183B35; }
+    .filter-pill-group { display: inline-flex; background: #F5F7F2; border: 1.5px solid #075B50; border-radius: 12px; padding: 3px; gap: 4px; }
+    .filter-pill { min-height: 34px; padding: 4px 10px; font-size: 13px; font-weight: 800; border-radius: 8px; border: none; background: transparent; color: #075B50; }
+    .filter-pill.active { background: #075B50; color: #FFFFFF; }
+
+    /* ===== MODALS ===== */
+    .overlay-mask { position: fixed; inset: 0; background: rgba(7, 91, 80, 0.92); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .overlay-card { background: #FFFFFF; border: 4px solid #F4C65B; border-radius: 18px; padding: 22px; max-width: 560px; width: 100%; max-height: 88dvh; overflow-y: auto; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <span class="fb-pill"><span class="fb-dot"></span><span id="fb-status-badge">Đã kết nối Firebase (gamec6-1ca83)</span></span>
+    </div>
+    <div class="top-right">
+      <span class="ip-pill" id="top-ip-badge">🌐 IP: ...</span>
+      <button type="button" id="btn-fx" class="top-btn">✨ Hiệu ứng</button>
+      <button type="button" id="btn-sound" class="top-btn">🔊</button>
+      <button type="button" id="btn-open-teacher-direct" class="top-btn top-btn-gold">🏫 Giáo viên</button>
+    </div>
+  </header>
+
+  <!-- 1. VIEW LOBBY -->
+  <section id="view-lobby">
+    <div class="lobby-card">
+      <div class="lobby-logo-wrap">
+        <img
+          src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png"
+          alt="Spark Math"
+          class="lobby-logo"
+          onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='inline';"
+        />
+        <span id="logo-fb" class="lobby-fallback">SPARK MATH</span>
+      </div>
+      <div><span class="lobby-badge">KHỞI ĐỘNG ĐẦU GIỜ • TRUY TÌM KHO BÁU</span></div>
+      <h1 class="lobby-title">🏝️ TRUY TÌM KHO BÁU PHÂN SỐ</h1>
+      <p class="lobby-desc">Mở khóa 5 rương kho báu trên hòn đảo cổ đại để ôn tập kiến thức nền tảng (Rút gọn, Quy đồng, Cộng &amp; Trừ phân số khác mẫu).</p>
+
+      <div class="lobby-field">
+        <label for="st-room">1. Mã phòng học (do Giáo viên cung cấp)</label>
+        <input id="st-room" class="lobby-input lobby-input-code" type="text" placeholder="VD: MT4821" maxlength="12" />
+      </div>
+      <div class="lobby-field">
+        <label for="st-name">2. Họ và tên học sinh</label>
+        <input id="st-name" class="lobby-input" type="text" placeholder="Nhập họ và tên của em..." maxlength="40" />
+      </div>
+
+      <button type="button" id="btn-join-room" class="lobby-btn-main">⭐ VÀO SĂN KHO BÁU</button>
+
+      <div class="lobby-row-btns">
+        <button type="button" id="btn-show-guide" class="lobby-btn-sub lobby-btn-blue">📖 Xem Kiến Thức Nền</button>
+        <button type="button" id="btn-try-offline" class="lobby-btn-sub lobby-btn-gold">✨ Vào chơi thử</button>
+      </div>
+
+      <div id="lobby-msg" class="feedback-slot" aria-live="polite"></div>
+
+      <div class="lobby-footer">
+        <span>🔑 5 rương kho báu • Tối đa 10 HS/phòng</span>
+        <span id="lobby-ip-text">🌐 IP phiên mới: ...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VIEW BẢN ĐỒ KHO BÁU -->
+  <section id="view-map" class="hidden">
+    <div class="hud-bar">
+      <span>👤 <span id="map-name">Học sinh</span></span>
+      <span>🔑 <span id="map-progress">0/5 Rương</span></span>
+      <span>⭐ <span id="map-score">0/10</span></span>
+      <span>⏱ <span id="map-timer">00:00</span></span>
+      <span id="map-hearts" class="hearts-row">❤️ ❤️ ❤️</span>
+    </div>
+
+    <div class="map-stage">
+      <h2 style="margin:0 0 8px 0; color:#075B50;">Bản Đồ Đảo Kho Báu — Bấm vào rương sáng để mở thử thách!</h2>
+
+      <div class="map-svg-wrap">
+        <svg id="island-map-svg" viewBox="0 0 900 320" style="width:100%; height:auto; display:block; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+          <rect x="0" y="0" width="900" height="320" fill="#65CDB0"/>
+          <ellipse cx="450" cy="185" rx="400" ry="118" fill="#F3E6C8" stroke="#075B50" stroke-width="4"/>
+          <ellipse cx="450" cy="185" rx="345" ry="90" fill="#008F78"/>
+
+          <path d="M115 215 Q 200 105, 290 190 T 465 150 T 640 205 T 790 135"
+                fill="none" stroke="#F4C65B" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round"/>
+
+          <!-- 5 Rương cố định tọa độ trên thẻ cha, hiệu ứng nằm ở .chest-inner -->
+          <g class="chest-node" data-chest="0" transform="translate(115,215)">
+            <g class="chest-inner">
+              <circle r="30" fill="#FFFFFF" stroke="#075B50" stroke-width="3.5" class="chest-bg"/>
+              <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#F4C65B" stroke="#075B50" stroke-width="2.5"/>
+              <rect x="-18" y="-2" width="36" height="5" fill="#075B50"/>
+            </g>
+            <text y="48" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Rương 1</text>
+          </g>
+
+          <g class="chest-node" data-chest="1" transform="translate(290,190)">
+            <g class="chest-inner">
+              <circle r="30" fill="#FFFFFF" stroke="#075B50" stroke-width="3.5" class="chest-bg"/>
+              <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#F4C65B" stroke="#075B50" stroke-width="2.5"/>
+              <rect x="-18" y="-2" width="36" height="5" fill="#075B50"/>
+            </g>
+            <text y="48" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Rương 2</text>
+          </g>
+
+          <g class="chest-node" data-chest="2" transform="translate(465,150)">
+            <g class="chest-inner">
+              <circle r="30" fill="#FFFFFF" stroke="#075B50" stroke-width="3.5" class="chest-bg"/>
+              <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#F4C65B" stroke="#075B50" stroke-width="2.5"/>
+              <rect x="-18" y="-2" width="36" height="5" fill="#075B50"/>
+            </g>
+            <text y="48" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Rương 3</text>
+          </g>
+
+          <g class="chest-node" data-chest="3" transform="translate(640,205)">
+            <g class="chest-inner">
+              <circle r="30" fill="#FFFFFF" stroke="#075B50" stroke-width="3.5" class="chest-bg"/>
+              <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#F4C65B" stroke="#075B50" stroke-width="2.5"/>
+              <rect x="-18" y="-2" width="36" height="5" fill="#075B50"/>
+            </g>
+            <text y="48" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Rương 4</text>
+          </g>
+
+          <g class="chest-node" data-chest="4" transform="translate(790,135)">
+            <g class="chest-inner">
+              <circle r="34" fill="#F4C65B" stroke="#075B50" stroke-width="4" class="chest-bg"/>
+              <rect x="-20" y="-14" width="40" height="28" rx="5" fill="#D95D50" stroke="#075B50" stroke-width="2.5"/>
+              <rect x="-20" y="-2" width="40" height="5" fill="#075B50"/>
+            </g>
+            <text y="52" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">Kho Báu 5</text>
+          </g>
+
+          <!-- Nhân vật Ngôi Sao ⭐ di chuyển mượt từ rương này sang rương khác -->
+          <g id="explorer-group" style="transform: translate(115px, 162px);">
+            <g class="explorer-bob">
+              <circle r="20" fill="#075B50" stroke="#F4C65B" stroke-width="3.5"/>
+              <text x="0" y="7" text-anchor="middle" font-size="22">⭐</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="chest-btn-strip" id="chest-btn-strip">
+        <button type="button" class="chest-pill current" data-chest="0">🔓 Rương 1</button>
+        <button type="button" class="chest-pill" data-chest="1" disabled>🔒 Rương 2</button>
+        <button type="button" class="chest-pill" data-chest="2" disabled>🔒 Rương 3</button>
+        <button type="button" class="chest-pill" data-chest="3" disabled>🔒 Rương 4</button>
+        <button type="button" class="chest-pill" data-chest="4" disabled>🔒 Rương 5</button>
+      </div>
+
+      <div class="map-actions">
+        <button type="button" id="btn-open-current-chest" class="gv-btn gv-btn-green" style="min-width:220px; font-size:16px;">Mở Rương 1</button>
+        <button type="button" id="btn-map-exit" class="gv-btn gv-btn-outline">Thoát phòng</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VIEW GAMEPLAY -->
+  <section id="view-game" class="hidden">
+    <div class="hud-bar">
+      <span>👤 <span id="hud-name">Học sinh</span></span>
+      <span>🔑 <span id="hud-progress">Rương 1/5</span></span>
+      <span>⭐ <span id="hud-score">0/10</span></span>
+      <span>⏱ <span id="hud-timer">00:00</span></span>
+      <span id="hud-hearts" class="hearts-row">❤️ ❤️ ❤️</span>
+    </div>
+
+    <div id="question-card" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <span id="q-badge" class="badge badge-gold">Câu 1 • Rút gọn phân số</span>
+        <span id="q-points" class="badge badge-ok">2 điểm</span>
+      </div>
+      <h2 id="q-prompt" style="font-size:19px; margin:0 0 8px 0; color:#075B50;"></h2>
+
+      <div id="q-math-area" class="math-line"></div>
+
+      <div id="game-feedback" class="feedback-slot" aria-live="polite"></div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" id="btn-submit" class="gv-btn gv-btn-green" style="min-width:190px; font-size:16px;">Xác nhận đáp án</button>
+        <button type="button" id="btn-back-map" class="gv-btn gv-btn-gold hidden" style="min-width:210px; font-size:16px;">Di chuyển tiếp →</button>
+        <button type="button" id="btn-cancel-to-map" class="gv-btn gv-btn-outline">Về bản đồ</button>
+      </div>
+
+      <div class="keypad-panel" id="casio-keypad">
+        <div class="keypad-grid">
+          <button type="button" class="kp-btn" data-key="7">7</button>
+          <button type="button" class="kp-btn" data-key="8">8</button>
+          <button type="button" class="kp-btn" data-key="9">9</button>
+          <button type="button" class="kp-btn kp-del" data-key="DEL">⌫ Xóa</button>
+
+          <button type="button" class="kp-btn" data-key="4">4</button>
+          <button type="button" class="kp-btn" data-key="5">5</button>
+          <button type="button" class="kp-btn" data-key="6">6</button>
+          <button type="button" class="kp-btn kp-fn" data-key="NEG">− Âm</button>
+
+          <button type="button" class="kp-btn" data-key="1">1</button>
+          <button type="button" class="kp-btn" data-key="2">2</button>
+          <button type="button" class="kp-btn" data-key="3">3</button>
+          <button type="button" class="kp-btn kp-fn" data-key="NEXTBOX">⇅ Ô tiếp</button>
+
+          <button type="button" class="kp-btn" data-key="0">0</button>
+          <button type="button" class="kp-btn kp-fn" data-key="CLR">Xóa hết</button>
+          <button type="button" class="kp-btn kp-fn" data-key="OK" style="grid-column: span 2; background:#F4C65B; color:#183B35;">✓ Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VIEW RESULT (Có hiệu ứng chúc mừng hoàn thành) -->
+  <section id="view-result" class="hidden">
+    <div class="card" style="text-align:center;">
+      <div class="celebration-stage">
+        <span class="sparkle-burst sp1">✨</span>
+        <span class="sparkle-burst sp2">⭐</span>
+        <span class="sparkle-burst sp3">🌟</span>
+        <span class="sparkle-burst sp4">✨</span>
+        <span class="trophy-pop">🏆</span>
+      </div>
+      <h2 style="color:#075B50; margin:6px 0;">Chúc mừng bạn đã mở toàn bộ Kho Báu!</h2>
+      <p id="res-summary" style="font-size:19px; font-weight:900; color:#008F78;"></p>
+      <p id="res-detail" style="font-size:15px;"></p>
+      <button type="button" id="btn-res-lobby" class="gv-btn gv-btn-green" style="min-width:200px; margin-top:10px;">Về cổng học sinh</button>
+    </div>
+  </section>
+
+  <!-- 5. VIEW DASHBOARD GIÁO VIÊN -->
+  <section id="view-teacher" class="hidden">
+    <div class="gv-header-box">
+      <h2 class="gv-header-title">🏫 DASHBOARD GIÁO VIÊN • TRUY TÌM KHO BÁU PHÂN SỐ</h2>
+      <div class="gv-header-actions">
+        <button type="button" id="btn-view-exam" class="gv-btn gv-btn-gold">📋 Xem đề</button>
+        <button type="button" id="btn-gv-back" class="gv-btn gv-btn-outline">← Về cổng HS</button>
+      </div>
+    </div>
+
+    <div class="gv-main-grid">
+      <div class="gv-panel">
+        <h3 class="gv-panel-title">1. TẠO &amp; QUẢN LÝ PHÒNG</h3>
+        <label for="gv-class-name" style="font-size:13px; font-weight:800;">Tên lớp học</label>
+        <input id="gv-class-name" class="gv-input" type="text" value="Lớp 6A1" style="margin-top:4px;" />
+        <div class="gv-btn-row">
+          <button type="button" id="btn-create-room" class="gv-btn gv-btn-green">+ Tạo phòng mới</button>
+          <button type="button" id="btn-toggle-room" class="gv-btn gv-btn-red" disabled>🔒 Đóng phòng</button>
+        </div>
+        <hr class="gv-divider" />
+        <div style="font-size:13px; font-weight:900; color:#075B50;">🔁 Ô NHẬP VÀO LẠI PHÒNG CŨ</div>
+        <div class="gv-old-row">
+          <input id="gv-old-room" class="gv-input" type="text" placeholder="NHẬP MÃ CŨ (VD: MT4821)" style="text-transform:uppercase;" />
+          <button type="button" id="btn-load-room" class="gv-btn gv-btn-blue">Vào lại</button>
+        </div>
+        <div id="gv-recent-rooms" class="recent-chips"></div>
+
+        <div class="gv-room-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span style="font-size:12px; font-weight:900; color:#183B35;">MÃ PHÒNG HIỆN TẠI:</span>
+            <span id="gv-status-pill" class="badge badge-lock">CHƯA TẠO</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+            <div id="gv-room-code-display" class="gv-room-code-big">-----</div>
+            <button type="button" id="btn-copy-link" class="gv-btn gv-btn-blue" disabled>📋 Sao chép Link HS</button>
+          </div>
+          <div id="gv-link-preview" class="gv-link-box">Tạo phòng mới hoặc nhập mã phòng cũ để lấy đường dẫn gửi học sinh...</div>
+        </div>
+        <div id="gv-msg" class="feedback-slot" aria-live="polite" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="gv-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 class="gv-panel-title" style="margin:0;">2. DANH SÁCH HỌC SINH (<span id="gv-st-count">0</span>/10)</h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:#008F78;">5 rương kho báu = 10 điểm</span>
+            <button type="button" id="btn-clear-students" class="gv-btn gv-btn-outline" style="min-height:36px; font-size:12px;" disabled>Xóa DS</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Học sinh (IP phiên)</th>
+                <th>Rương mở</th>
+                <th>Lượt chọn sai</th>
+                <th>Điểm số</th>
+                <th>Trạng thái</th>
+                <th>Hồi sinh</th>
+              </tr>
+            </thead>
+            <tbody id="gv-students-tbody">
+              <tr><td colspan="6" style="text-align:center; padding:22px;">Chưa có học sinh nào tham gia phòng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="gv-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h3 class="gv-panel-title" style="margin:0;">3. LỊCH SỬ TRẢ LỜI CỦA HỌC SINH (CẢ ĐÚNG &amp; SAI)</h3>
+        <div class="filter-pill-group">
+          <button type="button" class="filter-pill active" data-filter="all">Tất cả (<span id="cnt-all">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="wrong">✗ Câu Sai (<span id="cnt-wrong">0</span>)</button>
+          <button type="button" class="filter-pill" data-filter="right">✓ Câu Đúng (<span id="cnt-right">0</span>)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Học sinh</th>
+              <th>Rương</th>
+              <th>Đáp án HS đã nhập</th>
+              <th>Đáp án chuẩn</th>
+              <th>Kết quả</th>
+            </tr>
+          </thead>
+          <tbody id="gv-answers-tbody">
+            <tr><td colspan="6" style="text-align:center; padding:20px;">Chưa có lượt trả lời nào từ học sinh.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div id="overlay-locked" class="overlay-mask hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <div style="font-size:48px;">🔒</div>
+      <h2 style="color:#D95D50;">Hết lượt trả lời!</h2>
+      <p style="font-weight:700;">Bạn đã trả lời sai 2 lần nên màn hình đã bị khóa. Vui lòng chờ Giáo viên bấm <strong>Hồi sinh</strong> trên Dashboard để tiếp tục.</p>
+    </div>
+  </div>
+  <div id="overlay-closed" class="overlay-mask hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <div style="font-size:48px;">🚪</div>
+      <h2>Phòng đã đóng</h2>
+      <p style="font-weight:700;">Giáo viên đã đóng phòng học này.</p>
+      <button type="button" id="btn-closed-ok" class="gv-btn gv-btn-green" style="margin-top:8px;">Về cổng học sinh</button>
+    </div>
+  </div>
+  <div id="overlay-guide" class="overlay-mask hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card" style="text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; color:#075B50;">📖 Kiến Thức Nền</h2>
+        <button type="button" id="btn-close-guide" class="gv-btn gv-btn-red" style="min-height:38px;">Đóng</button>
+      </div>
+      <p>1. <strong>Rút gọn phân số:</strong> Chia cả tử và mẫu cho ƯCLN để được phân số tối giản.</p>
+      <p>2. <strong>Quy đồng mẫu số:</strong> Tìm BCNN của các mẫu số, sau đó nhân cả tử và mẫu với cùng thừa số phụ.</p>
+      <p>3. <strong>Cộng / Trừ khác mẫu:</strong> Quy đồng về cùng mẫu số rồi cộng / trừ tử số, giữ nguyên mẫu số.</p>
+    </div>
+  </div>
+  <div id="overlay-exam" class="overlay-mask hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card" style="text-align:left; max-width:660px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; color:#075B50;">📋 Đề bài &amp; Đáp án chuẩn</h2>
+        <button type="button" id="btn-close-exam" class="gv-btn gv-btn-red" style="min-height:38px;">Đóng</button>
+      </div>
+      <div id="exam-preview-body"></div>
+    </div>
+  </div>
+
+  <!-- FIREBASE BRIDGE MODULE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { getDatabase, ref, get, set, remove, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBr5EuUIWRmwLYAHsKpvFbFkSNUeHvqxMk",
+      authDomain: "gamec6-1ca83.firebaseapp.com",
+      databaseURL: "https://gamec6-1ca83-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "gamec6-1ca83",
+      storageBucket: "gamec6-1ca83.firebasestorage.app",
+      messagingSenderId: "730994948854",
+      appId: "1:730994948854:web:0635a6dc9a9e44b1408ad7",
+      measurementId: "G-1Y8TDV7R2L"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentUser = null;
+    let stopWatch = null;
+    let authReadyResolve;
+    const authReady = new Promise((resolve) => { authReadyResolve = resolve; });
+
+    function updateBadge(text, ok) {
+      const el = document.getElementById("fb-status-badge");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = ok ? "#65CDB0" : "#fca5a5";
+    }
+
+    const FirebaseBridge = {
+      get uid() { return currentUser?.uid || null; },
+      async ensureAuth() {
+        await authReady;
+        if (auth.currentUser) { currentUser = auth.currentUser; return currentUser.uid; }
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+        return currentUser.uid;
+      },
+      async createRoom(roomData) {
+        const uid = await this.ensureAuth();
+        await set(ref(db, `rooms/${roomData.room_id}/meta`), { ...roomData, created_by: uid, created_at: Date.now() });
+      },
+      async updateRoomStatus(roomCode, status) {
+        await this.ensureAuth();
+        await set(ref(db, `rooms/${roomCode}/meta/status`), status);
+      },
+      async loadRoomMeta(roomCode) {
+        await this.ensureAuth();
+        const snap = await get(ref(db, `rooms/${roomCode}/meta`));
+        return snap.exists() ? snap.val() : null;
+      },
+      async loadRoomStudents(roomCode) {
+        await this.ensureAuth();
+        const snap = await get(ref(db, `rooms/${roomCode}/students`));
+        return snap.exists() ? snap.val() : {};
+      },
+      async saveStudentProgress(roomCode, studentObj) {
+        await this.ensureAuth();
+        await set(ref(db, `rooms/${roomCode}/students/${studentObj.student_id}`), { ...studentObj, updated_at: Date.now() });
+      },
+      async reviveStudent(roomCode, studentObj) {
+        await this.ensureAuth();
+        await set(ref(db, `rooms/${roomCode}/students/${studentObj.student_id}`), {
+          ...studentObj, hearts: Math.max(1, studentObj.hearts || 0),
+          locked: false, wrong_total: 0, status: "Đang chơi",
+          revive_count: (studentObj.revive_count || 0) + 1, updated_at: Date.now()
+        });
+      },
+      async appendAnswer(roomCode, studentId, answerObj) {
+        await this.ensureAuth();
+        const listRef = ref(db, `rooms/${roomCode}/answers/${studentId}`);
+        const snap = await get(listRef);
+        const list = Array.isArray(snap.val()) ? snap.val() : [];
+        list.push({ ...answerObj, answered_at: Date.now() });
+        await set(listRef, list);
+      },
+      async clearRoomStudents(roomCode) {
+        await this.ensureAuth();
+        await Promise.all([remove(ref(db, `rooms/${roomCode}/students`)), remove(ref(db, `rooms/${roomCode}/answers`))]);
+      },
+      unwatch() { if (stopWatch) { stopWatch(); stopWatch = null; } },
+      watchRoom(roomCode, onUpdate) {
+        if (stopWatch) stopWatch();
+        stopWatch = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
+          const val = snap.val();
+          if (!val) { onUpdate({ meta: null, students: {}, answers: [] }); return; }
+          const students = {};
+          Object.values(val.students || {}).forEach((st) => { if (st?.student_id) students[st.student_id] = st; });
+          const answers = Object.values(val.answers || {}).flatMap((arr) => Array.isArray(arr) ? arr : []);
+          onUpdate({ meta: val.meta || null, students, answers });
+        });
+      }
+    };
+
+    window.FirebaseBridge = FirebaseBridge;
+    onAuthStateChanged(auth, (u) => { currentUser = u; authReadyResolve(); });
+    FirebaseBridge.ensureAuth()
+      .then(() => updateBadge("Đã kết nối Firebase (gamec6-1ca83)", true))
+      .catch(() => updateBadge("Lỗi kết nối Firebase", false));
+  </script>
+
+  <!-- GAME ENGINE -->
+  <script>
+    (function () {
+      "use strict";
+
+      const QUESTIONS = [
+        { id: 1, tag: "Rương 1 • Rút gọn phân số", points: 2, prompt: "Rút gọn phân số sau về dạng tối giản:", type: "single", given: [[24, 36]], op: "=", answers: [[2, 3]], hint: "Tìm ƯCLN của 24 và 36 rồi chia cả tử và mẫu." },
+        { id: 2, tag: "Rương 2 • Quy đồng mẫu số", points: 2, prompt: "Quy đồng hai phân số sau về cùng mẫu số nhỏ nhất:", type: "double", given: [[2, 5], [3, 4]], op: "=", answers: [[8, 20], [15, 20]], hint: "Tìm BCNN của 5 và 4 trước, sau đó nhân cả tử và mẫu." },
+        { id: 3, tag: "Rương 3 • Cộng phân số khác mẫu", points: 2, prompt: "Tính và viết kết quả dưới dạng phân số tối giản:", type: "single", given: [[2, 3], [1, 6]], op: "+", answers: [[5, 6]], hint: "Quy đồng hai phân số về mẫu số 6 trước khi cộng." },
+        { id: 4, tag: "Rương 4 • Trừ phân số khác mẫu", points: 2, prompt: "Tính và viết kết quả dưới dạng phân số tối giản:", type: "single", given: [[7, 8], [1, 4]], op: "−", answers: [[5, 8]], hint: "Quy đồng hai phân số về mẫu số 8 trước khi trừ." },
+        { id: 5, tag: "Rương 5 • Thử thách cuối", points: 2, prompt: "Một bình nước chứa 5/6 bình, dùng hết 1/4 bình. Lượng nước còn lại bằng bao nhiêu phần bình? (Tối giản)", type: "single", given: [[5, 6], [1, 4]], op: "−", answers: [[7, 12]], hint: "Tìm mẫu số chung nhỏ nhất của 6 và 4 rồi thực hiện phép trừ." }
+      ];
+
+      const CHEST_COORDS = [
+        [115, 162],
+        [290, 137],
+        [465, 97],
+        [640, 152],
+        [790, 80]
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const STORAGE_PREFIX = "sm_treasure_v3_";
+      const RECENT_KEY = STORAGE_PREFIX + "recent_rooms";
+      let soundOn = true, fxOn = true, audioCtx = null, lastTap = 0;
+
+      function debounceTap() { const now = Date.now(); if (now - lastTap < 180) return false; lastTap = now; return true; }
+      function safeGetLS(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function safeSetLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function makeSessionIp() { const s = Math.random().toString(36).slice(2, 6).toUpperCase(); return `115.74.${Math.floor(10 + Math.random()*200)}.${Math.floor(10 + Math.random()*200)}#${s}`; }
+      function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = b; b = a % b; a = t; } return a || 1; }
+      function formatTime(s) { return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+      function fracHTML(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+
+      function playTone(freq, dur, type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = type || "sine"; osc.frequency.value = freq; g.gain.value = 0.08;
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function setFeedback(id, text, kind) {
+        const el = $(id); if (!el) return;
+        el.className = "feedback-slot";
+        if (!text) return;
+        el.textContent = text;
+        el.classList.add("show", kind || "ok");
+      }
+
+      function showView(viewId) {
+        ["view-lobby", "view-map", "view-game", "view-result", "view-teacher"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== viewId);
+        });
+      }
+
+      const initialIp = makeSessionIp();
+      $("top-ip-badge").textContent = "🌐 IP: " + initialIp;
+      $("lobby-ip-text").textContent = "🌐 IP phiên mới: " + initialIp;
+
+      let state = {
+        mode: "offline", roomCode: "", studentId: "", studentName: "Khách chơi thử",
+        sessionIp: initialIp, unlockedCount: 0, lastCharPos: 0, qIndex: 0, score: 0,
+        hearts: 3, wrongTotal: 0, locked: false, reviveCount: 0, elapsedSec: 0,
+        timerId: null, qAnswered: false, qWrongAttempt: 0, inputs: ["", ""], activeBox: 0
+      };
+
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(() => {
+          if (!state.locked && (!$("view-map").classList.contains("hidden") || !$("view-game").classList.contains("hidden"))) {
+            state.elapsedSec++;
+            $("map-timer").textContent = formatTime(state.elapsedSec);
+            $("hud-timer").textContent = formatTime(state.elapsedSec);
+          }
+        }, 1000);
+      }
+      function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+      function studentKey(room, name) { return `${STORAGE_PREFIX}st_${room}_${encodeURIComponent(name.toLowerCase())}`; }
+      function saveLocal() {
+        if (state.mode !== "online") return;
+        safeSetLS(studentKey(state.roomCode, state.studentName), {
+          student_id: state.studentId, student_name: state.studentName, session_ip: state.sessionIp,
+          unlockedCount: state.unlockedCount, score: state.score, hearts: state.hearts,
+          wrong_total: state.wrongTotal, locked: state.locked, revive_count: state.reviveCount, elapsed_sec: state.elapsedSec
+        });
+      }
+      async function syncStudent(statusLabel) {
+        saveLocal();
+        if (state.mode === "online" && window.FirebaseBridge && state.roomCode) {
+          try {
+            await window.FirebaseBridge.saveStudentProgress(state.roomCode, {
+              student_id: state.studentId, student_name: state.studentName, session_ip: state.sessionIp,
+              progress: state.unlockedCount, score: state.score, hearts: state.hearts,
+              wrong_total: state.wrongTotal, locked: state.locked, revive_count: state.reviveCount,
+              elapsed_sec: state.elapsedSec, status: statusLabel || (state.locked ? "Chờ hồi sinh" : "Đang chơi")
+            });
+          } catch (e) {}
+        }
+      }
+
+      /* ===== RENDER BẢN ĐỒ & DI CHUYỂN NGÔI SAO MƯỢT TỪ RƯƠNG NÀY SANG RƯƠNG KIA ===== */
+      function renderMap(animateMove) {
+        $("map-name").textContent = state.studentName;
+        $("map-progress").textContent = `${state.unlockedCount}/5 Rương`;
+        $("map-score").textContent = `${state.score}/10`;
+        $("map-timer").textContent = formatTime(state.elapsedSec);
+        $("map-hearts").innerHTML = [0,1,2].map(i => `<span class="${i < state.hearts ? "" : "heart-off"}">❤️</span>`).join("");
+
+        const explorer = $("explorer-group");
+        const targetIdx = Math.min(state.unlockedCount, 4);
+        const [tx, ty] = CHEST_COORDS[targetIdx];
+
+        if (animateMove && state.lastCharPos !== targetIdx) {
+          const [sx, sy] = CHEST_COORDS[Math.min(state.lastCharPos, 4)];
+          explorer.style.transition = "none";
+          explorer.style.transform = `translate(${sx}px, ${sy}px)`;
+          void explorer.getBoundingClientRect();
+          explorer.style.transition = "transform 0.85s cubic-bezier(0.25, 0.85, 0.3, 1)";
+          explorer.style.transform = `translate(${tx}px, ${ty}px)`;
+        } else {
+          explorer.style.transition = "none";
+          explorer.style.transform = `translate(${tx}px, ${ty}px)`;
+        }
+        state.lastCharPos = targetIdx;
+
+        document.querySelectorAll("#island-map-svg .chest-node").forEach((g) => {
+          const idx = Number(g.dataset.chest);
+          const circle = g.querySelector(".chest-bg");
+          g.classList.remove("locked-node", "is-current");
+          if (idx < state.unlockedCount) {
+            circle.setAttribute("fill", "#65CDB0");
+          } else if (idx === state.unlockedCount) {
+            circle.setAttribute("fill", "#F4C65B");
+            g.classList.add("is-current");
+          } else {
+            circle.setAttribute("fill", "#FFFFFF");
+            g.classList.add("locked-node");
+          }
+        });
+
+        document.querySelectorAll("#chest-btn-strip .chest-pill").forEach((btn) => {
+          const idx = Number(btn.dataset.chest);
+          btn.classList.remove("current", "done");
+          if (idx < state.unlockedCount) {
+            btn.classList.add("done"); btn.disabled = true; btn.textContent = `✅ Rương ${idx + 1}`;
+          } else if (idx === state.unlockedCount) {
+            btn.classList.add("current"); btn.disabled = false; btn.textContent = `🔓 Rương ${idx + 1}`;
+          } else {
+            btn.disabled = true; btn.textContent = `🔒 Rương ${idx + 1}`;
+          }
+        });
+
+        $("btn-open-current-chest").textContent = state.unlockedCount >= 5 ? "Xem kết quả kho báu" : `Mở Rương ${state.unlockedCount + 1}`;
+      }
+
+      function showResult() {
+        stopTimer();
+        playTone(880, 0.25, "triangle");
+        $("res-summary").textContent = `Điểm số: ${state.score}/10 • Thời gian: ${formatTime(state.elapsedSec)}`;
+        $("res-detail").textContent = state.mode === "offline"
+          ? "Bạn đã hoàn thành chế độ Chơi thử."
+          : `Kết quả đã đồng bộ lên Dashboard giáo viên (Phòng ${state.roomCode}).`;
+        showView("view-result");
+      }
+
+      function openChest(idx) {
+        if (state.locked) return;
+        if (state.unlockedCount >= 5) { showResult(); return; }
+        if (idx !== state.unlockedCount) return;
+        state.qIndex = idx;
+        showView("view-game");
+        renderQuestion();
+      }
+
+      document.querySelectorAll("#island-map-svg .chest-node, #chest-btn-strip .chest-pill").forEach((el) => {
+        el.addEventListener("click", () => { if (!debounceTap()) return; openChest(Number(el.dataset.chest)); });
+      });
+      $("btn-open-current-chest").addEventListener("click", () => { if (!debounceTap()) return; openChest(state.unlockedCount); });
+
+      function renderHUD() {
+        $("hud-name").textContent = state.studentName;
+        $("hud-progress").textContent = `Rương ${state.qIndex + 1}/5`;
+        $("hud-score").textContent = `${state.score}/10`;
+        $("hud-timer").textContent = formatTime(state.elapsedSec);
+        $("hud-hearts").innerHTML = [0,1,2].map(i => `<span class="${i < state.hearts ? "" : "heart-off"}">❤️</span>`).join("");
+      }
+
+      function renderInputBoxes() {
+        document.querySelectorAll(".frac-box").forEach((box, idx) => {
+          const val = state.inputs[idx] || "";
+          box.textContent = val === "" ? "?" : val;
+          box.classList.toggle("is-placeholder", val === "");
+          box.classList.toggle("active", idx === state.activeBox);
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.qIndex];
+        state.qAnswered = false; state.qWrongAttempt = 0;
+        state.inputs = q.type === "double" ? ["", "", "", ""] : ["", ""];
+        state.activeBox = 0;
+        $("q-badge").textContent = q.tag;
+        $("q-points").textContent = `${q.points} điểm`;
+        $("q-prompt").textContent = q.prompt;
+        $("btn-submit").classList.remove("hidden");
+        $("btn-back-map").classList.add("hidden");
+        setFeedback("game-feedback", "", "");
+
+        const area = $("q-math-area");
+        if (q.type === "double") {
+          area.innerHTML = `<div style="display:flex; justify-content:center; gap:18px; flex-wrap:wrap; width:100%;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${fracHTML(q.given[0][0], q.given[0][1])}<span>=</span>
+              <div class="frac-input-group"><div class="frac-box active" data-box="0">?</div><div class="frac-bar"></div><div class="frac-box" data-box="1">?</div></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${fracHTML(q.given[1][0], q.given[1][1])}<span>=</span>
+              <div class="frac-input-group"><div class="frac-box" data-box="2">?</div><div class="frac-bar"></div><div class="frac-box" data-box="3">?</div></div>
+            </div>
+          </div>`;
+        } else {
+          const leftHtml = q.given.length === 1
+            ? fracHTML(q.given[0][0], q.given[0][1])
+            : `${fracHTML(q.given[0][0], q.given[0][1])} <span>${q.op}</span> ${fracHTML(q.given[1][0], q.given[1][1])}`;
+          area.innerHTML = `${leftHtml}<span>=</span>
+            <div class="frac-input-group"><div class="frac-box active" data-box="0">?</div><div class="frac-bar"></div><div class="frac-box" data-box="1">?</div></div>`;
+        }
+        area.querySelectorAll(".frac-box").forEach((el) => {
+          el.addEventListener("click", () => { state.activeBox = Number(el.dataset.box); renderInputBoxes(); });
+        });
+        renderInputBoxes();
+        renderHUD();
+      }
+
+      function normInt(raw) { const s = String(raw || "").replace(/−/g, "-").trim(); return /^-?\d+$/.test(s) ? parseInt(s, 10) : null; }
+      function triggerShake() { const c = $("question-card"); c.classList.remove("fx-shake"); void c.offsetWidth; c.classList.add("fx-shake"); }
+
+      async function handleWrong(q, enteredText) {
+        state.wrongTotal++; state.qWrongAttempt++;
+        playTone(210, 0.22, "sawtooth"); triggerShake();
+        if (state.mode === "online" && window.FirebaseBridge) {
+          window.FirebaseBridge.appendAnswer(state.roomCode, state.studentId, {
+            student_name: state.studentName, q_num: q.id, entered: enteredText,
+            expected: q.answers.map(a => `${a[0]}/${a[1]}`).join(" ; "), is_correct: false
+          }).catch(() => {});
+        }
+        if (state.wrongTotal >= 2) {
+          state.hearts = Math.max(0, state.hearts - 1); state.locked = true;
+          $("overlay-locked").classList.remove("hidden");
+          setFeedback("game-feedback", "Hết lượt! Chờ giáo viên hồi sinh.", "err");
+          await syncStudent("Chờ hồi sinh");
+        } else {
+          setFeedback("game-feedback", "Chưa đúng! Gợi ý: " + q.hint, "warn");
+          await syncStudent("Đang chơi");
+        }
+        renderHUD();
+      }
+
+      async function finishCurrentChest(gained, enteredText, expectedText, isCorrect) {
+        const q = QUESTIONS[state.qIndex];
+        state.score += gained; state.qAnswered = true;
+        if (state.unlockedCount === state.qIndex) state.unlockedCount++;
+        playTone(660, 0.16, "triangle");
+        $("btn-submit").classList.add("hidden");
+        $("btn-back-map").classList.remove("hidden");
+        $("btn-back-map").textContent = state.unlockedCount >= 5 ? "Mở kho báu cuối 🏆" : "Di chuyển sang rương tiếp theo →";
+        if (state.mode === "online" && window.FirebaseBridge) {
+          window.FirebaseBridge.appendAnswer(state.roomCode, state.studentId, {
+            student_name: state.studentName, q_num: q.id, entered: enteredText, expected: expectedText, is_correct: isCorrect
+          }).catch(() => {});
+        }
+        await syncStudent(state.unlockedCount >= 5 ? "Hoàn thành" : "Đang chơi");
+        renderHUD();
+      }
+
+      async function submitAnswer() {
+        if (!debounceTap() || state.qAnswered || state.locked) return;
+        const q = QUESTIONS[state.qIndex];
+        if (q.type === "double") {
+          const n1 = normInt(state.inputs[0]), d1 = normInt(state.inputs[1]), n2 = normInt(state.inputs[2]), d2 = normInt(state.inputs[3]);
+          if (n1 === null || d1 === null || n2 === null || d2 === null) { setFeedback("game-feedback", "Hãy nhập đủ cả 4 ô.", "warn"); return; }
+          if (d1 === 0 || d2 === 0) { setFeedback("game-feedback", "Mẫu số không được bằng 0!", "err"); triggerShake(); return; }
+          const g = (n1 === 8 && d1 === 20 ? 1 : 0) + (n2 === 15 && d2 === 20 ? 1 : 0);
+          const entered = `${n1}/${d1} ; ${n2}/${d2}`;
+          if (g === 2) { setFeedback("game-feedback", "Chính xác! +2 điểm & mở khóa Rương!", "ok"); await finishCurrentChest(2, entered, "8/20 ; 15/20", true); }
+          else if (g === 1 && state.qWrongAttempt >= 1) { setFeedback("game-feedback", "Đúng 1/2 phân số (+1 điểm). Quay lại bản đồ để đi tiếp.", "warn"); await finishCurrentChest(1, entered, "8/20 ; 15/20", false); }
+          else await handleWrong(q, entered);
+          return;
+        }
+        const n = normInt(state.inputs[0]), d = normInt(state.inputs[1]);
+        if (n === null || d === null) { setFeedback("game-feedback", "Hãy nhập đủ tử số và mẫu số.", "warn"); return; }
+        if (d === 0) { setFeedback("game-feedback", "Mẫu số không được bằng 0!", "err"); triggerShake(); return; }
+        const [tn, td] = q.answers[0], entered = `${n}/${d}`;
+        if (n === tn && d === td && gcd(n, d) === 1) { setFeedback("game-feedback", "Chính xác! +2 điểm & mở khóa Rương!", "ok"); await finishCurrentChest(2, entered, `${tn}/${td}`, true); }
+        else await handleWrong(q, entered);
+      }
+
+      $("casio-keypad").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-key]");
+        if (!btn || state.qAnswered || state.locked) return;
+        const k = btn.dataset.key, cur = state.inputs[state.activeBox] || "";
+        if (k === "DEL") state.inputs[state.activeBox] = cur.slice(0, -1);
+        else if (k === "CLR") state.inputs[state.activeBox] = "";
+        else if (k === "NEG") state.inputs[state.activeBox] = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+        else if (k === "NEXTBOX") state.activeBox = (state.activeBox + 1) % state.inputs.length;
+        else if (k === "OK") { submitAnswer(); return; }
+        else if (/^\d$/.test(k) && cur.length < 5) state.inputs[state.activeBox] = cur + k;
+        renderInputBoxes();
+      });
+
+      $("btn-submit").addEventListener("click", submitAnswer);
+      $("btn-back-map").addEventListener("click", () => {
+        if (state.unlockedCount >= 5) showResult();
+        else { showView("view-map"); renderMap(true); }
+      });
+      $("btn-cancel-to-map").addEventListener("click", () => { showView("view-map"); renderMap(false); });
+      $("btn-map-exit").addEventListener("click", () => { stopTimer(); if (window.FirebaseBridge) window.FirebaseBridge.unwatch(); showView("view-lobby"); });
+      $("btn-res-lobby").addEventListener("click", () => showView("view-lobby"));
+
+      $("btn-try-offline").addEventListener("click", () => {
+        state = {
+          ...state, mode: "offline", roomCode: "", studentId: "offline",
+          studentName: ($("st-name").value.trim() || "Khách chơi thử"),
+          sessionIp: makeSessionIp(), unlockedCount: 0, lastCharPos: 0, score: 0, hearts: 3, wrongTotal: 0, locked: false, elapsedSec: 0
+        };
+        showView("view-map"); renderMap(false); startTimer();
+      });
+
+      $("btn-join-room").addEventListener("click", async () => {
+        const code = $("st-room").value.trim().toUpperCase(), name = $("st-name").value.trim();
+        if (!code || !name) { setFeedback("lobby-msg", "Vui lòng nhập đủ Mã phòng và Họ tên.", "warn"); return; }
+        try {
+          const meta = await window.FirebaseBridge.loadRoomMeta(code);
+          if (!meta) { setFeedback("lobby-msg", "Không tìm thấy phòng học này.", "err"); return; }
+          if (meta.status === "CLOSED" || meta.status === "ENDED") { setFeedback("lobby-msg", "Phòng này đã đóng.", "err"); return; }
+          const sts = await window.FirebaseBridge.loadRoomStudents(code) || {};
+          const saved = safeGetLS(studentKey(code, name), null);
+          if (!saved && Object.keys(sts).length >= 10) { setFeedback("lobby-msg", "Phòng đã đủ tối đa 10 HS.", "err"); return; }
+
+          const uid = await window.FirebaseBridge.ensureAuth(), newIp = makeSessionIp();
+          state = {
+            ...state, mode: "online", roomCode: code, studentId: saved?.student_id || uid, studentName: name,
+            sessionIp: newIp, unlockedCount: saved?.unlockedCount || 0, lastCharPos: saved?.unlockedCount || 0,
+            score: saved?.score || 0, hearts: typeof saved?.hearts === "number" ? saved.hearts : 3,
+            wrongTotal: saved?.wrong_total || 0, locked: Boolean(saved?.locked),
+            reviveCount: saved?.revive_count || 0, elapsedSec: saved?.elapsed_sec || 0
+          };
+          $("top-ip-badge").textContent = "🌐 IP: " + newIp;
+          showView("view-map"); renderMap(false); startTimer();
+          if (state.locked) $("overlay-locked").classList.remove("hidden");
+          await syncStudent();
+
+          window.FirebaseBridge.watchRoom(code, ({ meta: liveMeta, students }) => {
+            if (liveMeta && (liveMeta.status === "CLOSED" || liveMeta.status === "ENDED")) { stopTimer(); $("overlay-closed").classList.remove("hidden"); }
+            const me = students[state.studentId];
+            if (me && (me.revive_count || 0) > state.reviveCount) {
+              state.reviveCount = me.revive_count; state.locked = false; state.wrongTotal = 0; state.hearts = me.hearts || 1;
+              $("overlay-locked").classList.add("hidden"); saveLocal(); renderMap(false); renderHUD();
+              playTone(720, 0.2, "triangle"); setFeedback("game-feedback", "Giáo viên đã hồi sinh! Bạn có thể tiếp tục.", "ok");
+            }
+          });
+        } catch (e) { setFeedback("lobby-msg", "Lỗi kết nối phòng học.", "err"); }
+      });
+
+      /* ===== TEACHER DASHBOARD ===== */
+      let gvRoomCode = "", gvRoomMeta = null, gvStudents = {}, gvAnswers = [], gvFilter = "all";
+      function renderRecent() {
+        const list = safeGetLS(RECENT_KEY, []), wrap = $("gv-recent-rooms"); wrap.innerHTML = "";
+        list.slice(0, 6).forEach((c) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "gv-btn gv-btn-outline";
+          b.style.minHeight = "32px"; b.style.fontSize = "12px"; b.textContent = c;
+          b.addEventListener("click", () => { $("gv-old-room").value = c; attachRoom(c); }); wrap.appendChild(b);
+        });
+      }
+      function addRecent(c) { const list = safeGetLS(RECENT_KEY, []).filter(x => x !== c); list.unshift(c); safeSetLS(RECENT_KEY, list.slice(0, 8)); renderRecent(); }
+      function renderTeacherTables() {
+        const stArr = Object.values(gvStudents);
+        $("gv-st-count").textContent = String(stArr.length);
+        $("gv-students-tbody").innerHTML = stArr.length === 0
+          ? `<tr><td colspan="6" style="text-align:center; padding:22px;">Chưa có học sinh nào tham gia phòng.</td></tr>`
+          : stArr.map(st => `<tr>
+              <td><strong>${st.student_name || "—"}</strong><br><span style="font-size:11px;color:#008F78;">${st.session_ip || ""}</span></td>
+              <td>${st.progress || 0}/5</td><td>${st.wrong_total || 0}</td><td><strong>${st.score || 0}/10</strong></td>
+              <td>${st.locked ? '<span class="badge badge-lock">Chờ hồi sinh</span>' : `<span class="badge badge-ok">${st.status || "Đang chơi"}</span>`}</td>
+              <td>${st.locked ? `<button type="button" class="gv-btn gv-btn-gold btn-revive" data-id="${st.student_id}" style="min-height:34px;font-size:12px;">Hồi sinh</button>` : "—"}</td>
+            </tr>`).join("");
+        $("gv-students-tbody").querySelectorAll(".btn-revive").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const target = gvStudents[b.dataset.id];
+            if (target && gvRoomCode) { await window.FirebaseBridge.reviveStudent(gvRoomCode, target); setFeedback("gv-msg", `Đã hồi sinh cho ${target.student_name}.`, "ok"); }
+          });
+        });
+        const sorted = gvAnswers.slice().sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
+        const rCnt = sorted.filter(a => a.is_correct).length;
+        $("cnt-all").textContent = String(sorted.length); $("cnt-right").textContent = String(rCnt); $("cnt-wrong").textContent = String(sorted.length - rCnt);
+        const filtered = sorted.filter(a => gvFilter === "all" ? true : (gvFilter === "right" ? a.is_correct : !a.is_correct));
+        $("gv-answers-tbody").innerHTML = filtered.length === 0
+          ? `<tr><td colspan="6" style="text-align:center; padding:20px;">Chưa có lượt trả lời nào phù hợp bộ lọc.</td></tr>`
+          : filtered.map(a => `<tr>
+              <td>${a.answered_at ? new Date(a.answered_at).toLocaleTimeString("vi-VN") : "—"}</td>
+              <td>${a.student_name || "—"}</td><td>Rương ${a.q_num || "?"}</td><td>${a.entered || "—"}</td><td>${a.expected || "—"}</td>
+              <td>${a.is_correct ? '<span class="badge badge-ok">Đúng</span>' : '<span class="badge badge-lock">Sai</span>'}</td>
+            </tr>`).join("");
+      }
+      function attachRoom(code) {
+        gvRoomCode = code.toUpperCase(); addRecent(gvRoomCode);
+        $("gv-room-code-display").textContent = gvRoomCode;
+        $("gv-link-preview").textContent = `${location.origin}${location.pathname}?room=${gvRoomCode}`;
+        $("btn-toggle-room").disabled = false; $("btn-copy-link").disabled = false; $("btn-clear-students").disabled = false;
+        window.FirebaseBridge.watchRoom(gvRoomCode, ({ meta, students, answers }) => {
+          gvRoomMeta = meta; gvStudents = students || {}; gvAnswers = answers || [];
+          const closed = meta && (meta.status === "CLOSED" || meta.status === "ENDED");
+          $("gv-status-pill").textContent = closed ? "ĐÃ ĐÓNG" : "ĐANG MỞ";
+          $("gv-status-pill").className = closed ? "badge badge-lock" : "badge badge-ok";
+          $("btn-toggle-room").textContent = closed ? "🔓 Mở lại phòng" : "🔒 Đóng phòng";
+          $("btn-toggle-room").className = closed ? "gv-btn gv-btn-green" : "gv-btn gv-btn-red";
+          renderTeacherTables();
+        });
+      }
+
+      $("btn-open-teacher-direct").addEventListener("click", () => { showView("view-teacher"); renderRecent(); });
+      $("btn-gv-back").addEventListener("click", () => { if (window.FirebaseBridge) window.FirebaseBridge.unwatch(); showView("view-lobby"); });
+      $("btn-create-room").addEventListener("click", async () => {
+        const code = "MT" + Math.floor(1000 + Math.random() * 9000);
+        try {
+          await window.FirebaseBridge.createRoom({ room_id: code, class_name: $("gv-class-name").value.trim() || "Lớp 6A1", topic: "Truy Tìm Kho Báu Phân Số", status: "OPEN", max_students: 10 });
+          setFeedback("gv-msg", `Đã tạo phòng mới: ${code}`, "ok"); attachRoom(code);
+        } catch (e) { setFeedback("gv-msg", "Lỗi tạo phòng: " + e.message, "err"); }
+      });
+      $("btn-toggle-room").addEventListener("click", async () => {
+        if (!gvRoomCode) return;
+        const closed = gvRoomMeta && (gvRoomMeta.status === "CLOSED" || gvRoomMeta.status === "ENDED");
+        await window.FirebaseBridge.updateRoomStatus(gvRoomCode, closed ? "OPEN" : "CLOSED");
+      });
+      $("btn-load-room").addEventListener("click", () => { const c = $("gv-old-room").value.trim().toUpperCase(); if (c) attachRoom(c); });
+      $("btn-copy-link").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText($("gv-link-preview").textContent); setFeedback("gv-msg", "Đã sao chép link học sinh!", "ok"); }
+        catch (e) { setFeedback("gv-msg", "Hãy copy link thủ công ở khung trên.", "warn"); }
+      });
+      $("btn-clear-students").addEventListener("click", async () => { if (gvRoomCode) await window.FirebaseBridge.clearRoomStudents(gvRoomCode); });
+      document.querySelectorAll(".filter-pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          gvFilter = b.dataset.filter;
+          document.querySelectorAll(".filter-pill").forEach(x => x.classList.toggle("active", x === b));
+          renderTeacherTables();
+        });
+      });
+
+      $("btn-show-guide").addEventListener("click", () => $("overlay-guide").classList.remove("hidden"));
+      $("btn-close-guide").addEventListener("click", () => $("overlay-guide").classList.add("hidden"));
+      $("btn-closed-ok").addEventListener("click", () => { $("overlay-closed").classList.add("hidden"); showView("view-lobby"); });
+      $("btn-view-exam").addEventListener("click", () => {
+        $("exam-preview-body").innerHTML = QUESTIONS.map(q => `<div style="background:#F3E6C8;border:2px solid #075B50;border-radius:10px;padding:10px;margin-bottom:8px;"><strong>${q.tag} (${q.points}đ)</strong><div style="margin:4px 0;">${q.prompt}</div><div>Đáp án chuẩn: ${q.answers.map(a => fracHTML(a[0], a[1])).join(" ; ")}</div></div>`).join("");
+        $("overlay-exam").classList.remove("hidden");
+      });
+      $("btn-close-exam").addEventListener("click", () => $("overlay-exam").classList.add("hidden"));
+      $("btn-sound").addEventListener("click", () => { soundOn = !soundOn; $("btn-sound").textContent = soundOn ? "🔊" : "🔇"; });
+      $("btn-fx").addEventListener("click", () => { fxOn = !fxOn; document.body.classList.toggle("no-fx", !fxOn); $("btn-fx").textContent = fxOn ? "✨ Hiệu ứng" : "🚫 FX"; });
+
+      try { const r = new URLSearchParams(location.search).get("room"); if (r) $("st-room").value = r.toUpperCase(); } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
