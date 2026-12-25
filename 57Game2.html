@@ -672,7 +672,7 @@
   }
   .gv-student-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 12px;
   }
   .gv-student-box {
@@ -722,7 +722,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-height: 240px;
+    max-height: 380px;
     overflow-y: auto;
   }
   .gv-st-row-wrap {
@@ -767,6 +767,94 @@
   .gv-wrong-detail .exp {
     color: var(--success-green-dark);
     font-weight: 800;
+  }
+
+  /* ==================== HIỂN THỊ PHÂN SỐ TRÊN DASHBOARD GV ==================== */
+  .gv-math-view {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 6px;
+    border-top: 1px dashed #FCA5A5;
+    overflow-x: auto;
+  }
+  .gv-st-row-wrap.correct .gv-math-view {
+    border-top-color: #86EFAC;
+  }
+  .gv-step-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--spark-brown-dark);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 4px 7px;
+    line-height: 1.25;
+  }
+  .gv-step-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--academic-blue);
+    background: var(--academic-blue-soft);
+    border-radius: 6px;
+    padding: 1px 5px;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .frac.sm {
+    font-size: 12.5px;
+    margin: 0 2px;
+    line-height: 1.05;
+  }
+  .frac.sm .num {
+    padding: 0 3px 2px;
+    border-bottom-width: 1.8px;
+    min-width: 18px;
+  }
+  .frac.sm .den {
+    padding: 2px 3px 0;
+    min-width: 18px;
+  }
+  .gv-val-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 20px;
+    padding: 0 4px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: var(--text-main);
+  }
+  .gv-val-chip.ok {
+    border-color: var(--success-green);
+    background: var(--success-soft);
+    color: var(--success-green-dark);
+  }
+  .gv-val-chip.err {
+    border-color: var(--spark-red);
+    background: #FEE2E2;
+    color: var(--error-red-dark);
+  }
+  .gv-val-chip.empty {
+    border-style: dashed;
+    border-color: var(--spark-red);
+    background: #FFF5F5;
+    color: #991B1B;
+  }
+  .gv-ans-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--success-green-dark);
+    margin-left: 4px;
   }
 
   .modal-overlay {
@@ -1708,14 +1796,19 @@
           done_count: qDone.filter(Boolean).length,
           elapsed: formatElapsed(Date.now() - startElapsedMs)
         });
+        const rawSnap = JSON.parse(JSON.stringify(qAnswers[currentQ] || {}));
+        const stSnap = qStatuses[currentQ] ? JSON.parse(JSON.stringify(qStatuses[currentQ])) : null;
         await window.FirebaseBridge.appendAnswer(roomCode, studentId, {
           student_id: studentId,
           name: studentName,
+          question_id: q.id,
           question: q.label,
           is_correct: allOk,
           points: allOk ? q.points : 0,
           student_input: studentInput,
-          wrong_details: wrongDetails
+          wrong_details: wrongDetails,
+          raw_answers: rawSnap,
+          field_statuses: stSnap
         });
       } catch (e) {
         console.error("save progress error:", e);
@@ -2096,6 +2189,75 @@
   function setGvFilter(f) {
     gvFilter = f; document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f)); renderGvTables();
   }
+  function gvChip(val, expected, status) {
+    const raw = (val !== undefined && val !== null) ? String(val).trim() : "";
+    const isEmpty = raw === "";
+    const isOk = status ? (status === "ok") : (normalizeNum(raw) === String(expected));
+    const cls = isOk ? "ok" : (isEmpty ? "empty" : "err");
+    const txt = isEmpty ? "␣" : escapeHtml(raw);
+    const title = isOk ? "Đúng" : `HS nhập: ${isEmpty ? "(trống)" : raw} | Đúng: ${expected}`;
+    return `<span class="gv-val-chip ${cls}" title="${escapeHtml(title)}">${txt}</span>`;
+  }
+
+  function renderGvAttemptMath(a) {
+    let qIdx = (typeof a.question_id === "number") ? a.question_id : -1;
+    if (qIdx < 0 && a.question) {
+      qIdx = QUESTIONS.findIndex(item => item.label === a.question);
+    }
+    const q = qIdx >= 0 ? QUESTIONS[qIdx] : null;
+    const raw = a.raw_answers;
+    const st = a.field_statuses || {};
+
+    if (q && raw && typeof raw === "object") {
+      if (q.id === 0) {
+        const f = q.fields;
+        return `
+          <div class="gv-math-view">
+            <div class="gv-step-line"><span class="gv-step-tag">B1</span><span class="math-var">A</span> = −<span class="frac sm"><span class="num">7</span><span class="den d1">9</span></span> − <span class="frac sm"><span class="num">${gvChip(raw.g1, f.g1, st.g1)}</span><span class="den d1">9</span></span> + <span class="frac sm"><span class="num">5</span><span class="den d2">12</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.g2, f.g2, st.g2)}</span><span class="den d2">12</span></span></div>
+            <div class="gv-step-line"><span class="gv-step-tag">B2</span><span class="math-var">A</span> = (−<span class="frac sm"><span class="num">7</span><span class="den d1">9</span></span> − <span class="frac sm"><span class="num">${gvChip(raw.k1, f.k1, st.k1)}</span><span class="den d1">9</span></span>) + (<span class="frac sm"><span class="num">5</span><span class="den d2">12</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.k2, f.k2, st.k2)}</span><span class="den d2">12</span></span>)</div>
+            <div class="gv-step-line"><span class="gv-step-tag">B3</span><span class="math-var">A</span> = <span class="frac sm"><span class="num">${gvChip(raw.s1_num1, f.s1_num1, st.s1_num1)}</span><span class="den d1">9</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.s1_num2, f.s1_num2, st.s1_num2)}</span><span class="den d2">12</span></span> = (${gvChip(raw.s2_v1, f.s2_v1, st.s2_v1)}) + (${gvChip(raw.s2_v2, f.s2_v2, st.s2_v2)})</div>
+            <div class="gv-step-line"><span class="gv-step-tag">B4</span><span class="math-var">A</span> = ${gvChip(raw.final, f.final, st.final)}${a.is_correct ? '' : '<span class="gv-ans-hint">→ Đúng: −1</span>'}</div>
+          </div>`;
+      }
+      if (q.id === 1) {
+        const f = q.fields;
+        return `
+          <div class="gv-math-view">
+            <div class="gv-step-line"><span class="gv-step-tag">B1</span><span class="math-var">B</span> = <span class="frac sm"><span class="num">11</span><span class="den d1">5</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.g1, f.g1, st.g1)}</span><span class="den d1">5</span></span> − <span class="frac sm"><span class="num">4</span><span class="den d2">9</span></span> − <span class="frac sm"><span class="num">${gvChip(raw.g2, f.g2, st.g2)}</span><span class="den d2">9</span></span></div>
+            <div class="gv-step-line"><span class="gv-step-tag">B2</span><span class="math-var">B</span> = (<span class="frac sm"><span class="num">11</span><span class="den d1">5</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.k1, f.k1, st.k1)}</span><span class="den d1">5</span></span>) + (−<span class="frac sm"><span class="num">4</span><span class="den d2">9</span></span> − <span class="frac sm"><span class="num">${gvChip(raw.k2, f.k2, st.k2)}</span><span class="den d2">9</span></span>)</div>
+            <div class="gv-step-line"><span class="gv-step-tag">B3</span><span class="math-var">B</span> = <span class="frac sm"><span class="num">${gvChip(raw.s1_num1, f.s1_num1, st.s1_num1)}</span><span class="den d1">5</span></span> + <span class="frac sm"><span class="num">${gvChip(raw.s1_num2, f.s1_num2, st.s1_num2)}</span><span class="den d2">9</span></span> = (${gvChip(raw.s2_v1, f.s2_v1, st.s2_v1)}) + (${gvChip(raw.s2_v2, f.s2_v2, st.s2_v2)})</div>
+            <div class="gv-step-line"><span class="gv-step-tag">B4</span><span class="math-var">B</span> = ${gvChip(raw.final, f.final, st.final)}${a.is_correct ? '' : '<span class="gv-ans-hint">→ Đúng: 2</span>'}</div>
+          </div>`;
+      }
+      if (q.type === "canvas") {
+        const stCls = a.is_correct ? "ok" : "err";
+        let valHtml = "";
+        if (raw.mode === "frac") {
+          const nTxt = (raw.num !== undefined && String(raw.num).trim() !== "") ? escapeHtml(raw.num) : "␣";
+          const dTxt = (raw.den !== undefined && String(raw.den).trim() !== "") ? escapeHtml(raw.den) : "␣";
+          valHtml = `<span class="frac sm"><span class="num"><span class="gv-val-chip ${stCls}">${nTxt}</span></span><span class="den"><span class="gv-val-chip ${stCls}">${dTxt}</span></span></span>`;
+        } else {
+          const nTxt = (raw.num !== undefined && String(raw.num).trim() !== "") ? escapeHtml(raw.num) : "␣";
+          valHtml = `<span class="gv-val-chip ${stCls}">${nTxt}</span>`;
+        }
+        return `
+          <div class="gv-math-view">
+            <div class="gv-step-line"><span class="gv-step-tag">ĐS</span><span class="math-var">${q.varName}</span> = ${valHtml}${a.is_correct ? '' : `<span class="gv-ans-hint">→ Đúng: ${q.expectedVal}</span>`}</div>
+          </div>`;
+      }
+    }
+
+    // Fallback cho dữ liệu cũ chưa có raw_answers
+    const details = Array.isArray(a.wrong_details) ? a.wrong_details : [];
+    if (!a.is_correct && details.length) {
+      return `<div class="gv-wrong-detail">${details.map(d => `<div>• <b>${escapeHtml(d.label)}:</b> HS nhập <code>${escapeHtml(d.entered)}</code>${d.reason ? ` <i>(${escapeHtml(d.reason)})</i>` : ""} → Đúng: <span class="exp">${escapeHtml(d.expected)}</span></div>`).join("")}</div>`;
+    }
+    if (!a.is_correct && a.student_input) {
+      return `<div class="gv-wrong-detail">• HS nhập: <code>${escapeHtml(a.student_input)}</code></div>`;
+    }
+    return "";
+  }
+
   function renderGvTables() {
     const stList = Object.values(gvLastData.students || {}).slice(0, 10);
     document.getElementById("gv-student-count").textContent = stList.length;
@@ -2138,14 +2300,7 @@
       const rowsHtml = !filtered.length
         ? `<div style="font-size:13px; color:var(--text-secondary); text-align:center; padding:6px 0;">Chưa có lượt nộp khớp bộ lọc</div>`
         : filtered.map(a => {
-            const details = Array.isArray(a.wrong_details) ? a.wrong_details : [];
-            const detailHtml = (!a.is_correct && details.length)
-              ? `<div class="gv-wrong-detail">${details.map(d => `
-                  <div>• <b>${escapeHtml(d.label)}:</b> HS nhập <code>${escapeHtml(d.entered)}</code>${d.reason ? ` <i>(${escapeHtml(d.reason)})</i>` : ""} → Đúng: <span class="exp">${escapeHtml(d.expected)}</span></div>
-                `).join("")}</div>`
-              : (!a.is_correct && a.student_input
-                  ? `<div class="gv-wrong-detail">• HS nhập: <code>${escapeHtml(a.student_input)}</code></div>`
-                  : "");
+            const detailHtml = renderGvAttemptMath(a);
             return `
               <div class="gv-st-row-wrap ${a.is_correct ? 'correct' : 'wrong'}">
                 <div class="gv-st-row-top">
