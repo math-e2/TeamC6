@@ -1232,17 +1232,58 @@
       document.getElementById("gvToast").textContent = `🔓 Đã mở lại phòng ${sessionState.teacherRoomCode}.`;
     }
     function openStudentLinkPreview() {
-      const url = document.getElementById("gvShareUrlText").textContent.trim();
+      const url = (sessionState.shareUrl || document.getElementById("gvShareUrlText").textContent || "").trim();
       if (url.startsWith("http")) window.open(url, "_blank", "noopener");
     }
     async function copyRoomLink() {
-      const url = document.getElementById("gvShareUrlText").textContent.trim();
-      if (!url.startsWith("http")) return;
-      try {
-        await navigator.clipboard.writeText(url);
-        document.getElementById("gvToast").textContent = "📋 Đã sao chép link gửi học sinh!";
-      } catch {
-        document.getElementById("gvToast").textContent = "Hãy bôi đen link ở trên để sao chép.";
+      const url = (sessionState.shareUrl || document.getElementById("gvShareUrlText").textContent || "").trim();
+      const toast = document.getElementById("gvToast");
+      if (!url || !url.startsWith("http")) {
+        toast.style.color = "var(--error-red-dark)";
+        toast.textContent = "Hãy tạo phòng mới trước khi sao chép!";
+        return;
+      }
+
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch {}
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.opacity = "0";
+          ta.style.fontSize = "16px";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, url.length);
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+
+      if (copied) {
+        toast.style.color = "var(--success-green-dark)";
+        toast.textContent = "✔ Đã sao chép đúng link gửi học sinh!";
+      } else {
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById("gvShareUrlText"));
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch {}
+        toast.style.color = "#C2410C";
+        toast.textContent = "Link đã được bôi đen, hãy bấm Ctrl+C / Sao chép!";
       }
     }
 
@@ -1250,8 +1291,9 @@
       sessionState.teacherRoomCode = code;
       document.getElementById("gvRoomCodeDisplay").textContent = code;
       document.getElementById("inpRejoinRoomCode").value = code;
-      const base = location.href.split("#")[0].split("?")[0];
-      document.getElementById("gvShareUrlText").textContent = `${base}?room=${encodeURIComponent(code)}`;
+      const shareUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(code)}`;
+      sessionState.shareUrl = shareUrl;
+      document.getElementById("gvShareUrlText").textContent = shareUrl;
       document.getElementById("btnCloseRoom").disabled = false;
       window.FirebaseBridge.watchRoom(code, ({ meta, students, answers }) => {
         sessionState.lastSnap = { meta, students, answers };
