@@ -240,7 +240,7 @@
     padding: 0 12px;
   }
   .btn-secondary:hover { background: var(--warn-amber-soft); border-color: var(--spark-orange); }
-  .portal-msg { min-height: 22px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--error-red-dark); }
+  .portal-msg { min-height: 22px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--error-red-dark); word-break: break-word; }
   .portal-footer { margin-top: 14px; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
 
   /* ==================== SÂN KHẤU KÉO VÉ TỪ XA VÀO MÁY ĐẬP THẺ ==================== */
@@ -872,7 +872,7 @@
               <button type="button" class="btn-secondary" onclick="gvCopyLink()">🔗 Sao chép link HS</button>
               <button type="button" class="btn-secondary" id="gv-toggle-status-btn" onclick="gvToggleRoomStatus()">Đóng phòng</button>
             </div>
-            <div id="gv-msg" style="font-size:13.5px; font-weight:700; color:var(--success-green-dark); min-height:20px;"></div>
+            <div id="gv-msg" style="font-size:13.5px; font-weight:700; color:var(--success-green-dark); min-height:20px; word-break:break-word;"></div>
           </div>
 
           <div class="gv-card">
@@ -1457,7 +1457,9 @@
           student_id: studentId, name: studentName, question: q.label,
           is_correct: allOk, points: allOk ? q.points : 0
         });
-      } catch (e) {}
+      } catch (e) {
+        console.error("save progress error:", e);
+      }
     }
   }
 
@@ -1487,12 +1489,25 @@
     const code = document.getElementById("inp-room").value.trim().toUpperCase();
     const name = document.getElementById("inp-name").value.trim();
     const msg = document.getElementById("portal-msg");
-    if (!code || !name) { msg.textContent = "Vui lòng nhập đầy đủ Mã phòng và Họ tên!"; return; }
+    if (!code || !name) {
+      msg.textContent = "Vui lòng nhập đầy đủ Mã phòng và Họ tên!";
+      return;
+    }
+    if (!window.FirebaseBridge) {
+      msg.textContent = "Firebase chưa tải xong (hoặc đang bị chặn mạng/file://). Hãy thử lại sau vài giây!";
+      return;
+    }
     msg.textContent = "Đang kiểm tra phòng...";
     try {
       const meta = await window.FirebaseBridge.loadRoomMeta(code);
-      if (!meta) { msg.textContent = "Không tìm thấy phòng này!"; return; }
-      if (meta.status === "CLOSED") { msg.textContent = "Phòng này hiện đã đóng!"; return; }
+      if (!meta) {
+        msg.textContent = `Không tìm thấy phòng "${code}"!`;
+        return;
+      }
+      if (meta.status === "CLOSED") {
+        msg.textContent = "Phòng này hiện đã đóng!";
+        return;
+      }
       isOffline = false; roomCode = code; studentName = name;
       sessionIp = genSessionIp();
       studentId = `${sessionIp.replace(/[^a-zA-Z0-9]/g, "")}_${Date.now().toString(36)}`;
@@ -1501,7 +1516,9 @@
       msg.textContent = "";
       showTicketScreen(0);
     } catch (e) {
-      msg.textContent = "Lỗi kết nối Firebase. Bạn có thể bấm 'Vào chơi thử'!";
+      console.error("joinOnlineRoom error:", e);
+      const detail = e?.code || e?.message || String(e);
+      msg.textContent = `Lỗi vào phòng (${detail}). Bạn có thể bấm 'Vào chơi thử'!`;
     }
   }
 
@@ -1626,7 +1643,9 @@
           math_score: getMathScore(), mole_score: getMoleTotal(),
           done_count: qDone.filter(Boolean).length, elapsed: formatElapsed(Date.now() - startElapsedMs)
         });
-      } catch (e) {}
+      } catch (e) {
+        console.error("endMoleRound save error:", e);
+      }
     }
     document.getElementById("rr-emoji").textContent = moleHits >= 8 ? "🏆" : moleHits >= 4 ? "🎉" : "💗";
     document.getElementById("rr-title").textContent = moleHits >= 8 ? "Siêu đẳng!" : moleHits >= 4 ? "Làm tốt lắm!" : "Cố gắng hơn nhé!";
@@ -1666,18 +1685,39 @@
     safeSetStorage(STORAGE_KEY_RECENT, list); renderRecentRooms();
   }
   async function gvCreateRoom() {
+    const msg = document.getElementById("gv-msg");
+    if (!window.FirebaseBridge) {
+      msg.style.color = "var(--error-red-dark)";
+      msg.textContent = "Firebase chưa tải xong (hoặc bị chặn mạng/file://).";
+      return;
+    }
     const code = "B57" + Math.floor(100 + Math.random() * 900);
-    const msg = document.getElementById("gv-msg"); msg.textContent = "Đang tạo phòng...";
+    msg.style.color = "var(--academic-blue)";
+    msg.textContent = "Đang tạo phòng...";
     try {
       await window.FirebaseBridge.createRoom({ room_id: code, lesson: "Toán 6 HK2 - Bài 57 (Ex-Game)", max_students: 10, status: "OPEN" });
-      saveRecentRoom(code); gvWatchRoom(code); msg.textContent = `✓ Đã tạo phòng ${code}!`;
-    } catch (e) { msg.style.color = "var(--error-red-dark)"; msg.textContent = "Lỗi tạo phòng: " + (e.message || e); }
+      saveRecentRoom(code); gvWatchRoom(code);
+      msg.style.color = "var(--success-green-dark)";
+      msg.textContent = `✓ Đã tạo phòng ${code}!`;
+    } catch (e) {
+      console.error("gvCreateRoom error:", e);
+      msg.style.color = "var(--error-red-dark)";
+      msg.textContent = `Lỗi tạo phòng (${e?.code || e?.message || e})`;
+    }
   }
   function gvJoinOldRoom() {
     const code = document.getElementById("gv-join-old-inp").value.trim().toUpperCase();
     if (!code) return; saveRecentRoom(code); gvWatchRoom(code);
   }
   function gvWatchRoom(code) {
+    const msg = document.getElementById("gv-msg");
+    if (!window.FirebaseBridge) {
+      if (msg) {
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = "Firebase chưa tải xong (hoặc bị chặn mạng/file://).";
+      }
+      return;
+    }
     gvRoomCode = code; document.getElementById("gv-room-code").textContent = code;
     if (gvUnsub) { try { gvUnsub(); } catch (e) {} }
     gvUnsub = window.FirebaseBridge.watchRoom(code, (data) => {
@@ -1688,8 +1728,12 @@
     });
   }
   async function gvToggleRoomStatus() {
-    if (!gvRoomCode) return;
-    try { await window.FirebaseBridge.updateRoomStatus(gvRoomCode, gvRoomStatus === "CLOSED" ? "OPEN" : "CLOSED"); } catch (e) {}
+    if (!gvRoomCode || !window.FirebaseBridge) return;
+    try {
+      await window.FirebaseBridge.updateRoomStatus(gvRoomCode, gvRoomStatus === "CLOSED" ? "OPEN" : "CLOSED");
+    } catch (e) {
+      console.error("gvToggleRoomStatus error:", e);
+    }
   }
   function gvCopyLink() {
     if (!gvRoomCode) return;
@@ -1817,7 +1861,10 @@
   onAuthStateChanged(auth, (u) => { currentUser = u; authReadyResolve(); });
   window.FirebaseBridge.ensureAuth()
     .then(() => updateConnectionStatus(true, "Đã kết nối Firebase (gamec6-1ca83)"))
-    .catch((err) => { console.error("Firebase init error:", err); updateConnectionStatus(false, "Lỗi kết nối Firebase"); });
+    .catch((err) => {
+      console.error("Firebase init error:", err);
+      updateConnectionStatus(false, `Lỗi Firebase: ${err?.code || err?.message || "không rõ"}`);
+    });
 </script>
 </body>
 </html>
