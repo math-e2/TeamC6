@@ -1508,11 +1508,25 @@
         msg.textContent = "Phòng này hiện đã đóng!";
         return;
       }
-      isOffline = false; roomCode = code; studentName = name;
+      isOffline = false;
+      roomCode = code;
+      studentName = name;
       sessionIp = genSessionIp();
       studentId = `${sessionIp.replace(/[^a-zA-Z0-9]/g, "")}_${Date.now().toString(36)}`;
       document.getElementById("ip-session-badge").textContent = `IP phiên: ${sessionIp}`;
       document.getElementById("portal-footer-ip").textContent = `Phiên làm việc: ${sessionIp}`;
+
+      // Ghi danh học sinh lên Firebase NGAY khi vào phòng để giao diện GV thấy liền
+      await window.FirebaseBridge.saveStudentProgress(roomCode, {
+        student_id: studentId,
+        name: studentName,
+        ip_session: sessionIp,
+        math_score: getMathScore(),
+        mole_score: getMoleTotal(),
+        done_count: qDone.filter(Boolean).length,
+        elapsed: "00:00"
+      });
+
       msg.textContent = "";
       showTicketScreen(0);
     } catch (e) {
@@ -1709,7 +1723,7 @@
     const code = document.getElementById("gv-join-old-inp").value.trim().toUpperCase();
     if (!code) return; saveRecentRoom(code); gvWatchRoom(code);
   }
-  function gvWatchRoom(code) {
+  async function gvWatchRoom(code) {
     const msg = document.getElementById("gv-msg");
     if (!window.FirebaseBridge) {
       if (msg) {
@@ -1718,14 +1732,39 @@
       }
       return;
     }
-    gvRoomCode = code; document.getElementById("gv-room-code").textContent = code;
-    if (gvUnsub) { try { gvUnsub(); } catch (e) {} }
-    gvUnsub = window.FirebaseBridge.watchRoom(code, (data) => {
-      gvLastData = data; gvRoomStatus = (data.meta && data.meta.status) ? data.meta.status : "OPEN";
-      document.getElementById("gv-room-status").textContent = gvRoomStatus === "CLOSED" ? "🔴 Đã đóng" : "🟢 Đang mở";
-      document.getElementById("gv-toggle-status-btn").textContent = gvRoomStatus === "CLOSED" ? "Mở lại phòng" : "Đóng phòng";
-      renderGvTables();
-    });
+    code = String(code || "").trim().toUpperCase();
+    if (!code) return;
+
+    try {
+      const meta = await window.FirebaseBridge.loadRoomMeta(code);
+      if (!meta) {
+        if (msg) {
+          msg.style.color = "var(--error-red-dark)";
+          msg.textContent = `Không tìm thấy phòng "${code}" trên Firebase!`;
+        }
+        return;
+      }
+      gvRoomCode = code;
+      document.getElementById("gv-room-code").textContent = code;
+      if (gvUnsub) { try { gvUnsub(); } catch (e) {} }
+      gvUnsub = window.FirebaseBridge.watchRoom(code, (data) => {
+        gvLastData = data;
+        gvRoomStatus = (data.meta && data.meta.status) ? data.meta.status : "OPEN";
+        document.getElementById("gv-room-status").textContent = gvRoomStatus === "CLOSED" ? "🔴 Đã đóng" : "🟢 Đang mở";
+        document.getElementById("gv-toggle-status-btn").textContent = gvRoomStatus === "CLOSED" ? "Mở lại phòng" : "Đóng phòng";
+        renderGvTables();
+      });
+      if (msg) {
+        msg.style.color = "var(--success-green-dark)";
+        msg.textContent = `✓ Đang theo dõi phòng ${code}`;
+      }
+    } catch (e) {
+      console.error("gvWatchRoom error:", e);
+      if (msg) {
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = `Lỗi tải phòng (${e?.code || e?.message || e})`;
+      }
+    }
   }
   async function gvToggleRoomStatus() {
     if (!gvRoomCode || !window.FirebaseBridge) return;
@@ -1848,7 +1887,10 @@
       if (stopWatch) stopWatch();
       stopWatch = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
         const val = snap.val();
-        if (!val) return;
+        if (!val) {
+          onUpdate({ meta: null, students: {}, answers: [] });
+          return;
+        }
         const students = {};
         Object.values(val.students || {}).forEach((st) => { if (st?.student_id) students[st.student_id] = st; });
         const answers = Object.values(val.answers || {}).flatMap((arr) => Array.isArray(arr) ? arr : []);
