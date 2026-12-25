@@ -241,7 +241,7 @@
   }
   .btn-secondary:hover { background: var(--warn-amber-soft); border-color: var(--spark-orange); }
   .portal-msg { min-height: 22px; margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--error-red-dark); word-break: break-word; }
-  .portal-footer { margin-top: 14px; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+  .portal-footer { margin-top: 14px; font-size: 13px; color: var(--text-secondary); font-weight: 600; word-break: break-word; }
 
   /* ==================== SÂN KHẤU KÉO VÉ TỪ XA VÀO MÁY ĐẬP THẺ ==================== */
   .ticket-stage-card {
@@ -453,7 +453,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 6px;
-    font-size: 21px;
+    font-size: clamp(16px, 2.5vw, 21px);
     font-weight: 800;
     color: var(--spark-brown-dark);
   }
@@ -636,14 +636,14 @@
     border-radius: 999px; border: 1.5px solid var(--border);
     background: var(--surface-soft); font-size: 13.5px; font-weight: 700; margin: 4px 4px 0 0;
   }
-  .gv-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .gv-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; }
   .gv-table th, .gv-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
   .gv-table th { background: var(--bg-warm); font-weight: 800; color: var(--spark-brown-dark); }
   .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .filter-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 13.5px; font-weight: 700; }
   .filter-btn.active { background: var(--academic-blue); border-color: var(--academic-blue); color: #FFFFFF; }
 
-  /* ==================== THÔNG BÁO SAI & KHUNG THEO TỪNG HS ==================== */
+  /* ==================== THÔNG BÁO SAI & KHUNG CHI TIẾT THEO TỪNG HS ==================== */
   .gv-alert-banner {
     display: flex;
     align-items: center;
@@ -672,7 +672,7 @@
   }
   .gv-student-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
     gap: 12px;
   }
   .gv-student-box {
@@ -700,6 +700,7 @@
     font-weight: 800;
     font-size: 15.5px;
     color: var(--spark-brown-dark);
+    word-break: break-word;
   }
   .gv-st-badges {
     display: flex;
@@ -720,28 +721,52 @@
   .gv-st-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    max-height: 180px;
+    gap: 6px;
+    max-height: 240px;
     overflow-y: auto;
   }
-  .gv-st-row {
+  .gv-st-row-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+  }
+  .gv-st-row-wrap.wrong {
+    background: var(--error-soft);
+    border-color: #FECACA;
+  }
+  .gv-st-row-wrap.correct {
+    background: var(--success-soft);
+    border-color: #BBF7D0;
+  }
+  .gv-st-row-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     font-size: 13.5px;
-    padding: 5px 8px;
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
   }
-  .gv-st-row.wrong {
-    background: var(--error-soft);
-    border-color: #FECACA;
+  .gv-wrong-detail {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--error-red-dark);
+    padding-top: 4px;
+    border-top: 1px dashed #FCA5A5;
   }
-  .gv-st-row.correct {
-    background: var(--success-soft);
-    border-color: #BBF7D0;
+  .gv-wrong-detail code {
+    background: #FFFFFF;
+    border: 1px solid #FECACA;
+    border-radius: 5px;
+    padding: 0 5px;
+    font-weight: 800;
+    color: #991B1B;
+  }
+  .gv-wrong-detail .exp {
+    color: var(--success-green-dark);
+    font-weight: 800;
   }
 
   .modal-overlay {
@@ -754,6 +779,37 @@
     background: var(--surface); border: 2px solid var(--border); border-radius: 22px; padding: 20px 22px;
   }
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border-subtle); }
+
+  /* ==================== TỐI ƯU ĐA THIẾT BỊ (PC / iPAD / MOBILE) ==================== */
+  @media (max-width: 900px) {
+    .scratch-pane { min-height: 280px; }
+    .scratch-canvas-wrap { min-height: 220px; }
+    .play-hud { padding: 8px 12px; }
+  }
+
+  @media (max-width: 600px) {
+    .app-wrap {
+      padding: 10px calc(10px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(10px + var(--safe-left));
+    }
+    .top-bar {
+      padding: calc(6px + var(--safe-top)) calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left));
+      gap: 6px;
+    }
+    .pill { font-size: 12.5px; padding: 4px 9px; }
+    .tb-btn { min-height: 36px; padding: 0 10px; font-size: 12.5px; }
+    .portal-card { margin: 8px auto; padding: 18px 14px; border-radius: 18px; }
+    .portal-title { font-size: 20px; }
+    .portal-sub { font-size: 13.5px; margin-bottom: 14px; }
+    .btn-primary { font-size: 15.5px; min-height: 46px; }
+    .btn-secondary { font-size: 14px; min-height: 44px; }
+    .room-code-big { font-size: 26px; }
+    .expr-banner { padding: 10px 12px; }
+    .step-expr { font-size: 15.5px; }
+    .num-inp.sm { width: 40px; height: 34px; font-size: 15px; }
+    .floating-vpad { width: calc(100vw - 12px); padding: 10px; border-radius: 16px; }
+    .vk-btn { min-height: 42px; font-size: 16px; }
+    .vk-btn.op, .vk-btn.frac-toggle, .vk-btn.del { font-size: 12px; }
+  }
 
   @media (max-width: 550px) {
     .hole { height: 95px; }
@@ -768,7 +824,7 @@
   <header class="top-bar">
     <div class="status-group">
       <span class="pill" id="fb-status-badge">Đang kết nối Firebase...</span>
-      <span class="pill" id="ip-session-badge">IP phiên: --</span>
+      <span class="pill" id="ip-session-badge">Đang kiểm tra IP...</span>
     </div>
     <div class="status-group">
       <button type="button" class="tb-btn" id="fx-btn" onclick="toggleEffects()">✨ Hiệu ứng</button>
@@ -806,7 +862,7 @@
       </div>
 
       <div class="portal-msg" id="portal-msg"></div>
-      <div class="portal-footer" id="portal-footer-ip">Phiên làm việc: --</div>
+      <div class="portal-footer" id="portal-footer-ip">Đang lấy IP thiết bị...</div>
     </section>
 
     <!-- 2. SÂN KHẤU KÉO VÉ TỪ XA VÀO MÁY ĐẬP THẺ -->
@@ -998,10 +1054,10 @@
             <div style="overflow-x:auto;">
               <table class="gv-table">
                 <thead>
-                  <tr><th>Học sinh</th><th>Điểm Toán</th><th>Đập thú</th><th>Tiến độ</th><th>Thời gian</th></tr>
+                  <tr><th>Học sinh</th><th>IP / Máy</th><th>Điểm Toán</th><th>Đập thú</th><th>Tiến độ</th><th>Thời gian</th></tr>
                 </thead>
                 <tbody id="gv-students-tbody">
-                  <tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Chưa có học sinh nào trong phòng</td></tr>
+                  <tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">Chưa có học sinh nào trong phòng</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1170,6 +1226,26 @@
     }
   ];
 
+  const FIELD_LABELS = {
+    g1: "Bước 1 · ô 1",
+    g2: "Bước 1 · ô 2",
+    k1: "Bước 2 · ô 1",
+    k2: "Bước 2 · ô 2",
+    s1_num1: "Bước 3 · tử trái",
+    s1_num2: "Bước 3 · tử phải",
+    s2_v1: "Bước 3 · số nguyên 1",
+    s2_v2: "Bước 3 · số nguyên 2",
+    final: "Bước 4 · kết quả"
+  };
+
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function inpHtml(key, vals, status, isSm) {
     const v = (vals && vals[key] !== undefined) ? String(vals[key]).replace(/"/g, "&quot;") : "";
     const st = status && status[key] ? status[key] : "";
@@ -1178,6 +1254,8 @@
 
   const STORAGE_KEY_SAVE = "spark57_exgame_v4_save";
   const STORAGE_KEY_RECENT = "spark57_recent_rooms_v4";
+  const STORAGE_KEY_DEVICE = "spark57_device_uid";
+
   let effectsOn = true, soundOn = true, isOffline = true;
   let roomCode = "", studentId = "", studentName = "Chơi thử", sessionIp = "";
   let currentQ = 0, pendingTicketQ = 0;
@@ -1205,13 +1283,35 @@
     return true;
   }
 
-  function genSessionIp() {
-    const a = 10 + Math.floor(Math.random() * 200);
-    const b = Math.floor(Math.random() * 255);
-    const c = Math.floor(Math.random() * 255);
-    const d = 1 + Math.floor(Math.random() * 254);
-    const salt = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return `${a}.${b}.${c}.${d}-${salt}`;
+  function getOrCreateDeviceId() {
+    try {
+      let id = localStorage.getItem(STORAGE_KEY_DEVICE);
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        localStorage.setItem(STORAGE_KEY_DEVICE, id);
+      }
+      return id;
+    } catch (e) {
+      return "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    }
+  }
+
+  async function detectDeviceInfo() {
+    const deviceId = getOrCreateDeviceId();
+    let publicIp = "LOCAL";
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ip) publicIp = data.ip;
+      }
+    } catch (e) {
+      // Mạng chặn API hoặc offline thì giữ mã thiết bị cố định
+    }
+    return { publicIp, deviceId, label: `${publicIp} · ${deviceId}` };
   }
 
   function safeSetStorage(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -1521,42 +1621,101 @@
     closeVpad();
     const q = QUESTIONS[currentQ];
     let allOk = false;
+    let wrongDetails = [];
+    let studentInput = "";
 
     if (q.type === "fill4") {
-      const ans = qAnswers[currentQ], st = {};
+      const ans = qAnswers[currentQ] || {}, st = {};
       allOk = true;
       Object.keys(q.fields).forEach(k => {
-        const ok = normalizeNum(ans[k]) === q.fields[k];
+        const raw = ans[k] !== undefined ? String(ans[k]).trim() : "";
+        const norm = normalizeNum(raw);
+        const ok = norm === q.fields[k];
         st[k] = ok ? "ok" : "err";
-        if (!ok) allOk = false;
+        if (!ok) {
+          allOk = false;
+          let reason = "";
+          if (norm === "") reason = "bỏ trống";
+          else if (!Number.isNaN(Number(norm)) && Number(norm) === -Number(q.fields[k])) reason = "sai dấu";
+          wrongDetails.push({
+            label: FIELD_LABELS[k] || k,
+            entered: raw === "" ? "(trống)" : raw,
+            expected: q.fields[k],
+            reason
+          });
+        }
       });
       qStatuses[currentQ] = st;
+      studentInput = wrongDetails.length
+        ? `Sai ${wrongDetails.length}/${Object.keys(q.fields).length} ô`
+        : "Đúng tất cả các ô";
     } else {
-      const st = qAnswers[currentQ];
+      const st = qAnswers[currentQ] || { mode: "int", num: "", den: "" };
       if (st.mode === "int") {
-        const n = Number(normalizeNum(st.num));
-        allOk = (st.num !== "" && st.num !== "-" && !Number.isNaN(n) && n === q.expectedVal);
+        const raw = String(st.num || "").trim();
+        const norm = normalizeNum(raw);
+        const n = Number(norm);
+        allOk = (norm !== "" && norm !== "-" && !Number.isNaN(n) && n === q.expectedVal);
+        studentInput = raw === "" ? "(trống)" : raw;
+        if (!allOk) {
+          let reason = "";
+          if (norm === "" || norm === "-") reason = "chưa nhập số";
+          else if (n === -q.expectedVal) reason = "sai dấu";
+          wrongDetails.push({
+            label: `${q.varName} =`,
+            entered: studentInput,
+            expected: String(q.expectedVal),
+            reason
+          });
+        }
       } else {
-        const n = Number(normalizeNum(st.num)), d = Number(normalizeNum(st.den));
-        allOk = (st.num !== "" && st.den !== "" && !Number.isNaN(n) && !Number.isNaN(d) && d !== 0 && (n / d === q.expectedVal));
+        const rawN = String(st.num || "").trim();
+        const rawD = String(st.den || "").trim();
+        const n = Number(normalizeNum(rawN));
+        const d = Number(normalizeNum(rawD));
+        studentInput = `${rawN || "?"}/${rawD || "?"}`;
+        allOk = (rawN !== "" && rawD !== "" && !Number.isNaN(n) && !Number.isNaN(d) && d !== 0 && (n / d === q.expectedVal));
+        if (!allOk) {
+          let reason = "";
+          if (rawN === "" || rawD === "") reason = "thiếu tử hoặc mẫu";
+          else if (d === 0) reason = "mẫu bằng 0";
+          else if (n / d === -q.expectedVal) reason = "sai dấu";
+          wrongDetails.push({
+            label: `${q.varName} =`,
+            entered: studentInput,
+            expected: String(q.expectedVal),
+            reason
+          });
+        }
       }
       qStatuses[currentQ] = allOk ? "ok" : "err";
     }
 
-    qDone[currentQ] = allOk; qWrong[currentQ] = !allOk;
-    saveLocalState(); renderCurrentQuestion(); playTone(allOk ? "ok" : "err");
+    qDone[currentQ] = allOk;
+    qWrong[currentQ] = !allOk;
+    saveLocalState();
+    renderCurrentQuestion();
+    playTone(allOk ? "ok" : "err");
 
     if (!isOffline && window.FirebaseBridge && roomCode) {
       try {
         await window.FirebaseBridge.saveStudentProgress(roomCode, {
-          student_id: studentId, name: studentName, ip_session: sessionIp,
-          math_score: getMathScore(), mole_score: getMoleTotal(),
+          student_id: studentId,
+          name: studentName,
+          ip_session: sessionIp,
+          math_score: getMathScore(),
+          mole_score: getMoleTotal(),
           done_count: qDone.filter(Boolean).length,
           elapsed: formatElapsed(Date.now() - startElapsedMs)
         });
         await window.FirebaseBridge.appendAnswer(roomCode, studentId, {
-          student_id: studentId, name: studentName, question: q.label,
-          is_correct: allOk, points: allOk ? q.points : 0
+          student_id: studentId,
+          name: studentName,
+          question: q.label,
+          is_correct: allOk,
+          points: allOk ? q.points : 0,
+          student_input: studentInput,
+          wrong_details: wrongDetails
         });
       } catch (e) {
         console.error("save progress error:", e);
@@ -1611,7 +1770,19 @@
       }
       const maxStudents = Number(meta.max_students) || 10;
       const currentStudents = await window.FirebaseBridge.loadRoomStudents(code);
-      if (Object.keys(currentStudents).length >= maxStudents) {
+
+      const info = await detectDeviceInfo();
+      sessionIp = info.label;
+      const blockedList = Array.isArray(meta.blocked_ips) ? meta.blocked_ips : [];
+      if (blockedList.includes(info.publicIp) || blockedList.includes(info.deviceId) || blockedList.includes(info.label)) {
+        msg.textContent = "Thiết bị/IP này đã bị khóa khỏi phòng này!";
+        return;
+      }
+
+      const sameDevice = Object.values(currentStudents).find(
+        s => s && s.ip_session && s.ip_session.includes(info.deviceId)
+      );
+      if (!sameDevice && Object.keys(currentStudents).length >= maxStudents) {
         msg.textContent = `Phòng "${code}" đã đủ tối đa ${maxStudents} học sinh!`;
         return;
       }
@@ -1619,10 +1790,12 @@
       isOffline = false;
       roomCode = code;
       studentName = name;
-      sessionIp = genSessionIp();
-      studentId = `${sessionIp.replace(/[^a-zA-Z0-9]/g, "")}_${Date.now().toString(36)}`;
-      document.getElementById("ip-session-badge").textContent = `IP phiên: ${sessionIp}`;
-      document.getElementById("portal-footer-ip").textContent = `Phiên làm việc: ${sessionIp}`;
+      studentId = sameDevice
+        ? sameDevice.student_id
+        : `${info.deviceId.replace(/[^a-zA-Z0-9]/g, "")}_${Date.now().toString(36)}`;
+
+      document.getElementById("ip-session-badge").textContent = `IP: ${sessionIp}`;
+      document.getElementById("portal-footer-ip").textContent = `Thiết bị: ${sessionIp}`;
 
       await window.FirebaseBridge.saveStudentProgress(roomCode, {
         student_id: studentId,
@@ -1646,8 +1819,8 @@
   function startOfflineDemo() {
     isOffline = true; roomCode = "";
     studentName = document.getElementById("inp-name").value.trim() || "Học sinh (Chơi thử)";
-    sessionIp = genSessionIp();
-    document.getElementById("ip-session-badge").textContent = `IP phiên: ${sessionIp}`;
+    if (!sessionIp) sessionIp = getOrCreateDeviceId();
+    document.getElementById("ip-session-badge").textContent = `IP: ${sessionIp}`;
     showTicketScreen(0);
   }
 
@@ -1879,7 +2052,11 @@
             .sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
           if (newWrongs.length > 0) {
             const latest = newWrongs[0];
-            showGvWrongAlert(`⚠️ Học sinh "${latest.name || "HS"}" vừa trả lời SAI ${latest.question || ""}! (Đã cập nhật trong khung riêng bên dưới)`);
+            const detailArr = Array.isArray(latest.wrong_details) ? latest.wrong_details : [];
+            const summary = detailArr.length
+              ? " — " + detailArr.slice(0, 3).map(d => `${d.label}: "${d.entered}"${d.reason ? ` (${d.reason})` : ""}`).join("; ") + (detailArr.length > 3 ? ` (+${detailArr.length - 3} ô)` : "")
+              : "";
+            showGvWrongAlert(`⚠️ Học sinh "${latest.name || "HS"}" vừa trả lời SAI ${latest.question || ""}${summary}`);
           }
         }
         gvInitialLoaded = true;
@@ -1923,9 +2100,9 @@
     const stList = Object.values(gvLastData.students || {}).slice(0, 10);
     document.getElementById("gv-student-count").textContent = stList.length;
     document.getElementById("gv-students-tbody").innerHTML = !stList.length
-      ? `<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Chưa có học sinh nào</td></tr>`
+      ? `<tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">Chưa có học sinh nào</td></tr>`
       : stList.sort((a, b) => ((b.math_score || 0) - (a.math_score || 0)) || ((b.mole_score || 0) - (a.mole_score || 0)))
-          .map(s => `<tr><td><b>${s.name || "HS"}</b></td><td>${s.math_score || 0}/10</td><td>${s.mole_score || 0}đ</td><td>${s.done_count || 0}/4</td><td>${s.elapsed || "--"}</td></tr>`).join("");
+          .map(s => `<tr><td><b>${escapeHtml(s.name || "HS")}</b></td><td><small>${escapeHtml(s.ip_session || "--")}</small></td><td>${s.math_score || 0}/10</td><td>${s.mole_score || 0}đ</td><td>${s.done_count || 0}/4</td><td>${escapeHtml(s.elapsed || "--")}</td></tr>`).join("");
 
     const gridBox = document.getElementById("gv-answers-by-student");
     if (!gridBox) return;
@@ -1960,19 +2137,32 @@
 
       const rowsHtml = !filtered.length
         ? `<div style="font-size:13px; color:var(--text-secondary); text-align:center; padding:6px 0;">Chưa có lượt nộp khớp bộ lọc</div>`
-        : filtered.map(a => `
-            <div class="gv-st-row ${a.is_correct ? 'correct' : 'wrong'}">
-              <span><b>${a.question || ""}</b></span>
-              <span style="font-weight:800; color:${a.is_correct ? 'var(--success-green-dark)' : 'var(--error-red-dark)'};">
-                ${a.is_correct ? '✓ Đúng' : '✕ Sai'} (${a.points || 0}đ)
-              </span>
-            </div>
-          `).join("");
+        : filtered.map(a => {
+            const details = Array.isArray(a.wrong_details) ? a.wrong_details : [];
+            const detailHtml = (!a.is_correct && details.length)
+              ? `<div class="gv-wrong-detail">${details.map(d => `
+                  <div>• <b>${escapeHtml(d.label)}:</b> HS nhập <code>${escapeHtml(d.entered)}</code>${d.reason ? ` <i>(${escapeHtml(d.reason)})</i>` : ""} → Đúng: <span class="exp">${escapeHtml(d.expected)}</span></div>
+                `).join("")}</div>`
+              : (!a.is_correct && a.student_input
+                  ? `<div class="gv-wrong-detail">• HS nhập: <code>${escapeHtml(a.student_input)}</code></div>`
+                  : "");
+            return `
+              <div class="gv-st-row-wrap ${a.is_correct ? 'correct' : 'wrong'}">
+                <div class="gv-st-row-top">
+                  <span><b>${escapeHtml(a.question || "")}</b></span>
+                  <span style="font-weight:800; color:${a.is_correct ? 'var(--success-green-dark)' : 'var(--error-red-dark)'};">
+                    ${a.is_correct ? '✓ Đúng' : '✕ Sai'} (${a.points || 0}đ)
+                  </span>
+                </div>
+                ${detailHtml}
+              </div>
+            `;
+          }).join("");
 
       return `
         <div class="gv-student-box ${wrongCount > 0 ? 'has-wrong' : ''}">
           <div class="gv-student-box-head">
-            <span class="gv-st-name">👤 ${g.name}</span>
+            <span class="gv-st-name">👤 ${escapeHtml(g.name)}</span>
             <span class="badge-mini">${g.math_score}/10đ</span>
           </div>
           <div class="gv-st-badges">
@@ -1986,9 +2176,15 @@
   }
 
   (function init() {
-    sessionIp = genSessionIp();
-    document.getElementById("ip-session-badge").textContent = `IP phiên: ${sessionIp}`;
-    document.getElementById("portal-footer-ip").textContent = `Phiên làm việc: ${sessionIp}`;
+    sessionIp = getOrCreateDeviceId();
+    document.getElementById("ip-session-badge").textContent = "Đang kiểm tra IP...";
+    document.getElementById("portal-footer-ip").textContent = "Đang lấy IP thiết bị...";
+    detectDeviceInfo().then((info) => {
+      sessionIp = info.label;
+      document.getElementById("ip-session-badge").textContent = `IP: ${info.label}`;
+      document.getElementById("portal-footer-ip").textContent = `Thiết bị: ${info.label}`;
+    });
+
     const roomParam = new URLSearchParams(location.search).get("room");
     if (roomParam) document.getElementById("inp-room").value = roomParam.toUpperCase();
     const saved = safeGetStorage(STORAGE_KEY_SAVE, null);
