@@ -1326,6 +1326,12 @@
       document.getElementById("screenExercise").classList.remove("hidden");
       const tag = document.getElementById("studentRoomTag");
       if (tag) tag.textContent = "HS: " + sessionState.studentName;
+      if (!scratchCtx) {
+        requestAnimationFrame(() => {
+          initSharedCanvas();
+          restoreCanvasForQ(currentQ);
+        });
+      }
       resetAll();
       startTimer();
     }
