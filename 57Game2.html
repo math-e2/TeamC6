@@ -631,11 +631,34 @@
     text-align: center; padding: 10px; border-radius: 14px;
     background: var(--warn-amber-soft); border: 2px dashed var(--spark-orange); margin: 10px 0;
   }
-  .recent-chip {
-    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
-    border-radius: 999px; border: 1.5px solid var(--border);
-    background: var(--surface-soft); font-size: 13.5px; font-weight: 700; margin: 4px 4px 0 0;
+  .recent-head-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px;
   }
+  .btn-clear-recent {
+    min-height: 28px; padding: 0 9px; border-radius: 8px;
+    border: 1px solid #FCA5A5; background: var(--error-soft);
+    color: var(--error-red-dark); font-size: 12px; font-weight: 800;
+  }
+  .btn-clear-recent:hover { background: #FEE2E2; }
+  .recent-chip-wrap {
+    display: inline-flex; align-items: center; margin: 5px 5px 0 0;
+    border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface-soft); overflow: hidden;
+  }
+  .recent-chip {
+    min-height: 32px; padding: 0 10px 0 12px;
+    border: none; background: transparent; color: var(--text-main);
+    font-size: 13.5px; font-weight: 700;
+  }
+  .recent-chip:hover { background: var(--warn-amber-soft); color: var(--spark-brown-dark); }
+  .recent-del {
+    min-height: 32px; width: 26px; padding: 0;
+    border: none; border-left: 1px solid var(--border-subtle);
+    background: transparent; color: var(--error-red-dark);
+    font-size: 14px; font-weight: 800; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .recent-del:hover { background: #FEE2E2; }
   .gv-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14.5px; }
   .gv-table th, .gv-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
   .gv-table th { background: var(--bg-warm); font-weight: 800; color: var(--spark-brown-dark); }
@@ -1131,7 +1154,10 @@
               <input type="text" id="gv-join-old-inp" class="text-input" />
               <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="gvJoinOldRoom()">Vào phòng</button>
             </div>
-            <div style="margin-top:10px; font-size:13px; font-weight:800; color:var(--text-secondary);">Phòng gần đây:</div>
+            <div class="recent-head-row">
+              <span style="font-size:13px; font-weight:800; color:var(--text-secondary);">Phòng gần đây:</span>
+              <button type="button" id="gv-clear-recent-btn" class="btn-clear-recent hidden" onclick="gvClearAllRecentRooms()">Xóa tất cả</button>
+            </div>
             <div id="gv-recent-rooms"></div>
           </div>
         </div>
@@ -1344,7 +1370,7 @@
   const STORAGE_KEY_RECENT = "spark57_recent_rooms_v4";
   const STORAGE_KEY_DEVICE = "spark57_device_uid";
 
-  let effectsOn = true, soundOn = true, isOffline = true;
+  let effectsOn = true, soundOn = true, isOffline = true, isStudentLinkMode = false;
   let roomCode = "", studentId = "", studentName = "Chơi thử", sessionIp = "";
   let currentQ = 0, pendingTicketQ = 0;
   let ticketUsed = [false, false, false, false];
@@ -1451,11 +1477,19 @@
     btn.textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt âm";
   }
 
+  function updateTeacherBtnVisibility(screenId) {
+    const gvBtn = document.getElementById("gv-nav-btn");
+    if (!gvBtn) return;
+    const hideBtn = isStudentLinkMode || screenId !== "screen-portal";
+    gvBtn.classList.toggle("hidden", hideBtn);
+  }
+
   function showScreen(id) {
     closeVpad();
     ["screen-portal", "screen-ticket", "screen-play", "screen-mole", "screen-round-result", "screen-final", "screen-teacher"]
       .forEach(s => document.getElementById(s).classList.add("hidden"));
     document.getElementById(id).classList.remove("hidden");
+    updateTeacherBtnVisibility(id);
     if (id === "screen-play") requestAnimationFrame(initScratchCanvas);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2065,7 +2099,27 @@
   function renderRecentRooms() {
     const list = safeGetStorage(STORAGE_KEY_RECENT, []);
     const box = document.getElementById("gv-recent-rooms");
-    box.innerHTML = !list.length ? `<span style="font-size:13px; color:var(--text-secondary);">Chưa có phòng gần đây</span>` : list.map(c => `<button type="button" class="recent-chip" onclick="gvWatchRoom('${c}')">${c}</button>`).join("");
+    const clearBtn = document.getElementById("gv-clear-recent-btn");
+    if (clearBtn) clearBtn.classList.toggle("hidden", list.length === 0);
+    if (!list.length) {
+      box.innerHTML = `<span style="font-size:13px; color:var(--text-secondary);">Chưa có phòng gần đây</span>`;
+      return;
+    }
+    box.innerHTML = list.map(c => `
+      <span class="recent-chip-wrap">
+        <button type="button" class="recent-chip" onclick="gvWatchRoom('${escapeHtml(c)}')">${escapeHtml(c)}</button>
+        <button type="button" class="recent-del" title="Xóa phòng ${escapeHtml(c)}" aria-label="Xóa phòng ${escapeHtml(c)}" onclick="event.stopPropagation(); gvDeleteRecentRoom('${escapeHtml(c)}')">×</button>
+      </span>
+    `).join("");
+  }
+  function gvDeleteRecentRoom(code) {
+    const list = safeGetStorage(STORAGE_KEY_RECENT, []).filter(x => x !== code);
+    safeSetStorage(STORAGE_KEY_RECENT, list);
+    renderRecentRooms();
+  }
+  function gvClearAllRecentRooms() {
+    safeSetStorage(STORAGE_KEY_RECENT, []);
+    renderRecentRooms();
   }
   function saveRecentRoom(code) {
     const list = [code, ...safeGetStorage(STORAGE_KEY_RECENT, []).filter(x => x !== code)].slice(0, 6);
@@ -2341,7 +2395,11 @@
     });
 
     const roomParam = new URLSearchParams(location.search).get("room");
-    if (roomParam) document.getElementById("inp-room").value = roomParam.toUpperCase();
+    if (roomParam) {
+      isStudentLinkMode = true;
+      document.getElementById("inp-room").value = roomParam.toUpperCase();
+    }
+    updateTeacherBtnVisibility("screen-portal");
     const saved = safeGetStorage(STORAGE_KEY_SAVE, null);
     if (saved && Array.isArray(saved.qAnswers)) {
       qAnswers = saved.qAnswers;
