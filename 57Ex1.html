@@ -701,138 +701,27 @@
 </head>
 <body>
   <div class="app-wrap">
-    <!-- THANH TRẠNG THÁI CHUNG -->
-    <div class="fb-status-pill">
-      <div class="fb-indicator">
-        <span class="fb-dot" id="fbDot"></span>
-        <span id="fbStatusText">Đang kết nối Firebase (gamec6-1ca83)...</span>
-      </div>
-      <div class="top-right-tools">
-        <span class="ip-chip" id="topIpText">🌐 IP phiên...</span>
-        <button type="button" class="mini-tool-btn" id="fx-toggle-btn" onclick="toggleEffects()">✨ Hiệu ứng</button>
-        <button type="button" class="mini-tool-btn gv" onclick="openTeacherDashboard()">🏫 Giáo viên</button>
-      </div>
-    </div>
+    
 
-    <!-- 1. CỔNG HỌC SINH -->
-    <section id="screenLobby" class="lobby-card hidden">
+    <!-- 1. CỔNG HỌC SINH (OFFLINE THUẦN) -->
+    <section id="screenLobby" class="lobby-card">
       <div class="lobby-header">
         <div class="logo-wrap">
           <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png" alt="Spark Math" class="brand-logo" onerror="this.style.display='none'; document.getElementById('lobbyLogoFallback').style.display='inline-flex';" />
           <span id="lobbyLogoFallback" class="brand-fallback">SPARK MATH</span>
         </div>
         <h1>Cộng, Trừ Phân Số</h1>
-        <p>Toán 6 HK2 • 4 câu (10đ) • Bắt buộc đúng mới qua câu tiếp</p>
+        <p>Toán 6 HK2 • 4 câu (10 điểm) • Bắt buộc đúng mới qua câu tiếp</p>
       </div>
       <div id="lobbyAlert" class="lobby-alert hidden"></div>
       <div class="form-group">
-        <label class="form-label" for="inpRoomCode">Mã phòng học</label>
-        <input type="text" id="inpRoomCode" class="form-input room-code" maxlength="8" placeholder="" autocomplete="off" />
-      </div>
-      <div class="form-group">
         <label class="form-label" for="inpStudentName">Họ và tên học sinh</label>
-        <input type="text" id="inpStudentName" class="form-input" maxlength="32" placeholder="" autocomplete="off" onkeydown="if(event.key==='Enter') handleStudentJoin()" />
+        <input type="text" id="inpStudentName" class="form-input" maxlength="40" placeholder="" autocomplete="off" onkeydown="if(event.key==='Enter') startPracticeMode()" />
       </div>
-      <button type="button" class="btn-primary" id="btnJoinRoom" onclick="handleStudentJoin()">▶ Vào phòng làm bài</button>
-      <button type="button" class="btn-secondary" onclick="startPracticeMode()">📝 Vào luyện tập tự do (Offline)</button>
+      <button type="button" class="btn-primary" onclick="startPracticeMode()">▶ Bắt đầu làm bài</button>
     </section>
 
-    <!-- 2. DASHBOARD GIÁO VIÊN -->
-    <section id="screenTeacher" class="gv-wrapper">
-      <div class="gv-card gv-top-header">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div class="logo-wrap">
-            <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png" alt="Spark Math" class="brand-logo" onerror="this.style.display='none'; document.getElementById('gvLogoFallback').style.display='inline-flex';" />
-            <span id="gvLogoFallback" class="brand-fallback">SPARK MATH</span>
-          </div>
-          <div>
-            <h2 class="gv-title">Dashboard Giáo viên • Cộng, Trừ Phân Số</h2>
-            <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">Mở thẳng không cần key • Tối đa 10 HS/phòng • Cập nhật Real-time</div>
-          </div>
-        </div>
-        <button type="button" class="btn-secondary" onclick="openLobbyAsStudent()">👤 Xem cổng HS</button>
-      </div>
-
-      <div class="gv-grid">
-        <div class="gv-card">
-          <div class="gv-section-title">1. Tạo &amp; Quản lý phòng</div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label class="form-label" for="inpClassName">Tên lớp học</label>
-            <input type="text" id="inpClassName" class="form-input" value="Lớp 6A1" />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-success" style="flex:1;" onclick="teacherCreateNewRoom()">➕ Tạo phòng mới</button>
-            <button type="button" class="btn-danger" id="btnCloseRoom" disabled onclick="teacherCloseRoom()">🔒 Đóng phòng</button>
-          </div>
-          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle);">
-            <div class="gv-section-title" style="font-size:13px;">🔄 Vào lại phòng cũ</div>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="inpRejoinRoomCode" class="form-input" maxlength="8" style="text-transform:uppercase; font-weight:800;" placeholder="" onkeydown="if(event.key==='Enter') teacherRejoinOldRoom()" />
-              <button type="button" class="btn-primary" onclick="teacherRejoinOldRoom()">Vào lại</button>
-            </div>
-            <div id="recentRoomsWrap" class="hidden" style="margin-top:8px;">
-              <div style="font-size:12.5px; font-weight:700; color:var(--text-secondary);">Phòng gần đây:</div>
-              <div class="recent-rooms-list" id="recentRoomsList"></div>
-            </div>
-          </div>
-          <div class="gv-room-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-              <span style="font-size:12.5px; font-weight:800; color:var(--text-secondary);">MÃ PHÒNG HIỆN TẠI</span>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="gv-status-badge gv-status-closed" id="gvRoomStatusPill">CHƯA TẠO</span>
-                <button type="button" id="btnReopenRoom" class="btn-success hidden" style="min-height:30px; padding:0 10px; font-size:12px;" onclick="teacherReopenRoom()">🔓 Mở lại</button>
-              </div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-              <span class="gv-room-code-big" id="gvRoomCodeDisplay">------</span>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="mini-tool-btn" onclick="openStudentLinkPreview()">🔗 Mở thử</button>
-                <button type="button" class="mini-tool-btn gv" onclick="copyRoomLink()">📋 Sao chép Link HS</button>
-              </div>
-            </div>
-            <div class="gv-share-box" id="gvShareUrlText">Tạo phòng mới để lấy link gửi học sinh...</div>
-            <div id="gvToast" style="font-size:13.5px; font-weight:700; min-height:18px; color:var(--success-green-dark);"></div>
-          </div>
-        </div>
-
-        <div class="gv-card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <div class="gv-section-title" style="margin-bottom:0;">2. Danh sách học sinh (<span id="gvStudentCount">0</span>/10)</div>
-            <span style="font-size:13px; font-weight:700; color:var(--text-secondary);">C1 (2đ) + C2 (2đ) + C3 (3đ) + C4★ (3đ) = 10đ</span>
-          </div>
-          <div class="table-scroll">
-            <table class="gv-table">
-              <thead>
-                <tr>
-                  <th>Học sinh (IP phiên)</th>
-                  <th style="text-align:center;">Tiến độ 4 câu</th>
-                  <th style="text-align:center;">Lượt sai</th>
-                  <th style="text-align:center;">Thời gian</th>
-                  <th style="text-align:center;">Điểm</th>
-                </tr>
-              </thead>
-              <tbody id="gvStudentsTbody">
-                <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-secondary);">Chưa có học sinh nào tham gia phòng.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="gv-card">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
-          <div class="gv-section-title" style="margin-bottom:0;">3. Lịch sử nhập bài (Gom nhóm theo học sinh)</div>
-          <div class="filter-pills" id="answerFilterPills">
-            <button type="button" class="filter-pill active" data-filter="ALL" onclick="setAnswerFilter('ALL')">Tất cả (<span id="cntAll">0</span>)</button>
-            <button type="button" class="filter-pill" data-filter="WRONG" onclick="setAnswerFilter('WRONG')">✘ Chỉ câu Sai (<span id="cntWrong">0</span>)</button>
-            <button type="button" class="filter-pill" data-filter="CORRECT" onclick="setAnswerFilter('CORRECT')">✔ Chỉ câu Đúng (<span id="cntCorrect">0</span>)</button>
-          </div>
-        </div>
-        <div class="gv-history-groups" id="gvAnswersGrouped">
-          <div style="text-align:center; padding:20px; color:var(--text-secondary); font-weight:600;">Chưa có lượt nộp bài nào từ học sinh.</div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- 3. MÀN HÌNH LÀM BÀI HỌC SINH -->
     <main id="screenExercise" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
@@ -846,7 +735,8 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="hud-pill timer" id="timer-display">⏱ 00:00</span>
           <span class="hud-pill score" id="total-score-display">⭐ 0 / 10 điểm</span>
-          <button type="button" class="mini-tool-btn" onclick="openLobbyAsStudent()">Thoát</button>
+          <button type="button" class="mini-tool-btn" id="fx-toggle-btn" onclick="toggleEffects()">✨ Hiệu ứng</button>
+          <button type="button" class="mini-tool-btn" onclick="openLobbyAsStudent()">Đổi tên</button>
         </div>
       </div>
 
@@ -931,15 +821,7 @@
     </div>
   </div>
 
-  <!-- MODAL PHÒNG ĐÃ ĐÓNG -->
-  <div class="modal-backdrop hidden" id="modalRoomClosed">
-    <div class="modal-box">
-      <div style="font-size:40px;">🔒</div>
-      <h3 style="font-size:20px; font-weight:800; color:var(--spark-brown-dark);">Phòng học đã đóng</h3>
-      <p style="font-size:15px; font-weight:600; color:var(--text-secondary);">Giáo viên đã kết thúc phòng học này. Hệ thống đã hủy IP phiên cũ. Vui lòng nhập mã phòng mới!</p>
-      <button type="button" class="btn-primary" onclick="resetAfterRoomClosed()">Nhập mã phòng mới</button>
-    </div>
-  </div>
+  
 
   <script>
     function fHtml(n, d) {
@@ -1409,436 +1291,50 @@
       requestAnimationFrame(() => restoreCanvasForQ(1));
     }
 
-    /* ---------- FIREBASE & DASHBOARD GIÁO VIÊN ---------- */
-    const LS_GV_RECENT = "spark_ex_vpad_recent_v2";
-    let clientUniqueIP = "unknown";
-    const sessionState = {
-      isPractice: false, roomCode: "", studentId: "", studentName: "",
-      teacherRoomCode: "", answerFilter: "ALL", collapsedStudents: new Set(),
-      lastSnap: { meta: null, students: {}, answers: [] }
-    };
+    /* ---------- CHẾ ĐỘ OFFLINE THUẦN (ĐÃ BỎ FIREBASE & LOGIN GV) ---------- */
+    const sessionState = { studentName: "" };
 
-    function safeGetLS(k, f) { try { return localStorage.getItem(k) ?? f; } catch { return f; } }
-    function safeSetLS(k, v) { try { localStorage.setItem(k, v); } catch {} }
-
-    async function generateFreshMachineIP() {
-      const salt = Math.random().toString(36).slice(2, 6).toUpperCase();
-      clientUniqueIP = `IP-${Date.now().toString(36).slice(-4).toUpperCase()}-${salt}`;
-      document.getElementById("topIpText").textContent = `🌐 ${clientUniqueIP}`;
-      return clientUniqueIP;
-    }
-
-    function syncStudentSummaryToFirebase() {
-      if (sessionState.isPractice || !sessionState.roomCode || !sessionState.studentId || !window.FirebaseBridge) return;
-      const solvedIds = [1, 2, 3, 4].filter(i => solved[i]);
-      const wrongQIds = [1, 2, 3, 4].filter(i => !solved[i] && wrongCounts[i] > 0);
-      const totalWrong = wrongCounts[1] + wrongCounts[2] + wrongCounts[3] + wrongCounts[4];
-      const totalScore = scores[1] + scores[2] + scores[3] + scores[4];
-      window.FirebaseBridge.saveStudentProgress(sessionState.roomCode, {
-        student_id: sessionState.studentId, name: sessionState.studentName, ip: clientUniqueIP,
-        score: totalScore, solved_ids: solvedIds, solved_count: solvedIds.length,
-        wrong_count: totalWrong, wrong_q_ids: wrongQIds, elapsed_sec: elapsedSeconds
-      }).catch(() => {});
-    }
-
-    function recordAnswerFirebase(qId, submitted, expected, isCorrect) {
-      if (sessionState.isPractice || !sessionState.roomCode || !sessionState.studentId || !window.FirebaseBridge) return;
-      window.FirebaseBridge.appendAnswer(sessionState.roomCode, sessionState.studentId, {
-        student_id: sessionState.studentId, student_name: sessionState.studentName,
-        question_id: qId, submitted, expected, is_correct: isCorrect
-      }).catch(() => {});
-      syncStudentSummaryToFirebase();
-    }
+    function recordAnswerFirebase() {}
 
     function showLobbyAlert(msg) {
       const el = document.getElementById("lobbyAlert");
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove("hidden");
     }
 
-    function openTeacherDashboard() {
-      closeVpad();
-      document.getElementById("screenLobby").classList.add("hidden");
-      document.getElementById("screenExercise").classList.add("hidden");
-      document.getElementById("screenTeacher").classList.remove("hidden");
-      renderRecentRooms();
-    }
-
     function openLobbyAsStudent() {
-      closeVpad();
-      document.getElementById("screenTeacher").classList.add("hidden");
+      if (typeof closeVpad === "function") closeVpad();
       document.getElementById("screenExercise").classList.add("hidden");
       document.getElementById("screenLobby").classList.remove("hidden");
-    }
-
-    function renderRecentRooms() {
-      const wrap = document.getElementById("recentRoomsWrap");
-      const listEl = document.getElementById("recentRoomsList");
-      let list = [];
-      try { list = JSON.parse(safeGetLS(LS_GV_RECENT, "[]")); } catch {}
-      if (!list.length) { wrap.classList.add("hidden"); return; }
-      wrap.classList.remove("hidden");
-      listEl.innerHTML = list.map(r => `<button type="button" class="recent-room-chip" onclick="document.getElementById('inpRejoinRoomCode').value='${escapeHtml(r.code)}'; teacherRejoinOldRoom();">${escapeHtml(r.code)} (${escapeHtml(r.className)})</button>`).join("");
-    }
-
-    function saveRecentRoom(code, className) {
-      let list = [];
-      try { list = JSON.parse(safeGetLS(LS_GV_RECENT, "[]")); } catch {}
-      list = [{ code, className: className || "Lớp 6", time: Date.now() }, ...list.filter(x => x.code !== code)].slice(0, 3);
-      safeSetLS(LS_GV_RECENT, JSON.stringify(list));
-      renderRecentRooms();
-    }
-
-    function generateRoomCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let c = "PS";
-      for (let i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
-      return c;
-    }
-
-    async function teacherCreateNewRoom() {
-      const toast = document.getElementById("gvToast");
-      const className = document.getElementById("inpClassName").value.trim() || "Lớp 6A1";
-      try {
-        const code = generateRoomCode();
-        await window.FirebaseBridge.createRoom({ room_id: code, class_name: className, max_students: 10, status: "RACING" });
-        saveRecentRoom(code, className);
-        bindTeacherWatcher(code);
-        toast.style.color = "var(--success-green-dark)";
-        toast.textContent = `✔ Đã tạo phòng ${code}!`;
-      } catch (err) {
-        toast.style.color = "var(--error-red-dark)";
-        toast.textContent = "Lỗi tạo phòng: " + err.message;
-      }
-    }
-
-    async function teacherRejoinOldRoom() {
-      const toast = document.getElementById("gvToast");
-      const code = document.getElementById("inpRejoinRoomCode").value.trim().toUpperCase();
-      if (!code) return;
-      try {
-        const meta = await window.FirebaseBridge.loadRoomMeta(code);
-        if (!meta) { toast.style.color = "var(--error-red-dark)"; toast.textContent = `❌ Không tìm thấy phòng "${code}"!`; return; }
-        saveRecentRoom(code, meta.class_name || "Lớp 6");
-        bindTeacherWatcher(code);
-        toast.style.color = "var(--success-green-dark)";
-        toast.textContent = `✔ Đã vào lại phòng ${code}!`;
-      } catch (err) {
-        toast.style.color = "var(--error-red-dark)";
-        toast.textContent = "Lỗi: " + err.message;
-      }
-    }
-
-    async function teacherCloseRoom() {
-      if (!sessionState.teacherRoomCode) return;
-      await window.FirebaseBridge.closeRoom(sessionState.teacherRoomCode);
-      document.getElementById("gvToast").textContent = `🔒 Đã đóng phòng ${sessionState.teacherRoomCode}.`;
-    }
-
-    async function teacherReopenRoom() {
-      if (!sessionState.teacherRoomCode) return;
-      await window.FirebaseBridge.updateRoomStatus(sessionState.teacherRoomCode, "RACING");
-      document.getElementById("gvToast").textContent = `🔓 Đã mở lại phòng ${sessionState.teacherRoomCode}.`;
-    }
-
-    function openStudentLinkPreview() {
-      const url = (sessionState.shareUrl || document.getElementById("gvShareUrlText").textContent || "").trim();
-      if (url.startsWith("http")) window.open(url, "_blank", "noopener");
-    }
-
-    async function copyRoomLink() {
-      const url = (sessionState.shareUrl || document.getElementById("gvShareUrlText").textContent || "").trim();
-      const toast = document.getElementById("gvToast");
-      if (!url || !url.startsWith("http")) {
-        toast.style.color = "var(--error-red-dark)";
-        toast.textContent = "Hãy tạo phòng mới trước khi sao chép!";
-        return;
-      }
-
-      let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(url);
-          copied = true;
-        } catch {}
-      }
-
-      if (!copied) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = url;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "0";
-          ta.style.left = "0";
-          ta.style.opacity = "0";
-          ta.style.fontSize = "16px";
-          document.body.appendChild(ta);
-          ta.focus();
-          ta.select();
-          ta.setSelectionRange(0, url.length);
-          copied = document.execCommand("copy");
-          document.body.removeChild(ta);
-        } catch {}
-      }
-
-      if (copied) {
-        toast.style.color = "var(--success-green-dark)";
-        toast.textContent = "✔ Đã sao chép đúng link gửi học sinh!";
-      } else {
-        try {
-          const range = document.createRange();
-          range.selectNodeContents(document.getElementById("gvShareUrlText"));
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        } catch {}
-        toast.style.color = "#C2410C";
-        toast.textContent = "Link đã được bôi đen, hãy bấm Ctrl+C / Sao chép!";
-      }
-    }
-
-    function bindTeacherWatcher(code) {
-      sessionState.teacherRoomCode = code;
-      document.getElementById("gvRoomCodeDisplay").textContent = code;
-      document.getElementById("inpRejoinRoomCode").value = code;
-      const shareUrl = `${location.origin}${location.pathname}?room=${encodeURIComponent(code)}`;
-      sessionState.shareUrl = shareUrl;
-      document.getElementById("gvShareUrlText").textContent = shareUrl;
-      document.getElementById("btnCloseRoom").disabled = false;
-      window.FirebaseBridge.watchRoom(code, ({ meta, students, answers }) => {
-        sessionState.lastSnap = { meta, students, answers };
-        renderTeacherUI(meta, students, answers);
-      });
-    }
-
-    function setAnswerFilter(f) {
-      sessionState.answerFilter = f;
-      document.querySelectorAll("#answerFilterPills .filter-pill").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
-      renderTeacherUI(sessionState.lastSnap.meta, sessionState.lastSnap.students, sessionState.lastSnap.answers);
-    }
-
-    function toggleHistGroup(key) {
-      if (sessionState.collapsedStudents.has(key)) sessionState.collapsedStudents.delete(key);
-      else sessionState.collapsedStudents.add(key);
-      renderTeacherUI(sessionState.lastSnap.meta, sessionState.lastSnap.students, sessionState.lastSnap.answers);
-    }
-
-    function renderTeacherUI(meta, studentsMap, answersList) {
-      const pill = document.getElementById("gvRoomStatusPill");
-      const btnClose = document.getElementById("btnCloseRoom");
-      const btnReopen = document.getElementById("btnReopenRoom");
-      if (meta && meta.status === "ENDED") {
-        pill.textContent = "ĐÃ ĐÓNG"; pill.className = "gv-status-badge gv-status-closed";
-        btnClose.disabled = true; btnReopen.classList.remove("hidden");
-      } else {
-        pill.textContent = "ĐANG MỞ"; pill.className = "gv-status-badge gv-status-open";
-        btnClose.disabled = false; btnReopen.classList.add("hidden");
-      }
-
-      const students = Object.values(studentsMap || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById("gvStudentCount").textContent = students.length;
-      const tbody = document.getElementById("gvStudentsTbody");
-      tbody.innerHTML = !students.length
-        ? `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-secondary);">Chưa có học sinh nào tham gia phòng.</td></tr>`
-        : students.map(st => {
-            const solvedIds = Array.isArray(st.solved_ids) ? st.solved_ids : [];
-            const wrongIds = Array.isArray(st.wrong_q_ids) ? st.wrong_q_ids : [];
-            const dots = [1, 2, 3, 4].map(n => `<span class="q-mini-dot ${solvedIds.includes(n) ? "solved" : (wrongIds.includes(n) ? "has-wrong" : "")}">${n === 4 ? "4★" : n}</span>`).join("");
-            return `<tr><td><div style="font-weight:800;">${escapeHtml(st.name)}</div><div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(st.ip || "")}</div></td><td style="text-align:center;"><div class="q-mini-dots">${dots}</div></td><td style="text-align:center;">${Number(st.wrong_count || 0)}</td><td style="text-align:center;">${formatTime(Number(st.elapsed_sec || 0))}</td><td style="text-align:center; font-weight:800; color:var(--success-green-dark);">${st.score || 0} / 10</td></tr>`;
-          }).join("");
-
-      const all = [...(answersList || [])].sort((a, b) => (b.answered_at || 0) - (a.answered_at || 0));
-      const wrong = all.filter(x => !x.is_correct);
-      const ok = all.filter(x => x.is_correct);
-      document.getElementById("cntAll").textContent = all.length;
-      document.getElementById("cntWrong").textContent = wrong.length;
-      document.getElementById("cntCorrect").textContent = ok.length;
-
-      const filtered = sessionState.answerFilter === "WRONG" ? wrong : (sessionState.answerFilter === "CORRECT" ? ok : all);
-      const wrap = document.getElementById("gvAnswersGrouped");
-      if (!filtered.length) {
-        wrap.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-secondary); font-weight:600;">Chưa có dữ liệu phù hợp.</div>`;
-        return;
-      }
-
-      const groups = new Map();
-      filtered.forEach(item => {
-        const key = item.student_id || item.student_name || "hs";
-        if (!groups.has(key)) groups.set(key, { key, name: item.student_name || "Học sinh", items: [] });
-        groups.get(key).items.push(item);
-      });
-
-      wrap.innerHTML = Array.from(groups.values()).map(g => {
-        const okCnt = g.items.filter(x => x.is_correct).length;
-        const errCnt = g.items.length - okCnt;
-        const collapsed = sessionState.collapsedStudents.has(g.key);
-        const rows = g.items.map(it => `<tr class="${it.is_correct ? "" : "row-wrong"}"><td>${it.answered_at ? new Date(it.answered_at).toLocaleTimeString("vi-VN") : "--:--"}</td><td><strong>${it.question_id === 4 ? "Câu 4★" : "Câu " + it.question_id}</strong></td><td>${escapeHtml(it.submitted)}</td><td>${escapeHtml(it.expected)}</td><td style="text-align:center;">${it.is_correct ? '<span class="tag-ok">✔ Đúng</span>' : '<span class="tag-err">✘ Sai</span>'}</td></tr>`).join("");
-        return `<div class="gv-student-hist-card"><div class="gv-student-hist-header" onclick="toggleHistGroup('${escapeHtml(g.key)}')"><strong>${escapeHtml(g.name)}</strong><div style="display:flex; gap:6px; align-items:center;"><span class="tag-ok">✔ ${okCnt}</span><span class="tag-err">✘ ${errCnt}</span><span style="font-size:13px; font-weight:800; color:var(--spark-orange);">${collapsed ? "▸ Mở" : "▾ Thu gọn"}</span></div></div><div class="gv-student-hist-body ${collapsed ? "collapsed" : ""}"><table class="gv-table"><thead><tr><th>Giờ</th><th>Câu</th><th>HS nhập</th><th>Đáp án chuẩn</th><th style="text-align:center;">KQ</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-      }).join("");
-    }
-
-    async function handleStudentJoin() {
-      const code = document.getElementById("inpRoomCode").value.trim().toUpperCase();
-      const name = document.getElementById("inpStudentName").value.trim();
-      if (!code || !name) { showLobbyAlert("⚠️ Vui lòng nhập đủ Mã phòng và Họ tên!"); return; }
-      try {
-        const freshIP = await generateFreshMachineIP();
-        const meta = await window.FirebaseBridge.loadRoomMeta(code);
-        if (!meta) { showLobbyAlert("❌ Không tìm thấy mã phòng này!"); return; }
-        if (meta.status === "ENDED") { showLobbyAlert("🔒 Phòng học đã đóng!"); return; }
-        const stMap = await window.FirebaseBridge.loadRoomStudents(code);
-        if (Object.values(stMap || {}).length >= 10) { showLobbyAlert("🚫 Phòng đã đủ 10 học sinh!"); return; }
-        const uid = await window.FirebaseBridge.ensureAuth();
-        sessionState.isPractice = false;
-        sessionState.roomCode = code;
-        sessionState.studentId = `${uid}_${Date.now().toString(36)}`;
-        sessionState.studentName = name;
-        await window.FirebaseBridge.saveStudentProgress(code, {
-          student_id: sessionState.studentId, name, ip: freshIP, score: 0,
-          solved_ids: [], wrong_count: 0, wrong_q_ids: [], elapsed_sec: 0
-        });
-        window.FirebaseBridge.watchRoom(code, ({ meta }) => {
-          if (!sessionState.isPractice && meta && meta.status === "ENDED") {
-            document.getElementById("modalRoomClosed").classList.remove("hidden");
-          }
-        });
-        enterExercise();
-      } catch (err) {
-        showLobbyAlert("Lỗi vào phòng: " + err.message);
-      }
+      document.getElementById("lobbyAlert").classList.add("hidden");
     }
 
     function startPracticeMode() {
-      sessionState.isPractice = true;
-      sessionState.roomCode = "OFFLINE";
-      sessionState.studentName = document.getElementById("inpStudentName").value.trim() || "Học sinh tự luyện";
+      const name = document.getElementById("inpStudentName").value.trim();
+      if (!name) {
+        showLobbyAlert("⚠️ Vui lòng nhập Họ và tên để bắt đầu làm bài!");
+        document.getElementById("inpStudentName").focus();
+        return;
+      }
+      sessionState.studentName = name;
       enterExercise();
     }
 
     function enterExercise() {
       document.getElementById("screenLobby").classList.add("hidden");
-      document.getElementById("screenTeacher").classList.add("hidden");
       document.getElementById("screenExercise").classList.remove("hidden");
-      document.getElementById("studentRoomTag").textContent = `${sessionState.isPractice ? "Tự luyện" : "Phòng " + sessionState.roomCode} • ${sessionState.studentName}`;
+      const tag = document.getElementById("studentRoomTag");
+      if (tag) tag.textContent = "HS: " + sessionState.studentName;
       resetAll();
-      requestAnimationFrame(() => initSharedCanvas());
       startTimer();
     }
 
-    function resetAfterRoomClosed() {
-      document.getElementById("modalRoomClosed").classList.add("hidden");
+    window.addEventListener("DOMContentLoaded", () => {
       openLobbyAsStudent();
-      document.getElementById("inpRoomCode").value = "";
-      generateFreshMachineIP();
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      await generateFreshMachineIP();
-      const params = new URLSearchParams(location.search);
-      const urlRoom = (params.get("room") || "").trim().toUpperCase();
-      if (urlRoom) {
-        document.getElementById("inpRoomCode").value = urlRoom;
-        openLobbyAsStudent();
-      } else {
-        openTeacherDashboard();
-      }
     });
   </script>
 
-  <!-- FIREBASE REALTIME DATABASE (gamec6-1ca83) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-    import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBr5EuUIWRmwLYAHsKpvFbFkSNUeHvqxMk",
-      authDomain: "gamec6-1ca83.firebaseapp.com",
-      databaseURL: "https://gamec6-1ca83-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "gamec6-1ca83",
-      storageBucket: "gamec6-1ca83.firebasestorage.app",
-      messagingSenderId: "730994948854",
-      appId: "1:730994948854:web:0635a6dc9a9e44b1408ad7",
-      measurementId: "G-1Y8TDV7R2L"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-
-    let currentUser = null;
-    let stopWatch = null;
-    let authResolve;
-    const authReady = new Promise(r => { authResolve = r; });
-
-    function setFbStatus(ok, text) {
-      document.getElementById("fbStatusText").textContent = text;
-      const dot = document.getElementById("fbDot");
-      dot.classList.remove("ok", "err");
-      dot.classList.add(ok ? "ok" : "err");
-    }
-
-    window.FirebaseBridge = {
-      async ensureAuth() {
-        await authReady;
-        if (auth.currentUser) { currentUser = auth.currentUser; return currentUser.uid; }
-        const cred = await signInAnonymously(auth);
-        currentUser = cred.user;
-        return currentUser.uid;
-      },
-      async createRoom(roomData) {
-        const uid = await this.ensureAuth();
-        await set(ref(db, `rooms/${roomData.room_id}/meta`), { ...roomData, created_by: uid, created_at: Date.now() });
-      },
-      async updateRoomStatus(code, status) {
-        await this.ensureAuth();
-        await set(ref(db, `rooms/${code}/meta/status`), status);
-      },
-      async closeRoom(code) {
-        await this.ensureAuth();
-        await update(ref(db, `rooms/${code}/meta`), { status: "ENDED", closed_at: Date.now() });
-      },
-      async loadRoomMeta(code) {
-        await this.ensureAuth();
-        const snap = await get(ref(db, `rooms/${code}/meta`));
-        return snap.exists() ? snap.val() : null;
-      },
-      async loadRoomStudents(code) {
-        await this.ensureAuth();
-        const snap = await get(ref(db, `rooms/${code}/students`));
-        return snap.exists() ? snap.val() : {};
-      },
-      async saveStudentProgress(code, st) {
-        await this.ensureAuth();
-        await set(ref(db, `rooms/${code}/students/${st.student_id}`), { ...st, updated_at: Date.now() });
-      },
-      async appendAnswer(code, studentId, ans) {
-        await this.ensureAuth();
-        const listRef = ref(db, `rooms/${code}/answers/${studentId}`);
-        const snap = await get(listRef);
-        const list = Array.isArray(snap.val()) ? snap.val() : [];
-        list.push({ ...ans, answered_at: Date.now() });
-        await set(listRef, list);
-      },
-      watchRoom(code, onUpdate) {
-        if (stopWatch) stopWatch();
-        stopWatch = onValue(ref(db, `rooms/${code}`), snap => {
-          const val = snap.val();
-          if (!val) return;
-          const students = {};
-          Object.values(val.students || {}).forEach(s => { if (s?.student_id) students[s.student_id] = s; });
-          const answers = Object.values(val.answers || {}).flatMap(a => Array.isArray(a) ? a : []);
-          onUpdate({ meta: val.meta || null, students, answers });
-        });
-        return stopWatch;
-      }
-    };
-
-    onAuthStateChanged(auth, u => { currentUser = u; authResolve(); });
-    window.FirebaseBridge.ensureAuth()
-      .then(() => setFbStatus(true, "Đã kết nối Firebase (gamec6-1ca83)"))
-      .catch(() => setFbStatus(false, "Lỗi kết nối Firebase"));
-  </script>
+  
 </body>
 </html>
