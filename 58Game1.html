@@ -1398,12 +1398,42 @@ function checkQuestionAnswer(){
   if (!debounceClick()) return;
   const q = QUESTIONS.find(x => x.id === state.activeQ); if (!q || state.solved[q.id]) return;
 
+  const fb = $("qFeedback");
   const parseIntStrict = val => {
     const t = String(val||"").trim().replace(/[−–—]/g,"-");
     if (t === "" || !/^-?\d+$/.test(t)) return null;
     return Number(t);
   };
 
+  // Clear previous color states
+  $("qWorkArea").querySelectorAll(".math-inp, .cancel-circle-input").forEach(i => i.classList.remove("ok","err"));
+
+  // 1) PRE-CHECK: Remind student if any required action or input is missing (DO NOT penalize!)
+  const missingParts = [];
+  if (q.type === "slash"){
+    const keys = [...q.reduceSpec.numParts, ...q.reduceSpec.denParts].filter(p => p.key);
+    const notSlashed = keys.some(p => !state.slashed[p.key]);
+    const emptySlashVal = keys.some(p => state.slashed[p.key] && String(state.slashVals[p.key] || "").trim() === "");
+    if (notSlashed) missingParts.push("chưa gạch chéo rút gọn đủ các số ở Bước 1");
+    else if (emptySlashVal) missingParts.push("chưa điền số sau khi rút gọn ở Bước 1");
+  }
+  if (state.ansMode === "frac"){
+    const nRaw = ($("inpAnsNum")?.value || "").trim();
+    const dRaw = ($("inpAnsDen")?.value || "").trim();
+    if (nRaw === "" || dRaw === "") missingParts.push("chưa điền đủ tử số và mẫu số ở Bước 2");
+  } else {
+    const iRaw = ($("inpAnsInt")?.value || "").trim();
+    if (iRaw === "") missingParts.push("chưa điền kết quả số nguyên ở Bước 2");
+  }
+
+  if (missingParts.length > 0){
+    playTone("click");
+    fb.className = "feedback-bar warn";
+    fb.innerHTML = `📝 Em ${missingParts.join(" và ")}. Hãy hoàn thành đủ thao tác rồi bấm <b>Kiểm tra / Nộp bài</b> nhé! <i>(Chưa bị trừ lượt hay trừ điểm)</i>`;
+    return;
+  }
+
+  // 2) GRADE EACH STEP INDEPENDENTLY
   let slashOk = true;
   if (q.type === "slash"){
     const keys = [...q.reduceSpec.numParts, ...q.reduceSpec.denParts].filter(p => p.key);
@@ -1442,7 +1472,6 @@ function checkQuestionAnswer(){
     state.lastAnswers[q.id] = { mode:"int", intVal:iRaw };
   }
 
-  const fb = $("qFeedback");
   const allOk = slashOk && ansOk;
 
   if (allOk){
