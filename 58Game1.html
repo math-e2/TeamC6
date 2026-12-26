@@ -941,7 +941,7 @@ function spawnMineWorld(){
     let x, y, ok, tries = 0;
     do {
       x = rand(80, 880);
-      y = sp.kind === "gold_l" ? rand(330, 470) : rand(210, 470);
+      y = sp.kind === "gold_l" ? rand(330, 470) : rand(225, 470);
       ok = true; tries++;
       for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < t.r + sp.r + 18) { ok = false; break; }
     } while (!ok && tries < 60);
@@ -1070,6 +1070,27 @@ function renderMine(time){
   ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(480, 62, 12, 0, 7); ctx.fill();
   ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(480, 59, 13, Math.PI, 0); ctx.fill();
 
+  // Score board directly in top-left corner of the game canvas
+  ctx.save();
+  ctx.fillStyle = "rgba(0, 77, 64, 0.88)";
+  ctx.strokeStyle = "#FFC857";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(18, 16, 210, 78, 14);
+  else ctx.rect(18, 16, 210, 78);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#D8F3EE";
+  ctx.font = "800 13px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("TỔNG ĐIỂM VÀNG", 34, 41);
+
+  ctx.fillStyle = "#FFC857";
+  ctx.font = "900 32px sans-serif";
+  ctx.fillText(String(state.goldScore), 34, 78);
+  ctx.restore();
+
   treasures.forEach(t => { if (!t.taken) drawTreasure(t, time); });
   obstacles.forEach(drawObstacle);
   critters.forEach(c => { if (!c.taken) drawMole(c.x, c.y, c.vx >= 0 ? 1 : -1, time); });
@@ -1117,7 +1138,7 @@ function updateMine(dt){
 
   if (hook.mode === "swing"){
     angle += 0.0011 * dt * angleDir;
-    if (angle > 0.98 || angle < -0.98) angleDir *= -1;
+    if (angle > 1.42 || angle < -1.42) angleDir *= -1;
     hook.tipX = 480 + Math.sin(angle) * 34;
     hook.tipY = 124 + Math.cos(angle) * 26;
   } else if (hook.mode === "out"){
