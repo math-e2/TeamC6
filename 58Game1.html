@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Đào Vàng Phép Nhân Phân Số (58U1)</title>
+<title>Spark Math · Đào Vàng Phép Nhân Phân Số (58U1) v2</title>
 <style>
 :root{
   --teal:#008573;--teal-d:#00695C;--teal-dd:#004D40;
@@ -86,11 +86,11 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 }
 .frac .num{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:0 6px 3px;border-bottom:2.5px solid currentColor;min-width:24px;
+  padding:0 6px 3px;border-bottom:2.5px solid currentColor;min-width:24px;gap:2px;
 }
 .frac .den{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:3px 6px 0;min-width:24px;
+  padding:3px 6px 0;min-width:24px;gap:2px;
 }
 .frac.sm{font-size:15px}
 .frac.sm .num{padding:0 4px 2px;border-bottom-width:2px;min-width:18px}
@@ -133,9 +133,11 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 .pill strong{color:var(--teal)}
 .pill.gold{background:#FFFBEB;border-color:#FCD34D;color:var(--gold-dd)}
 .pill.gold strong{color:#B45309}
+.pill.total{background:#ECFDF3;border-color:#86EFAC;color:#166534}
+.pill.total strong{color:#15803D}
 
 .milestone-strip{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:var(--surface);border:2px solid var(--border);border-bottom-width:4px;
   border-radius:16px;padding:7px 12px;font-size:13px;font-weight:800;
 }
@@ -145,6 +147,7 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
   background:var(--surface-soft);color:var(--muted);font-weight:800;font-size:13px;
 }
 .q-chip.done{background:var(--green-s);border-color:var(--green);color:var(--green-d);cursor:pointer}
+.q-chip.lost{background:var(--red-s);border-color:var(--red);color:var(--red-d);cursor:pointer}
 .q-chip.current{background:#FFFBEB;border-color:#F59E0B;color:#92400E}
 .q-chip.locked{opacity:.65;cursor:not-allowed}
 
@@ -167,13 +170,13 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 
 /* Modals */
 .modal{
-  position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:100;
+  position:fixed;inset:0;background:rgba(15,23,42,.64);z-index:100;
   display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;
 }
 .modal-card{
-  width:min(960px,100%);max-height:94dvh;overflow:auto;
+  width:min(980px,100%);max-height:94dvh;overflow:auto;
   background:var(--surface);border:3px solid var(--teal-dd);border-bottom-width:7px;
-  border-radius:24px;padding:16px 20px;display:flex;flex-direction:column;gap:12px;
+  border-radius:24px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;
 }
 .modal-card.sm{width:min(540px,100%)}
 .modal-head{
@@ -185,8 +188,12 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
   background:var(--teal);color:#fff;font-weight:900;font-size:13.5px;
 }
 .q-badge.star{background:#B45309}
+.q-rule-banner{
+  background:var(--amber);border:2px solid #F59E0B;border-radius:12px;
+  padding:6px 12px;font-size:13.5px;font-weight:800;color:#92400E;text-align:center;
+}
 
-.q-grid{display:grid;grid-template-columns:1.18fr 1fr;gap:14px;align-items:stretch}
+.q-grid{display:grid;grid-template-columns:1.12fr 1.08fr;gap:14px;align-items:stretch}
 .canvas-pane{
   display:flex;flex-direction:column;gap:6px;
   background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:10px;
@@ -211,16 +218,50 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
   background:var(--mint-s);border:2px solid var(--mint-b);border-radius:16px;padding:12px 14px;
 }
 .q-expr{
-  text-align:center;font-size:clamp(22px,3.2vw,30px);font-weight:900;
+  text-align:center;font-size:clamp(22px,3.2vw,28px);font-weight:900;
   color:var(--teal-dd);background:#fff;border:2px solid var(--mint-b);
   border-radius:14px;padding:10px 8px;
 }
 .step-box{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:#fff;border:2px solid var(--border);border-radius:13px;padding:8px 12px;
+  display:flex;flex-direction:column;gap:6px;
+  background:#fff;border:2px solid var(--border);border-radius:13px;padding:10px 12px;
   font-weight:800;font-size:16px;
 }
-.step-label{font-size:12.5px;font-weight:900;color:var(--teal)}
+.step-label{font-size:12.5px;font-weight:900;color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* Slash Drag-and-Drop Cancellation (from 58U1) */
+.slash-dock{
+  display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:9px;
+  background:var(--bg);border:1.5px dashed var(--red);font-size:12px;color:var(--red);
+}
+.slash-token{
+  width:24px;height:24px;border-radius:6px;border:2px solid var(--red);
+  background:var(--red-s);color:var(--red);font-size:16px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;cursor:grab;user-select:none;
+}
+.slash-token.selected{background:var(--red);color:#fff}
+.cancel-wrap{
+  display:inline-flex;align-items:center;position:relative;padding:1px 3px;
+  border-radius:8px;cursor:pointer;border:1.5px dashed transparent;
+}
+.cancel-wrap:hover{border-color:var(--mint-b)}
+.cancel-val{position:relative;display:inline-block;padding:0 2px;font-size:20px;font-weight:900}
+.cancel-slash-mark{
+  position:absolute;left:-2px;right:-2px;top:50%;height:3px;
+  background:var(--red);border-radius:2px;transform:translateY(-50%) rotate(58deg);
+  display:none;pointer-events:auto;cursor:pointer;
+}
+.cancel-wrap.slashed .cancel-slash-mark{display:block}
+.cancel-circle-input{
+  width:0;height:28px;margin-left:0;padding:0;border-radius:50%;
+  border:0 solid var(--red);background:#fff;color:var(--red);
+  font-size:13.5px;font-weight:900;text-align:center;outline:none;
+  opacity:0;pointer-events:none;transition:width .18s ease,opacity .15s ease;
+}
+.cancel-wrap.slashed .cancel-circle-input{width:32px;margin-left:3px;border-width:2px;opacity:1;pointer-events:auto}
+.cancel-circle-input.ok{border-color:var(--green)!important;background:var(--green-s)!important;color:var(--green-d)!important}
+.cancel-circle-input.err{border-color:var(--red)!important;background:var(--red-s)!important;color:var(--red-d)!important}
+
 .math-inp{
   width:56px;height:40px;text-align:center;font-size:18px;font-weight:900;
   border:2px solid var(--mint-b);border-radius:10px;background:#fff;color:var(--text);outline:none;
@@ -233,9 +274,9 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 .mode-toggle{display:flex;justify-content:center;gap:8px;margin-top:4px}
 
 .feedback-bar{
-  min-height:46px;padding:8px 12px;border-radius:12px;font-size:14px;font-weight:800;
+  min-height:52px;padding:9px 12px;border-radius:12px;font-size:13.5px;font-weight:800;
   background:var(--surface-soft);color:var(--muted);border:2px solid var(--border);
-  display:flex;align-items:center;
+  line-height:1.45;
 }
 .feedback-bar.ok{background:var(--green-s);border-color:var(--green);color:var(--green-d)}
 .feedback-bar.err{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
@@ -290,7 +331,6 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
 }
 .gv-val-chip.ok{background:var(--green-s);border-color:var(--green);color:var(--green-d)}
 .gv-val-chip.err{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
-.gv-val-chip.empty{background:var(--amber);border-color:#F59E0B;color:#92400E}
 .recent-item{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
   padding:5px 8px;border-radius:10px;background:var(--mint-s);border:1.5px solid var(--mint-b);
@@ -336,7 +376,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
     <section id="lobbyView" class="card-25">
       <div class="eyebrow">SPARK MATH • TOÁN 6 • BÀI 58U1</div>
       <h1 class="hero-title">⛏ ĐÀO VÀNG<br>PHÉP NHÂN PHÂN SỐ</h1>
-      <p class="hero-sub">Tự do thả móc gắp kho báu! Ở các lượt gắp thưởng thứ <b>2, 3, 5, 7, 8, 10, 12</b> sẽ xuất hiện 7 thử thách nhân phân số theo thứ tự.</p>
+      <p class="hero-sub">Thả móc thu thập kho báu để tích lũy <b>Vàng</b> và chinh phục các thử thách bí ẩn ẩn sâu dưới hầm mỏ!</p>
       <div class="field">
         <label for="roomInput">Mã phòng học</label>
         <input id="roomInput" maxlength="10" placeholder="Nhập mã phòng (VD: SM58U1)">
@@ -348,7 +388,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       <div class="lobby-stats">
         <div class="lstat"><b>7 câu</b>Thử thách</div>
         <div class="lstat"><b>10 điểm</b>Điểm Toán</div>
-        <div class="lstat"><b>12 lượt</b>Mốc cuối</div>
+        <div class="lstat"><b>+Vàng</b>Thưởng đào</div>
       </div>
       <div class="lobby-btns">
         <button id="joinBtn" class="btn btn-primary">▶ VÀO PHÒNG ĐÀO VÀNG</button>
@@ -371,13 +411,17 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         <div class="hud-group">
           <span class="pill">⭐ Toán: <strong id="hudMath">0/10</strong></span>
           <span class="pill gold">🪙 Vàng: <strong id="hudGold">0</strong></span>
+          <span class="pill total">🏆 Tổng điểm: <strong id="hudTotal">0</strong></span>
           <button id="resetAllBtn" class="btn btn-soft btn-sm">↺ Làm lại tất cả</button>
         </div>
       </div>
 
       <div class="milestone-strip">
-        <span style="color:var(--teal-dd)">Mốc câu hỏi:</span>
-        <div id="milestoneChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="color:var(--teal-dd)">Thử thách:</span>
+          <div id="milestoneChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">Quy chế: <b>Tổng điểm = Điểm Toán × 10 + Điểm Vàng</b></span>
       </div>
 
       <div class="stage-wrap">
@@ -389,7 +433,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         <button id="dropBtn" class="btn btn-gold" style="min-width:190px;font-size:17px">⬇ THẢ MÓC (SPACE)</button>
         <button id="openPendingBtn" class="btn btn-primary hidden">📝 Mở câu hỏi hiện tại</button>
       </div>
-      <p class="hint-text" id="gameHint">Chạm "THẢ MÓC" hoặc nhấn Space để gắp kho báu bất kỳ. Chú ý tránh bom nhé!</p>
+      <p class="hint-text" id="gameHint">Canh hướng móc rồi thả để gắp kho báu lớn, kim cương và bắt chuột chũi vàng nhé!</p>
     </section>
 
     <!-- TEACHER DASHBOARD -->
@@ -441,16 +485,14 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         </div>
 
         <div class="card-25" style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <h3 style="font-size:18px;color:var(--teal-dd)">Danh sách học sinh trực tiếp (<span id="gvCount">0</span>/10)</h3>
-          </div>
+          <h3 style="font-size:18px;color:var(--teal-dd)">Danh sách học sinh trực tiếp (<span id="gvCount">0</span>/10)</h3>
           <div class="gv-table-wrap">
             <table>
               <thead>
-                <tr><th>Học sinh</th><th>IP / Máy</th><th>Điểm Toán</th><th>Điểm Vàng</th><th>Tiến độ</th><th>Thời gian</th></tr>
+                <tr><th>Học sinh</th><th>IP / Máy</th><th>Điểm Toán</th><th>Điểm Vàng</th><th>Tổng điểm</th><th>Tiến độ</th><th>Thời gian</th></tr>
               </thead>
               <tbody id="gvStudentRows">
-                <tr><td colspan="6" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>
+                <tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>
               </tbody>
             </table>
           </div>
@@ -478,13 +520,16 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
     <div class="modal-head">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span id="qBadge" class="q-badge">CÂU 1/7</span>
-        <span id="qPoints" style="font-weight:900;color:var(--gold-dd);font-size:14px">1đ</span>
-        <span id="qMilestoneTag" style="font-size:13px;font-weight:800;color:var(--muted)">Mốc lượt 2</span>
+        <span id="qPoints" style="font-weight:900;color:var(--gold-dd);font-size:14px">1 điểm</span>
+        <span id="qAttemptTag" style="font-size:13px;font-weight:900;color:var(--teal-dd)">Lần thử: 1/2</span>
       </div>
       <div style="display:flex;gap:6px">
-        <button id="qResetBtn" class="btn btn-soft btn-sm">↺ Làm lại câu này</button>
         <button id="qCloseBtn" class="btn btn-soft btn-sm hidden">✕ Đóng</button>
       </div>
+    </div>
+
+    <div class="q-rule-banner">
+      ⚠ Lưu ý: <b>Sai lần 1 = giảm nửa điểm</b> · <b>Sai lần 2 = mất toàn bộ điểm</b>
     </div>
 
     <div class="q-grid">
@@ -507,7 +552,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
           <div id="qWorkArea" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div id="qFeedback" class="feedback-bar">Điền kết quả tối giản rồi bấm Kiểm tra / Nộp bài.</div>
+          <div id="qFeedback" class="feedback-bar">Thực hiện các bước rồi bấm Kiểm tra / Nộp bài.</div>
           <div style="display:flex;gap:8px">
             <button id="qSubmitBtn" class="btn btn-primary" style="flex:1">✓ Kiểm tra / Nộp bài</button>
             <button id="qContinueBtn" class="btn btn-gold hidden" style="flex:1">Tiếp tục đào vàng →</button>
@@ -526,10 +571,10 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       <button class="btn btn-soft btn-sm" onclick="document.getElementById('knowledgeModal').classList.add('hidden')">✕</button>
     </div>
     <div style="display:grid;gap:10px;font-size:15px">
-      <div class="step-box"><span>1. Công thức:</span> <span><span class="frac sm"><span class="num">a</span><span class="den">b</span></span> · <span class="frac sm"><span class="num">c</span><span class="den">d</span></span> = <span class="frac sm"><span class="num">a · c</span><span class="den">b · d</span></span></span></div>
-      <div class="step-box"><span>2. Số nguyên:</span> <span>n · <span class="frac sm"><span class="num">a</span><span class="den">b</span></span> = <span class="frac sm"><span class="num">n · a</span><span class="den">b</span></span></span></div>
-      <div class="step-box"><span>3. Quy tắc dấu:</span> <span>(+)·(+)=(+) &nbsp; (−)·(−)=(+) &nbsp; (+)·(−)=(−)</span></div>
-      <div class="step-box"><span>4. Lưu ý:</span> <span>Rút gọn chéo trước khi nhân để tránh số lớn!</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>1. Công thức:</span> <span><span class="frac sm"><span class="num">a</span><span class="den">b</span></span> · <span class="frac sm"><span class="num">c</span><span class="den">d</span></span> = <span class="frac sm"><span class="num">a · c</span><span class="den">b · d</span></span></span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>2. Số nguyên:</span> <span>n · <span class="frac sm"><span class="num">a</span><span class="den">b</span></span> = <span class="frac sm"><span class="num">n · a</span><span class="den">b</span></span></span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>3. Quy tắc dấu:</span> <span>(+)·(+)=(+) &nbsp; (−)·(−)=(+) &nbsp; (+)·(−)=(−)</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>4. Quy chế điểm:</span> <span>Tổng = Toán×10 + Vàng</span></div>
     </div>
   </div>
 </div>
@@ -548,9 +593,9 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
 <!-- RESULT MODAL -->
 <div id="resultModal" class="modal hidden">
   <div class="modal-card sm" style="text-align:center">
-    <div class="eyebrow">HOÀN THÀNH THỬ THÁCH</div>
+    <div class="eyebrow">HOÀN THÀNH 7/7 THỬ THÁCH</div>
     <h2 style="font-size:28px;color:var(--teal-dd)">🏆 Chúc mừng em!</h2>
-    <div id="resScore" style="font-size:48px;font-weight:900;color:#B45309">10/10</div>
+    <div id="resScore" style="font-size:46px;font-weight:900;color:#B45309">10/10</div>
     <div id="resDetail" style="font-weight:800;color:var(--muted)"></div>
     <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
       <button id="resCloseBtn" class="btn btn-soft">Tiếp tục đào vàng</button>
@@ -599,7 +644,7 @@ const firebaseConfig = {
   appId: "1:730994948854:web:0635a6dc9a9e44b1408ad7"
 };
 
-let db = null, auth = null, currentUid = null, activeRoomUnsub = null;
+let db = null, auth = null, activeRoomUnsub = null;
 const fbDot = document.getElementById("fbDot");
 const fbText = document.getElementById("fbText");
 function setFbStatus(ok, txt){ fbDot.className = "dot " + (ok ? "ok" : "err"); fbText.textContent = txt; }
@@ -608,10 +653,7 @@ try {
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getDatabase(app);
-  onAuthStateChanged(auth, u => {
-    currentUid = u ? u.uid : null;
-    if (u) setFbStatus(true, "Đã kết nối Firebase");
-  });
+  onAuthStateChanged(auth, u => { if (u) setFbStatus(true, "Đã kết nối Firebase"); });
 } catch (e) {
   setFbStatus(false, "Ngoại tuyến");
 }
@@ -621,35 +663,14 @@ window.FirebaseBridge = {
     if (!auth) throw new Error("Firebase chưa sẵn sàng");
     if (auth.currentUser) return auth.currentUser;
     const res = await signInAnonymously(auth);
-    currentUid = res.user.uid;
     return res.user;
   },
-  async createRoom(code, payload){
-    await this.ensureAuth();
-    return set(ref(db, `rooms/${code}/meta`), payload);
-  },
-  async updateRoomStatus(code, status){
-    await this.ensureAuth();
-    return fbUpdate(ref(db, `rooms/${code}/meta`), { status, updated_at: Date.now() });
-  },
-  async loadRoomMeta(code){
-    await this.ensureAuth();
-    const s = await get(ref(db, `rooms/${code}/meta`));
-    return s.exists() ? s.val() : null;
-  },
-  async loadRoomStudents(code){
-    await this.ensureAuth();
-    const s = await get(ref(db, `rooms/${code}/students`));
-    return s.exists() ? s.val() : {};
-  },
-  async saveStudentProgress(code, studentId, data){
-    await this.ensureAuth();
-    return fbUpdate(ref(db, `rooms/${code}/students/${studentId}`), data);
-  },
-  async appendAnswer(code, studentId, ans){
-    await this.ensureAuth();
-    return push(ref(db, `rooms/${code}/students/${studentId}/answers`), ans);
-  },
+  async createRoom(code, payload){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/meta`), payload); },
+  async updateRoomStatus(code, status){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { status, updated_at: Date.now() }); },
+  async loadRoomMeta(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/meta`)); return s.exists() ? s.val() : null; },
+  async loadRoomStudents(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/students`)); return s.exists() ? s.val() : {}; },
+  async saveStudentProgress(code, studentId, data){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/students/${studentId}`), data); },
+  async appendAnswer(code, studentId, ans){ await this.ensureAuth(); return push(ref(db, `rooms/${code}/students/${studentId}/answers`), ans); },
   watchRoom(code, cb){
     if (activeRoomUnsub) { activeRoomUnsub(); activeRoomUnsub = null; }
     const unsub = onValue(ref(db, `rooms/${code}`), snap => cb(snap.exists() ? snap.val() : null));
@@ -657,92 +678,88 @@ window.FirebaseBridge = {
     return unsub;
   }
 };
-if (window.FirebaseBridge) {
-  window.FirebaseBridge.ensureAuth().catch(() => setFbStatus(false, "Chế độ ngoại tuyến"));
-}
+if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbStatus(false, "Chế độ ngoại tuyến"));
 </script>
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "sparkmath_58u1_daovang_state_v1";
+const STORAGE_KEY = "sparkmath_58u1_daovang_v2";
 const RECENT_ROOMS_KEY = "sparkmath_58u1_recent_rooms";
 const DEVICE_KEY = "sparkmath_device_id";
 const MAX_STUDENTS = 10;
 const IS_DESKTOP_FINE = window.matchMedia && window.matchMedia("(pointer: fine) and (hover: hover)").matches;
 
-function escapeHtml(s){
-  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function fracHTML(n, d, sm){
-  return `<span class="frac${sm?" sm":""}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
-}
+function escapeHtml(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fracHTML(n, d, sm){ return `<span class="frac${sm?" sm":""}"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
 function fmtTime(sec){const m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return `${m}:${s}`}
 
-/* 7 QUESTIONS — Milestones: 2, 3, 5, 7, 8, 10, 12 — Total 10 points */
+/* 7 QUESTIONS — Q1, Q2, Q3 have interactive Slash Drag-and-Drop Cancellation */
 const QUESTIONS = [
   {
-    id: 1, milestone: 2, points: 1, type: "steps", star: false,
+    id: 1, milestone: 2, points: 1, type: "slash", star: false,
     exprHtml: `${fracHTML("−2","5")} · ${fracHTML("5","4")}`,
     exprPlain: "(-2/5) · (5/4)",
-    stepLabel: "Bước rút gọn chéo:",
-    stepLeft: fracHTML("−2","5",true) + " · " + fracHTML("5","4",true) + " =",
-    stepAns: { num: -1, den: 2 },
+    reduceSpec: {
+      numParts: [{ key:"a1", val:"−2", expected:"-1" }, { txt:"·" }, { key:"a2", val:"5", expected:"1" }],
+      denParts: [{ key:"a3", val:"5", expected:"1" }, { txt:"·" }, { key:"a4", val:"4", expected:"2" }]
+    },
     ansNum: -1, ansDen: 2, ansMode: "frac",
-    hint: "Rút gọn 5 với 5; rút gọn −2 với 4 thành −1 và 2."
+    fixExplain: "Rút gọn 5 với 5 thành 1; rút gọn −2 với 4 thành −1 và 2. Kết quả đúng: −1/2."
   },
   {
-    id: 2, milestone: 3, points: 1, type: "steps", star: false,
+    id: 2, milestone: 3, points: 1, type: "slash", star: false,
     exprHtml: `8 · ${fracHTML("−5","6")}`,
     exprPlain: "8 · (-5/6)",
-    stepLabel: "Bước viết lại phân số:",
-    stepLeft: `8 = ${fracHTML("8","1",true)} ⇒ tích =`,
-    stepAns: { num: -20, den: 3 },
+    reduceSpec: {
+      numParts: [{ key:"b1", val:"8", expected:"4" }, { txt:"· (−5)" }],
+      denParts: [{ txt:"1 ·" }, { key:"b2", val:"6", expected:"3" }]
+    },
     ansNum: -20, ansDen: 3, ansMode: "frac",
-    hint: "Số nguyên 8 chỉ nhân với tử −5, rồi rút gọn 8 và 6 cho 2."
+    fixExplain: "Viết 8 = 8/1, rút gọn chéo 8 và 6 cho 2 được 4 và 3. Sau đó nhân 4·(−5) / (1·3) = −20/3."
   },
   {
-    id: 3, milestone: 5, points: 1.5, type: "steps", star: false,
+    id: 3, milestone: 5, points: 1.5, type: "slash", star: false,
     exprHtml: `${fracHTML("2","5")} · ${fracHTML("−3","7")} · ${fracHTML("−5","2")}`,
     exprPlain: "(2/5) · (-3/7) · (-5/2)",
-    stepLabel: "Quy tắc dấu & rút gọn:",
-    stepLeft: `(−) · (−) = (+) ⇒ kết quả =`,
-    stepAns: { num: 3, den: 7 },
+    reduceSpec: {
+      numParts: [{ key:"c1", val:"2", expected:"1" }, { txt:"· 3 ·" }, { key:"c2", val:"5", expected:"1" }],
+      denParts: [{ key:"c3", val:"5", expected:"1" }, { txt:"· 7 ·" }, { key:"c4", val:"2", expected:"1" }]
+    },
     ansNum: 3, ansDen: 7, ansMode: "frac",
-    hint: "Hai dấu âm nhân nhau cho dấu dương; rút gọn 2 với 2 và 5 với 5."
+    fixExplain: "Hai dấu âm (−)·(−)=(+); rút gọn 2 với 2 và 5 với 5 thành 1. Kết quả đúng: 3/7."
   },
   {
     id: 4, milestone: 7, points: 1.5, type: "free", star: false,
     exprHtml: `${fracHTML("−3","4")} · ${fracHTML("8","9")}`,
     exprPlain: "(-3/4) · (8/9)",
     ansNum: -2, ansDen: 3, ansMode: "frac",
-    hint: "Rút gọn −3 với 9 và 8 với 4."
+    fixExplain: "Rút gọn −3 với 9 thành −1 và 3; rút gọn 8 với 4 thành 2 và 1. Kết quả đúng: −2/3."
   },
   {
     id: 5, milestone: 8, points: 1.5, type: "free", star: false,
     exprHtml: `(−6) · ${fracHTML("−7","12")}`,
     exprPlain: "(-6) · (-7/12)",
     ansNum: 7, ansDen: 2, ansMode: "frac",
-    hint: "Hai số âm nhân nhau cho kết quả dương; rút gọn 6 và 12."
+    fixExplain: "Hai số âm nhân nhau cho kết quả dương; rút gọn 6 và 12 cho 6 được 1 và 2. Kết quả đúng: 7/2."
   },
   {
     id: 6, milestone: 10, points: 1.5, type: "free", star: false,
     exprHtml: `${fracHTML("5","8")} · ${fracHTML("−4","15")} · 6`,
     exprPlain: "(5/8) · (-4/15) · 6",
     ansNum: -1, ansDen: 1, ansMode: "int",
-    hint: "Rút gọn 5 với 15, −4 với 8, kết quả là số nguyên âm!"
+    fixExplain: "Tích mang dấu âm; (5·4·6)/(8·15) = 120/120 = 1. Kết quả đúng: −1."
   },
   {
     id: 7, milestone: 12, points: 2, type: "free", star: true,
     exprHtml: `${fracHTML("−6","11")} · ${fracHTML("22","9")} · ${fracHTML("3","−4")}`,
     exprPlain: "(-6/11) · (22/9) · (3/-4)",
     ansNum: 1, ansDen: 1, ansMode: "int",
-    hint: "Đếm dấu âm (2 dấu âm → dương), rút gọn chéo hết còn số nguyên dương!"
+    fixExplain: "Hai dấu âm cho kết quả dương; (6·22·3)/(11·9·4) = 396/396 = 1."
   }
 ];
-const MILESTONES = QUESTIONS.map(q => q.milestone);
 
-/* Audio (Web Audio API offline) */
+/* Audio */
 let soundOn = true, fxOn = true, audioCtx = null;
 function playTone(type){
   if (!soundOn) return;
@@ -772,7 +789,6 @@ function playTone(type){
   } catch(e){}
 }
 
-/* Confetti */
 let confettiRaf = null;
 function fireConfetti(){
   if (!fxOn) return;
@@ -801,7 +817,6 @@ function fireConfetti(){
   tick();
 }
 
-/* Device ID & Real IP */
 function getDeviceId(){
   try {
     let d = localStorage.getItem(DEVICE_KEY);
@@ -820,192 +835,245 @@ async function getPublicIp(){
   } catch(e){ clearTimeout(t); return "LOCAL"; }
 }
 
-/* App State */
 const urlParams = new URLSearchParams(location.search);
 const paramRoom = (urlParams.get("room") || "").trim().toUpperCase();
-const isStudentLinkMode = !!paramRoom;
-if (isStudentLinkMode) {
-  $("roomInput").value = paramRoom;
-  $("gvOpenBtn").classList.add("hidden");
-}
+if (paramRoom) { $("roomInput").value = paramRoom; $("gvOpenBtn").classList.add("hidden"); }
 
 let state = {
   mode: "demo", room: "", studentId: "", name: "", ipLabel: "LOCAL",
   grabs: 0, goldScore: 0, mathScore: 0, elapsed: 0,
-  solved: {}, pendingQ: null, lastAnswers: {}, scratchData: {},
+  solved: {}, attempts: {}, pendingQ: null, lastAnswers: {}, scratchData: {},
+  slashed: {}, slashVals: {}, slashToolActive: false,
   activeQ: null, ansMode: "frac"
 };
 let timerInt = null, lastClickTs = 0;
 function debounceClick(){ const n=Date.now(); if(n-lastClickTs<180) return false; lastClickTs=n; return true; }
+function getTotalScore(){ return Math.round(state.mathScore * 10 + state.goldScore); }
 
 function persistState(){
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       grabs: state.grabs, goldScore: state.goldScore, mathScore: state.mathScore,
-      elapsed: state.elapsed, solved: state.solved, pendingQ: state.pendingQ,
-      lastAnswers: state.lastAnswers, scratchData: state.scratchData, name: state.name, room: state.room
+      elapsed: state.elapsed, solved: state.solved, attempts: state.attempts,
+      pendingQ: state.pendingQ, lastAnswers: state.lastAnswers, scratchData: state.scratchData,
+      slashed: state.slashed, slashVals: state.slashVals, name: state.name
     }));
   } catch(e){}
 }
 function loadPersisted(){
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
+    const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return;
     const d = JSON.parse(raw);
-    if (d && typeof d === "object") {
-      state.grabs = d.grabs || 0; state.goldScore = d.goldScore || 0; state.mathScore = d.mathScore || 0;
-      state.elapsed = d.elapsed || 0; state.solved = d.solved || {}; state.pendingQ = d.pendingQ || null;
-      state.lastAnswers = d.lastAnswers || {}; state.scratchData = d.scratchData || {};
-      if (!$("nameInput").value && d.name) $("nameInput").value = d.name;
-    }
+    if (d && typeof d === "object") Object.assign(state, {
+      grabs: d.grabs||0, goldScore: d.goldScore||0, mathScore: d.mathScore||0,
+      elapsed: d.elapsed||0, solved: d.solved||{}, attempts: d.attempts||{},
+      pendingQ: d.pendingQ||null, lastAnswers: d.lastAnswers||{}, scratchData: d.scratchData||{},
+      slashed: d.slashed||{}, slashVals: d.slashVals||{}
+    });
+    if (!$("nameInput").value && d.name) $("nameInput").value = d.name;
   } catch(e){}
 }
 loadPersisted();
 
 function startTimer(){
   if (timerInt) clearInterval(timerInt);
-  timerInt = setInterval(() => {
-    state.elapsed++;
-    $("hudTimer").textContent = fmtTime(state.elapsed);
-  }, 1000);
+  timerInt = setInterval(() => { state.elapsed++; $("hudTimer").textContent = fmtTime(state.elapsed); }, 1000);
 }
 
-/* HUD & Milestone Strip */
 function updateHUD(){
   $("hudName").textContent = state.name || "Học sinh";
   $("hudTimer").textContent = fmtTime(state.elapsed);
   $("hudGrabs").textContent = state.grabs;
-  $("hudMath").textContent = `${Number(state.mathScore.toFixed(1))}/10`;
+  $("hudMath").textContent = `${Number(state.mathScore.toFixed(2))}/10`;
   $("hudGold").textContent = state.goldScore;
+  $("hudTotal").textContent = getTotalScore();
   $("openPendingBtn").classList.toggle("hidden", !state.pendingQ);
 
-  const box = $("milestoneChips");
-  box.innerHTML = "";
-  QUESTIONS.forEach((q, idx) => {
-    const done = !!state.solved[q.id];
+  const box = $("milestoneChips"); box.innerHTML = "";
+  QUESTIONS.forEach(q => {
+    const st = state.solved[q.id]; // "ok" | "half" | "lost"
     const isPending = state.pendingQ === q.id;
     const btn = document.createElement("button");
-    btn.className = "q-chip " + (done ? "done" : (isPending ? "current" : "locked"));
-    btn.textContent = done ? `✓ C${q.id} (L${q.milestone})` : (isPending ? `▶ C${q.id} (L${q.milestone})` : `🔒 C${q.id} (L${q.milestone})`);
-    btn.disabled = !(done || isPending);
-    btn.onclick = () => { if (done || isPending) openQuestion(q.id); };
+    btn.className = "q-chip " + (st === "lost" ? "lost" : (st ? "done" : (isPending ? "current" : "locked")));
+    btn.textContent = st === "lost" ? `✕ C${q.id}` : (st ? `✓ C${q.id}` : (isPending ? `▶ C${q.id}` : `🔒 C${q.id}`));
+    btn.disabled = !(st || isPending);
+    btn.onclick = () => { if (st || isPending) openQuestion(q.id); };
     box.appendChild(btn);
   });
 }
 
 function showToast(msg){
-  const t = $("stageToast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1600);
+  const t = $("stageToast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1700);
 }
 
-/* ==================== GAME CANVAS (PlayMath 2.5D Mine) ==================== */
+/* ==================== VIVID GOLD MINER CANVAS WITH VARIED SIZES & WALKING MOLE ==================== */
 const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
 let raf = 0, lastT = 0, angle = 0.2, angleDir = 1;
 let hook = { tipX: 480, tipY: 132, len: 30, mode: "swing", launchAngle: 0, caught: null };
-let treasures = [], obstacles = [];
+let treasures = [], obstacles = [], critters = [];
 
-const ITEM_TYPES = [
-  { kind: "bag", label: "Túi vàng", pts: 15, r: 24, col: "#F59E0B", col2: "#FDE68A" },
-  { kind: "bar", label: "Thỏi vàng", pts: 25, r: 26, col: "#EAB308", col2: "#FEF08A" },
-  { kind: "gem", label: "Kim cương", pts: 35, r: 23, col: "#06B6D4", col2: "#CFFAFE" },
-  { kind: "emerald", label: "Ngọc lục bảo", pts: 30, r: 23, col: "#10B981", col2: "#D1FAE5" },
-  { kind: "chest", label: "Rương kho báu", pts: 50, r: 28, col: "#B45309", col2: "#FCD34D" }
+const ITEM_SPECS = [
+  { kind: "gold_s", label: "Cục vàng nhỏ", pts: 15, r: 16, weight: 0.56, col: "#FACC15", col2: "#FEF9C3" },
+  { kind: "gold_m", label: "Cục vàng vừa", pts: 30, r: 26, weight: 0.40, col: "#F59E0B", col2: "#FDE68A" },
+  { kind: "gold_l", label: "Cục vàng khổng lồ", pts: 60, r: 38, weight: 0.26, col: "#D97706", col2: "#FCD34D" },
+  { kind: "diamond", label: "Kim cương", pts: 80, r: 21, weight: 0.50, col: "#22D3EE", col2: "#ECFEFF" },
+  { kind: "bag", label: "Túi kho báu", pts: 45, r: 25, weight: 0.44, col: "#EA580C", col2: "#FFEDD5" }
 ];
 
 function rand(a,b){ return Math.random()*(b-a)+a; }
 function spawnMineWorld(){
-  treasures = []; obstacles = [];
-  for (let i = 0; i < 15; i++){
+  treasures = []; obstacles = []; critters = [];
+  const counts = [
+    ITEM_SPECS[0], ITEM_SPECS[0], ITEM_SPECS[0],
+    ITEM_SPECS[1], ITEM_SPECS[1], ITEM_SPECS[1],
+    ITEM_SPECS[2], ITEM_SPECS[2],
+    ITEM_SPECS[3], ITEM_SPECS[3], ITEM_SPECS[3],
+    ITEM_SPECS[4], ITEM_SPECS[4]
+  ];
+  counts.forEach((sp, i) => {
     let x, y, ok, tries = 0;
     do {
-      x = rand(85, 875); y = rand(195, 485); ok = true; tries++;
-      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < 62) { ok = false; break; }
+      x = rand(80, 880);
+      y = sp.kind === "gold_l" ? rand(330, 470) : rand(210, 470);
+      ok = true; tries++;
+      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < t.r + sp.r + 18) { ok = false; break; }
     } while (!ok && tries < 60);
-    const tp = ITEM_TYPES[i % ITEM_TYPES.length];
-    treasures.push({ id: i, x, y, ...tp, taken: false, phase: rand(0, 6.28) });
-  }
-  for (let i = 0; i < 5; i++){
+    treasures.push({ id: i, x, y, ...sp, taken: false, phase: rand(0, 6.28) });
+  });
+  for (let i = 0; i < 4; i++){
     let x, y, ok, tries = 0;
     do {
-      x = rand(95, 865); y = rand(210, 480); ok = true; tries++;
-      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < 58) ok = false;
-      for (const o of obstacles) if (Math.hypot(o.x-x, o.y-y) < 62) ok = false;
+      x = rand(95, 865); y = rand(220, 470); ok = true; tries++;
+      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < t.r + 36) ok = false;
+      for (const o of obstacles) if (Math.hypot(o.x-x, o.y-y) < 70) ok = false;
     } while (!ok && tries < 40);
-    obstacles.push({ x, y, r: 22, bomb: i % 2 === 0 });
+    obstacles.push({ x, y, r: i % 2 === 0 ? 22 : 27, bomb: i % 2 === 0 });
   }
+  // 2 cute walking golden moles (Chuột chũi vàng bò qua bò lại giống đào vàng!)
+  critters.push({ x: 160, y: 270, vx: 0.085, r: 22, pts: 100, weight: 0.52, taken: false, phase: 0, label: "Chuột chũi vàng" });
+  critters.push({ x: 760, y: 395, vx: -0.072, r: 22, pts: 100, weight: 0.52, taken: false, phase: 2, label: "Chuột chũi vàng" });
+}
+
+function drawGoldNugget(r, col, col2){
+  ctx.fillStyle = "#92400E";
+  ctx.beginPath();
+  ctx.moveTo(-r*0.8, -r*0.2); ctx.lineTo(-r*0.35, -r*0.85); ctx.lineTo(r*0.45, -r*0.75);
+  ctx.lineTo(r*0.9, -r*0.1); ctx.lineTo(r*0.7, r*0.72); ctx.lineTo(-r*0.15, r*0.88);
+  ctx.lineTo(-r*0.82, r*0.45); ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(-r*0.72, -r*0.22); ctx.lineTo(-r*0.3, -r*0.75); ctx.lineTo(r*0.4, -r*0.66);
+  ctx.lineTo(r*0.8, -r*0.12); ctx.lineTo(r*0.62, r*0.62); ctx.lineTo(-r*0.12, r*0.76);
+  ctx.lineTo(-r*0.72, r*0.38); ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = col2;
+  ctx.beginPath(); ctx.ellipse(-r*0.22, -r*0.28, r*0.32, r*0.18, -0.4, 0, Math.PI*2); ctx.fill();
 }
 
 function drawTreasure(t, time){
   ctx.save();
-  ctx.translate(t.x, t.y + (fxOn ? Math.sin(time/350 + t.phase)*2.5 : 0));
-  if (t.kind === "bag"){
-    ctx.fillStyle = "#92400E"; ctx.beginPath(); ctx.arc(0, 4, 20, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = t.col; ctx.beginPath(); ctx.arc(0, 1, 18, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = t.col2; ctx.beginPath(); ctx.arc(-6, -4, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#78350F"; ctx.fillRect(-9, -18, 18, 7);
-    ctx.fillStyle = "#FFF"; ctx.font = "900 13px sans-serif"; ctx.textAlign="center"; ctx.fillText("$", 0, 6);
-  } else if (t.kind === "bar"){
-    ctx.fillStyle = "#B45309"; ctx.fillRect(-22, -7, 44, 20);
-    ctx.fillStyle = t.col; ctx.beginPath(); ctx.moveTo(-20,-10); ctx.lineTo(20,-10); ctx.lineTo(15,8); ctx.lineTo(-15,8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = t.col2; ctx.fillRect(-13, -7, 26, 5);
-  } else if (t.kind === "gem" || t.kind === "emerald"){
-    ctx.fillStyle = t.col; ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(18,-4); ctx.lineTo(0,20); ctx.lineTo(-18,-4); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = t.col2; ctx.beginPath(); ctx.moveTo(0,-14); ctx.lineTo(9,-4); ctx.lineTo(0,2); ctx.lineTo(-9,-4); ctx.closePath(); ctx.fill();
-  } else {
-    ctx.fillStyle = "#78350F"; ctx.fillRect(-24, -14, 48, 30);
-    ctx.fillStyle = t.col; ctx.fillRect(-22, -12, 44, 24);
-    ctx.fillStyle = t.col2; ctx.fillRect(-22, -2, 44, 5); ctx.fillRect(-6, -6, 12, 12);
-    ctx.fillStyle = "#451A03"; ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.translate(t.x, t.y + (fxOn && t.kind === "diamond" ? Math.sin(time/280 + t.phase)*3 : 0));
+  if (t.kind.startsWith("gold_")){
+    drawGoldNugget(t.r, t.col, t.col2);
+  } else if (t.kind === "diamond"){
+    ctx.fillStyle = t.col;
+    ctx.beginPath(); ctx.moveTo(0,-t.r); ctx.lineTo(t.r*0.95,-t.r*0.15); ctx.lineTo(0,t.r); ctx.lineTo(-t.r*0.95,-t.r*0.15); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = t.col2;
+    ctx.beginPath(); ctx.moveTo(0,-t.r*0.65); ctx.lineTo(t.r*0.45,-t.r*0.15); ctx.lineTo(0,t.r*0.18); ctx.lineTo(-t.r*0.45,-t.r*0.15); ctx.closePath(); ctx.fill();
+  } else if (t.kind === "bag"){
+    ctx.fillStyle = "#9A3412"; ctx.beginPath(); ctx.arc(0, 5, t.r*0.86, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = t.col; ctx.beginPath(); ctx.arc(0, 2, t.r*0.78, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#F59E0B"; ctx.fillRect(-10, -t.r*0.88, 20, 8);
+    ctx.fillStyle = "#FFF"; ctx.font = "900 18px sans-serif"; ctx.textAlign="center"; ctx.fillText("?", 0, 9);
+  } else if (t.kind === "mole"){
+    drawMole(0, 0, t.vx >= 0 ? 1 : -1, time);
   }
+  ctx.restore();
+}
+
+function drawMole(x, y, dir, time){
+  ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
+  const bob = fxOn ? Math.sin(time/120) * 2.5 : 0;
+  // Body
+  ctx.fillStyle = "#78350F"; ctx.beginPath(); ctx.ellipse(0, 4+bob, 22, 16, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#B45309"; ctx.beginPath(); ctx.ellipse(0, 1+bob, 18, 13, 0, 0, Math.PI*2); ctx.fill();
+  // Cute shiny gold diamond on back!
+  ctx.fillStyle = "#22D3EE"; ctx.beginPath(); ctx.moveTo(-4, -15+bob); ctx.lineTo(4, -8+bob); ctx.lineTo(-4, -1+bob); ctx.lineTo(-12, -8+bob); ctx.closePath(); ctx.fill();
+  // Miner helmet
+  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(10, -6+bob, 10, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(16, -9+bob, 3.5, 0, Math.PI*2); ctx.fill();
+  // Eye & Nose
+  ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(12, 0+bob, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#FDA4AF"; ctx.beginPath(); ctx.arc(20, 4+bob, 3.5, 0, Math.PI*2); ctx.fill();
+  // Little paws
+  const leg = fxOn ? Math.sin(time/90) * 4 : 0;
+  ctx.fillStyle = "#FDE68A";
+  ctx.beginPath(); ctx.ellipse(-10+leg, 17, 6, 4, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(8-leg, 17, 6, 4, 0, 0, Math.PI*2); ctx.fill();
   ctx.restore();
 }
 
 function drawObstacle(o){
   ctx.save(); ctx.translate(o.x, o.y);
   if (o.bomb){
-    ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(0, 2, 18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(0, 3, 19, 0, Math.PI*2); ctx.fill();
     ctx.strokeStyle = "#DC2626"; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = "#F59E0B"; ctx.beginPath(); ctx.arc(8, -16, 5, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "900 14px sans-serif"; ctx.textAlign="center"; ctx.fillText("!", 0, 7);
+    ctx.fillStyle = "#F97316"; ctx.beginPath(); ctx.arc(10, -16, 5.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(10, -16, 2.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "900 14px sans-serif"; ctx.textAlign="center"; ctx.fillText("TNT", 0, 8);
   } else {
-    ctx.fillStyle = "#475569"; ctx.beginPath(); ctx.moveTo(-20,8); ctx.lineTo(-14,-14); ctx.lineTo(8,-18); ctx.lineTo(22,-4); ctx.lineTo(16,14); ctx.lineTo(-8,16); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#94A3B8"; ctx.beginPath(); ctx.moveTo(-12,-10); ctx.lineTo(6,-14); ctx.lineTo(12,-3); ctx.lineTo(-6,-1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#475569";
+    ctx.beginPath(); ctx.moveTo(-25,8); ctx.lineTo(-18,-18); ctx.lineTo(10,-22); ctx.lineTo(28,-4); ctx.lineTo(20,18); ctx.lineTo(-10,20); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#94A3B8";
+    ctx.beginPath(); ctx.moveTo(-14,-12); ctx.lineTo(8,-16); ctx.lineTo(14,-3); ctx.lineTo(-8,-1); ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 }
 
 function renderMine(time){
-  const g = ctx.createLinearGradient(0,0,0,540);
-  g.addColorStop(0, "#00695C"); g.addColorStop(0.24, "#0F3D37"); g.addColorStop(1, "#0B2623");
-  ctx.fillStyle = g; ctx.fillRect(0,0,960,540);
+  // Warm Emerald Sky + Layered Earth Mine (vivid Gold Miner look!)
+  const sky = ctx.createLinearGradient(0, 0, 0, 128);
+  sky.addColorStop(0, "#008573"); sky.addColorStop(1, "#34D399");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 960, 128);
 
-  ctx.strokeStyle = "rgba(167,223,214,0.12)"; ctx.lineWidth = 2;
-  for (let i=0; i<7; i++){
-    ctx.beginPath(); ctx.moveTo(0, 150 + i*60);
-    for (let x=0; x<=960; x+=120) ctx.lineTo(x, 150 + i*60 + Math.sin(x*0.01 + i)*10);
-    ctx.stroke();
+  // Rolling grass hills
+  ctx.fillStyle = "#047857";
+  ctx.beginPath(); ctx.moveTo(0, 128); ctx.quadraticCurveTo(220, 74, 480, 120); ctx.quadraticCurveTo(750, 70, 960, 118); ctx.lineTo(960, 128); ctx.fill();
+  ctx.fillStyle = "#10B981"; ctx.fillRect(0, 118, 960, 12);
+
+  // Layered underground soil strata
+  const dirt = ctx.createLinearGradient(0, 128, 0, 540);
+  dirt.addColorStop(0, "#92400E"); dirt.addColorStop(0.28, "#78350F"); dirt.addColorStop(0.7, "#451A03"); dirt.addColorStop(1, "#291002");
+  ctx.fillStyle = dirt; ctx.fillRect(0, 128, 960, 412);
+
+  // Subtle decorative pebbles
+  ctx.fillStyle = "rgba(253,230,138,0.08)";
+  for (let i=0; i<22; i++){
+    ctx.beginPath(); ctx.arc((i*97)%940 + 10, 165 + ((i*67)%340), 4 + (i%3)*3, 0, Math.PI*2); ctx.fill();
   }
-  ctx.fillStyle = "#08201D"; ctx.fillRect(0, 514, 960, 26);
-  ctx.fillStyle = "#008573"; ctx.fillRect(0, 510, 960, 4);
 
-  // Header badge inside mine
-  ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(16, 14, 260, 44);
-  ctx.fillStyle = "#FFC857"; ctx.font = "900 14px sans-serif"; ctx.fillText("HẦM MỎ PHÉP NHÂN PHÂN SỐ", 28, 34);
-  ctx.fillStyle = "#D8F3EE"; ctx.font = "700 12px sans-serif"; ctx.fillText("Mốc hỏi: Lượt 2, 3, 5, 7, 8, 10, 12", 28, 50);
+  // Mine cart & friendly miner on surface
+  ctx.fillStyle = "#78350F"; ctx.fillRect(425, 102, 110, 18);
+  ctx.fillStyle = "#F59E0B"; ctx.fillRect(430, 95, 100, 9);
+  ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(445, 120, 9, 0, 7); ctx.arc(515, 120, 9, 0, 7); ctx.fill();
+  // Miner character
+  ctx.fillStyle = "#00695C"; ctx.beginPath(); ctx.arc(480, 82, 15, 0, 7); ctx.fill();
+  ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(480, 62, 12, 0, 7); ctx.fill();
+  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(480, 59, 13, Math.PI, 0); ctx.fill();
 
   treasures.forEach(t => { if (!t.taken) drawTreasure(t, time); });
   obstacles.forEach(drawObstacle);
+  critters.forEach(c => { if (!c.taken) drawMole(c.x, c.y, c.vx >= 0 ? 1 : -1, time); });
 
   // Pulley & Rope
-  ctx.fillStyle = "#FFC857"; ctx.beginPath(); ctx.arc(480, 92, 22, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#92400E"; ctx.lineWidth = 5; ctx.stroke();
-  ctx.fillStyle = "#0F3D37"; ctx.beginPath(); ctx.arc(480, 92, 8, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#FFC857"; ctx.beginPath(); ctx.arc(480, 114, 15, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4; ctx.stroke();
 
-  ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 5; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(480, 108); ctx.lineTo(hook.tipX, hook.tipY); ctx.stroke();
+  ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(480, 118); ctx.lineTo(hook.tipX, hook.tipY); ctx.stroke();
 
   if (hook.caught){
     const c = hook.caught;
@@ -1014,48 +1082,60 @@ function renderMine(time){
   }
 
   ctx.save(); ctx.translate(hook.tipX, hook.tipY);
-  const rot = hook.mode === "swing" ? -angle : Math.atan2(hook.tipY - 108, hook.tipX - 480) - Math.PI/2;
+  const rot = hook.mode === "swing" ? -angle : Math.atan2(hook.tipY - 118, hook.tipX - 480) - Math.PI/2;
   ctx.rotate(rot);
-  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,14);
-  ctx.quadraticCurveTo(-5,26,-16,22); ctx.moveTo(0,14); ctx.quadraticCurveTo(5,26,16,22); ctx.stroke();
+  ctx.strokeStyle = "#F1F5F9"; ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,13);
+  ctx.quadraticCurveTo(-5,25,-15,21); ctx.moveTo(0,13); ctx.quadraticCurveTo(5,25,15,21); ctx.stroke();
   ctx.restore();
 }
 
 function updateMine(dt){
   if (state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
+
+  // Move golden moles back and forth
+  critters.forEach(c => {
+    if (c.taken) return;
+    c.x += c.vx * dt;
+    if (c.x < 70 || c.x > 890) c.vx *= -1;
+  });
+
   if (hook.mode === "swing"){
     angle += 0.0011 * dt * angleDir;
     if (angle > 0.98 || angle < -0.98) angleDir *= -1;
-    hook.tipX = 480 + Math.sin(angle) * 38;
-    hook.tipY = 112 + Math.cos(angle) * 28;
+    hook.tipX = 480 + Math.sin(angle) * 34;
+    hook.tipY = 124 + Math.cos(angle) * 26;
   } else if (hook.mode === "out"){
     hook.len += dt * 0.56;
     hook.tipX = 480 + Math.sin(hook.launchAngle) * hook.len;
-    hook.tipY = 108 + Math.cos(hook.launchAngle) * hook.len;
-    if (hook.tipX < 20 || hook.tipX > 940 || hook.tipY > 505){
+    hook.tipY = 118 + Math.cos(hook.launchAngle) * hook.len;
+    if (hook.tipX < 20 || hook.tipX > 940 || hook.tipY > 515){
       hook.mode = "return";
     } else {
-      const hitT = treasures.find(t => !t.taken && Math.hypot(t.x - hook.tipX, t.y - hook.tipY) < t.r + 14);
-      if (hitT){
-        hitT.taken = true; hook.caught = { ...hitT }; hook.mode = "return";
-        playTone("click");
+      const hitC = critters.find(c => !c.taken && Math.hypot(c.x - hook.tipX, c.y - hook.tipY) < c.r + 14);
+      if (hitC){
+        hitC.taken = true; hook.caught = { ...hitC, kind:"mole" }; hook.mode = "return"; playTone("gold");
       } else {
-        const hitO = obstacles.find(o => Math.hypot(o.x - hook.tipX, o.y - hook.tipY) < o.r + 10);
-        if (hitO){
-          hook.mode = "return";
-          if (hitO.bomb){ playTone("err"); showToast("💥 Trúng bom! −10 Vàng"); state.goldScore = Math.max(0, state.goldScore - 10); updateHUD(); }
-          else { playTone("click"); showToast("🪨 Trúng đá rồi! Thả lại nhé."); }
+        const hitT = treasures.find(t => !t.taken && Math.hypot(t.x - hook.tipX, t.y - hook.tipY) < t.r + 12);
+        if (hitT){
+          hitT.taken = true; hook.caught = { ...hitT }; hook.mode = "return"; playTone("click");
+        } else {
+          const hitO = obstacles.find(o => Math.hypot(o.x - hook.tipX, o.y - hook.tipY) < o.r + 10);
+          if (hitO){
+            hook.mode = "return";
+            if (hitO.bomb){ playTone("err"); showToast("💥 Trúng TNT! −15 Vàng"); state.goldScore = Math.max(0, state.goldScore - 15); updateHUD(); }
+            else { playTone("click"); showToast("🪨 Trúng đá rồi! Thả lại nhé."); }
+          }
         }
       }
     }
   } else if (hook.mode === "return"){
-    const dx = 480 - hook.tipX, dy = 112 - hook.tipY, d = Math.hypot(dx, dy);
-    const speed = hook.caught ? 0.42 : 0.72;
+    const dx = 480 - hook.tipX, dy = 118 - hook.tipY, d = Math.hypot(dx, dy);
+    const speed = hook.caught ? (hook.caught.weight || 0.4) : 0.72;
     const step = dt * speed;
     if (d <= step + 10){
       const caught = hook.caught;
-      hook.caught = null; hook.mode = "swing"; hook.len = 30; hook.tipX = 480; hook.tipY = 140;
+      hook.caught = null; hook.mode = "swing"; hook.len = 30; hook.tipX = 480; hook.tipY = 148;
       if (caught) handleTreasureCollected(caught);
     } else {
       hook.tipX += dx / d * step; hook.tipY += dy / d * step;
@@ -1087,16 +1167,16 @@ function handleTreasureCollected(item){
   const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
   if (qMatch){
     state.pendingQ = qMatch.id;
-    showToast(`🎁 Lượt ${state.grabs}: Mở khóa Câu ${qMatch.id}!`);
+    showToast(`🎁 Kho báu ẩn chứa Câu hỏi ${qMatch.id}!`);
     updateHUD(); persistState(); syncStudentToFirebase();
     setTimeout(() => openQuestion(qMatch.id), 350);
   } else {
-    showToast(`+${item.pts} Vàng! (${item.label} · Lượt ${state.grabs})`);
+    showToast(`+${item.pts} Vàng! (${item.label})`);
     updateHUD(); persistState(); syncStudentToFirebase();
   }
 }
 
-/* ==================== QUESTION MODAL + SCRATCH CANVAS ==================== */
+/* ==================== QUESTION MODAL: SLASH DRAG + 2-ATTEMPT PENALTY ==================== */
 let activeInputEl = null, sCtx = null, sDrawing = false, sTool = "pen";
 
 function initScratchCanvas(){
@@ -1104,8 +1184,7 @@ function initScratchCanvas(){
   const rect = wrap.getBoundingClientRect();
   const w = Math.max(260, rect.width), h = Math.max(190, rect.height);
   sc.width = w; sc.height = h;
-  sCtx = sc.getContext("2d");
-  sCtx.lineCap = "round"; sCtx.lineJoin = "round";
+  sCtx = sc.getContext("2d"); sCtx.lineCap = "round"; sCtx.lineJoin = "round";
   if (state.activeQ && state.scratchData[state.activeQ]){
     const img = new Image();
     img.onload = () => sCtx.drawImage(img, 0, 0, w, h);
@@ -1115,10 +1194,7 @@ function initScratchCanvas(){
     const r = sc.getBoundingClientRect();
     return { x: (e.clientX - r.left) * (sc.width / r.width), y: (e.clientY - r.top) * (sc.height / r.height) };
   };
-  sc.onpointerdown = e => {
-    sc.setPointerCapture(e.pointerId); sDrawing = true;
-    const p = getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x, p.y);
-  };
+  sc.onpointerdown = e => { sc.setPointerCapture(e.pointerId); sDrawing = true; const p = getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x, p.y); };
   sc.onpointermove = e => {
     if (!sDrawing) return;
     const p = getPos(e);
@@ -1127,35 +1203,69 @@ function initScratchCanvas(){
     else { sCtx.globalCompositeOperation = "source-over"; sCtx.strokeStyle = "#0F172A"; sCtx.lineWidth = 2.2; }
     sCtx.lineTo(p.x, p.y); sCtx.stroke();
   };
-  sc.onpointerup = () => {
-    sDrawing = false;
-    if (state.activeQ) { state.scratchData[state.activeQ] = sc.toDataURL(); persistState(); }
-  };
+  sc.onpointerup = () => { sDrawing = false; if (state.activeQ){ state.scratchData[state.activeQ] = sc.toDataURL(); persistState(); } };
 }
 
 function makeMathInput(id){
   const ro = IS_DESKTOP_FINE ? "" : `readonly inputmode="none"`;
-  return `<input id="${id}" class="math-inp" ${ro} autocomplete="off" data-mid="${id}">`;
+  return `<input id="${id}" class="math-inp" ${ro} autocomplete="off">`;
 }
 
+function renderSlashPart(part){
+  if (part.txt) return `<span style="margin:0 3px;font-weight:900">${part.txt}</span>`;
+  const k = part.key;
+  const slashed = !!state.slashed[k];
+  const val = state.slashVals[k] || "";
+  const ro = IS_DESKTOP_FINE ? "" : `readonly inputmode="none"`;
+  return `<span class="cancel-wrap ${slashed ? "slashed" : ""}" data-key="${k}"
+                ondragover="event.preventDefault()"
+                ondrop="onDropSlash(event,'${k}')"
+                onclick="onClickCancel('${k}')">
+            <span class="cancel-val">${part.val}<span class="cancel-slash-mark" onclick="event.stopPropagation();undoSlash('${k}')" title="Chạm để gỡ gạch"></span></span>
+            <input type="text" class="cancel-circle-input" id="ci-${k}" value="${escapeHtml(val)}" maxlength="3" ${ro}
+                   onclick="event.stopPropagation();showVpadFor(this)"
+                   onfocus="showVpadFor(this)"
+                   oninput="state.slashVals['${k}']=this.value.trim()">
+          </span>`;
+}
+
+window.onDropSlash = function(e, key){
+  e.preventDefault();
+  if (e.dataTransfer.getData("text/plain") === "SLASH"){ state.slashed[key] = true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); }
+};
+window.onClickCancel = function(key){
+  if (!state.slashed[key]){
+    state.slashed[key] = true; playTone("click");
+    renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
+    setTimeout(() => { const inp = $("ci-"+key); if (inp) showVpadFor(inp); }, 50);
+  }
+};
+window.undoSlash = function(key){
+  delete state.slashed[key]; delete state.slashVals[key];
+  renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
+};
+
 function openQuestion(qId){
-  const q = QUESTIONS.find(x => x.id === qId);
-  if (!q) return;
+  const q = QUESTIONS.find(x => x.id === qId); if (!q) return;
   state.activeQ = qId;
   state.ansMode = (state.lastAnswers[qId]?.mode) || q.ansMode || "frac";
 
+  const st = state.solved[qId];
+  const att = state.attempts[qId] || 0;
   $("qBadge").textContent = `CÂU ${q.id}/7` + (q.star ? " ★" : "");
   $("qBadge").className = "q-badge" + (q.star ? " star" : "");
   $("qPoints").textContent = `${q.points} điểm`;
-  $("qMilestoneTag").textContent = `Mốc lượt gắp ${q.milestone}`;
+  $("qAttemptTag").textContent = st ? "Đã kết thúc" : `Lần thử: ${Math.min(2, att + 1)}/2`;
   $("qExpr").innerHTML = q.exprHtml;
 
-  const isDone = !!state.solved[qId];
-  $("qCloseBtn").classList.toggle("hidden", !isDone);
-  $("qContinueBtn").classList.toggle("hidden", !isDone);
-  $("qSubmitBtn").classList.toggle("hidden", isDone);
-  $("qFeedback").className = "feedback-bar" + (isDone ? " ok" : "");
-  $("qFeedback").textContent = isDone ? "✓ Em đã hoàn thành đúng câu này!" : "Điền kết quả tối giản rồi bấm Kiểm tra / Nộp bài.";
+  const locked = !!st;
+  $("qCloseBtn").classList.toggle("hidden", !locked);
+  $("qContinueBtn").classList.toggle("hidden", !locked);
+  $("qSubmitBtn").classList.toggle("hidden", locked);
+  $("qFeedback").className = "feedback-bar" + (st === "lost" ? " err" : (st ? " ok" : ""));
+  $("qFeedback").innerHTML = st === "lost"
+    ? `💥 Hết lượt thử (0 điểm). ${escapeHtml(q.fixExplain)}`
+    : (st ? `✓ Đã hoàn thành câu này!` : "Thực hiện các bước rồi bấm Kiểm tra / Nộp bài.");
 
   renderWorkArea(q);
   $("qModal").classList.remove("hidden");
@@ -1166,18 +1276,26 @@ function renderWorkArea(q){
   const prev = state.lastAnswers[q.id] || {};
   const area = $("qWorkArea");
   let html = "";
-  if (q.type === "steps"){
+  if (q.type === "slash"){
     html += `<div class="step-box">
-      <div class="step-label">${q.stepLabel}</div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        <span>${q.stepLeft}</span>
-        <span class="frac-inp">${makeMathInput("inpStepNum")}<span class="frac-bar"></span>${makeMathInput("inpStepDen")}</span>
+      <div class="step-label">
+        <span>Bước 1: Kéo \\ vào số để rút gọn</span>
+        <span class="slash-dock">
+          <span class="slash-token" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','SLASH')" title="Kéo thả hoặc chạm trực tiếp vào số">\\</span>
+          <span>hoặc chạm số</span>
+        </span>
+      </div>
+      <div style="text-align:center;padding:4px 0">
+        <span class="frac">
+          <span class="num">${q.reduceSpec.numParts.map(renderSlashPart).join("")}</span>
+          <span class="den">${q.reduceSpec.denParts.map(renderSlashPart).join("")}</span>
+        </span>
       </div>
     </div>`;
   }
   const isFrac = state.ansMode === "frac";
-  html += `<div class="step-box" style="flex-direction:column;align-items:center">
-    <div class="step-label">Đáp án tối giản cuối cùng</div>
+  html += `<div class="step-box" style="align-items:center">
+    <div class="step-label">${q.type === "slash" ? "Bước 2: Điền kết quả tối giản" : "Điền kết quả tối giản"}</div>
     <div id="finalAnsWrap" style="margin:4px 0">
       ${isFrac
         ? `<span class="frac-inp">${makeMathInput("inpAnsNum")}<span class="frac-bar"></span>${makeMathInput("inpAnsDen")}</span>`
@@ -1189,8 +1307,6 @@ function renderWorkArea(q){
   </div>`;
   area.innerHTML = html;
 
-  if ($("inpStepNum")) $("inpStepNum").value = prev.stepNum || "";
-  if ($("inpStepDen")) $("inpStepDen").value = prev.stepDen || "";
   if ($("inpAnsNum")) $("inpAnsNum").value = prev.num || "";
   if ($("inpAnsDen")) $("inpAnsDen").value = prev.den || "";
   if ($("inpAnsInt")) $("inpAnsInt").value = prev.intVal || "";
@@ -1207,7 +1323,7 @@ function renderWorkArea(q){
 }
 
 function showVpadFor(el){
-  document.querySelectorAll(".math-inp").forEach(i => i.classList.remove("active-inp"));
+  document.querySelectorAll(".math-inp, .cancel-circle-input").forEach(i => i.classList.remove("active-inp"));
   activeInputEl = el;
   el.classList.add("active-inp");
   $("vpad").classList.remove("hidden");
@@ -1217,33 +1333,27 @@ function showVpadFor(el){
 
 function checkQuestionAnswer(){
   if (!debounceClick()) return;
-  const q = QUESTIONS.find(x => x.id === state.activeQ);
-  if (!q) return;
-
-  const fb = $("qFeedback");
-  const clearMark = () => $("qWorkArea").querySelectorAll(".math-inp").forEach(i => i.classList.remove("ok","err"));
-  clearMark();
+  const q = QUESTIONS.find(x => x.id === state.activeQ); if (!q || state.solved[q.id]) return;
 
   const parseIntStrict = val => {
-    const t = String(val||"").trim().replace("−","-");
+    const t = String(val||"").trim().replace(/[−–—]/g,"-");
     if (t === "" || !/^-?\d+$/.test(t)) return null;
     return Number(t);
   };
 
-  let allOk = true, errMsg = "";
-  let stepOk = true, sNumRaw = "", sDenRaw = "";
-  if (q.type === "steps"){
-    sNumRaw = $("inpStepNum").value; sDenRaw = $("inpStepDen").value;
-    const sn = parseIntStrict(sNumRaw), sd = parseIntStrict(sDenRaw);
-    if (sn === null || sd === null || sd === 0){
-      stepOk = false; allOk = false; errMsg = "Bước trung gian chưa hợp lệ hoặc mẫu bằng 0.";
-      $("inpStepNum").classList.add("err"); $("inpStepDen").classList.add("err");
-    } else if (sn * q.stepAns.den === q.stepAns.num * sd && sd > 0 && gcd(sn, sd) === 1){
-      $("inpStepNum").classList.add("ok"); $("inpStepDen").classList.add("ok");
-    } else {
-      stepOk = false; allOk = false; errMsg = "Bước rút gọn chưa đúng hoặc chưa tối giản.";
-      $("inpStepNum").classList.add("err"); $("inpStepDen").classList.add("err");
-    }
+  let slashOk = true;
+  if (q.type === "slash"){
+    const keys = [...q.reduceSpec.numParts, ...q.reduceSpec.denParts].filter(p => p.key);
+    keys.forEach(p => {
+      const inp = $("ci-" + p.key);
+      const val = String(state.slashVals[p.key] || "").trim().replace(/[−–—]/g,"-");
+      if (state.slashed[p.key] && val === p.expected){
+        if (inp) inp.classList.add("ok");
+      } else {
+        slashOk = false;
+        if (inp) inp.classList.add("err");
+      }
+    });
   }
 
   let ansOk = false, ansDisplay = "";
@@ -1251,76 +1361,93 @@ function checkQuestionAnswer(){
     const nRaw = $("inpAnsNum").value, dRaw = $("inpAnsDen").value;
     ansDisplay = `${nRaw||"?"}/${dRaw||"?"}`;
     const n = parseIntStrict(nRaw), d = parseIntStrict(dRaw);
-    if (n === null || d === null){
-      allOk = false; errMsg = errMsg || "Hãy nhập đủ tử số và mẫu số.";
-      $("inpAnsNum").classList.add("err"); $("inpAnsDen").classList.add("err");
-    } else if (d === 0){
-      allOk = false; errMsg = errMsg || "Mẫu số không được bằng 0!";
-      $("inpAnsDen").classList.add("err");
-    } else if (n * q.ansDen === q.ansNum * d){
-      if (d < 0){ allOk = false; errMsg = errMsg || "Đưa dấu âm (−) lên tử số nhé!"; $("inpAnsDen").classList.add("err"); }
-      else if (gcd(n, d) > 1){ allOk = false; errMsg = errMsg || "Kết quả chưa tối giản!"; $("inpAnsNum").classList.add("err"); $("inpAnsDen").classList.add("err"); }
-      else { ansOk = true; $("inpAnsNum").classList.add("ok"); $("inpAnsDen").classList.add("ok"); }
+    if (n !== null && d !== null && d > 0 && n * q.ansDen === q.ansNum * d && gcd(n, d) === 1){
+      ansOk = true; $("inpAnsNum").classList.add("ok"); $("inpAnsDen").classList.add("ok");
     } else {
-      allOk = false; errMsg = errMsg || ("Chưa chính xác. Gợi ý: " + q.hint);
       $("inpAnsNum").classList.add("err"); $("inpAnsDen").classList.add("err");
     }
-    state.lastAnswers[q.id] = { mode:"frac", num:nRaw, den:dRaw, stepNum:sNumRaw, stepDen:sDenRaw };
+    state.lastAnswers[q.id] = { mode:"frac", num:nRaw, den:dRaw };
   } else {
     const iRaw = $("inpAnsInt").value;
     ansDisplay = iRaw || "?";
     const v = parseIntStrict(iRaw);
-    if (v === null){
-      allOk = false; errMsg = errMsg || "Hãy nhập kết quả số nguyên.";
-      $("inpAnsInt").classList.add("err");
-    } else if (q.ansDen === 1 && v === q.ansNum){
+    if (v !== null && q.ansDen === 1 && v === q.ansNum){
       ansOk = true; $("inpAnsInt").classList.add("ok");
     } else {
-      allOk = false; errMsg = errMsg || ("Chưa chính xác. Gợi ý: " + q.hint);
       $("inpAnsInt").classList.add("err");
     }
-    state.lastAnswers[q.id] = { mode:"int", intVal:iRaw, stepNum:sNumRaw, stepDen:sDenRaw };
+    state.lastAnswers[q.id] = { mode:"int", intVal:iRaw };
   }
 
-  const finalOk = allOk && stepOk && ansOk;
-  if (finalOk && !state.solved[q.id]){
-    state.solved[q.id] = true;
-    state.mathScore += q.points;
+  const fb = $("qFeedback");
+  const allOk = slashOk && ansOk;
+
+  if (allOk){
+    const prevAtt = state.attempts[q.id] || 0;
+    const earned = prevAtt === 0 ? q.points : q.points * 0.5;
+    state.solved[q.id] = prevAtt === 0 ? "ok" : "half";
+    state.mathScore += earned;
     if (state.pendingQ === q.id) state.pendingQ = null;
     playTone("ok"); fireConfetti();
     fb.className = "feedback-bar ok";
-    fb.textContent = `🎉 Chính xác! +${q.points} điểm Toán.`;
+    fb.innerHTML = `🎉 Chính xác! Em nhận được <b>+${earned} điểm Toán</b>.`;
+    $("qAttemptTag").textContent = "Hoàn thành";
     $("qSubmitBtn").classList.add("hidden");
     $("qContinueBtn").classList.remove("hidden");
     $("qCloseBtn").classList.remove("hidden");
     $("vpad").classList.add("hidden");
     updateHUD(); persistState();
     logAnswerToFirebase(q, true, ansDisplay);
-    if (Object.keys(state.solved).length === QUESTIONS.length){
-      setTimeout(showResultModal, 600);
-    }
-  } else if (!finalOk) {
+    if (Object.keys(state.solved).length === QUESTIONS.length) setTimeout(showResultModal, 600);
+  } else {
+    state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+    const att = state.attempts[q.id];
     playTone("err");
     fb.className = "feedback-bar err shake";
     setTimeout(() => fb.classList.remove("shake"), 320);
-    fb.textContent = "✕ " + errMsg;
+
+    // Identify ONLY WHICH step to check (no detailed fix on 1st wrong attempt)
+    let whereWrong = "";
+    if (!slashOk && !ansOk) whereWrong = "Bước 1 (rút gọn) và Bước 2 (kết quả cuối)";
+    else if (!slashOk) whereWrong = "Bước 1 (rút gọn)";
+    else whereWrong = q.type === "slash" ? "Bước 2 (kết quả cuối)" : "kết quả tối giản";
+
+    if (att === 1){
+      $("qAttemptTag").textContent = "Lần thử: 2/2 (giảm ½ điểm)";
+      fb.className = "feedback-bar warn shake";
+      fb.innerHTML = `⚠ Sai lần 1 (còn <b>${q.points * 0.5}đ</b>). Em hãy kiểm tra lại <b>${whereWrong}</b> nhé!`;
+    } else {
+      state.solved[q.id] = "lost";
+      if (state.pendingQ === q.id) state.pendingQ = null;
+      const ansText = q.ansDen === 1 ? q.ansNum : `${q.ansNum}/${q.ansDen}`;
+      $("qAttemptTag").textContent = "Hết lượt (0 điểm)";
+      fb.className = "feedback-bar err";
+      fb.innerHTML = `💥 <b>Sai lần 2 — Mất toàn bộ điểm (0đ)!</b><br>Sai ở: <b>${whereWrong}</b>.<br>Cách sửa: ${escapeHtml(q.fixExplain)}<br>Đáp án đúng: <b>${ansText}</b>`;
+      $("qSubmitBtn").classList.add("hidden");
+      $("qContinueBtn").classList.remove("hidden");
+      $("qCloseBtn").classList.remove("hidden");
+      $("vpad").classList.add("hidden");
+      if (Object.keys(state.solved).length === QUESTIONS.length) setTimeout(showResultModal, 1200);
+    }
+    updateHUD(); persistState();
     logAnswerToFirebase(q, false, ansDisplay);
   }
 }
 
 function showResultModal(){
-  $("resScore").textContent = `${Number(state.mathScore.toFixed(1))}/10`;
-  $("resDetail").textContent = `Hoàn thành 7/7 câu · Điểm Vàng: ${state.goldScore} · Thời gian: ${fmtTime(state.elapsed)}`;
+  $("resScore").textContent = `${Number(state.mathScore.toFixed(2))}/10`;
+  $("resDetail").textContent = `Điểm Vàng: ${state.goldScore} · Tổng điểm: ${getTotalScore()} · Thời gian: ${fmtTime(state.elapsed)}`;
   $("resultModal").classList.remove("hidden");
 }
 
-/* ==================== FIREBASE SYNC & GV DASHBOARD ==================== */
+/* ==================== FIREBASE & GV DASHBOARD ==================== */
 function syncStudentToFirebase(){
   if (state.mode !== "room" || !state.room || !state.studentId || !window.FirebaseBridge) return;
   window.FirebaseBridge.saveStudentProgress(state.room, state.studentId, {
     name: state.name, ip: state.ipLabel,
-    mathScore: Number(state.mathScore.toFixed(1)),
+    mathScore: Number(state.mathScore.toFixed(2)),
     goldScore: state.goldScore,
+    totalScore: getTotalScore(),
     solvedCount: Object.keys(state.solved).length,
     grabs: state.grabs,
     elapsed: state.elapsed,
@@ -1331,25 +1458,16 @@ function logAnswerToFirebase(q, isOk, displayVal){
   if (state.mode !== "room" || !state.room || !state.studentId || !window.FirebaseBridge) return;
   syncStudentToFirebase();
   window.FirebaseBridge.appendAnswer(state.room, state.studentId, {
-    qId: q.id, expr: q.exprPlain, correct: isOk,
-    submitted: displayVal,
+    qId: q.id, expr: q.exprPlain, correct: isOk, submitted: displayVal,
     expected: q.ansDen === 1 ? String(q.ansNum) : `${q.ansNum}/${q.ansDen}`,
     answered_at: Date.now()
   }).catch(() => {});
 }
 
 let gvRoom = "", gvFilter = "all", gvLastSeenTs = Date.now(), gvRoomData = null;
-
-function getRecentRooms(){
-  try { return JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY) || "[]"); } catch(e){ return []; }
-}
+function getRecentRooms(){ try { return JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY)||"[]"); } catch(e){ return []; } }
 function saveRecentRoom(code){
-  try {
-    let arr = getRecentRooms().filter(x => x !== code);
-    arr.unshift(code); arr = arr.slice(0, 8);
-    localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(arr));
-    renderRecentRooms();
-  } catch(e){}
+  try { let a = getRecentRooms().filter(x=>x!==code); a.unshift(code); localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(a.slice(0,8))); renderRecentRooms(); } catch(e){}
 }
 function renderRecentRooms(){
   const list = $("gvRecentList"); list.innerHTML = "";
@@ -1363,12 +1481,10 @@ function renderRecentRooms(){
   });
   list.querySelectorAll("[data-open]").forEach(b => b.onclick = () => watchGvRoom(b.dataset.open));
   list.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
-    const left = getRecentRooms().filter(x => x !== b.dataset.del);
-    try { localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(left)); } catch(e){}
+    try { localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(getRecentRooms().filter(x=>x!==b.dataset.del))); } catch(e){}
     renderRecentRooms();
   });
 }
-
 async function watchGvRoom(code){
   code = code.trim().toUpperCase();
   if (!code || !window.FirebaseBridge) { $("gvMsg").textContent = "Chưa kết nối Firebase."; return; }
@@ -1384,49 +1500,38 @@ async function watchGvRoom(code){
     window.FirebaseBridge.watchRoom(code, data => { gvRoomData = data; renderGvDashboard(); });
   } catch(e){ $("gvMsg").textContent = "Lỗi: " + (e?.code || e?.message); }
 }
-
 function renderGvDashboard(){
   const students = (gvRoomData && gvRoomData.students) ? gvRoomData.students : {};
   const entries = Object.entries(students);
   $("gvCount").textContent = entries.length;
   const tbody = $("gvStudentRows"); tbody.innerHTML = "";
   if (!entries.length){
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>`;
   } else {
     entries.forEach(([id, s]) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td><b>${escapeHtml(s.name||"HS")}</b></td><td>${escapeHtml(s.ip||"LOCAL")}</td><td><b>${s.mathScore??0}/10</b></td><td>${s.goldScore??0}</td><td>${s.solvedCount??0}/7</td><td>${fmtTime(s.elapsed||0)}</td>`;
+      tr.innerHTML = `<td><b>${escapeHtml(s.name||"HS")}</b></td><td>${escapeHtml(s.ip||"LOCAL")}</td><td><b>${s.mathScore??0}/10</b></td><td>${s.goldScore??0}</td><td><b>${s.totalScore??0}</b></td><td>${s.solvedCount??0}/7</td><td>${fmtTime(s.elapsed||0)}</td>`;
       tbody.appendChild(tr);
     });
   }
-
-  // History cards & real-time wrong alert
   const grid = $("gvHistoryGrid"); grid.innerHTML = "";
   let newWrong = null;
   entries.forEach(([id, s]) => {
-    const ansObj = s.answers || {};
-    const ansList = Object.values(ansObj).sort((a,b) => (b.answered_at||0) - (a.answered_at||0));
-    ansList.forEach(a => {
-      if (!a.correct && (a.answered_at||0) > gvLastSeenTs) newWrong = { name: s.name, a };
-    });
+    const ansList = Object.values(s.answers || {}).sort((a,b) => (b.answered_at||0) - (a.answered_at||0));
+    ansList.forEach(a => { if (!a.correct && (a.answered_at||0) > gvLastSeenTs) newWrong = { name: s.name, a }; });
     const filtered = ansList.filter(a => gvFilter === "all" ? true : (gvFilter === "ok" ? a.correct : !a.correct));
     const card = document.createElement("div"); card.className = "gv-s-card";
-    card.innerHTML = `<div style="display:flex;justify-content:space-between"><b>${escapeHtml(s.name||"HS")}</b><span style="font-size:12px;color:var(--muted)">${s.solvedCount??0}/7 câu</span></div>`;
-    if (!filtered.length){
-      card.innerHTML += `<div style="font-size:12.5px;color:var(--muted)">Chưa có lượt nộp phù hợp bộ lọc.</div>`;
-    } else {
-      filtered.slice(0, 8).forEach(a => {
-        const subChip = a.submitted && a.submitted.includes("/")
-          ? `<span class="gv-val-chip ${a.correct?"ok":"err"}">${fracHTML(escapeHtml(a.submitted.split("/")[0]), escapeHtml(a.submitted.split("/")[1]), true)}</span>`
-          : `<span class="gv-val-chip ${a.correct?"ok":"err"}">${escapeHtml(a.submitted||"Trống")}</span>`;
-        const row = document.createElement("div"); row.className = "gv-ans-row";
-        row.innerHTML = `<span><b>C${a.qId}</b></span> ${subChip} <span style="font-size:12px;color:var(--muted)">ĐA: ${escapeHtml(a.expected||"")}</span>`;
-        card.appendChild(row);
-      });
-    }
+    card.innerHTML = `<div style="display:flex;justify-content:space-between"><b>${escapeHtml(s.name||"HS")}</b><span style="font-size:12px;color:var(--muted)">${s.solvedCount??0}/7</span></div>`;
+    filtered.slice(0,8).forEach(a => {
+      const subChip = a.submitted && a.submitted.includes("/")
+        ? `<span class="gv-val-chip ${a.correct?"ok":"err"}">${fracHTML(escapeHtml(a.submitted.split("/")[0]), escapeHtml(a.submitted.split("/")[1]), true)}</span>`
+        : `<span class="gv-val-chip ${a.correct?"ok":"err"}">${escapeHtml(a.submitted||"Trống")}</span>`;
+      const row = document.createElement("div"); row.className = "gv-ans-row";
+      row.innerHTML = `<span><b>C${a.qId}</b></span> ${subChip} <span style="font-size:12px;color:var(--muted)">ĐA: ${escapeHtml(a.expected||"")}</span>`;
+      card.appendChild(row);
+    });
     grid.appendChild(card);
   });
-
   if (newWrong){
     gvLastSeenTs = newWrong.a.answered_at || Date.now();
     playTone("err");
@@ -1440,35 +1545,24 @@ async function startSession(isDemo){
   if (!debounceClick()) return;
   const name = $("nameInput").value.trim() || (isDemo ? "Khách chơi thử" : "");
   const room = $("roomInput").value.trim().toUpperCase();
-  if (!isDemo && (!name || !room)){
-    $("lobbyMsg").textContent = "Em hãy nhập đủ Mã phòng và Họ tên nhé!";
-    return;
-  }
+  if (!isDemo && (!name || !room)){ $("lobbyMsg").textContent = "Em hãy nhập đủ Mã phòng và Họ tên nhé!"; return; }
   $("lobbyMsg").textContent = "";
   state.name = name; state.mode = isDemo ? "demo" : "room"; state.room = isDemo ? "" : room;
   const devId = getDeviceId();
-
   if (!isDemo && window.FirebaseBridge){
     try {
       const meta = await window.FirebaseBridge.loadRoomMeta(room);
-      if (!meta || meta.status !== "open"){
-        $("lobbyMsg").textContent = "Phòng không tồn tại hoặc đã đóng!"; return;
-      }
+      if (!meta || meta.status !== "open"){ $("lobbyMsg").textContent = "Phòng không tồn tại hoặc đã đóng!"; return; }
       const students = await window.FirebaseBridge.loadRoomStudents(room);
       state.studentId = devId;
       if (!students[state.studentId] && Object.keys(students).length >= MAX_STUDENTS){
         $("lobbyMsg").textContent = "Phòng đã đủ tối đa 10 học sinh!"; return;
       }
-      const ip = await getPublicIp();
-      state.ipLabel = `${ip} · ${devId}`;
+      state.ipLabel = `${await getPublicIp()} · ${devId}`;
       syncStudentToFirebase();
-    } catch(e){
-      $("lobbyMsg").textContent = "Lỗi kết nối phòng: " + (e?.code || e?.message); return;
-    }
+    } catch(e){ $("lobbyMsg").textContent = "Lỗi kết nối: " + (e?.code || e?.message); return; }
   }
-
-  $("lobbyView").classList.add("hidden");
-  $("gvOpenBtn").classList.add("hidden");
+  $("lobbyView").classList.add("hidden"); $("gvOpenBtn").classList.add("hidden");
   $("gameView").classList.remove("hidden");
   spawnMineWorld(); updateHUD(); startTimer();
   lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(gameLoop);
@@ -1481,42 +1575,27 @@ $("resetAllBtn").onclick = () => {
   if (!confirm("Làm lại toàn bộ từ đầu?")) return;
   try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
   state.grabs=0; state.goldScore=0; state.mathScore=0; state.elapsed=0;
-  state.solved={}; state.pendingQ=null; state.lastAnswers={}; state.scratchData={};
+  state.solved={}; state.attempts={}; state.pendingQ=null; state.lastAnswers={}; state.scratchData={};
+  state.slashed={}; state.slashVals={};
   spawnMineWorld(); updateHUD(); syncStudentToFirebase();
 };
-
 $("dropBtn").onclick = dropHook;
 $("openPendingBtn").onclick = () => { if (state.pendingQ) openQuestion(state.pendingQ); };
 $("qSubmitBtn").onclick = checkQuestionAnswer;
 $("qContinueBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
 $("qCloseBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
-$("qResetBtn").onclick = () => {
-  if (!state.activeQ) return;
-  delete state.lastAnswers[state.activeQ]; delete state.scratchData[state.activeQ];
-  const q = QUESTIONS.find(x => x.id === state.activeQ);
-  renderWorkArea(q); initScratchCanvas();
-};
-$("clearScratchBtn").onclick = () => {
-  const sc = $("scratchCanvas"); sCtx.clearRect(0,0,sc.width,sc.height);
-  if (state.activeQ) { delete state.scratchData[state.activeQ]; persistState(); }
-};
+$("clearScratchBtn").onclick = () => { const sc = $("scratchCanvas"); sCtx.clearRect(0,0,sc.width,sc.height); if (state.activeQ){ delete state.scratchData[state.activeQ]; persistState(); } };
 document.querySelectorAll(".tool-btn[data-tool]").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tool-btn[data-tool]").forEach(x => x.classList.remove("active"));
   b.classList.add("active"); sTool = b.dataset.tool;
 });
-
 $("knowledgeBtn").onclick = () => $("knowledgeModal").classList.remove("hidden");
-$("fxBtn").onclick = () => {
-  fxOn = !fxOn; document.body.classList.toggle("reduce-fx", !fxOn);
-  $("fxBtn").textContent = fxOn ? "✨ Hiệu ứng" : "✨ Tắt FX";
-};
-$("soundBtn").onclick = () => {
-  soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt âm";
-};
+$("fxBtn").onclick = () => { fxOn = !fxOn; document.body.classList.toggle("reduce-fx", !fxOn); $("fxBtn").textContent = fxOn ? "✨ Hiệu ứng" : "✨ Tắt FX"; };
+$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt âm"; };
 $("resCloseBtn").onclick = () => $("resultModal").classList.add("hidden");
 $("resRestartBtn").onclick = () => { $("resultModal").classList.add("hidden"); $("resetAllBtn").click(); };
 
-/* Floating Keypad events + Dragging */
+/* Floating Keypad */
 $("vpadClose").onclick = () => $("vpad").classList.add("hidden");
 $("vpadModeBtn").onclick = () => { if ($("toggleAnsModeBtn")) $("toggleAnsModeBtn").click(); };
 document.querySelectorAll(".vp-key").forEach(k => k.onclick = () => {
@@ -1525,6 +1604,7 @@ document.querySelectorAll(".vp-key").forEach(k => k.onclick = () => {
   if (val === "BS") activeInputEl.value = activeInputEl.value.slice(0, -1);
   else if (val === "-") activeInputEl.value = activeInputEl.value.startsWith("-") ? activeInputEl.value.slice(1) : "-" + activeInputEl.value;
   else if (activeInputEl.value.length < 5) activeInputEl.value += val;
+  if (activeInputEl.id.startsWith("ci-")) state.slashVals[activeInputEl.id.slice(3)] = activeInputEl.value.trim();
   playTone("click");
 });
 (function initDragVpad(){
@@ -1534,8 +1614,7 @@ document.querySelectorAll(".vp-key").forEach(k => k.onclick = () => {
     if (e.target.closest("button")) return;
     handle.setPointerCapture(e.pointerId); dragging = true;
     const r = pad.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ol=r.left; ot=r.top;
-    pad.style.right = "auto"; pad.style.bottom = "auto";
-    pad.style.left = ol + "px"; pad.style.top = ot + "px";
+    pad.style.right = "auto"; pad.style.bottom = "auto"; pad.style.left = ol + "px"; pad.style.top = ot + "px";
   };
   handle.onpointermove = e => {
     if (!dragging) return;
@@ -1545,30 +1624,19 @@ document.querySelectorAll(".vp-key").forEach(k => k.onclick = () => {
   handle.onpointerup = () => dragging = false;
 })();
 
-/* Keyboard shortcuts */
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && $("qModal").classList.contains("hidden") && !$("gameView").classList.contains("hidden")){
-    e.preventDefault(); dropHook();
-  }
-  if (e.key === "Enter" && !$("qModal").classList.contains("hidden") && !$("qSubmitBtn").classList.contains("hidden")){
-    checkQuestionAnswer();
-  }
+  if (e.code === "Space" && $("qModal").classList.contains("hidden") && !$("gameView").classList.contains("hidden")){ e.preventDefault(); dropHook(); }
+  if (e.key === "Enter" && !$("qModal").classList.contains("hidden") && !$("qSubmitBtn").classList.contains("hidden")) checkQuestionAnswer();
 });
 
 /* Teacher Panel Events */
-$("gvOpenBtn").onclick = () => {
-  $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms();
-};
-$("gvBackBtn").onclick = () => {
-  $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden");
-};
+$("gvOpenBtn").onclick = () => { $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
+$("gvBackBtn").onclick = () => { $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
 $("gvCreateRoomBtn").onclick = async () => {
   const code = $("gvNewRoomInput").value.trim().toUpperCase();
   if (!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số."; return; }
-  try {
-    await window.FirebaseBridge.createRoom(code, { room_id: code, status: "open", max_students: 10, created_at: Date.now() });
-    watchGvRoom(code);
-  } catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
+  try { await window.FirebaseBridge.createRoom(code, { room_id: code, status: "open", max_students: 10, created_at: Date.now() }); watchGvRoom(code); }
+  catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
 };
 $("gvLoadOldBtn").onclick = () => watchGvRoom($("gvOldRoomInput").value);
 $("gvClearRecentBtn").onclick = () => { try { localStorage.removeItem(RECENT_ROOMS_KEY); } catch(e){} renderRecentRooms(); };
@@ -1578,8 +1646,7 @@ $("gvCopyLinkBtn").onclick = () => {
 };
 $("gvToggleRoomBtn").onclick = async () => {
   if (!gvRoom || !gvRoomData?.meta) return;
-  const next = gvRoomData.meta.status === "open" ? "closed" : "open";
-  await window.FirebaseBridge.updateRoomStatus(gvRoom, next);
+  await window.FirebaseBridge.updateRoomStatus(gvRoom, gvRoomData.meta.status === "open" ? "closed" : "open");
 };
 $("gvAlertDismiss").onclick = () => $("gvAlertBanner").classList.add("hidden");
 document.querySelectorAll(".gv-flt").forEach(b => b.onclick = () => {
@@ -1588,7 +1655,7 @@ document.querySelectorAll(".gv-flt").forEach(b => b.onclick = () => {
 });
 $("gvPreviewKeyBtn").onclick = () => {
   $("keyList").innerHTML = QUESTIONS.map(q =>
-    `<div class="step-box"><span><b>Câu ${q.id}</b> (Lượt ${q.milestone} · ${q.points}đ): ${q.exprHtml}</span><span style="color:var(--green-d)"><b>ĐA: ${q.ansDen===1 ? q.ansNum : fracHTML(q.ansNum,q.ansDen,true)}</b></span></div>`
+    `<div class="step-box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><b>Câu ${q.id}</b> (${q.points}đ): ${q.exprHtml}</span><span style="color:var(--green-d)"><b>ĐA: ${q.ansDen===1 ? q.ansNum : fracHTML(q.ansNum,q.ansDen,true)}</b></span></div>`
   ).join("");
   $("keyModal").classList.remove("hidden");
 };
