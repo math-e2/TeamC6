@@ -387,7 +387,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       </div>
       <div class="lobby-stats">
         <div class="lstat"><b>7 câu</b>Thử thách</div>
-        <div class="lstat"><b>10 điểm</b>Điểm Toán</div>
+        <div class="lstat"><b>Điểm Vàng</b>Gắp thưởng</div>
         <div class="lstat"><b>+Vàng</b>Thưởng đào</div>
       </div>
       <div class="lobby-btns">
@@ -409,8 +409,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
           <span class="pill">🪝 Lượt gắp: <strong id="hudGrabs">0</strong></span>
         </div>
         <div class="hud-group">
-          <span class="pill">⭐ Toán: <strong id="hudMath">0/10</strong></span>
-          <span class="pill gold">🪙 Vàng: <strong id="hudGold">0</strong></span>
+          <span class="pill gold">🪙 Điểm Vàng: <strong id="hudGold">0</strong></span>
           <span class="pill total">🏆 Tổng điểm: <strong id="hudTotal">0</strong></span>
           <button id="resetAllBtn" class="btn btn-soft btn-sm">↺ Làm lại tất cả</button>
         </div>
@@ -421,7 +420,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
           <span style="color:var(--teal-dd)">Thử thách:</span>
           <div id="milestoneChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
-        <span style="font-size:12px;color:var(--muted)">Quy chế: <b>Tổng điểm = Điểm Toán × 10 + Điểm Vàng</b></span>
+        <span style="font-size:12px;color:var(--muted)">Quy chế: <b>Giải đúng = nhận trọn điểm vật phẩm · Sai lần 1 = còn ½ · Sai lần 2 = 0đ</b></span>
       </div>
 
       <div class="stage-wrap">
@@ -489,10 +488,10 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
           <div class="gv-table-wrap">
             <table>
               <thead>
-                <tr><th>Học sinh</th><th>IP / Máy</th><th>Điểm Toán</th><th>Điểm Vàng</th><th>Tổng điểm</th><th>Tiến độ</th><th>Thời gian</th></tr>
+                <tr><th>Học sinh</th><th>IP / Máy</th><th>Tổng điểm Vàng</th><th>Số câu</th><th>Thời gian</th></tr>
               </thead>
               <tbody id="gvStudentRows">
-                <tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>
+                <tr><td colspan="5" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>
               </tbody>
             </table>
           </div>
@@ -574,7 +573,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>1. Công thức:</span> <span><span class="frac sm"><span class="num">a</span><span class="den">b</span></span> · <span class="frac sm"><span class="num">c</span><span class="den">d</span></span> = <span class="frac sm"><span class="num">a · c</span><span class="den">b · d</span></span></span></div>
       <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>2. Số nguyên:</span> <span>n · <span class="frac sm"><span class="num">a</span><span class="den">b</span></span> = <span class="frac sm"><span class="num">n · a</span><span class="den">b</span></span></span></div>
       <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>3. Quy tắc dấu:</span> <span>(+)·(+)=(+) &nbsp; (−)·(−)=(+) &nbsp; (+)·(−)=(−)</span></div>
-      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>4. Quy chế điểm:</span> <span>Tổng = Toán×10 + Vàng</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>4. Quy chế điểm:</span> <span>Giữ nguyên giá trị vật phẩm nếu đúng!</span></div>
     </div>
   </div>
 </div>
@@ -781,6 +780,14 @@ function playTone(type){
       osc.type = "sine"; osc.frequency.setValueAtTime(880, now); osc.frequency.exponentialRampToValueAtTime(1180, now+.12);
       g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now+.2);
       osc.start(now); osc.stop(now+.21);
+    } else if (type === "boom"){
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(35, now+.42);
+      g.gain.setValueAtTime(0.26, now); g.gain.exponentialRampToValueAtTime(0.001, now+.45);
+      osc.start(now); osc.stop(now+.46);
+    } else if (type === "strain"){
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(95, now); osc.frequency.linearRampToValueAtTime(72, now+.16);
+      g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now+.18);
+      osc.start(now); osc.stop(now+.19);
     } else {
       osc.type = "triangle"; osc.frequency.setValueAtTime(340, now);
       g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now+.1);
@@ -842,13 +849,13 @@ if (paramRoom) { $("roomInput").value = paramRoom; $("gvOpenBtn").classList.add(
 let state = {
   mode: "demo", room: "", studentId: "", name: "", ipLabel: "LOCAL",
   grabs: 0, goldScore: 0, mathScore: 0, elapsed: 0,
-  solved: {}, attempts: {}, pendingQ: null, lastAnswers: {}, scratchData: {},
+  solved: {}, attempts: {}, pendingQ: null, pendingItem: null, lastAnswers: {}, scratchData: {},
   slashed: {}, slashVals: {}, slashToolActive: false,
   activeQ: null, ansMode: "frac"
 };
 let timerInt = null, lastClickTs = 0;
 function debounceClick(){ const n=Date.now(); if(n-lastClickTs<180) return false; lastClickTs=n; return true; }
-function getTotalScore(){ return Math.round(state.mathScore * 10 + state.goldScore); }
+function getTotalScore(){ return state.goldScore; }
 
 function persistState(){
   try {
@@ -884,7 +891,6 @@ function updateHUD(){
   $("hudName").textContent = state.name || "Học sinh";
   $("hudTimer").textContent = fmtTime(state.elapsed);
   $("hudGrabs").textContent = state.grabs;
-  $("hudMath").textContent = `${Number(state.mathScore.toFixed(2))}/10`;
   $("hudGold").textContent = state.goldScore;
   $("hudTotal").textContent = getTotalScore();
   $("openPendingBtn").classList.toggle("hidden", !state.pendingQ);
@@ -911,12 +917,12 @@ function showToast(msg){
 const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
 let raf = 0, lastT = 0, angle = 0.2, angleDir = 1;
 let hook = { tipX: 480, tipY: 132, len: 30, mode: "swing", launchAngle: 0, caught: null };
-let treasures = [], obstacles = [], critters = [];
+let treasures = [], obstacles = [], critters = [], blasts = [], strainTick = 0;
 
 const ITEM_SPECS = [
   { kind: "gold_s", label: "Cục vàng nhỏ", pts: 15, r: 16, weight: 0.56, col: "#FACC15", col2: "#FEF9C3" },
   { kind: "gold_m", label: "Cục vàng vừa", pts: 30, r: 26, weight: 0.40, col: "#F59E0B", col2: "#FDE68A" },
-  { kind: "gold_l", label: "Cục vàng khổng lồ", pts: 60, r: 38, weight: 0.26, col: "#D97706", col2: "#FCD34D" },
+  { kind: "gold_l", label: "Cục vàng khổng lồ", pts: 500, r: 42, weight: 0.14, col: "#D97706", col2: "#FCD34D" },
   { kind: "diamond", label: "Kim cương", pts: 80, r: 21, weight: 0.50, col: "#22D3EE", col2: "#ECFEFF" },
   { kind: "bag", label: "Túi kho báu", pts: 45, r: 25, weight: 0.44, col: "#EA580C", col2: "#FFEDD5" }
 ];
@@ -951,8 +957,8 @@ function spawnMineWorld(){
     obstacles.push({ x, y, r: i % 2 === 0 ? 22 : 27, bomb: i % 2 === 0 });
   }
   // 2 cute walking golden moles (Chuột chũi vàng bò qua bò lại giống đào vàng!)
-  critters.push({ x: 160, y: 270, vx: 0.085, r: 22, pts: 100, weight: 0.52, taken: false, phase: 0, label: "Chuột chũi vàng" });
-  critters.push({ x: 760, y: 395, vx: -0.072, r: 22, pts: 100, weight: 0.52, taken: false, phase: 2, label: "Chuột chũi vàng" });
+  critters.push({ x: 160, y: 270, vx: 0.085, r: 22, pts: 500, weight: 0.45, taken: false, phase: 0, label: "Chuột chũi vàng" });
+  critters.push({ x: 760, y: 395, vx: -0.072, r: 22, pts: 500, weight: 0.45, taken: false, phase: 2, label: "Chuột chũi vàng" });
 }
 
 function drawGoldNugget(r, col, col2){
@@ -1067,6 +1073,13 @@ function renderMine(time){
   treasures.forEach(t => { if (!t.taken) drawTreasure(t, time); });
   obstacles.forEach(drawObstacle);
   critters.forEach(c => { if (!c.taken) drawMole(c.x, c.y, c.vx >= 0 ? 1 : -1, time); });
+  blasts.forEach(b => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, b.life / 24);
+    ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r * (1 + (24 - b.life) * 0.08), 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  });
 
   // Pulley & Rope
   ctx.fillStyle = "#FFC857"; ctx.beginPath(); ctx.arc(480, 114, 15, 0, Math.PI*2); ctx.fill();
@@ -1093,6 +1106,8 @@ function renderMine(time){
 function updateMine(dt){
   if (state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
 
+  blasts.forEach(b => b.life--);
+  blasts = blasts.filter(b => b.life > 0);
   // Move golden moles back and forth
   critters.forEach(c => {
     if (c.taken) return;
@@ -1123,7 +1138,28 @@ function updateMine(dt){
           const hitO = obstacles.find(o => Math.hypot(o.x - hook.tipX, o.y - hook.tipY) < o.r + 10);
           if (hitO){
             hook.mode = "return";
-            if (hitO.bomb){ playTone("err"); showToast("💥 Trúng TNT! −15 Vàng"); state.goldScore = Math.max(0, state.goldScore - 15); updateHUD(); }
+            if (hitO.bomb){
+              playTone("boom");
+              const blastR = 135;
+              blasts.push({ x: hitO.x, y: hitO.y, r: 42, life: 24, color: "#F97316" });
+              blasts.push({ x: hitO.x, y: hitO.y, r: 22, life: 18, color: "#FEF08A" });
+              let destroyed = 0;
+              treasures.forEach(t => {
+                if (!t.taken && Math.hypot(t.x - hitO.x, t.y - hitO.y) <= blastR){
+                  t.taken = true; destroyed++;
+                  blasts.push({ x: t.x, y: t.y, r: 16, life: 16, color: "#FACC15" });
+                }
+              });
+              critters.forEach(c => {
+                if (!c.taken && Math.hypot(c.x - hitO.x, c.y - hitO.y) <= blastR){
+                  c.taken = true; destroyed++;
+                  blasts.push({ x: c.x, y: c.y, r: 16, life: 16, color: "#FACC15" });
+                }
+              });
+              obstacles = obstacles.filter(o => o !== hitO);
+              showToast(`💥 BOOM! Nổ mất ${destroyed} vật phẩm xung quanh!`);
+              updateHUD();
+            }
             else { playTone("click"); showToast("🪨 Trúng đá rồi! Thả lại nhé."); }
           }
         }
@@ -1132,6 +1168,10 @@ function updateMine(dt){
   } else if (hook.mode === "return"){
     const dx = 480 - hook.tipX, dy = 118 - hook.tipY, d = Math.hypot(dx, dy);
     const speed = hook.caught ? (hook.caught.weight || 0.4) : 0.72;
+    if (hook.caught && hook.caught.weight <= 0.25){
+      strainTick += dt;
+      if (strainTick > 380){ strainTick = 0; playTone("strain"); }
+    }
     const step = dt * speed;
     if (d <= step + 10){
       const caught = hook.caught;
@@ -1159,7 +1199,6 @@ function dropHook(){
 
 function handleTreasureCollected(item){
   state.grabs++;
-  state.goldScore += item.pts;
   playTone("gold");
   const remaining = treasures.filter(t => !t.taken).length;
   if (remaining < 4) spawnMineWorld();
@@ -1167,11 +1206,13 @@ function handleTreasureCollected(item){
   const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
   if (qMatch){
     state.pendingQ = qMatch.id;
-    showToast(`🎁 Kho báu ẩn chứa Câu hỏi ${qMatch.id}!`);
+    state.pendingItem = { label: item.label, pts: item.pts };
+    showToast(`🎁 ${item.label} (${item.pts} điểm) ẩn chứa Câu hỏi ${qMatch.id}!`);
     updateHUD(); persistState(); syncStudentToFirebase();
     setTimeout(() => openQuestion(qMatch.id), 350);
   } else {
-    showToast(`+${item.pts} Vàng! (${item.label})`);
+    state.goldScore += item.pts;
+    showToast(`+${item.pts} điểm vàng! (${item.label})`);
     updateHUD(); persistState(); syncStudentToFirebase();
   }
 }
@@ -1254,7 +1295,8 @@ function openQuestion(qId){
   const att = state.attempts[qId] || 0;
   $("qBadge").textContent = `CÂU ${q.id}/7` + (q.star ? " ★" : "");
   $("qBadge").className = "q-badge" + (q.star ? " star" : "");
-  $("qPoints").textContent = `${q.points} điểm`;
+  const stakePts = (state.pendingQ === qId && state.pendingItem) ? state.pendingItem.pts : q.points * 100;
+  $("qPoints").textContent = `Phần thưởng: ${stakePts} điểm vàng`;
   $("qAttemptTag").textContent = st ? "Đã kết thúc" : `Lần thử: ${Math.min(2, att + 1)}/2`;
   $("qExpr").innerHTML = q.exprHtml;
 
@@ -1384,13 +1426,14 @@ function checkQuestionAnswer(){
 
   if (allOk){
     const prevAtt = state.attempts[q.id] || 0;
-    const earned = prevAtt === 0 ? q.points : q.points * 0.5;
+    const basePts = (state.pendingQ === q.id && state.pendingItem) ? state.pendingItem.pts : q.points * 100;
+    const earned = prevAtt === 0 ? basePts : Math.round(basePts * 0.5);
     state.solved[q.id] = prevAtt === 0 ? "ok" : "half";
-    state.mathScore += earned;
-    if (state.pendingQ === q.id) state.pendingQ = null;
+    state.goldScore += earned;
+    if (state.pendingQ === q.id) { state.pendingQ = null; state.pendingItem = null; }
     playTone("ok"); fireConfetti();
     fb.className = "feedback-bar ok";
-    fb.innerHTML = `🎉 Chính xác! Em nhận được <b>+${earned} điểm Toán</b>.`;
+    fb.innerHTML = `🎉 Chính xác! Em nhận được <b>+${earned} điểm vàng</b>.`;
     $("qAttemptTag").textContent = "Hoàn thành";
     $("qSubmitBtn").classList.add("hidden");
     $("qContinueBtn").classList.remove("hidden");
@@ -1413,16 +1456,18 @@ function checkQuestionAnswer(){
     else whereWrong = q.type === "slash" ? "Bước 2 (kết quả cuối)" : "kết quả tối giản";
 
     if (att === 1){
-      $("qAttemptTag").textContent = "Lần thử: 2/2 (giảm ½ điểm)";
+      const basePts = (state.pendingQ === q.id && state.pendingItem) ? state.pendingItem.pts : q.points * 100;
+      const halfPts = Math.round(basePts * 0.5);
+      $("qAttemptTag").textContent = `Lần thử: 2/2 (còn ${halfPts} điểm vàng)`;
       fb.className = "feedback-bar warn shake";
-      fb.innerHTML = `⚠ Sai lần 1 (còn <b>${q.points * 0.5}đ</b>). Em hãy kiểm tra lại <b>${whereWrong}</b> nhé!`;
+      fb.innerHTML = `⚠ Sai lần 1 (vật phẩm còn <b>${halfPts} điểm</b>). Em hãy kiểm tra lại <b>${whereWrong}</b> nhé!`;
     } else {
       state.solved[q.id] = "lost";
-      if (state.pendingQ === q.id) state.pendingQ = null;
+      if (state.pendingQ === q.id) { state.pendingQ = null; state.pendingItem = null; }
       const ansText = q.ansDen === 1 ? q.ansNum : `${q.ansNum}/${q.ansDen}`;
       $("qAttemptTag").textContent = "Hết lượt (0 điểm)";
       fb.className = "feedback-bar err";
-      fb.innerHTML = `💥 <b>Sai lần 2 — Mất toàn bộ điểm (0đ)!</b><br>Sai ở: <b>${whereWrong}</b>.<br>Cách sửa: ${escapeHtml(q.fixExplain)}<br>Đáp án đúng: <b>${ansText}</b>`;
+      fb.innerHTML = `💥 <b>Sai lần 2 — Mất toàn bộ điểm vật phẩm (0đ)!</b><br>Sai ở: <b>${whereWrong}</b>.<br>Cách sửa: ${escapeHtml(q.fixExplain)}<br>Đáp án đúng: <b>${ansText}</b>`;
       $("qSubmitBtn").classList.add("hidden");
       $("qContinueBtn").classList.remove("hidden");
       $("qCloseBtn").classList.remove("hidden");
@@ -1435,8 +1480,8 @@ function checkQuestionAnswer(){
 }
 
 function showResultModal(){
-  $("resScore").textContent = `${Number(state.mathScore.toFixed(2))}/10`;
-  $("resDetail").textContent = `Điểm Vàng: ${state.goldScore} · Tổng điểm: ${getTotalScore()} · Thời gian: ${fmtTime(state.elapsed)}`;
+  $("resScore").textContent = `${state.goldScore} điểm`;
+  $("resDetail").textContent = `Hoàn thành 7/7 thử thách · Tổng thời gian: ${fmtTime(state.elapsed)}`;
   $("resultModal").classList.remove("hidden");
 }
 
@@ -1506,11 +1551,11 @@ function renderGvDashboard(){
   $("gvCount").textContent = entries.length;
   const tbody = $("gvStudentRows"); tbody.innerHTML = "";
   if (!entries.length){
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>`;
   } else {
     entries.forEach(([id, s]) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td><b>${escapeHtml(s.name||"HS")}</b></td><td>${escapeHtml(s.ip||"LOCAL")}</td><td><b>${s.mathScore??0}/10</b></td><td>${s.goldScore??0}</td><td><b>${s.totalScore??0}</b></td><td>${s.solvedCount??0}/7</td><td>${fmtTime(s.elapsed||0)}</td>`;
+      tr.innerHTML = `<td><b>${escapeHtml(s.name||"HS")}</b></td><td>${escapeHtml(s.ip||"LOCAL")}</td><td><b>${s.goldScore??0}</b></td><td>${s.solvedCount??0}/7</td><td>${fmtTime(s.elapsed||0)}</td>`;
       tbody.appendChild(tr);
     });
   }
