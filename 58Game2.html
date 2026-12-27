@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Cuộc Đua Đào Vàng (58U2)</title>
+<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v2</title>
 <style>
 :root{
   --teal:#005B4F;--teal-d:#004038;--teal-dd:#002E28;
@@ -73,7 +73,7 @@ button{cursor:pointer}
 .dot{width:8px;height:8px;border-radius:50%;background:#F59E0B}
 .dot.ok{background:var(--green)}.dot.err{background:var(--red)}
 
-main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+main{flex:1;width:min(1260px,100%);margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 
 /* Vertical Fractions */
 .frac{
@@ -120,7 +120,6 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 .icon-tile .ico{font-size:26px;display:block;margin-bottom:4px}
 .icon-tile small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
 
-/* Waiting Room Banner (allows practice digging while waiting!) */
 #waitingBanner{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   background:#FFFBEB;border:2.5px solid #F59E0B;border-bottom-width:5px;
@@ -128,17 +127,17 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 }
 
 /* Game View */
-#gameView{display:flex;flex-direction:column;gap:10px;width:100%}
+#gameView{display:flex;flex-direction:column;gap:8px;width:100%}
 .hud-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   background:var(--surface);border:2px solid var(--border);border-bottom-width:5px;
-  border-radius:18px;padding:8px 14px;
+  border-radius:18px;padding:7px 14px;
 }
 .hud-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill{
   display:inline-flex;align-items:center;gap:5px;
   background:var(--mint-s);border:2px solid var(--mint-b);
-  border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;color:var(--teal-dd);
+  border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:800;color:var(--teal-dd);
 }
 .pill strong{color:var(--teal)}
 .pill.gold{background:#FFFBEB;border-color:#FCD34D;color:var(--gold-dd)}
@@ -173,13 +172,9 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-
 .toast-layer.show{opacity:1}
 #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999}
 
-/* On-screen Touch D-Pad for Tablet / Mobile */
-.controls-row{
-  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
-}
-.dpad{
-  display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:6px;
-}
+/* On-screen Touch D-Pad */
+.controls-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:6px}
 .dpad-btn{
   border:2px solid var(--teal-dd);border-bottom-width:4px;border-radius:14px;
   background:var(--surface);color:var(--teal-dd);font-size:20px;font-weight:900;
@@ -392,7 +387,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       <div class="card-25" style="display:flex;flex-direction:column;justify-content:center">
         <div class="eyebrow">SPARK MATH • TOÁN 6 • BÀI 58U2</div>
         <h1 class="hero-title">⛏ CUỘC ĐUA<br>ĐÀO VÀNG</h1>
-        <p class="hero-sub">Đào ô đất, săn kim cương &amp; cạnh tranh top 1 bảng xếp hạng!</p>
+        <p class="hero-sub">Đào sâu 20 tầng đất để săn <b>Kim Cương Khổng Lồ 3×3</b>!</p>
         <div class="field">
           <label for="roomInput">Mã phòng học</label>
           <input id="roomInput" maxlength="10" placeholder="VD: SM58U2">
@@ -416,29 +411,29 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         <div class="icon-grid">
           <div class="icon-tile">
             <span class="ico">⌨️ / 🕹️</span>
-            Di chuyển &amp; Đào ô
+            Di chuyển &amp; Đào
             <small>Phím ↑↓←→ / WASD hoặc nút chạm</small>
           </div>
           <div class="icon-tile">
-            <span class="ico">💎 / 📦</span>
-            Đào kho báu
-            <small>Vàng, Kim cương &amp; Rương thưởng</small>
+            <span class="ico">💥 / ⛏️</span>
+            Nhiều nhịp đập
+            <small>Ô càng quý càng cứng</small>
           </div>
           <div class="icon-tile">
-            <span class="ico">🧮</span>
-            Thử thách Toán
-            <small>Đúng L1: 100% · L2: 50% · Sai: 0đ</small>
+            <span class="ico">💣</span>
+            Tránh bom TNT
+            <small>Nổ về vạch xuất phát (giữ câu đã giải)</small>
           </div>
           <div class="icon-tile">
-            <span class="ico">🏆</span>
-            Đua Top 1
-            <small>Xếp hạng theo tổng điểm vàng</small>
+            <span class="ico">💎</span>
+            Kim Cương 3×3
+            <small>Nằm sâu tầng 17–20</small>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GAME VIEW (ALSO USED AS PRACTICE MODE WHILE WAITING!) -->
+    <!-- GAME VIEW -->
     <section id="gameView" class="hidden">
       <div id="waitingBanner" class="hidden">
         <span>⏳ <b>Đang chờ GV bắt đầu</b> (Phòng <strong id="waitRoomCode">----</strong> · <span id="waitCount">0</span>/10 HS) — Em cứ <b>đào thử</b> cho quen tay nhé!</span>
@@ -449,6 +444,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         <div class="hud-group">
           <span class="pill">👤 <strong id="hudName">Học sinh</strong></span>
           <span class="pill">⏱ <strong id="hudTimer">00:00</strong></span>
+          <span class="pill">📍 Tầng: <strong id="hudDepth">1/20</strong></span>
           <span class="pill">⛏ Lượt đào: <strong id="hudGrabs">0</strong></span>
         </div>
         <div class="hud-group">
@@ -735,7 +731,7 @@ if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbS
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "sparkmath_58u2_race_v1";
+const STORAGE_KEY = "sparkmath_58u2_race_v2";
 const RECENT_ROOMS_KEY = "sparkmath_58u2_recent_rooms";
 const DEVICE_KEY = "sparkmath_device_id";
 const MAX_STUDENTS = 10;
@@ -747,8 +743,7 @@ function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1
 function fmtTime(sec){const m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return `${m}:${s}`}
 function genRoomCode(){
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let out = "SM";
-  for (let i=0;i<4;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  let out = "SM"; for (let i=0;i<4;i++) out += chars[Math.floor(Math.random()*chars.length)];
   return out;
 }
 
@@ -790,8 +785,9 @@ function playTone(type){
     osc.connect(g); g.connect(audioCtx.destination);
     if (type==="ok"){ osc.type="triangle"; osc.frequency.setValueAtTime(523,now); osc.frequency.setValueAtTime(659,now+.08); osc.frequency.setValueAtTime(784,now+.16); g.gain.setValueAtTime(.14,now); g.gain.exponentialRampToValueAtTime(.001,now+.34); osc.start(now); osc.stop(now+.35); }
     else if (type==="err"){ osc.type="sawtooth"; osc.frequency.setValueAtTime(220,now); osc.frequency.linearRampToValueAtTime(160,now+.2); g.gain.setValueAtTime(.1,now); g.gain.exponentialRampToValueAtTime(.001,now+.22); osc.start(now); osc.stop(now+.23); }
-    else if (type==="dig"){ osc.type="square"; osc.frequency.setValueAtTime(160,now); osc.frequency.exponentialRampToValueAtTime(90,now+.08); g.gain.setValueAtTime(.09,now); g.gain.exponentialRampToValueAtTime(.001,now+.09); osc.start(now); osc.stop(now+.1); }
-    else if (type==="gold"){ osc.type="sine"; osc.frequency.setValueAtTime(880,now); osc.frequency.exponentialRampToValueAtTime(1220,now+.12); g.gain.setValueAtTime(.12,now); g.gain.exponentialRampToValueAtTime(.001,now+.2); osc.start(now); osc.stop(now+.21); }
+    else if (type==="boom"){ osc.type="sawtooth"; osc.frequency.setValueAtTime(140,now); osc.frequency.exponentialRampToValueAtTime(30,now+.45); g.gain.setValueAtTime(.28,now); g.gain.exponentialRampToValueAtTime(.001,now+.48); osc.start(now); osc.stop(now+.49); }
+    else if (type==="dig"){ osc.type="square"; osc.frequency.setValueAtTime(165,now); osc.frequency.exponentialRampToValueAtTime(85,now+.08); g.gain.setValueAtTime(.09,now); g.gain.exponentialRampToValueAtTime(.001,now+.09); osc.start(now); osc.stop(now+.1); }
+    else if (type==="gold"){ osc.type="sine"; osc.frequency.setValueAtTime(880,now); osc.frequency.exponentialRampToValueAtTime(1260,now+.12); g.gain.setValueAtTime(.12,now); g.gain.exponentialRampToValueAtTime(.001,now+.2); osc.start(now); osc.stop(now+.21); }
     else { osc.type="triangle"; osc.frequency.setValueAtTime(340,now); g.gain.setValueAtTime(.07,now); g.gain.exponentialRampToValueAtTime(.001,now+.09); osc.start(now); osc.stop(now+.1); }
   } catch(e){}
 }
@@ -802,22 +798,20 @@ function fireConfetti(){
   const c = $("confettiCanvas"), ctx = c.getContext("2d");
   c.width = window.innerWidth; c.height = window.innerHeight;
   const colors = ["#005B4F","#FFC857","#16A34A","#22D3EE","#DC2626"];
-  const ps = Array.from({length:60}, () => ({ x:c.width/2+(Math.random()-.5)*160, y:c.height*.42, vx:(Math.random()-.5)*12, vy:-Math.random()*11-3, r:4+Math.random()*5, col:colors[Math.floor(Math.random()*colors.length)], life:40 }));
+  const ps = Array.from({length:65}, () => ({ x:c.width/2+(Math.random()-.5)*180, y:c.height*.42, vx:(Math.random()-.5)*12, vy:-Math.random()*11-3, r:4+Math.random()*5, col:colors[Math.floor(Math.random()*colors.length)], life:44 }));
   if (confettiRaf) cancelAnimationFrame(confettiRaf);
   function tick(){
     ctx.clearRect(0,0,c.width,c.height); let alive=0;
-    ps.forEach(p=>{ if(p.life<=0) return; alive++; p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.life--; ctx.globalAlpha=Math.max(0,p.life/40); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.r,p.r*.7); });
+    ps.forEach(p=>{ if(p.life<=0) return; alive++; p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.life--; ctx.globalAlpha=Math.max(0,p.life/44); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.r,p.r*.7); });
     ctx.globalAlpha=1; if(alive>0) confettiRaf=requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height);
   }
   tick();
 }
 
-function getDeviceId(){
-  try { let d=localStorage.getItem(DEVICE_KEY); if(!d){ d="DEV-"+Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem(DEVICE_KEY,d); } return d; } catch(e){ return "DEV-LOCAL"; }
-}
+function getDeviceId(){ try{ let d=localStorage.getItem(DEVICE_KEY); if(!d){d="DEV-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem(DEVICE_KEY,d);} return d; }catch(e){return "DEV-LOCAL";} }
 async function getPublicIp(){
-  const ctrl = new AbortController(), t = setTimeout(()=>ctrl.abort(),3500);
-  try { const r = await fetch("https://api.ipify.org?format=json",{signal:ctrl.signal}); clearTimeout(t); const j=await r.json(); return j.ip||"LOCAL"; } catch(e){ clearTimeout(t); return "LOCAL"; }
+  const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(),3500);
+  try{ const r=await fetch("https://api.ipify.org?format=json",{signal:ctrl.signal}); clearTimeout(t); return (await r.json()).ip||"LOCAL"; }catch(e){ clearTimeout(t); return "LOCAL"; }
 }
 
 const urlParams = new URLSearchParams(location.search);
@@ -835,212 +829,317 @@ let timerInt = null, lastClickTs = 0;
 function debounceClick(){ const n=Date.now(); if(n-lastClickTs<180) return false; lastClickTs=n; return true; }
 
 function persistState(){
-  try {
-    if (state.isPractice) return;
+  try{ if(state.isPractice) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       grabs:state.grabs, goldScore:state.goldScore, elapsed:state.elapsed,
       solved:state.solved, attempts:state.attempts, pendingQ:state.pendingQ,
       pendingItem:state.pendingItem, lastAnswers:state.lastAnswers, scratchData:state.scratchData,
       slashed:state.slashed, slashVals:state.slashVals, name:state.name
     }));
-  } catch(e){}
+  }catch(e){}
 }
 function loadPersisted(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY); if(!raw) return;
-    const d = JSON.parse(raw);
-    if (d && typeof d==="object") Object.assign(state, {
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY); if(!raw) return;
+    const d=JSON.parse(raw);
+    if(d&&typeof d==="object") Object.assign(state,{
       grabs:d.grabs||0, goldScore:d.goldScore||0, elapsed:d.elapsed||0,
       solved:d.solved||{}, attempts:d.attempts||{}, pendingQ:d.pendingQ||null,
       pendingItem:d.pendingItem||null, lastAnswers:d.lastAnswers||{}, scratchData:d.scratchData||{},
       slashed:d.slashed||{}, slashVals:d.slashVals||{}
     });
-    if (!$("nameInput").value && d.name) $("nameInput").value = d.name;
-  } catch(e){}
+    if(!$("nameInput").value && d.name) $("nameInput").value = d.name;
+  }catch(e){}
 }
 loadPersisted();
 
 function startTimer(){
-  if (timerInt) clearInterval(timerInt);
-  timerInt = setInterval(() => {
-    if (state.gameFinished || state.isPractice) return;
-    state.elapsed++; $("hudTimer").textContent = fmtTime(state.elapsed);
-  }, 1000);
+  if(timerInt) clearInterval(timerInt);
+  timerInt = setInterval(()=>{ if(state.gameFinished||state.isPractice) return; state.elapsed++; $("hudTimer").textContent=fmtTime(state.elapsed); }, 1000);
 }
 
 function updateHUD(){
-  $("hudName").textContent = state.name || "Học sinh";
+  $("hudName").textContent = state.name||"Học sinh";
   $("hudTimer").textContent = fmtTime(state.elapsed);
+  $("hudDepth").textContent = `${Math.min(20, player.r + 1)}/20`;
   $("hudGrabs").textContent = state.grabs;
   $("hudGold").textContent = state.goldScore;
   $("openPendingBtn").classList.toggle("hidden", !state.pendingQ);
 
-  const box = $("milestoneChips"); box.innerHTML = "";
-  QUESTIONS.forEach(q => {
-    const st = state.solved[q.id], isPending = state.pendingQ === q.id;
-    const btn = document.createElement("button");
-    btn.className = "q-chip " + (st==="lost"?"lost":(st?"done":(isPending?"current":"locked")));
-    btn.textContent = st==="lost"?`✕ C${q.id}`:(st?`✓ C${q.id}`:(isPending?`▶ C${q.id}`:`🔒 C${q.id}`));
-    btn.disabled = !(st || isPending);
-    btn.onclick = () => { if (st || isPending) openQuestion(q.id); };
+  const box=$("milestoneChips"); box.innerHTML="";
+  QUESTIONS.forEach(q=>{
+    const st=state.solved[q.id], isPending=state.pendingQ===q.id;
+    const btn=document.createElement("button");
+    btn.className="q-chip "+(st==="lost"?"lost":(st?"done":(isPending?"current":"locked")));
+    btn.textContent=st==="lost"?`✕ C${q.id}`:(st?`✓ C${q.id}`:(isPending?`▶ C${q.id}`:`🔒 C${q.id}`));
+    btn.disabled=!(st||isPending);
+    btn.onclick=()=>{ if(st||isPending) openQuestion(q.id); };
     box.appendChild(btn);
   });
 }
 
 function showToast(msg){
-  const t = $("stageToast"); t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1600);
+  const t=$("stageToast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 1700);
 }
 
-/* ==================== CRAZY MINERS TILE-GRID GAMEPLAY ==================== */
+/* ==================== 20-ROW DEEP MINE + 3x3 GIANT DIAMOND + CAMERA PAN + HP + BOMBS ==================== */
 const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
-const COLS = 16, ROWS = 9, TILE = 60; // 16*60 = 960, 9*60 = 540
-let grid = [], player = { c: 7, r: 0, dir: 1, swing: 0 }, particles = [], raf = 0;
+const COLS = 16, ROWS = 21, TILE = 60; // World: 960 x 1260
+let grid = [], player = { c: 7, r: 0, dir: 1, swing: 0 };
+let camY = 0, targetCamY = 0, introPan = null; // Camera intro pan: down to 3x3 diamond then back up!
+let particles = [], bats = [], raf = 0, shakeT = 0;
 
 function generateGrid(){
-  grid = [];
+  grid = []; bats = [];
   for (let r = 0; r < ROWS; r++){
     const row = [];
     for (let c = 0; c < COLS; c++){
-      if (r === 0) { row.push({ type:"empty", pts:0, hp:0 }); continue; }
+      if (r === 0){ row.push({ type:"empty", pts:0, hp:0, maxHp:0 }); continue; }
       const rnd = Math.random();
-      if (rnd < 0.08) row.push({ type:"metal", pts:0, hp:999, label:"Đá thép" });
-      else if (rnd < 0.14) row.push({ type:"chest", pts:200, hp:1, label:"Rương bí ẩn" });
-      else if (rnd < 0.27) row.push({ type:"diamond", pts:150, hp:1, label:"Khối kim cương" });
-      else if (rnd < 0.56) row.push({ type:"gold", pts:100, hp:1, label:"Khối vàng" });
-      else if (rnd < 0.72) row.push({ type:"rock", pts:50, hp:1, label:"Đá quặng" });
-      else row.push({ type:"dirt", pts:25, hp:1, label:"Đất mỏ" });
+      if (r >= 17 && r <= 19 && c >= 6 && c <= 8){
+        row.push({ type:"giant_d", pts:1000, hp:5, maxHp:5, label:"Kim cương khổng lồ" });
+      } else if (rnd < 0.06){
+        row.push({ type:"bomb", pts:0, hp:1, maxHp:1, label:"Bom TNT" });
+      } else if (rnd < 0.13){
+        row.push({ type:"metal", pts:0, hp:999, maxHp:999, label:"Đá thép" });
+      } else if (rnd < 0.19){
+        row.push({ type:"chest", pts:250, hp:3, maxHp:3, label:"Rương bí ẩn" });
+      } else if (rnd < 0.30){
+        row.push({ type:"diamond", pts:200, hp:3, maxHp:3, label:"Khối kim cương" });
+      } else if (rnd < 0.56){
+        row.push({ type:"gold", pts:100, hp:2, maxHp:2, label:"Khối vàng" });
+      } else if (rnd < 0.72){
+        row.push({ type:"rock", pts:50, hp:2, maxHp:2, label:"Đá quặng" });
+      } else {
+        row.push({ type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" });
+      }
     }
     grid.push(row);
   }
   player = { c: 7, r: 0, dir: 1, swing: 0 };
-  grid[0][7] = { type:"empty", pts:0, hp:0 };
+  grid[0][7] = { type:"empty", pts:0, hp:0, maxHp:0 };
+  grid[1][7] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" }; // Safe start below player
+
+  // Cute cave bats flying in deep layers
+  bats.push({ x: 180, y: 7*TILE+30, vx: 1.8 });
+  bats.push({ x: 760, y: 13*TILE+30, vx: -2.1 });
+}
+
+function startIntroPan(){
+  const maxCam = ROWS * TILE - canvas.height;
+  introPan = { phase:"down", timer:0, maxCam };
+  showToast("👀 Quan sát Kim Cương Khổng Lồ 3×3 ở tầng 17–20!");
+}
+
+function drawBlock3D(x, y, base, topCol, sideCol){
+  ctx.fillStyle = sideCol; ctx.fillRect(x+1, y+1, TILE-2, TILE-2);
+  ctx.fillStyle = base; ctx.fillRect(x+3, y+3, TILE-6, TILE-10);
+  ctx.fillStyle = topCol; ctx.fillRect(x+5, y+5, TILE-10, 7);
+  ctx.strokeStyle = "#18100A"; ctx.lineWidth = 2.5; ctx.strokeRect(x+1, y+1, TILE-2, TILE-2);
 }
 
 function drawTile(c, r, cell){
   const x = c * TILE, y = r * TILE;
   if (cell.type === "empty") return;
 
-  // Background block base
-  if (cell.type === "dirt"){ ctx.fillStyle="#78350F"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#92400E"; ctx.fillRect(x+6,y+6,TILE-12,TILE-12); ctx.fillStyle="#B45309"; ctx.fillRect(x+10,y+12,10,8); ctx.fillRect(x+34,y+36,12,8); }
-  else if (cell.type === "rock"){ ctx.fillStyle="#475569"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#64748B"; ctx.fillRect(x+7,y+7,TILE-14,TILE-14); ctx.fillStyle="#94A3B8"; ctx.fillRect(x+12,y+12,16,10); }
-  else if (cell.type === "gold"){ ctx.fillStyle="#B45309"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#F59E0B"; ctx.fillRect(x+6,y+6,TILE-12,TILE-12); ctx.fillStyle="#FDE68A"; ctx.beginPath(); ctx.arc(x+22,y+22,7,0,7); ctx.arc(x+38,y+38,6,0,7); ctx.fill(); }
-  else if (cell.type === "diamond"){ ctx.fillStyle="#92400E"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#B45309"; ctx.fillRect(x+6,y+6,TILE-12,TILE-12); ctx.fillStyle="#22D3EE"; ctx.beginPath(); ctx.moveTo(x+30,y+12); ctx.lineTo(x+46,y+30); ctx.lineTo(x+30,y+48); ctx.lineTo(x+14,y+30); ctx.closePath(); ctx.fill(); ctx.fillStyle="#ECFEFF"; ctx.beginPath(); ctx.moveTo(x+30,y+18); ctx.lineTo(x+38,y+30); ctx.lineTo(x+30,y+34); ctx.lineTo(x+22,y+30); ctx.closePath(); ctx.fill(); }
-  else if (cell.type === "chest"){ ctx.fillStyle="#78350F"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#D97706"; ctx.fillRect(x+8,y+8,TILE-16,TILE-16); ctx.strokeStyle="#451A03"; ctx.lineWidth=3; ctx.strokeRect(x+8,y+8,TILE-16,TILE-16); ctx.fillStyle="#22C55E"; ctx.font="900 28px sans-serif"; ctx.textAlign="center"; ctx.fillText("?", x+30, y+40); }
-  else if (cell.type === "metal"){ ctx.fillStyle="#1E293B"; ctx.fillRect(x+2,y+2,TILE-4,TILE-4); ctx.fillStyle="#0F4C5C"; ctx.fillRect(x+7,y+7,TILE-14,TILE-14); ctx.strokeStyle="#38BDF8"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+18,y+18); ctx.lineTo(x+42,y+42); ctx.moveTo(x+42,y+18); ctx.lineTo(x+18,y+42); ctx.stroke(); }
+  if (cell.type === "dirt") drawBlock3D(x, y, "#92400E", "#B45309", "#5C2809");
+  else if (cell.type === "rock") drawBlock3D(x, y, "#64748B", "#94A3B8", "#334155");
+  else if (cell.type === "gold"){
+    drawBlock3D(x, y, "#D97706", "#FDE047", "#92400E");
+    ctx.fillStyle = "#FEF08A";
+    ctx.beginPath(); ctx.arc(x+22,y+24,7,0,7); ctx.arc(x+38,y+36,6,0,7); ctx.fill();
+  } else if (cell.type === "diamond"){
+    drawBlock3D(x, y, "#0E7490", "#67E8F9", "#155E75");
+    ctx.fillStyle = "#CFFAFE";
+    ctx.beginPath(); ctx.moveTo(x+30,y+12); ctx.lineTo(x+44,y+28); ctx.lineTo(x+30,y+44); ctx.lineTo(x+16,y+28); ctx.closePath(); ctx.fill();
+  } else if (cell.type === "giant_d"){
+    // Part of the giant 3x3 diamond cluster!
+    drawBlock3D(x, y, "#0284C7", "#BAE6FD", "#075985");
+    ctx.fillStyle = "#E0F2FE";
+    ctx.beginPath(); ctx.moveTo(x+30,y+8); ctx.lineTo(x+50,y+28); ctx.lineTo(x+30,y+48); ctx.lineTo(x+10,y+28); ctx.closePath(); ctx.fill();
+  } else if (cell.type === "chest"){
+    drawBlock3D(x, y, "#B45309", "#FBBF24", "#78350F");
+    ctx.fillStyle = "#22C55E"; ctx.font = "900 28px sans-serif"; ctx.textAlign="center";
+    ctx.fillText("?", x+30, y+39);
+  } else if (cell.type === "bomb"){
+    drawBlock3D(x, y, "#7F1D1D", "#F87171", "#450A0A");
+    ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(x+30, y+32, 14, 0, 7); ctx.fill();
+    ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(x+38, y+17, 5, 0, 7); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "900 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("TNT", x+30, y+36);
+  } else if (cell.type === "metal"){
+    drawBlock3D(x, y, "#1E293B", "#475569", "#0F172A");
+    ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x+18,y+18); ctx.lineTo(x+42,y+42); ctx.moveTo(x+42,y+18); ctx.lineTo(x+18,y+42); ctx.stroke();
+  }
 
-  ctx.strokeStyle = "#1A1109"; ctx.lineWidth = 3; ctx.strokeRect(x+1,y+1,TILE-2,TILE-2);
+  // Crack overlay + HP pips when block is damaged (multi-hit challenge!)
+  if (cell.hp > 0 && cell.hp < cell.maxHp){
+    const dmg = cell.maxHp - cell.hp;
+    ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x+15, y+12); ctx.lineTo(x+30, y+30); ctx.lineTo(x+46, y+22);
+    if (dmg >= 2){ ctx.moveTo(x+30, y+30); ctx.lineTo(x+20, y+48); ctx.moveTo(x+30, y+30); ctx.lineTo(x+48, y+46); }
+    ctx.stroke();
+    // Tiny HP bar at bottom of block
+    ctx.fillStyle = "#0F172A"; ctx.fillRect(x+8, y+TILE-11, TILE-16, 6);
+    ctx.fillStyle = "#22C55E"; ctx.fillRect(x+9, y+TILE-10, (TILE-18)*(cell.hp/cell.maxHp), 4);
+  }
 }
 
-function drawMinerSprite(x, y, dir, swing, label, isSelf){
+function drawMinerSprite(x, y, dir, swing, label){
   ctx.save(); ctx.translate(x + TILE/2, y + TILE/2);
-  if (label){
-    ctx.fillStyle = isSelf ? "rgba(0,91,79,.9)" : "rgba(15,23,42,.7)";
-    ctx.font = "800 12px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(label.slice(0,12), 0, -28);
-  }
+  ctx.fillStyle = "rgba(0,46,40,.9)"; ctx.font = "800 12px sans-serif"; ctx.textAlign="center";
+  ctx.fillText(label.slice(0,12), 0, -28);
   ctx.scale(dir, 1);
-  // Body
-  ctx.fillStyle = isSelf ? "#005B4F" : "#2563EB"; ctx.fillRect(-13, -4, 26, 22);
-  // Head
-  ctx.fillStyle = "#FDE68A"; ctx.fillRect(-12, -18, 24, 15);
-  // Helmet
-  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, -16, 13, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(9, -19, 4, 0, 7); ctx.fill();
-  // Eye
-  ctx.fillStyle = "#0F172A"; ctx.fillRect(4, -13, 4, 4);
-  // Pickaxe
+  // 2.5D rounded miner character
+  ctx.fillStyle = "#004038"; ctx.fillRect(-13, -3, 26, 22);
+  ctx.fillStyle = "#005B4F"; ctx.fillRect(-12, -4, 24, 18);
+  ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(0, -11, 13, 0, 7); ctx.fill();
+  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, -15, 14, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = "#FEF9C3"; ctx.beginPath(); ctx.arc(9, -18, 4.5, 0, 7); ctx.fill();
+  ctx.fillStyle = "#0F172A"; ctx.fillRect(4, -12, 4, 4);
   ctx.save(); ctx.translate(10, 0); ctx.rotate(swing);
-  ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(16,-14); ctx.stroke();
-  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(10,-20); ctx.lineTo(22,-8); ctx.stroke();
+  ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(17,-14); ctx.stroke();
+  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(10,-21); ctx.lineTo(23,-8); ctx.stroke();
   ctx.restore();
   ctx.restore();
 }
 
 function renderGame(){
-  ctx.fillStyle = "#2A1B10"; ctx.fillRect(0, 0, 960, 540);
-  // Top sky strip
+  ctx.save();
+  if (shakeT > 0){ shakeT--; ctx.translate((Math.random()-.5)*10, (Math.random()-.5)*10); }
+  ctx.fillStyle = "#26170D"; ctx.fillRect(0, 0, 960, 540);
+  ctx.translate(0, -camY);
+
+  // Sky at top
   ctx.fillStyle = "#004038"; ctx.fillRect(0, 0, 960, TILE);
   ctx.fillStyle = "#10B981"; ctx.fillRect(0, TILE-6, 960, 6);
 
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) drawTile(c, r, grid[r][c]);
 
-  // Draw particles
+  // Glowing frame around 3x3 giant diamond zone (rows 17-19, cols 6-8)
+  ctx.save();
+  ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4;
+  ctx.strokeRect(6*TILE, 17*TILE, 3*TILE, 3*TILE);
+  ctx.restore();
+
+  // Cave bats
+  bats.forEach(b => {
+    ctx.save(); ctx.translate(b.x, b.y);
+    ctx.fillStyle = "#1E1B4B"; ctx.beginPath(); ctx.ellipse(0,0,12,8,0,0,7); ctx.fill();
+    ctx.fillStyle = "#DC2626"; ctx.beginPath(); ctx.arc(-4,-1,2.5,0,7); ctx.arc(4,-1,2.5,0,7); ctx.fill();
+    ctx.restore();
+  });
+
+  // Particles
   particles.forEach(p => {
-    ctx.globalAlpha = Math.max(0, p.life/18); ctx.fillStyle = p.col;
+    ctx.globalAlpha = Math.max(0, p.life/20); ctx.fillStyle = p.col;
     ctx.fillRect(p.x, p.y, p.sz, p.sz);
   });
   ctx.globalAlpha = 1;
 
-  // Draw self miner
-  drawMinerSprite(player.c*TILE, player.r*TILE, player.dir, player.swing, state.name || "Em", true);
+  drawMinerSprite(player.c*TILE, player.r*TILE, player.dir, player.swing, state.name||"Em");
+  ctx.restore();
 
-  // Score badge on canvas top-left
+  // Score badge pinned top-left
   ctx.save();
-  ctx.fillStyle = "rgba(0,46,40,.88)"; ctx.strokeStyle = "#FFC857"; ctx.lineWidth = 2.5;
-  ctx.fillRect(10, 8, 175, 42); ctx.strokeRect(10, 8, 175, 42);
-  ctx.fillStyle = "#FFC857"; ctx.font = "900 18px sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(0,46,40,.9)"; ctx.strokeStyle = "#FFC857"; ctx.lineWidth = 2.5;
+  ctx.fillRect(10, 8, 185, 42); ctx.strokeRect(10, 8, 185, 42);
+  ctx.fillStyle = "#FFC857"; ctx.font = "900 18px sans-serif"; ctx.textAlign="left";
   ctx.fillText(`🪙 ${state.goldScore} điểm`, 20, 35);
   ctx.restore();
 }
 
-function spawnDigBurst(c, r, col){
+function spawnDigBurst(c, r, col, count=10){
   if (!fxOn) return;
-  for (let i=0;i<10;i++) particles.push({ x:c*TILE+30, y:r*TILE+30, vx:(Math.random()-.5)*7, vy:(Math.random()-.5)*7, sz:5+Math.random()*5, col, life:18 });
+  for (let i=0;i<count;i++) particles.push({ x:c*TILE+30, y:r*TILE+30, vx:(Math.random()-.5)*8, vy:(Math.random()-.5)*8, sz:5+Math.random()*5, col, life:20 });
 }
 
 function tryMove(dc, dr){
-  if (state.gameFinished || state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
+  if (introPan || state.gameFinished || state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
   const nc = player.c + dc, nr = player.r + dr;
   if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) return;
   if (dc !== 0) player.dir = dc > 0 ? 1 : -1;
   const cell = grid[nr][nc];
   if (cell.type === "metal"){ playTone("click"); showToast("Không đào được đá thép!"); return; }
 
-  player.swing = 0.7; setTimeout(() => { player.swing = 0; }, 120);
-  player.c = nc; player.r = nr;
+  player.swing = 0.75; setTimeout(() => { player.swing = 0; }, 110);
+
+  if (cell.type === "bomb"){
+    playTone("boom"); shakeT = 18;
+    spawnDigBurst(nc, nr, "#F97316", 24);
+    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
+    player.c = 7; player.r = 0;
+    showToast("💥 Trúng bom! Quay về vạch xuất phát (giữ nguyên câu đã giải)");
+    updateHUD();
+    return;
+  }
 
   if (cell.type !== "empty"){
-    const mined = { ...cell };
-    grid[nr][nc] = { type:"empty", pts:0, hp:0 };
-    spawnDigBurst(nc, nr, mined.type==="diamond"?"#22D3EE":(mined.type==="gold"?"#FACC15":"#B45309"));
-    playTone(mined.pts >= 100 ? "gold" : "dig");
-
-    // In practice mode while waiting for teacher, just dig freely!
-    if (state.isPractice){
-      showToast(`Đào thử: ${mined.label} (+${mined.pts}đ)`);
+    cell.hp--;
+    if (cell.hp > 0){
+      // Multi-hit challenge! Block cracks and stays in place until HP reaches 0
+      playTone("dig");
+      spawnDigBurst(nc, nr, "#FACC15", 6);
+      showToast(`⛏ ${cell.label} cứng! Đập thêm ${cell.hp} nhịp nữa!`);
       return;
     }
+
+    const mined = { ...cell };
+    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
+    spawnDigBurst(nc, nr, mined.type==="giant_d"||mined.type==="diamond"?"#38BDF8":(mined.type==="gold"?"#FACC15":"#B45309"), 14);
+    playTone(mined.pts >= 100 ? "gold" : "dig");
+    player.c = nc; player.r = nr;
+
+    if (state.isPractice){ showToast(`Đào thử: ${mined.label} (+${mined.pts}đ)`); updateHUD(); return; }
 
     state.grabs++;
     const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
     if (qMatch){
-      state.pendingQ = qMatch.id;
-      state.pendingItem = { label: mined.label, pts: mined.pts };
+      state.pendingQ = qMatch.id; state.pendingItem = { label: mined.label, pts: mined.pts };
       showToast(`🎁 ${mined.label} (${mined.pts}đ) mở ra Câu ${qMatch.id}!`);
       updateHUD(); persistState(); syncStudentToFirebase();
       setTimeout(() => openQuestion(qMatch.id), 250);
     } else {
       state.goldScore += mined.pts;
-      showToast(`+${mined.pts} điểm vàng! (${mined.label})`);
+      if (mined.type === "giant_d"){ fireConfetti(); showToast(`💎 TUYỆT VỜI! +1000đ Kim Cương Khổng Lồ!`); }
+      else showToast(`+${mined.pts} điểm vàng! (${mined.label})`);
       updateHUD(); persistState(); syncStudentToFirebase();
     }
-
-    // Refill mine if almost cleared
-    let left = 0;
-    for (let r=1;r<ROWS;r++) for (let c=0;c<COLS;c++) if (grid[r][c].type!=="empty" && grid[r][c].type!=="metal") left++;
-    if (left < 12) generateGrid();
+  } else {
+    player.c = nc; player.r = nr;
+    updateHUD();
   }
 }
 
 function loop(){
+  bats.forEach(b => { b.x += b.vx; if (b.x < 40 || b.x > 920) b.vx *= -1; });
   particles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.life--; });
   particles = particles.filter(p => p.life > 0);
+
+  if (introPan){
+    if (introPan.phase === "down"){
+      camY += 9;
+      if (camY >= introPan.maxCam){ camY = introPan.maxCam; introPan.phase = "hold"; introPan.timer = 55; }
+    } else if (introPan.phase === "hold"){
+      introPan.timer--;
+      if (introPan.timer <= 0) introPan.phase = "up";
+    } else {
+      camY -= 12;
+      if (camY <= 0){ camY = 0; introPan = null; }
+    }
+  } else {
+    const maxCam = ROWS * TILE - canvas.height;
+    targetCamY = Math.max(0, Math.min(maxCam, player.r * TILE - canvas.height * 0.42));
+    camY += (targetCamY - camY) * 0.14;
+  }
+
   renderGame();
   raf = requestAnimationFrame(loop);
 }
 
-/* ==================== QUESTION MODAL (3-STEP BASIC + 100/50/0) ==================== */
+/* ==================== QUESTION MODAL (PRESERVES RECIPROCAL INPUT ON SLASH!) ==================== */
 let activeInputEl = null, sCtx = null, sDrawing = false, sTool = "pen";
 function initScratchCanvas(){
   const wrap = $("scratchWrap"), sc = $("scratchCanvas"), rect = wrap.getBoundingClientRect();
@@ -1060,6 +1159,21 @@ function initScratchCanvas(){
   };
   sc.onpointerup = () => { sDrawing=false; if(state.activeQ){ state.scratchData[state.activeQ]=sc.toDataURL(); persistState(); } };
 }
+
+function saveCurrentInputsToState(){
+  if (!state.activeQ) return;
+  const qId = state.activeQ;
+  const prev = state.lastAnswers[qId] || {};
+  state.lastAnswers[qId] = {
+    mode: state.ansMode,
+    recNum: $("inpRecNum") ? $("inpRecNum").value : (prev.recNum || ""),
+    recDen: $("inpRecDen") ? $("inpRecDen").value : (prev.recDen || ""),
+    num: $("inpAnsNum") ? $("inpAnsNum").value : (prev.num || ""),
+    den: $("inpAnsDen") ? $("inpAnsDen").value : (prev.den || ""),
+    intVal: $("inpAnsInt") ? $("inpAnsInt").value : (prev.intVal || "")
+  };
+}
+
 function makeMathInput(id){ return `<input id="${id}" class="math-inp" ${IS_DESKTOP_FINE?"":`readonly inputmode="none"`} autocomplete="off">`; }
 function renderSlashPart(part){
   if (part.txt) return `<span style="margin:0 3px;font-weight:900">${part.txt}</span>`;
@@ -1070,9 +1184,27 @@ function renderSlashPart(part){
            onclick="event.stopPropagation();showVpadFor(this)" onfocus="showVpadFor(this)" oninput="state.slashVals['${k}']=this.value.trim()">
   </span>`;
 }
-window.onDropSlash = (e,k) => { e.preventDefault(); if(e.dataTransfer.getData("text/plain")==="SLASH"){ state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); } };
-window.onClickCancel = k => { if(!state.slashed[k]){ state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); setTimeout(()=>{const i=$("ci-"+k); if(i) showVpadFor(i);},50); } };
-window.undoSlash = k => { delete state.slashed[k]; delete state.slashVals[k]; renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); };
+window.onDropSlash = (e,k) => {
+  e.preventDefault();
+  if(e.dataTransfer.getData("text/plain")==="SLASH"){
+    saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
+    state.slashed[k]=true; playTone("click");
+    renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
+  }
+};
+window.onClickCancel = k => {
+  if(!state.slashed[k]){
+    saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
+    state.slashed[k]=true; playTone("click");
+    renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
+    setTimeout(()=>{const i=$("ci-"+k); if(i) showVpadFor(i);},50);
+  }
+};
+window.undoSlash = k => {
+  saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
+  delete state.slashed[k]; delete state.slashVals[k];
+  renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
+};
 
 function openQuestion(qId){
   const q = QUESTIONS.find(x=>x.id===qId); if(!q) return;
@@ -1116,8 +1248,12 @@ function renderWorkArea(q){
   if ($("inpAnsNum")) $("inpAnsNum").value = prev.num||"";
   if ($("inpAnsDen")) $("inpAnsDen").value = prev.den||"";
   if ($("inpAnsInt")) $("inpAnsInt").value = prev.intVal||"";
-  area.querySelectorAll(".math-inp").forEach(el => { el.addEventListener("focus",()=>showVpadFor(el)); el.addEventListener("click",()=>showVpadFor(el)); });
-  $("toggleAnsModeBtn").onclick = () => { state.ansMode = state.ansMode==="frac"?"int":"frac"; renderWorkArea(q); };
+  area.querySelectorAll(".math-inp").forEach(el => {
+    el.addEventListener("focus",()=>showVpadFor(el));
+    el.addEventListener("click",()=>showVpadFor(el));
+    el.addEventListener("input", saveCurrentInputsToState);
+  });
+  $("toggleAnsModeBtn").onclick = () => { saveCurrentInputsToState(); state.ansMode = state.ansMode==="frac"?"int":"frac"; renderWorkArea(q); };
 }
 
 function showVpadFor(el){
@@ -1130,6 +1266,7 @@ function showVpadFor(el){
 function checkQuestionAnswer(){
   if (!debounceClick()) return;
   const q = QUESTIONS.find(x=>x.id===state.activeQ); if(!q || state.solved[q.id]) return;
+  saveCurrentInputsToState();
   const fb = $("qFeedback"), parse = v => { const t=String(v||"").trim().replace(/[−–—]/g,"-"); return (t!=="" && /^-?\d+$/.test(t))?Number(t):null; };
   $("qWorkArea").querySelectorAll(".math-inp,.cancel-circle-input").forEach(i=>i.classList.remove("ok","err"));
 
@@ -1271,12 +1408,12 @@ function renderGvDashboard(){
 /* ==================== UI EVENTS ==================== */
 function openGameScreen(isPractice){
   state.isPractice = !!isPractice;
-  $("lobbyView").classList.add("hidden");
-  $("gvOpenBtn").classList.add("hidden");
+  $("lobbyView").classList.add("hidden"); $("gvOpenBtn").classList.add("hidden");
   $("gameView").classList.remove("hidden");
   $("waitingBanner").classList.toggle("hidden", !state.isPractice);
   generateGrid(); updateHUD(); startTimer();
   cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  startIntroPan();
 }
 
 async function startSession(isDemo){
@@ -1304,12 +1441,11 @@ async function startSession(isDemo){
       if (!$("rankModal").classList.contains("hidden")) renderStudentRankModal();
       const st = data?.meta?.status || "waiting";
       $("waitCount").textContent = Object.keys(data?.students||{}).length;
-      if (st === "waiting" && !state.gameStarted){
-        openGameScreen(true); // Practice digging while waiting!
-      } else if (st === "playing" && !state.gameStarted){
+      if (st === "waiting" && !state.gameStarted) openGameScreen(true);
+      else if (st === "playing" && !state.gameStarted){
         state.gameStarted = true; state.isPractice = false;
         $("waitingBanner").classList.add("hidden");
-        generateGrid(); updateHUD(); showToast("🚀 Trò chơi chính thức BẮT ĐẦU!");
+        generateGrid(); updateHUD(); startIntroPan();
       } else if (st === "finished"){
         state.gameFinished = true; renderStudentRankModal(); $("rankModal").classList.remove("hidden");
       }
@@ -1326,7 +1462,7 @@ $("resetAllBtn").onclick = () => {
   try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
   state.grabs=0; state.goldScore=0; state.elapsed=0; state.solved={}; state.attempts={};
   state.pendingQ=null; state.pendingItem=null; state.lastAnswers={}; state.scratchData={}; state.slashed={}; state.slashVals={};
-  generateGrid(); updateHUD(); syncStudentToFirebase();
+  generateGrid(); updateHUD(); syncStudentToFirebase(); startIntroPan();
 };
 $("openPendingBtn").onclick = () => { if (state.pendingQ) openQuestion(state.pendingQ); };
 $("openRankBtn").onclick = () => { renderStudentRankModal(); $("rankModal").classList.remove("hidden"); };
@@ -1339,7 +1475,6 @@ $("knowledgeBtn").onclick = () => $("knowledgeModal").classList.remove("hidden")
 $("fxBtn").onclick = () => { fxOn=!fxOn; document.body.classList.toggle("reduce-fx",!fxOn); $("fxBtn").textContent=fxOn?"✨ Hiệu ứng":"✨ Tắt FX"; };
 $("soundBtn").onclick = () => { soundOn=!soundOn; $("soundBtn").textContent=soundOn?"🔊 Âm thanh":"🔇 Tắt âm"; };
 
-/* D-Pad & Keyboard Movement */
 document.querySelectorAll(".dpad-btn").forEach(b => {
   b.addEventListener("pointerdown", e => {
     e.preventDefault();
@@ -1368,6 +1503,7 @@ document.querySelectorAll(".vp-key").forEach(k=>k.onclick=()=>{
   else if(val==="-") activeInputEl.value=activeInputEl.value.startsWith("-")?activeInputEl.value.slice(1):"-"+activeInputEl.value;
   else if(activeInputEl.value.length<5) activeInputEl.value+=val;
   if(activeInputEl.id.startsWith("ci-")) state.slashVals[activeInputEl.id.slice(3)]=activeInputEl.value.trim();
+  else saveCurrentInputsToState(); // FIX: sync keypad edits immediately!
   playTone("click");
 });
 (function initDragVpad(){
@@ -1377,17 +1513,15 @@ document.querySelectorAll(".vp-key").forEach(k=>k.onclick=()=>{
   handle.onpointerup=()=>dragging=false;
 })();
 
-/* Teacher Events (auto-generate room code when empty!) */
+/* Teacher Events */
 $("gvOpenBtn").onclick = () => { $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
 $("gvBackBtn").onclick = () => { $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
 $("gvCreateRoomBtn").onclick = async () => {
   let code = $("gvNewRoomInput").value.trim().toUpperCase();
   if (!code) { code = genRoomCode(); $("gvNewRoomInput").value = code; }
   if (!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số."; return; }
-  try {
-    await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", max_students:10, created_at:Date.now() });
-    watchGvRoom(code);
-  } catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
+  try { await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", max_students:10, created_at:Date.now() }); watchGvRoom(code); }
+  catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
 };
 $("gvStartGameBtn").onclick = async () => { if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"playing"); };
 $("gvEndGameBtn").onclick = async () => { if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"finished"); };
