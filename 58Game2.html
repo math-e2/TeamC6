@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Spark Math · Đào Vàng Multiplayer – Phép Chia Phân Số (58U2)</title>
+<style>
+:root{
+  --teal:#005B4F;--teal-d:#004038;--teal-dd:#002E28;
+  --mint:#C7EBE4;--mint-s:#E4F2EF;--mint-b:#88CEC2;
+  --bg:#F3F7F6;--surface:#FFFFFF;--surface-soft:#ECF2F0;--border:#D0DFDC;
+  --text:#0F172A;--muted:#475569;
+  --gold:#FFC857;--gold-d:#D97706;--gold-dd:#92400E;--amber:#FEF3C7;
+  --green:#16A34A;--green-d:#166534;--green-s:#ECFDF3;
+  --red:#DC2626;--red-d:#991B1B;--red-s:#FEF2F2;
+  --blue:#1D4ED8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  width:100%;height:100%;min-height:100dvh;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(circle at 18% 0%,#D4EFE9 0,#F3F7F6 54%,#E2EFEC 100%);
+  color:var(--text);font-size:16px;line-height:1.45;
+  overscroll-behavior:none;touch-action:manipulation;
+}
+button,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+.hidden{display:none!important}
+.reduce-fx *{animation:none!important;transition:none!important}
+
+/* Tactile 2.5D Buttons & Cards */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:2px solid var(--teal-dd);border-bottom-width:5px;border-radius:16px;
+  padding:10px 18px;font-weight:800;font-size:15px;
+  background:var(--surface);color:var(--text);
+  transition:transform .08s ease;
+}
+.btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:3px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--teal);border-color:var(--teal-dd);color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold-dd);color:#422006}
+.btn-danger{background:var(--red);border-color:#7F1D1D;color:#fff}
+.btn-soft{background:var(--mint-s);border-color:var(--mint-b);color:var(--teal-dd)}
+.btn-sm{padding:6px 12px;font-size:13.5px;border-radius:12px;border-bottom-width:4px}
+
+.card-25{
+  background:var(--surface);border:2px solid var(--border);
+  border-bottom-width:6px;border-radius:22px;padding:18px;
+}
+
+/* App Shell */
+#app{
+  min-height:100dvh;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 16px;background:var(--surface);border-bottom:4px solid var(--teal);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:38px;width:auto;display:block;object-fit:contain}
+.brand-fallback{
+  display:none;padding:6px 12px;border-radius:12px;
+  background:var(--teal);color:#fff;font-weight:900;letter-spacing:.04em;
+}
+.brand-title{font-weight:900;font-size:16px;color:var(--teal-dd)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:var(--mint-s);border:1.5px solid var(--mint-b);color:var(--teal-dd);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#F59E0B}
+.dot.ok{background:var(--green)}.dot.err{background:var(--red)}
+
+main{flex:1;width:min(1260px,100%);margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+
+/* Vertical Fractions */
+.frac{
+  display:inline-flex;flex-direction:column;align-items:center;
+  vertical-align:middle;margin:0 3px;font-weight:800;line-height:1.1;
+}
+.frac .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 6px 3px;border-bottom:2.5px solid currentColor;min-width:24px;gap:2px;
+}
+.frac .den{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 6px 0;min-width:24px;gap:2px;
+}
+.frac.sm{font-size:15px}
+.frac.sm .num{padding:0 4px 2px;border-bottom-width:2px;min-width:18px}
+.frac.sm .den{padding:2px 4px 0;min-width:18px}
+
+/* Lobby + Guide Grid */
+#lobbyView{max-width:960px;width:100%;margin:auto;display:grid;grid-template-columns:1.02fr 1fr;gap:16px;align-items:stretch}
+.eyebrow{text-align:center;font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--teal);margin-bottom:4px}
+.hero-title{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:900;color:var(--teal-dd);line-height:1.15}
+.hero-sub{text-align:center;color:var(--muted);margin:6px 0 14px;font-size:14px}
+.field{display:grid;gap:5px;margin-bottom:10px}
+.field label{font-weight:800;font-size:14px;color:var(--teal-dd)}
+.field input{
+  width:100%;border:2px solid var(--mint-b);border-radius:14px;
+  padding:11px 14px;font-size:16px;color:var(--text);background:#fff;outline:none;
+}
+.field input:focus{border-color:var(--teal)}
+.lobby-btns{display:grid;gap:9px;margin-top:10px}
+.lobby-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.guide-card{
+  background:var(--mint-s);border:2px solid var(--mint-b);border-bottom-width:6px;
+  border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+}
+.guide-card h2{font-size:18px;color:var(--teal-dd);display:flex;align-items:center;gap:6px}
+.guide-item{
+  background:#fff;border:2px solid var(--border);border-radius:14px;
+  padding:9px 12px;font-size:13.5px;line-height:1.45;
+}
+.guide-item b{color:var(--teal-dd)}
+.kbd{
+  display:inline-block;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:900;
+  background:var(--surface-soft);border:1.5px solid var(--border);border-bottom-width:3px;
+}
+
+/* Waiting Room */
+#waitingView{max-width:620px;width:100%;margin:auto;text-align:center}
+.wait-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:14px 0;
+}
+.wait-chip{
+  background:var(--mint-s);border:2px solid var(--mint-b);border-radius:12px;
+  padding:8px 10px;font-weight:800;font-size:14px;color:var(--teal-dd);
+}
+
+/* Game View */
+#gameView{display:flex;flex-direction:column;gap:10px;width:100%}
+.hud-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--surface);border:2px solid var(--border);border-bottom-width:5px;
+  border-radius:18px;padding:8px 14px;
+}
+.hud-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--mint-s);border:2px solid var(--mint-b);
+  border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;color:var(--teal-dd);
+}
+.pill strong{color:var(--teal)}
+.pill.gold{background:#FFFBEB;border-color:#FCD34D;color:var(--gold-dd)}
+.pill.gold strong{color:#B45309}
+
+.milestone-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--surface);border:2px solid var(--border);border-bottom-width:4px;
+  border-radius:16px;padding:7px 12px;font-size:13px;font-weight:800;
+}
+.q-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:10px;border:2px solid var(--border);border-bottom-width:3px;
+  background:var(--surface-soft);color:var(--muted);font-weight:800;font-size:12.5px;
+}
+.q-chip.done{background:var(--green-s);border-color:var(--green);color:var(--green-d);cursor:pointer}
+.q-chip.lost{background:var(--red-s);border-color:var(--red);color:var(--red-d);cursor:pointer}
+.q-chip.current{background:#FFFBEB;border-color:#F59E0B;color:#92400E}
+.q-chip.locked{opacity:.65;cursor:not-allowed}
+
+.stage-wrap{
+  position:relative;border:3px solid var(--teal-dd);border-bottom-width:7px;
+  border-radius:22px;overflow:hidden;background:#08201D;
+}
+#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:60dvh;touch-action:none;cursor:pointer}
+.toast-layer{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  padding:7px 16px;border-radius:999px;font-weight:900;font-size:15px;
+  background:#FFFBEB;border:2px solid #F59E0B;color:#78350F;
+  pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:8;
+}
+.toast-layer.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999}
+
+.game-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hint-text{text-align:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+
+/* Modals */
+.modal{
+  position:fixed;inset:0;background:rgba(15,23,42,.64);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;
+}
+.modal-card{
+  width:min(980px,100%);max-height:94dvh;overflow:auto;
+  background:var(--surface);border:3px solid var(--teal-dd);border-bottom-width:7px;
+  border-radius:24px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;
+}
+.modal-card.sm{width:min(560px,100%)}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-bottom:8px;border-bottom:2px solid var(--border);
+}
+.q-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  background:var(--teal);color:#fff;font-weight:900;font-size:13.5px;
+}
+.q-badge.star{background:#B45309}
+.q-rule-banner{
+  background:var(--amber);border:2px solid #F59E0B;border-radius:12px;
+  padding:6px 12px;font-size:13px;font-weight:800;color:#92400E;text-align:center;
+}
+
+.q-grid{display:grid;grid-template-columns:1.08fr 1.12fr;gap:14px;align-items:stretch}
+.canvas-pane{
+  display:flex;flex-direction:column;gap:6px;
+  background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:10px;
+}
+.scratch-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tool-btn{
+  padding:4px 9px;border-radius:9px;border:2px solid var(--border);background:#fff;
+  font-size:12.5px;font-weight:800;color:var(--text);
+}
+.tool-btn.active{background:var(--mint);border-color:var(--teal);color:var(--teal-dd)}
+.scratch-wrap{
+  flex:1;min-height:240px;border-radius:12px;border:2px dashed #94A3B8;overflow:hidden;
+  background-color:#fff;
+  background-image:linear-gradient(to right,rgba(208,223,220,.7) 1px,transparent 1px),
+                   linear-gradient(to bottom,rgba(208,223,220,.7) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+#scratchCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+.work-pane{
+  display:flex;flex-direction:column;gap:10px;justify-content:space-between;
+  background:var(--mint-s);border:2px solid var(--mint-b);border-radius:16px;padding:12px 14px;
+}
+.q-expr{
+  text-align:center;font-size:clamp(20px,2.8vw,26px);font-weight:900;
+  color:var(--teal-dd);background:#fff;border:2px solid var(--mint-b);
+  border-radius:14px;padding:10px 10px;line-height:1.4;
+}
+.step-box{
+  display:flex;flex-direction:column;gap:6px;
+  background:#fff;border:2px solid var(--border);border-radius:13px;padding:9px 12px;
+  font-weight:800;font-size:15.5px;
+}
+.step-label{font-size:12.5px;font-weight:900;color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* Slash Drag-and-Drop Cancellation */
+.slash-dock{
+  display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:9px;
+  background:var(--bg);border:1.5px dashed var(--red);font-size:12px;color:var(--red);
+}
+.slash-token{
+  width:24px;height:24px;border-radius:6px;border:2px solid var(--red);
+  background:var(--red-s);color:var(--red);font-size:16px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;cursor:grab;user-select:none;
+}
+.cancel-wrap{
+  display:inline-flex;align-items:center;position:relative;padding:1px 3px;
+  border-radius:8px;cursor:pointer;border:1.5px dashed transparent;
+}
+.cancel-wrap:hover{border-color:var(--mint-b)}
+.cancel-val{position:relative;display:inline-block;padding:0 2px;font-size:19px;font-weight:900}
+.cancel-slash-mark{
+  position:absolute;left:-2px;right:-2px;top:50%;height:3px;
+  background:var(--red);border-radius:2px;transform:translateY(-50%) rotate(58deg);
+  display:none;pointer-events:auto;cursor:pointer;
+}
+.cancel-wrap.slashed .cancel-slash-mark{display:block}
+.cancel-circle-input{
+  width:0;height:28px;margin-left:0;padding:0;border-radius:50%;
+  border:0 solid var(--red);background:#fff;color:var(--red);
+  font-size:13.5px;font-weight:900;text-align:center;outline:none;
+  opacity:0;pointer-events:none;transition:width .18s ease,opacity .15s ease;
+}
+.cancel-wrap.slashed .cancel-circle-input{width:32px;margin-left:3px;border-width:2px;opacity:1;pointer-events:auto}
+.cancel-circle-input.ok{border-color:var(--green)!important;background:var(--green-s)!important;color:var(--green-d)!important}
+.cancel-circle-input.err{border-color:var(--red)!important;background:var(--red-s)!important;color:var(--red-d)!important}
+
+.math-inp{
+  width:56px;height:40px;text-align:center;font-size:18px;font-weight:900;
+  border:2px solid var(--mint-b);border-radius:10px;background:#fff;color:var(--text);outline:none;
+}
+.math-inp:focus,.math-inp.active-inp{border-color:var(--teal);background:#F0FDFA}
+.math-inp.ok{border-color:var(--green)!important;background:var(--green-s)!important;color:var(--green-d)!important}
+.math-inp.err{border-color:var(--red)!important;background:var(--red-s)!important;color:var(--red-d)!important}
+.frac-inp{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
+.frac-bar{width:58px;height:2.5px;background:var(--text);border-radius:2px}
+.mode-toggle{display:flex;justify-content:center;gap:8px;margin-top:4px}
+
+.feedback-bar{
+  min-height:52px;padding:9px 12px;border-radius:12px;font-size:13.5px;font-weight:800;
+  background:var(--surface-soft);color:var(--muted);border:2px solid var(--border);
+  line-height:1.45;
+}
+.feedback-bar.ok{background:var(--green-s);border-color:var(--green);color:var(--green-d)}
+.feedback-bar.err{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
+.feedback-bar.warn{background:var(--amber);border-color:#F59E0B;color:#92400E}
+
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shakeX .28s ease}
+
+/* Draggable Floating Virtual Keypad */
+#vpad{
+  position:fixed;right:18px;bottom:18px;z-index:250;width:258px;
+  background:#fff;border:3px solid var(--teal-dd);border-bottom-width:6px;
+  border-radius:18px;padding:8px;user-select:none;
+}
+.vpad-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:var(--mint);border:1.5px solid var(--mint-b);border-radius:11px;
+  padding:5px 8px;margin-bottom:7px;cursor:move;touch-action:none;
+  font-size:12.5px;font-weight:900;color:var(--teal-dd);
+}
+.vpad-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.vp-key{
+  height:38px;border:2px solid var(--border);border-bottom-width:4px;border-radius:10px;
+  background:var(--surface-soft);color:var(--text);font-size:16px;font-weight:900;
+}
+.vp-key:active{transform:translateY(2px);border-bottom-width:2px}
+
+/* Teacher Dashboard */
+#teacherView{display:flex;flex-direction:column;gap:12px}
+#gvAlertBanner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--red-s);border:2px solid var(--red);border-bottom-width:5px;
+  border-radius:16px;padding:10px 14px;color:var(--red-d);font-weight:800;font-size:14px;
+}
+.gv-layout{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+.gv-table-wrap{overflow:auto;border:2px solid var(--border);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
+.gv-student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:8px}
+.gv-s-card{
+  background:#fff;border:2px solid var(--border);border-bottom-width:4px;
+  border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;
+}
+.gv-ans-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  font-size:13px;padding:5px 8px;border-radius:10px;background:var(--bg);
+}
+.gv-val-chip{
+  display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:8px;
+  font-weight:800;border:1.5px solid var(--border);background:#fff;
+}
+.gv-val-chip.ok{background:var(--green-s);border-color:var(--green);color:var(--green-d)}
+.gv-val-chip.err{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
+.recent-item{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 8px;border-radius:10px;background:var(--mint-s);border:1.5px solid var(--mint-b);
+  font-size:13px;font-weight:800;margin-top:5px;
+}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+
+@media(max-width:900px){
+  #lobbyView,.q-grid,.gv-layout{grid-template-columns:1fr}
+  .scratch-wrap{min-height:190px}
+}
+@media(max-width:600px){
+  main{padding:8px}
+  .card-25,.guide-card{padding:12px}
+  .lobby-row{grid-template-columns:1fr}
+  .hud-bar{padding:6px 10px}
+  .pill{font-size:12.5px;padding:4px 9px}
+  #vpad{width:240px;right:8px;bottom:8px}
+}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png" alt="Spark Math"
+           onerror="this.style.display='none';document.getElementById('brandFallback').style.display='inline-flex'">
+      <span id="brandFallback" class="brand-fallback">SPARK MATH</span>
+      <span class="brand-title">Đào Vàng Multiplayer – Phép Chia Phân Số (58U2)</span>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill"><span id="fbDot" class="dot"></span><span id="fbText">Đang kết nối...</span></span>
+      <button id="knowledgeBtn" class="btn btn-soft btn-sm">📖 Kiến thức</button>
+      <button id="fxBtn" class="btn btn-soft btn-sm">✨ Hiệu ứng</button>
+      <button id="soundBtn" class="btn btn-soft btn-sm">🔊 Âm thanh</button>
+      <button id="gvOpenBtn" class="btn btn-gold btn-sm">🏫 Giáo viên</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOBBY + INSTRUCTIONS -->
+    <section id="lobbyView">
+      <div class="card-25" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="eyebrow">SPARK MATH • TOÁN 6 • BÀI 58U2</div>
+        <h1 class="hero-title">⛏ ĐÀO VÀNG MULTIPLAYER<br>PHÉP CHIA PHÂN SỐ</h1>
+        <p class="hero-sub">Cạnh tranh trên bảng xếp hạng chung bằng tổng điểm vàng thực nhận!</p>
+        <div class="field">
+          <label for="roomInput">Mã phòng học</label>
+          <input id="roomInput" maxlength="10" placeholder="Nhập mã phòng (VD: SM58U2)">
+        </div>
+        <div class="field">
+          <label for="nameInput">Họ và tên học sinh</label>
+          <input id="nameInput" maxlength="32" placeholder="Nhập họ và tên của em">
+        </div>
+        <div class="lobby-btns">
+          <button id="joinBtn" class="btn btn-primary">▶ VÀO PHÒNG CHỜ</button>
+          <div class="lobby-row">
+            <button id="demoBtn" class="btn btn-gold">🎮 Chơi thử ngay</button>
+            <button id="resetAllLobbyBtn" class="btn btn-soft">↺ Xóa dữ liệu cũ</button>
+          </div>
+        </div>
+        <p id="lobbyMsg" style="text-align:center;font-size:13px;font-weight:800;color:var(--red-d);margin-top:8px;min-height:18px"></p>
+      </div>
+
+      <div class="guide-card">
+        <h2>📘 Hướng dẫn chơi &amp; Điều khiển</h2>
+        <div class="guide-item">
+          <b>1. Cách thả móc câu:</b><br>
+          • <b>PC / Laptop:</b> Nhấn phím <span class="kbd">Space</span> hoặc click chuột vào màn hình hầm mỏ / nút <b>THẢ MÓC</b>.<br>
+          • <b>iPad / Máy tính bảng:</b> Chạm trực tiếp vào màn hình hầm mỏ hoặc nút <b>THẢ MÓC</b>.
+        </div>
+        <div class="guide-item">
+          <b>2. Cách trả lời &amp; rút gọn:</b><br>
+          • Các câu cơ bản có 3 bước: <b>Điền phân số nghịch đảo</b> → <b>Kéo/chạm dấu <code>\</code> rút gọn</b> → <b>Điền kết quả tối giản</b>.<br>
+          • Dùng <b>Bảng nháp ô li</b> bên trái và <b>Bàn phím ảo nổi</b> kéo thả được (không bị che màn hình trên máy tính bảng).
+        </div>
+        <div class="guide-item">
+          <b>3. Cơ chế giữ thưởng tại mốc câu hỏi:</b><br>
+          • Đúng ngay lần 1: nhận <b>100%</b> giá trị vật phẩm.<br>
+          • Sai lần 1, đúng lần 2: nhận <b>50%</b> giá trị vật phẩm.<br>
+          • Sai cả 2 lần: nhận <b>0 điểm</b> (không mất lượt, tiếp tục đào).<br>
+          • <i>Thiếu thao tác sẽ được nhắc, không bị trừ điểm!</i>
+        </div>
+        <div class="guide-item">
+          <b>4. Mẹo săn điểm cao:</b><br>
+          • Tránh thùng <b>TNT</b> vì nổ lan mất vật phẩm xung quanh.<br>
+          • Cục vàng khổng lồ kéo nặng nhưng được <b>500đ</b>, chuột chũi vàng di chuyển liên tục <b>500đ</b>!
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITING ROOM (MULTIPLAYER) -->
+    <section id="waitingView" class="card-25 hidden">
+      <div class="eyebrow">PHÒNG CHỜ • MULTIPLAYER</div>
+      <h2 style="font-size:26px;color:var(--teal-dd)">Mã phòng: <span id="waitRoomCode">----</span></h2>
+      <p style="color:var(--muted);margin-top:4px;font-weight:700">Đang chờ giáo viên bấm <b>Bắt đầu game</b>... (<span id="waitCount">0</span>/10 học sinh)</p>
+      <div id="waitPlayersList" class="wait-list"></div>
+      <button id="leaveWaitBtn" class="btn btn-soft btn-sm">← Rời phòng</button>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="hidden">
+      <div class="hud-bar">
+        <div class="hud-group">
+          <span class="pill">👤 <strong id="hudName">Học sinh</strong></span>
+          <span class="pill">⏱ <strong id="hudTimer">00:00</strong></span>
+          <span class="pill">🪝 Lượt đào: <strong id="hudGrabs">0</strong></span>
+        </div>
+        <div class="hud-group">
+          <span class="pill gold">🏆 Tổng điểm vàng: <strong id="hudGold">0</strong></span>
+          <button id="openRankBtn" class="btn btn-soft btn-sm">📊 Bảng xếp hạng</button>
+          <button id="resetAllBtn" class="btn btn-soft btn-sm">↺ Chơi lại</button>
+        </div>
+      </div>
+
+      <div class="milestone-strip">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="color:var(--teal-dd)">Thử thách:</span>
+          <div id="milestoneChips" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+        </div>
+        <span style="font-size:12px;color:var(--muted)"><b>Đúng lần 1: 100% · Đúng lần 2: 50% · Sai 2 lần: 0đ</b></span>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="stageToast" class="toast-layer"></div>
+      </div>
+
+      <div class="game-controls">
+        <button id="dropBtn" class="btn btn-gold" style="min-width:210px;font-size:17px">⬇ THẢ MÓC (SPACE)</button>
+        <button id="openPendingBtn" class="btn btn-primary hidden">📝 Mở câu hỏi hiện tại</button>
+      </div>
+      <p class="hint-text" id="gameHint">Chạm màn hình / nút THẢ MÓC (hoặc nhấn Space trên PC) để đào kho báu!</p>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacherView" class="hidden">
+      <div id="gvAlertBanner" class="hidden">
+        <span id="gvAlertText">⚠ Có học sinh vừa nộp bài sai!</span>
+        <button id="gvAlertDismiss" class="btn btn-danger btn-sm">Đã xem</button>
+      </div>
+
+      <div class="gv-layout">
+        <div class="card-25" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h2 style="font-size:20px;color:var(--teal-dd)">🏫 Giáo viên</h2>
+            <button id="gvBackBtn" class="btn btn-soft btn-sm">← Về Cổng HS</button>
+          </div>
+          <div class="field" style="margin:0">
+            <label>Tạo phòng mới (tối đa 10 HS)</label>
+            <input id="gvNewRoomInput" maxlength="8" placeholder="VD: SM58U2">
+          </div>
+          <button id="gvCreateRoomBtn" class="btn btn-primary">➕ Tạo phòng mới</button>
+
+          <div id="gvActiveRoomBox" class="hidden" style="background:var(--mint-s);border:2px solid var(--mint-b);border-radius:14px;padding:10px;text-align:center">
+            <div style="font-size:12px;font-weight:900;color:var(--teal)">MÃ PHÒNG</div>
+            <div id="gvRoomCodeBig" style="font-size:32px;font-weight:900;color:var(--teal-dd);letter-spacing:.08em">----</div>
+            <div id="gvRoomStatusBadge" style="font-size:12.5px;font-weight:800;color:var(--gold-dd);margin-bottom:8px">● Đang chờ</div>
+            <div style="display:grid;gap:6px">
+              <button id="gvStartGameBtn" class="btn btn-primary btn-sm">▶ BẮT ĐẦU GAME</button>
+              <button id="gvEndGameBtn" class="btn btn-danger btn-sm hidden">⏹ KẾT THÚC GAME</button>
+              <button id="gvCopyLinkBtn" class="btn btn-gold btn-sm">🔗 Sao chép link HS</button>
+              <button id="gvPreviewKeyBtn" class="btn btn-soft btn-sm">📋 Xem đề &amp; Đáp án</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin:6px 0 0">
+            <label>Vào lại phòng cũ</label>
+            <div style="display:flex;gap:6px">
+              <input id="gvOldRoomInput" maxlength="8" placeholder="Mã phòng">
+              <button id="gvLoadOldBtn" class="btn btn-soft btn-sm">Vào</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:13px;font-weight:900;color:var(--teal-dd)">Phòng gần đây</span>
+              <button id="gvClearRecentBtn" class="btn btn-soft btn-sm" style="padding:2px 8px;font-size:12px">Xóa tất cả</button>
+            </div>
+            <div id="gvRecentList"></div>
+          </div>
+          <p id="gvMsg" style="font-size:12.5px;font-weight:800;color:var(--teal-dd);min-height:16px"></p>
+        </div>
+
+        <div class="card-25" style="display:flex;flex-direction:column;gap:12px">
+          <h3 style="font-size:18px;color:var(--teal-dd)">🏆 Bảng xếp hạng trực tiếp (<span id="gvCount">0</span>/10)</h3>
+          <div class="gv-table-wrap">
+            <table>
+              <thead>
+                <tr><th>Hạng</th><th>Học sinh</th><th>IP / Máy</th><th>Tổng điểm vàng</th><th>Lượt đào</th><th>Tiến độ</th><th>Thời gian</th></tr>
+              </thead>
+              <tbody id="gvStudentRows">
+                <tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+              <h3 style="font-size:17px;color:var(--teal-dd)">Lịch sử nộp bài theo học sinh</h3>
+              <div class="filter-row" style="margin:0">
+                <button class="btn btn-soft btn-sm gv-flt active" data-f="all">Tất cả</button>
+                <button class="btn btn-soft btn-sm gv-flt" data-f="err">Chỉ câu Sai</button>
+                <button class="btn btn-soft btn-sm gv-flt" data-f="ok">Chỉ câu Đúng</button>
+              </div>
+            </div>
+            <div id="gvHistoryGrid" class="gv-student-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- QUESTION MODAL -->
+<div id="qModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span id="qBadge" class="q-badge">CÂU 1/8</span>
+        <span id="qPoints" style="font-weight:900;color:var(--gold-dd);font-size:14px">Phần thưởng: 0 điểm vàng</span>
+        <span id="qAttemptTag" style="font-size:13px;font-weight:900;color:var(--teal-dd)">Lần thử: 1/2</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button id="qCloseBtn" class="btn btn-soft btn-sm hidden">✕ Đóng</button>
+      </div>
+    </div>
+
+    <div class="q-rule-banner">
+      ⚠ Lưu ý: <b>Đúng lần 1 = 100%</b> · <b>Sai lần 1, đúng lần 2 = 50%</b> · <b>Sai cả 2 lần = 0 điểm</b>
+    </div>
+
+    <div class="q-grid">
+      <div class="canvas-pane">
+        <div class="scratch-bar">
+          <span style="font-size:13px;font-weight:900;color:var(--teal-dd)">✏ Bảng nháp</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="tool-btn active" data-tool="pen">Bút mảnh</button>
+            <button class="tool-btn" data-tool="bold">Bút đậm</button>
+            <button class="tool-btn" data-tool="eraser">Tẩy</button>
+            <button id="clearScratchBtn" class="tool-btn">Xóa nháp</button>
+          </div>
+        </div>
+        <div class="scratch-wrap" id="scratchWrap"><canvas id="scratchCanvas"></canvas></div>
+      </div>
+
+      <div class="work-pane">
+        <div>
+          <div id="qExpr" class="q-expr"></div>
+          <div id="qWorkArea" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div id="qFeedback" class="feedback-bar">Hoàn thành các bước rồi bấm Kiểm tra / Nộp bài.</div>
+          <div style="display:flex;gap:8px">
+            <button id="qSubmitBtn" class="btn btn-primary" style="flex:1">✓ Kiểm tra / Nộp bài</button>
+            <button id="qContinueBtn" class="btn btn-gold hidden" style="flex:1">Tiếp tục đào vàng →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD MODAL (STUDENT) -->
+<div id="rankModal" class="modal hidden">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h3 style="color:var(--teal-dd)">🏆 Bảng xếp hạng trực tiếp</h3>
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('rankModal').classList.add('hidden')">✕</button>
+    </div>
+    <div class="gv-table-wrap">
+      <table>
+        <thead><tr><th>Hạng</th><th>Học sinh</th><th>Tổng điểm vàng</th></tr></thead>
+        <tbody id="studentRankBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- KNOWLEDGE MODAL -->
+<div id="knowledgeModal" class="modal hidden">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h3 style="color:var(--teal-dd)">📖 Kiến thức nền: Phép chia phân số</h3>
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('knowledgeModal').classList.add('hidden')">✕</button>
+    </div>
+    <div style="display:grid;gap:10px;font-size:15px">
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>1. Nghịch đảo:</span> <span>Nghịch đảo của ${fracHTML("a","b")} là ${fracHTML("b","a")}</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>2. Quy tắc chia:</span> <span>${fracHTML("a","b")} : ${fracHTML("c","d")} = ${fracHTML("a","b")} · ${fracHTML("d","c")}</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>3. Quy tắc dấu:</span> <span>(−) : (−) = (+) &nbsp; (+) : (−) = (−)</span></div>
+      <div class="step-box" style="flex-direction:row;justify-content:space-between"><span>4. Lưu ý:</span> <span>Chỉ nghịch đảo số chia (phân số thứ hai)!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANSWER KEY MODAL (GV) -->
+<div id="keyModal" class="modal hidden">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h3 style="color:var(--teal-dd)">📋 Đề bài &amp; Đáp án (8 câu)</h3>
+      <button class="btn btn-soft btn-sm" onclick="document.getElementById('keyModal').classList.add('hidden')">✕</button>
+    </div>
+    <div id="keyList" style="display:grid;gap:8px;font-size:14px"></div>
+  </div>
+</div>
+
+<!-- FLOATING DRAGGABLE VIRTUAL KEYPAD -->
+<div id="vpad" class="hidden">
+  <div class="vpad-head" id="vpadHandle">
+    <span>:: Bàn phím (Kéo thả)</span>
+    <button id="vpadClose" class="tool-btn" style="padding:2px 7px">×</button>
+  </div>
+  <div id="vpadModeWrap" class="hidden" style="margin-bottom:6px;text-align:center">
+    <button id="vpadModeBtn" class="btn btn-soft btn-sm" style="width:100%">Viết số nguyên</button>
+  </div>
+  <div class="vpad-grid">
+    <button class="vp-key" data-k="1">1</button>
+    <button class="vp-key" data-k="2">2</button>
+    <button class="vp-key" data-k="3">3</button>
+    <button class="vp-key" data-k="4">4</button>
+    <button class="vp-key" data-k="5">5</button>
+    <button class="vp-key" data-k="-">−</button>
+    <button class="vp-key" data-k="6">6</button>
+    <button class="vp-key" data-k="7">7</button>
+    <button class="vp-key" data-k="8">8</button>
+    <button class="vp-key" data-k="9">9</button>
+    <button class="vp-key" data-k="0">0</button>
+    <button class="vp-key" data-k="BS">⌫</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getDatabase, ref, get, set, push, update as fbUpdate, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBr5EuUIWRmwLYAHsKpvFbFkSNUeHvqxMk",
+  authDomain: "gamec6-1ca83.firebaseapp.com",
+  databaseURL: "https://gamec6-1ca83-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gamec6-1ca83",
+  storageBucket: "gamec6-1ca83.firebasestorage.app",
+  messagingSenderId: "730994948854",
+  appId: "1:730994948854:web:0635a6dc9a9e44b1408ad7"
+};
+
+let db = null, auth = null, activeRoomUnsub = null, studentRoomUnsub = null;
+const fbDot = document.getElementById("fbDot");
+const fbText = document.getElementById("fbText");
+function setFbStatus(ok, txt){ fbDot.className = "dot " + (ok ? "ok" : "err"); fbText.textContent = txt; }
+
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getDatabase(app);
+  onAuthStateChanged(auth, u => { if (u) setFbStatus(true, "Đã kết nối Firebase"); });
+} catch (e) { setFbStatus(false, "Ngoại tuyến"); }
+
+window.FirebaseBridge = {
+  async ensureAuth(){
+    if (!auth) throw new Error("Firebase chưa sẵn sàng");
+    if (auth.currentUser) return auth.currentUser;
+    const res = await signInAnonymously(auth);
+    return res.user;
+  },
+  async createRoom(code, payload){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/meta`), payload); },
+  async updateRoomStatus(code, status){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { status, updated_at: Date.now() }); },
+  async loadRoomMeta(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/meta`)); return s.exists() ? s.val() : null; },
+  async loadRoomStudents(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/students`)); return s.exists() ? s.val() : {}; },
+  async saveStudentProgress(code, studentId, data){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/students/${studentId}`), data); },
+  async appendAnswer(code, studentId, ans){ await this.ensureAuth(); return push(ref(db, `rooms/${code}/students/${studentId}/answers`), ans); },
+  watchRoom(code, cb){
+    if (activeRoomUnsub) { activeRoomUnsub(); activeRoomUnsub = null; }
+    const unsub = onValue(ref(db, `rooms/${code}`), snap => cb(snap.exists() ? snap.val() : null));
+    activeRoomUnsub = unsub;
+    return unsub;
+  },
+  watchRoomForStudent(code, cb){
+    if (studentRoomUnsub) { studentRoomUnsub(); studentRoomUnsub = null; }
+    const unsub = onValue(ref(db, `rooms/${code}`), snap => cb(snap.exists() ? snap.val() : null));
+    studentRoomUnsub = unsub;
+    return unsub;
+  }
+};
+if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbStatus(false, "Chế độ ngoại tuyến"));
+</script>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "sparkmath_58u2_multiplayer_v1";
+const RECENT_ROOMS_KEY = "sparkmath_58u2_recent_rooms";
+const DEVICE_KEY = "sparkmath_device_id";
+const MAX_STUDENTS = 10;
+const IS_DESKTOP_FINE = window.matchMedia && window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+
+function escapeHtml(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fracHTML(n, d, sm){ return `<span class="frac${sm?" sm":""}"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function fmtTime(sec){const m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");return `${m}:${s}`}
+
+/* 8 QUESTIONS — Milestones: 2, 5, 7, 10, 12, 15, 16, 20 */
+const QUESTIONS = [
+  {
+    id: 1, milestone: 2, type: "free", star: false,
+    exprHtml: `Tìm phân số nghịch đảo của ${fracHTML("−3","7")}`,
+    exprPlain: "Nghịch đảo của -3/7",
+    ansNum: -7, ansDen: 3, ansMode: "frac",
+    fixExplain: "Đổi chỗ tử và mẫu rồi đưa dấu âm lên tử: nghịch đảo của −3/7 là −7/3."
+  },
+  {
+    id: 2, milestone: 5, type: "basic3", star: false,
+    exprHtml: `${fracHTML("−8","9")} : ${fracHTML("4","3")}`,
+    exprPlain: "(-8/9) : (4/3)",
+    recipLeft: fracHTML("−8","9",true) + " ·",
+    recipAns: { num: 3, den: 4 },
+    reduceSpec: {
+      numParts: [{ key:"a1", val:"−8", expected:"-2" }, { txt:"·" }, { key:"a2", val:"3", expected:"1" }],
+      denParts: [{ key:"a3", val:"9", expected:"3" }, { txt:"·" }, { key:"a4", val:"4", expected:"1" }]
+    },
+    ansNum: -2, ansDen: 3, ansMode: "frac",
+    fixExplain: "Nhân nghịch đảo 3/4, rút gọn −8 với 4 (−2, 1) và 3 với 9 (1, 3). Kết quả đúng: −2/3."
+  },
+  {
+    id: 3, milestone: 7, type: "basic3", star: false,
+    exprHtml: `(−2) : ${fracHTML("2","5")}`,
+    exprPlain: "(-2) : (2/5)",
+    recipLeft: fracHTML("−2","1",true) + " ·",
+    recipAns: { num: 5, den: 2 },
+    reduceSpec: {
+      numParts: [{ key:"b1", val:"−2", expected:"-1" }, { txt:"· 5" }],
+      denParts: [{ txt:"1 ·" }, { key:"b2", val:"2", expected:"1" }]
+    },
+    ansNum: -5, ansDen: 1, ansMode: "int",
+    fixExplain: "Viết (−2) = −2/1, nhân nghịch đảo 5/2, rút gọn −2 với 2 (−1, 1). Kết quả đúng: −5."
+  },
+  {
+    id: 4, milestone: 10, type: "basic3", star: false,
+    exprHtml: `${fracHTML("−4","7")} : (−2)`,
+    exprPlain: "(-4/7) : (-2)",
+    recipLeft: fracHTML("−4","7",true) + " ·",
+    recipAns: { num: -1, den: 2 },
+    reduceSpec: {
+      numParts: [{ key:"c1", val:"4", expected:"2" }, { txt:"· 1" }],
+      denParts: [{ txt:"7 ·" }, { key:"c2", val:"2", expected:"1" }]
+    },
+    ansNum: 2, ansDen: 7, ansMode: "frac",
+    fixExplain: "Nghịch đảo của (−2) là −1/2 (hoặc 1/−2). Hai dấu âm thành dương; rút gọn 4 với 2 được 2/7."
+  },
+  {
+    id: 5, milestone: 12, type: "free", star: false,
+    exprHtml: `${fracHTML("−3","5")} : ${fracHTML("−9","10")}`,
+    exprPlain: "(-3/5) : (-9/10)",
+    ansNum: 2, ansDen: 3, ansMode: "frac",
+    fixExplain: "Đổi thành (−3/5)·(−10/9). Hai dấu âm thành dương, rút gọn được 2/3."
+  },
+  {
+    id: 6, milestone: 15, type: "free", star: false,
+    exprHtml: `Tìm x, biết: ${fracHTML("2","3")} · x = ${fracHTML("−4","5")}`,
+    exprPlain: "(2/3)·x = -4/5",
+    ansNum: -6, ansDen: 5, ansMode: "frac",
+    fixExplain: "x = (−4/5) : (2/3) = (−4/5)·(3/2) = −6/5."
+  },
+  {
+    id: 7, milestone: 16, type: "free", star: false,
+    exprHtml: `HCN có diện tích ${fracHTML("3","4")} m², chiều dài ${fracHTML("9","8")} m. Tính chiều rộng (m)?`,
+    exprPlain: "Chiều rộng HCN (3/4 : 9/8)",
+    ansNum: 2, ansDen: 3, ansMode: "frac",
+    fixExplain: "Chiều rộng = Diện tích : Chiều dài = (3/4) : (9/8) = (3/4)·(8/9) = 2/3 (m)."
+  },
+  {
+    id: 8, milestone: 20, type: "free", star: true,
+    exprHtml: `Tìm x, biết: x : ${fracHTML("−5","6")} = ${fracHTML("12","25")}`,
+    exprPlain: "x : (-5/6) = 12/25",
+    ansNum: -2, ansDen: 5, ansMode: "frac",
+    fixExplain: "x = (12/25) · (−5/6). Rút gọn 12 với 6 (2, 1) và −5 với 25 (−1, 5) được x = −2/5."
+  }
+];
+
+/* Audio */
+let soundOn = true, fxOn = true, audioCtx = null;
+function playTone(type){
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (type === "ok"){
+      osc.type = "triangle"; osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now+.08); osc.frequency.setValueAtTime(784, now+.16);
+      g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now+.35);
+      osc.start(now); osc.stop(now+.36);
+    } else if (type === "err"){
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(160, now+.2);
+      g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now+.22);
+      osc.start(now); osc.stop(now+.23);
+    } else if (type === "gold"){
+      osc.type = "sine"; osc.frequency.setValueAtTime(880, now); osc.frequency.exponentialRampToValueAtTime(1180, now+.12);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now+.2);
+      osc.start(now); osc.stop(now+.21);
+    } else if (type === "boom"){
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(35, now+.42);
+      g.gain.setValueAtTime(0.26, now); g.gain.exponentialRampToValueAtTime(0.001, now+.45);
+      osc.start(now); osc.stop(now+.46);
+    } else if (type === "strain"){
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(95, now); osc.frequency.linearRampToValueAtTime(72, now+.16);
+      g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now+.18);
+      osc.start(now); osc.stop(now+.19);
+    } else {
+      osc.type = "triangle"; osc.frequency.setValueAtTime(340, now);
+      g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now+.1);
+      osc.start(now); osc.stop(now+.11);
+    }
+  } catch(e){}
+}
+
+let confettiRaf = null;
+function fireConfetti(){
+  if (!fxOn) return;
+  const c = $("confettiCanvas"), ctx = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ["#005B4F","#FFC857","#16A34A","#F59E0B","#1D4ED8","#DC2626"];
+  const ps = Array.from({length:65}, () => ({
+    x: c.width/2 + (Math.random()-.5)*180, y: c.height*0.42,
+    vx: (Math.random()-.5)*12, vy: -Math.random()*11-3,
+    r: 4+Math.random()*5, col: colors[Math.floor(Math.random()*colors.length)], life: 42
+  }));
+  if (confettiRaf) cancelAnimationFrame(confettiRaf);
+  function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    let alive = 0;
+    ps.forEach(p => {
+      if (p.life<=0) return;
+      alive++; p.x+=p.vx; p.y+=p.vy; p.vy+=0.35; p.life--;
+      ctx.globalAlpha = Math.max(0, p.life/42); ctx.fillStyle = p.col;
+      ctx.fillRect(p.x, p.y, p.r, p.r*0.7);
+    });
+    ctx.globalAlpha = 1;
+    if (alive>0) confettiRaf = requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  tick();
+}
+
+function getDeviceId(){
+  try {
+    let d = localStorage.getItem(DEVICE_KEY);
+    if (!d) { d = "DEV-" + Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem(DEVICE_KEY, d); }
+    return d;
+  } catch(e){ return "DEV-LOCAL"; }
+}
+async function getPublicIp(){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const r = await fetch("https://api.ipify.org?format=json", { signal: ctrl.signal });
+    clearTimeout(t);
+    const j = await r.json();
+    return j.ip || "LOCAL";
+  } catch(e){ clearTimeout(t); return "LOCAL"; }
+}
+
+const urlParams = new URLSearchParams(location.search);
+const paramRoom = (urlParams.get("room") || "").trim().toUpperCase();
+if (paramRoom) { $("roomInput").value = paramRoom; $("gvOpenBtn").classList.add("hidden"); }
+
+let state = {
+  mode: "demo", room: "", studentId: "", name: "", ipLabel: "LOCAL",
+  grabs: 0, goldScore: 0, elapsed: 0, gameStarted: false, gameFinished: false,
+  solved: {}, attempts: {}, pendingQ: null, pendingItem: null, lastAnswers: {}, scratchData: {},
+  slashed: {}, slashVals: {}, activeQ: null, ansMode: "frac",
+  roomDataCache: null
+};
+let timerInt = null, lastClickTs = 0;
+function debounceClick(){ const n=Date.now(); if(n-lastClickTs<180) return false; lastClickTs=n; return true; }
+
+function persistState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      grabs: state.grabs, goldScore: state.goldScore, elapsed: state.elapsed,
+      solved: state.solved, attempts: state.attempts, pendingQ: state.pendingQ,
+      pendingItem: state.pendingItem, lastAnswers: state.lastAnswers, scratchData: state.scratchData,
+      slashed: state.slashed, slashVals: state.slashVals, name: state.name, room: state.room
+    }));
+  } catch(e){}
+}
+function loadPersisted(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d && typeof d === "object") Object.assign(state, {
+      grabs: d.grabs||0, goldScore: d.goldScore||0, elapsed: d.elapsed||0,
+      solved: d.solved||{}, attempts: d.attempts||{}, pendingQ: d.pendingQ||null,
+      pendingItem: d.pendingItem||null, lastAnswers: d.lastAnswers||{}, scratchData: d.scratchData||{},
+      slashed: d.slashed||{}, slashVals: d.slashVals||{}
+    });
+    if (!$("nameInput").value && d.name) $("nameInput").value = d.name;
+  } catch(e){}
+}
+loadPersisted();
+
+function startTimer(){
+  if (timerInt) clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    if (state.gameFinished) return;
+    state.elapsed++;
+    $("hudTimer").textContent = fmtTime(state.elapsed);
+  }, 1000);
+}
+
+function updateHUD(){
+  $("hudName").textContent = state.name || "Học sinh";
+  $("hudTimer").textContent = fmtTime(state.elapsed);
+  $("hudGrabs").textContent = state.grabs;
+  $("hudGold").textContent = state.goldScore;
+  $("openPendingBtn").classList.toggle("hidden", !state.pendingQ);
+
+  const box = $("milestoneChips"); box.innerHTML = "";
+  QUESTIONS.forEach(q => {
+    const st = state.solved[q.id];
+    const isPending = state.pendingQ === q.id;
+    const btn = document.createElement("button");
+    btn.className = "q-chip " + (st === "lost" ? "lost" : (st ? "done" : (isPending ? "current" : "locked")));
+    btn.textContent = st === "lost" ? `✕ C${q.id}` : (st ? `✓ C${q.id}` : (isPending ? `▶ C${q.id}` : `🔒 C${q.id}`));
+    btn.disabled = !(st || isPending);
+    btn.onclick = () => { if (st || isPending) openQuestion(q.id); };
+    box.appendChild(btn);
+  });
+}
+
+function showToast(msg){
+  const t = $("stageToast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ==================== VIVID GOLD MINER CANVAS ==================== */
+const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
+let raf = 0, lastT = 0, angle = 0.2, angleDir = 1;
+let hook = { tipX: 480, tipY: 132, len: 30, mode: "swing", launchAngle: 0, caught: null };
+let treasures = [], obstacles = [], critters = [], blasts = [], strainTick = 0;
+
+const ITEM_SPECS = [
+  { kind: "gold_s", label: "Cục vàng nhỏ", pts: 50, r: 16, weight: 0.58, col: "#FACC15", col2: "#FEF9C3" },
+  { kind: "gold_m", label: "Cục vàng vừa", pts: 100, r: 26, weight: 0.42, col: "#F59E0B", col2: "#FDE68A" },
+  { kind: "gold_l", label: "Cục vàng khổng lồ", pts: 500, r: 42, weight: 0.14, col: "#D97706", col2: "#FCD34D" },
+  { kind: "diamond", label: "Kim cương", pts: 200, r: 21, weight: 0.52, col: "#22D3EE", col2: "#ECFEFF" },
+  { kind: "bag", label: "Túi kho báu", pts: 150, r: 25, weight: 0.44, col: "#EA580C", col2: "#FFEDD5" }
+];
+
+function rand(a,b){ return Math.random()*(b-a)+a; }
+function spawnMineWorld(){
+  treasures = []; obstacles = []; critters = [];
+  const counts = [
+    ITEM_SPECS[0], ITEM_SPECS[0], ITEM_SPECS[0],
+    ITEM_SPECS[1], ITEM_SPECS[1], ITEM_SPECS[1],
+    ITEM_SPECS[2], ITEM_SPECS[2],
+    ITEM_SPECS[3], ITEM_SPECS[3], ITEM_SPECS[3],
+    ITEM_SPECS[4], ITEM_SPECS[4]
+  ];
+  counts.forEach((sp, i) => {
+    let x, y, ok, tries = 0;
+    do {
+      x = rand(80, 880);
+      y = sp.kind === "gold_l" ? rand(330, 470) : rand(225, 470);
+      ok = true; tries++;
+      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < t.r + sp.r + 18) { ok = false; break; }
+    } while (!ok && tries < 60);
+    treasures.push({ id: i, x, y, ...sp, taken: false, phase: rand(0, 6.28) });
+  });
+  for (let i = 0; i < 4; i++){
+    let x, y, ok, tries = 0;
+    do {
+      x = rand(95, 865); y = rand(220, 470); ok = true; tries++;
+      for (const t of treasures) if (Math.hypot(t.x-x, t.y-y) < t.r + 36) ok = false;
+      for (const o of obstacles) if (Math.hypot(o.x-x, o.y-y) < 70) ok = false;
+    } while (!ok && tries < 40);
+    obstacles.push({ x, y, r: i % 2 === 0 ? 22 : 27, bomb: i % 2 === 0 });
+  }
+  critters.push({ x: 160, y: 270, vx: 0.085, r: 22, pts: 500, weight: 0.45, taken: false, label: "Chuột chũi vàng" });
+  critters.push({ x: 760, y: 395, vx: -0.072, r: 22, pts: 500, weight: 0.45, taken: false, label: "Chuột chũi vàng" });
+}
+
+function drawGoldNugget(r, col, col2){
+  ctx.fillStyle = "#92400E";
+  ctx.beginPath();
+  ctx.moveTo(-r*0.8, -r*0.2); ctx.lineTo(-r*0.35, -r*0.85); ctx.lineTo(r*0.45, -r*0.75);
+  ctx.lineTo(r*0.9, -r*0.1); ctx.lineTo(r*0.7, r*0.72); ctx.lineTo(-r*0.15, r*0.88);
+  ctx.lineTo(-r*0.82, r*0.45); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(-r*0.72, -r*0.22); ctx.lineTo(-r*0.3, -r*0.75); ctx.lineTo(r*0.4, -r*0.66);
+  ctx.lineTo(r*0.8, -r*0.12); ctx.lineTo(r*0.62, r*0.62); ctx.lineTo(-r*0.12, r*0.76);
+  ctx.lineTo(-r*0.72, r*0.38); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = col2;
+  ctx.beginPath(); ctx.ellipse(-r*0.22, -r*0.28, r*0.32, r*0.18, -0.4, 0, Math.PI*2); ctx.fill();
+}
+
+function drawMole(x, y, dir, time){
+  ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1);
+  const bob = fxOn ? Math.sin(time/120) * 2.5 : 0;
+  ctx.fillStyle = "#78350F"; ctx.beginPath(); ctx.ellipse(0, 4+bob, 22, 16, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#B45309"; ctx.beginPath(); ctx.ellipse(0, 1+bob, 18, 13, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#22D3EE"; ctx.beginPath(); ctx.moveTo(-4, -15+bob); ctx.lineTo(4, -8+bob); ctx.lineTo(-4, -1+bob); ctx.lineTo(-12, -8+bob); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(10, -6+bob, 10, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(16, -9+bob, 3.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(12, 0+bob, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#FDA4AF"; ctx.beginPath(); ctx.arc(20, 4+bob, 3.5, 0, Math.PI*2); ctx.fill();
+  const leg = fxOn ? Math.sin(time/90) * 4 : 0;
+  ctx.fillStyle = "#FDE68A";
+  ctx.beginPath(); ctx.ellipse(-10+leg, 17, 6, 4, 0, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(8-leg, 17, 6, 4, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawTreasure(t, time){
+  ctx.save();
+  ctx.translate(t.x, t.y + (fxOn && t.kind === "diamond" ? Math.sin(time/280 + t.phase)*3 : 0));
+  if (t.kind.startsWith("gold_")) drawGoldNugget(t.r, t.col, t.col2);
+  else if (t.kind === "diamond"){
+    ctx.fillStyle = t.col;
+    ctx.beginPath(); ctx.moveTo(0,-t.r); ctx.lineTo(t.r*0.95,-t.r*0.15); ctx.lineTo(0,t.r); ctx.lineTo(-t.r*0.95,-t.r*0.15); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = t.col2;
+    ctx.beginPath(); ctx.moveTo(0,-t.r*0.65); ctx.lineTo(t.r*0.45,-t.r*0.15); ctx.lineTo(0,t.r*0.18); ctx.lineTo(-t.r*0.45,-t.r*0.15); ctx.closePath(); ctx.fill();
+  } else if (t.kind === "bag"){
+    ctx.fillStyle = "#9A3412"; ctx.beginPath(); ctx.arc(0, 5, t.r*0.86, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = t.col; ctx.beginPath(); ctx.arc(0, 2, t.r*0.78, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#F59E0B"; ctx.fillRect(-10, -t.r*0.88, 20, 8);
+    ctx.fillStyle = "#FFF"; ctx.font = "900 18px sans-serif"; ctx.textAlign="center"; ctx.fillText("?", 0, 9);
+  } else if (t.kind === "mole") drawMole(0, 0, t.vx >= 0 ? 1 : -1, time);
+  ctx.restore();
+}
+
+function drawObstacle(o){
+  ctx.save(); ctx.translate(o.x, o.y);
+  if (o.bomb){
+    ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(0, 3, 19, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#DC2626"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#F97316"; ctx.beginPath(); ctx.arc(10, -16, 5.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(10, -16, 2.5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "900 14px sans-serif"; ctx.textAlign="center"; ctx.fillText("TNT", 0, 8);
+  } else {
+    ctx.fillStyle = "#475569";
+    ctx.beginPath(); ctx.moveTo(-25,8); ctx.lineTo(-18,-18); ctx.lineTo(10,-22); ctx.lineTo(28,-4); ctx.lineTo(20,18); ctx.lineTo(-10,20); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#94A3B8";
+    ctx.beginPath(); ctx.moveTo(-14,-12); ctx.lineTo(8,-16); ctx.lineTo(14,-3); ctx.lineTo(-8,-1); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function renderMine(time){
+  const sky = ctx.createLinearGradient(0, 0, 0, 128);
+  sky.addColorStop(0, "#004038"); sky.addColorStop(1, "#005B4F");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 960, 128);
+
+  ctx.fillStyle = "#047857";
+  ctx.beginPath(); ctx.moveTo(0, 128); ctx.quadraticCurveTo(220, 74, 480, 120); ctx.quadraticCurveTo(750, 70, 960, 118); ctx.lineTo(960, 128); ctx.fill();
+  ctx.fillStyle = "#10B981"; ctx.fillRect(0, 118, 960, 12);
+
+  const dirt = ctx.createLinearGradient(0, 128, 0, 540);
+  dirt.addColorStop(0, "#92400E"); dirt.addColorStop(0.28, "#78350F"); dirt.addColorStop(0.7, "#451A03"); dirt.addColorStop(1, "#291002");
+  ctx.fillStyle = dirt; ctx.fillRect(0, 128, 960, 412);
+
+  ctx.fillStyle = "rgba(253,230,138,0.08)";
+  for (let i=0; i<22; i++) ctx.beginPath(), ctx.arc((i*97)%940 + 10, 165 + ((i*67)%340), 4 + (i%3)*3, 0, Math.PI*2), ctx.fill();
+
+  ctx.fillStyle = "#78350F"; ctx.fillRect(425, 102, 110, 18);
+  ctx.fillStyle = "#F59E0B"; ctx.fillRect(430, 95, 100, 9);
+  ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(445, 120, 9, 0, 7); ctx.arc(515, 120, 9, 0, 7); ctx.fill();
+  ctx.fillStyle = "#005B4F"; ctx.beginPath(); ctx.arc(480, 82, 15, 0, 7); ctx.fill();
+  ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(480, 62, 12, 0, 7); ctx.fill();
+  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(480, 59, 13, Math.PI, 0); ctx.fill();
+
+  // Score board directly in top-left corner of the game canvas
+  ctx.save();
+  ctx.fillStyle = "rgba(0, 46, 40, 0.9)";
+  ctx.strokeStyle = "#FFC857";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(18, 16, 210, 78, 14);
+  else ctx.rect(18, 16, 210, 78);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#C7EBE4"; ctx.font = "800 13px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("TỔNG ĐIỂM VÀNG", 34, 41);
+  ctx.fillStyle = "#FFC857"; ctx.font = "900 32px sans-serif";
+  ctx.fillText(String(state.goldScore), 34, 78);
+  ctx.restore();
+
+  treasures.forEach(t => { if (!t.taken) drawTreasure(t, time); });
+  obstacles.forEach(drawObstacle);
+  critters.forEach(c => { if (!c.taken) drawMole(c.x, c.y, c.vx >= 0 ? 1 : -1, time); });
+  blasts.forEach(b => {
+    ctx.save(); ctx.globalAlpha = Math.max(0, b.life / 24); ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r * (1 + (24 - b.life) * 0.08), 0, Math.PI*2); ctx.fill(); ctx.restore();
+  });
+
+  ctx.fillStyle = "#FFC857"; ctx.beginPath(); ctx.arc(480, 114, 15, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = "#FEF08A"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(480, 118); ctx.lineTo(hook.tipX, hook.tipY); ctx.stroke();
+
+  if (hook.caught){ const c = hook.caught; c.x = hook.tipX; c.y = hook.tipY + 12; drawTreasure(c, time); }
+
+  ctx.save(); ctx.translate(hook.tipX, hook.tipY);
+  const rot = hook.mode === "swing" ? -angle : Math.atan2(hook.tipY - 118, hook.tipX - 480) - Math.PI/2;
+  ctx.rotate(rot); ctx.strokeStyle = "#F1F5F9"; ctx.lineWidth = 5.5;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,13);
+  ctx.quadraticCurveTo(-5,25,-15,21); ctx.moveTo(0,13); ctx.quadraticCurveTo(5,25,15,21); ctx.stroke();
+  ctx.restore();
+}
+
+function updateMine(dt){
+  if (state.gameFinished || state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
+  blasts.forEach(b => b.life--); blasts = blasts.filter(b => b.life > 0);
+  critters.forEach(c => { if (c.taken) return; c.x += c.vx * dt; if (c.x < 70 || c.x > 890) c.vx *= -1; });
+
+  if (hook.mode === "swing"){
+    angle += 0.0011 * dt * angleDir;
+    if (angle > 1.42 || angle < -1.42) angleDir *= -1;
+    hook.tipX = 480 + Math.sin(angle) * 34; hook.tipY = 124 + Math.cos(angle) * 26;
+  } else if (hook.mode === "out"){
+    hook.len += dt * 0.56;
+    hook.tipX = 480 + Math.sin(hook.launchAngle) * hook.len; hook.tipY = 118 + Math.cos(hook.launchAngle) * hook.len;
+    if (hook.tipX < 20 || hook.tipX > 940 || hook.tipY > 515) hook.mode = "return";
+    else {
+      const hitC = critters.find(c => !c.taken && Math.hypot(c.x - hook.tipX, c.y - hook.tipY) < c.r + 14);
+      if (hitC){ hitC.taken = true; hook.caught = { ...hitC, kind:"mole" }; hook.mode = "return"; playTone("gold"); }
+      else {
+        const hitT = treasures.find(t => !t.taken && Math.hypot(t.x - hook.tipX, t.y - hook.tipY) < t.r + 12);
+        if (hitT){ hitT.taken = true; hook.caught = { ...hitT }; hook.mode = "return"; playTone("click"); }
+        else {
+          const hitO = obstacles.find(o => Math.hypot(o.x - hook.tipX, o.y - hook.tipY) < o.r + 10);
+          if (hitO){
+            hook.mode = "return";
+            if (hitO.bomb){
+              playTone("boom"); const blastR = 135;
+              blasts.push({ x: hitO.x, y: hitO.y, r: 42, life: 24, color: "#F97316" });
+              blasts.push({ x: hitO.x, y: hitO.y, r: 22, life: 18, color: "#FEF08A" });
+              let destroyed = 0;
+              treasures.forEach(t => { if (!t.taken && Math.hypot(t.x-hitO.x, t.y-hitO.y) <= blastR){ t.taken = true; destroyed++; blasts.push({x:t.x,y:t.y,r:16,life:16,color:"#FACC15"}); }});
+              critters.forEach(c => { if (!c.taken && Math.hypot(c.x-hitO.x, c.y-hitO.y) <= blastR){ c.taken = true; destroyed++; blasts.push({x:c.x,y:c.y,r:16,life:16,color:"#FACC15"}); }});
+              obstacles = obstacles.filter(o => o !== hitO);
+              showToast(`💥 BOOM! Nổ mất ${destroyed} vật phẩm xung quanh!`);
+            } else { playTone("click"); showToast("🪨 Trúng đá rồi! Thả lại nhé."); }
+          }
+        }
+      }
+    }
+  } else if (hook.mode === "return"){
+    const dx = 480 - hook.tipX, dy = 118 - hook.tipY, d = Math.hypot(dx, dy);
+    const speed = hook.caught ? (hook.caught.weight || 0.4) : 0.72;
+    if (hook.caught && hook.caught.weight <= 0.25){ strainTick += dt; if (strainTick > 380){ strainTick = 0; playTone("strain"); } }
+    const step = dt * speed;
+    if (d <= step + 10){
+      const caught = hook.caught; hook.caught = null; hook.mode = "swing"; hook.len = 30; hook.tipX = 480; hook.tipY = 148;
+      if (caught) handleTreasureCollected(caught);
+    } else { hook.tipX += dx/d * step; hook.tipY += dy/d * step; }
+  }
+}
+
+function gameLoop(t){ const dt = Math.min(40, t - lastT || 16); lastT = t; updateMine(dt); renderMine(t); raf = requestAnimationFrame(gameLoop); }
+
+function dropHook(){
+  if (!debounceClick() || state.gameFinished) return;
+  if ($("gameView").classList.contains("hidden") || !$("qModal").classList.contains("hidden")) return;
+  if (state.pendingQ){ openQuestion(state.pendingQ); return; }
+  if (hook.mode !== "swing") return;
+  hook.mode = "out"; hook.len = 24; hook.launchAngle = angle; playTone("click");
+}
+canvas.addEventListener("pointerdown", e => { e.preventDefault(); dropHook(); });
+
+function handleTreasureCollected(item){
+  state.grabs++;
+  playTone("gold");
+  if (treasures.filter(t => !t.taken).length < 4) spawnMineWorld();
+  const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
+  if (qMatch){
+    state.pendingQ = qMatch.id;
+    state.pendingItem = { label: item.label, pts: item.pts };
+    showToast(`🎁 ${item.label} (${item.pts}đ) mở ra Câu hỏi ${qMatch.id}!`);
+    updateHUD(); persistState(); syncStudentToFirebase();
+    setTimeout(() => openQuestion(qMatch.id), 350);
+  } else {
+    state.goldScore += item.pts;
+    showToast(`+${item.pts} điểm vàng! (${item.label})`);
+    updateHUD(); persistState(); syncStudentToFirebase();
+  }
+}
+
+/* ==================== QUESTION MODAL (3-STEP BASIC + 2-ATTEMPT 100/50/0) ==================== */
+let activeInputEl = null, sCtx = null, sDrawing = false, sTool = "pen";
+function initScratchCanvas(){
+  const wrap = $("scratchWrap"), sc = $("scratchCanvas");
+  const rect = wrap.getBoundingClientRect();
+  const w = Math.max(260, rect.width), h = Math.max(190, rect.height);
+  sc.width = w; sc.height = h;
+  sCtx = sc.getContext("2d"); sCtx.lineCap = "round"; sCtx.lineJoin = "round";
+  if (state.activeQ && state.scratchData[state.activeQ]){
+    const img = new Image(); img.onload = () => sCtx.drawImage(img, 0, 0, w, h); img.src = state.scratchData[state.activeQ];
+  }
+  const getPos = e => { const r = sc.getBoundingClientRect(); return { x:(e.clientX-r.left)*(sc.width/r.width), y:(e.clientY-r.top)*(sc.height/r.height) }; };
+  sc.onpointerdown = e => { sc.setPointerCapture(e.pointerId); sDrawing = true; const p = getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x,p.y); };
+  sc.onpointermove = e => {
+    if (!sDrawing) return; const p = getPos(e);
+    if (sTool === "eraser"){ sCtx.globalCompositeOperation = "destination-out"; sCtx.lineWidth = 22; }
+    else if (sTool === "bold"){ sCtx.globalCompositeOperation = "source-over"; sCtx.strokeStyle = "#005B4F"; sCtx.lineWidth = 4.5; }
+    else { sCtx.globalCompositeOperation = "source-over"; sCtx.strokeStyle = "#0F172A"; sCtx.lineWidth = 2.2; }
+    sCtx.lineTo(p.x,p.y); sCtx.stroke();
+  };
+  sc.onpointerup = () => { sDrawing = false; if (state.activeQ){ state.scratchData[state.activeQ] = sc.toDataURL(); persistState(); } };
+}
+
+function makeMathInput(id){
+  const ro = IS_DESKTOP_FINE ? "" : `readonly inputmode="none"`;
+  return `<input id="${id}" class="math-inp" ${ro} autocomplete="off">`;
+}
+
+function renderSlashPart(part){
+  if (part.txt) return `<span style="margin:0 3px;font-weight:900">${part.txt}</span>`;
+  const k = part.key, slashed = !!state.slashed[k], val = state.slashVals[k] || "";
+  const ro = IS_DESKTOP_FINE ? "" : `readonly inputmode="none"`;
+  return `<span class="cancel-wrap ${slashed ? "slashed" : ""}" data-key="${k}"
+                ondragover="event.preventDefault()" ondrop="onDropSlash(event,'${k}')" onclick="onClickCancel('${k}')">
+            <span class="cancel-val">${part.val}<span class="cancel-slash-mark" onclick="event.stopPropagation();undoSlash('${k}')" title="Chạm để gỡ gạch"></span></span>
+            <input type="text" class="cancel-circle-input" id="ci-${k}" value="${escapeHtml(val)}" maxlength="3" ${ro}
+                   onclick="event.stopPropagation();showVpadFor(this)" onfocus="showVpadFor(this)"
+                   oninput="state.slashVals['${k}']=this.value.trim()">
+          </span>`;
+}
+window.onDropSlash = (e,k) => { e.preventDefault(); if (e.dataTransfer.getData("text/plain")==="SLASH"){ state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); } };
+window.onClickCancel = k => { if (!state.slashed[k]){ state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); setTimeout(()=>{const i=$("ci-"+k); if(i) showVpadFor(i);},50); } };
+window.undoSlash = k => { delete state.slashed[k]; delete state.slashVals[k]; renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); };
+
+function openQuestion(qId){
+  const q = QUESTIONS.find(x => x.id === qId); if (!q) return;
+  state.activeQ = qId;
+  state.ansMode = (state.lastAnswers[qId]?.mode) || q.ansMode || "frac";
+  const st = state.solved[qId], att = state.attempts[qId] || 0;
+  const stakePts = (state.pendingQ === qId && state.pendingItem) ? state.pendingItem.pts : 100;
+  $("qBadge").textContent = `CÂU ${q.id}/8` + (q.star ? " ★" : "");
+  $("qBadge").className = "q-badge" + (q.star ? " star" : "");
+  $("qPoints").textContent = `Phần thưởng: ${stakePts} điểm vàng`;
+  $("qAttemptTag").textContent = st ? "Đã kết thúc" : `Lần thử: ${Math.min(2, att + 1)}/2`;
+  $("qExpr").innerHTML = q.exprHtml;
+
+  const locked = !!st;
+  $("qCloseBtn").classList.toggle("hidden", !locked);
+  $("qContinueBtn").classList.toggle("hidden", !locked);
+  $("qSubmitBtn").classList.toggle("hidden", locked);
+  $("qFeedback").className = "feedback-bar" + (st === "lost" ? " err" : (st ? " ok" : ""));
+  $("qFeedback").innerHTML = st === "lost" ? `💥 Hết lượt thử (0 điểm). ${escapeHtml(q.fixExplain)}` : (st ? `✓ Đã hoàn thành câu này!` : "Hoàn thành các bước rồi bấm Kiểm tra / Nộp bài.");
+
+  renderWorkArea(q);
+  $("qModal").classList.remove("hidden");
+  setTimeout(initScratchCanvas, 60);
+}
+
+function renderWorkArea(q){
+  const prev = state.lastAnswers[q.id] || {};
+  const area = $("qWorkArea");
+  let html = "";
+  if (q.type === "basic3"){
+    html += `<div class="step-box">
+      <div class="step-label">Bước 1: Điền phân số nghịch đảo</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px">
+        <span>${q.recipLeft}</span>
+        <span class="frac-inp">${makeMathInput("inpRecNum")}<span class="frac-bar"></span>${makeMathInput("inpRecDen")}</span>
+      </div>
+    </div>`;
+    html += `<div class="step-box">
+      <div class="step-label">
+        <span>Bước 2: Kéo \\ vào số để rút gọn</span>
+        <span class="slash-dock"><span class="slash-token" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','SLASH')">\\</span><span>hoặc chạm số</span></span>
+      </div>
+      <div style="text-align:center;padding:2px 0">
+        <span class="frac">
+          <span class="num">${q.reduceSpec.numParts.map(renderSlashPart).join("")}</span>
+          <span class="den">${q.reduceSpec.denParts.map(renderSlashPart).join("")}</span>
+        </span>
+      </div>
+    </div>`;
+  }
+  const isFrac = state.ansMode === "frac";
+  html += `<div class="step-box" style="align-items:center">
+    <div class="step-label">${q.type === "basic3" ? "Bước 3: Điền kết quả tối giản" : "Điền kết quả tối giản"}</div>
+    <div id="finalAnsWrap" style="margin:4px 0">
+      ${isFrac ? `<span class="frac-inp">${makeMathInput("inpAnsNum")}<span class="frac-bar"></span>${makeMathInput("inpAnsDen")}</span>` : makeMathInput("inpAnsInt")}
+    </div>
+    <div class="mode-toggle">
+      <button type="button" class="btn btn-soft btn-sm" id="toggleAnsModeBtn">${isFrac ? "Viết số nguyên" : "Viết phân số"}</button>
+    </div>
+  </div>`;
+  area.innerHTML = html;
+
+  if ($("inpRecNum")) $("inpRecNum").value = prev.recNum || "";
+  if ($("inpRecDen")) $("inpRecDen").value = prev.recDen || "";
+  if ($("inpAnsNum")) $("inpAnsNum").value = prev.num || "";
+  if ($("inpAnsDen")) $("inpAnsDen").value = prev.den || "";
+  if ($("inpAnsInt")) $("inpAnsInt").value = prev.intVal || "";
+
+  area.querySelectorAll(".math-inp").forEach(el => {
+    el.addEventListener("focus", () => showVpadFor(el));
+    el.addEventListener("click", () => showVpadFor(el));
+  });
+  $("toggleAnsModeBtn").onclick = () => {
+    state.ansMode = state.ansMode === "frac" ? "int" : "frac";
+    renderWorkArea(q);
+    $("vpadModeBtn").textContent = state.ansMode === "frac" ? "Viết số nguyên" : "Viết phân số";
+  };
+}
+
+function showVpadFor(el){
+  document.querySelectorAll(".math-inp, .cancel-circle-input").forEach(i => i.classList.remove("active-inp"));
+  activeInputEl = el; el.classList.add("active-inp");
+  $("vpad").classList.remove("hidden");
+  $("vpadModeWrap").classList.toggle("hidden", !el.id.startsWith("inpAns"));
+  $("vpadModeBtn").textContent = state.ansMode === "frac" ? "Viết số nguyên" : "Viết phân số";
+}
+
+function checkQuestionAnswer(){
+  if (!debounceClick()) return;
+  const q = QUESTIONS.find(x => x.id === state.activeQ); if (!q || state.solved[q.id]) return;
+  const fb = $("qFeedback");
+  const parseIntStrict = v => { const t=String(v||"").trim().replace(/[−–—]/g,"-"); return (t!=="" && /^-?\d+$/.test(t)) ? Number(t) : null; };
+  $("qWorkArea").querySelectorAll(".math-inp, .cancel-circle-input").forEach(i => i.classList.remove("ok","err"));
+
+  // PRE-CHECK: Remind without penalty if anything is missing
+  const missing = [];
+  if (q.type === "basic3"){
+    if (($("inpRecNum")?.value||"").trim()==="" || ($("inpRecDen")?.value||"").trim()==="") missing.push("chưa điền bước nghịch đảo (Bước 1)");
+    const keys = [...q.reduceSpec.numParts, ...q.reduceSpec.denParts].filter(p=>p.key);
+    if (keys.some(p=>!state.slashed[p.key])) missing.push("chưa gạch chéo rút gọn đủ ở Bước 2");
+    else if (keys.some(p=>String(state.slashVals[p.key]||"").trim()==="")) missing.push("chưa điền số sau rút gọn ở Bước 2");
+  }
+  if (state.ansMode === "frac"){
+    if (($("inpAnsNum")?.value||"").trim()==="" || ($("inpAnsDen")?.value||"").trim()==="") missing.push("chưa điền đủ tử/mẫu kết quả cuối");
+  } else {
+    if (($("inpAnsInt")?.value||"").trim()==="") missing.push("chưa điền kết quả số nguyên");
+  }
+  if (missing.length){
+    playTone("click"); fb.className = "feedback-bar warn";
+    fb.innerHTML = `📝 Em ${missing.join(", ")}. Hoàn thành rồi bấm nộp nhé! <i>(Chưa bị trừ điểm)</i>`;
+    return;
+  }
+
+  let recOk = true, slashOk = true, recN="", recD="";
+  if (q.type === "basic3"){
+    recN = $("inpRecNum").value; recD = $("inpRecDen").value;
+    const rn = parseIntStrict(recN), rd = parseIntStrict(recD);
+    if (rn !== null && rd !== null && rd !== 0 && rn * q.recipAns.den === q.recipAns.num * rd){
+      $("inpRecNum").classList.add("ok"); $("inpRecDen").classList.add("ok");
+    } else { recOk = false; $("inpRecNum").classList.add("err"); $("inpRecDen").classList.add("err"); }
+    const keys = [...q.reduceSpec.numParts, ...q.reduceSpec.denParts].filter(p=>p.key);
+    keys.forEach(p => {
+      const inp = $("ci-"+p.key), val = String(state.slashVals[p.key]||"").trim().replace(/[−–—]/g,"-");
+      if (state.slashed[p.key] && val === p.expected){ if(inp) inp.classList.add("ok"); }
+      else { slashOk = false; if(inp) inp.classList.add("err"); }
+    });
+  }
+
+  let ansOk = false, ansDisplay = "";
+  if (state.ansMode === "frac"){
+    const nRaw = $("inpAnsNum").value, dRaw = $("inpAnsDen").value;
+    ansDisplay = `${nRaw}/${dRaw}`;
+    const n = parseIntStrict(nRaw), d = parseIntStrict(dRaw);
+    if (n !== null && d !== null && d > 0 && n * q.ansDen === q.ansNum * d && gcd(n, d) === 1){
+      ansOk = true; $("inpAnsNum").classList.add("ok"); $("inpAnsDen").classList.add("ok");
+    } else { $("inpAnsNum").classList.add("err"); $("inpAnsDen").classList.add("err"); }
+    state.lastAnswers[q.id] = { mode:"frac", num:nRaw, den:dRaw, recNum:recN, recDen:recD };
+  } else {
+    const iRaw = $("inpAnsInt").value; ansDisplay = iRaw;
+    const v = parseIntStrict(iRaw);
+    if (v !== null && q.ansDen === 1 && v === q.ansNum){ ansOk = true; $("inpAnsInt").classList.add("ok"); }
+    else $("inpAnsInt").classList.add("err");
+    state.lastAnswers[q.id] = { mode:"int", intVal:iRaw, recNum:recN, recDen:recD };
+  }
+
+  const allOk = recOk && slashOk && ansOk;
+  const basePts = (state.pendingQ === q.id && state.pendingItem) ? state.pendingItem.pts : 100;
+
+  if (allOk){
+    const prevAtt = state.attempts[q.id] || 0;
+    const earned = prevAtt === 0 ? basePts : Math.round(basePts * 0.5);
+    state.solved[q.id] = prevAtt === 0 ? "ok" : "half";
+    state.goldScore += earned;
+    if (state.pendingQ === q.id){ state.pendingQ = null; state.pendingItem = null; }
+    playTone("ok"); fireConfetti();
+    fb.className = "feedback-bar ok";
+    fb.innerHTML = `🎉 Chính xác! Em nhận được <b>+${earned} điểm vàng</b> (${prevAtt===0?"100%":"50%"}).`;
+    $("qAttemptTag").textContent = "Hoàn thành";
+    $("qSubmitBtn").classList.add("hidden"); $("qContinueBtn").classList.remove("hidden"); $("qCloseBtn").classList.remove("hidden");
+    $("vpad").classList.add("hidden");
+    updateHUD(); persistState(); logAnswerToFirebase(q, true, ansDisplay);
+  } else {
+    state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+    const att = state.attempts[q.id];
+    playTone("err");
+    const wrongSteps = [];
+    if (!recOk) wrongSteps.push("Bước 1 (nghịch đảo)");
+    if (!slashOk) wrongSteps.push("Bước 2 (rút gọn)");
+    if (!ansOk) wrongSteps.push(q.type === "basic3" ? "Bước 3 (kết quả cuối)" : "kết quả tối giản");
+    const whereWrong = wrongSteps.join(", ");
+
+    if (att === 1){
+      const halfPts = Math.round(basePts * 0.5);
+      $("qAttemptTag").textContent = `Lần thử: 2/2 (còn ${halfPts} điểm)`;
+      fb.className = "feedback-bar warn shake"; setTimeout(() => fb.classList.remove("shake"), 320);
+      fb.innerHTML = `⚠ Sai lần 1 (phần thưởng còn <b>${halfPts} điểm vàng</b>). Hãy kiểm tra lại <b>${whereWrong}</b> nhé!`;
+    } else {
+      state.solved[q.id] = "lost";
+      if (state.pendingQ === q.id){ state.pendingQ = null; state.pendingItem = null; }
+      const ansText = q.ansDen === 1 ? q.ansNum : `${q.ansNum}/${q.ansDen}`;
+      $("qAttemptTag").textContent = "Hết lượt (0 điểm)";
+      fb.className = "feedback-bar err";
+      fb.innerHTML = `💥 <b>Sai lần 2 — Nhận 0 điểm!</b><br>Sai ở: <b>${whereWrong}</b>.<br>Cách sửa: ${escapeHtml(q.fixExplain)}<br>Đáp án đúng: <b>${ansText}</b>`;
+      $("qSubmitBtn").classList.add("hidden"); $("qContinueBtn").classList.remove("hidden"); $("qCloseBtn").classList.remove("hidden");
+      $("vpad").classList.add("hidden");
+    }
+    updateHUD(); persistState(); logAnswerToFirebase(q, false, ansDisplay);
+  }
+}
+
+/* ==================== MULTIPLAYER SYNC, WAITING ROOM & LEADERBOARD ==================== */
+function syncStudentToFirebase(){
+  if (state.mode !== "room" || !state.room || !state.studentId || !window.FirebaseBridge) return;
+  window.FirebaseBridge.saveStudentProgress(state.room, state.studentId, {
+    name: state.name, ip: state.ipLabel,
+    goldScore: state.goldScore,
+    solvedCount: Object.keys(state.solved).length,
+    grabs: state.grabs,
+    elapsed: state.elapsed,
+    updated_at: Date.now()
+  }).catch(() => {});
+}
+function logAnswerToFirebase(q, isOk, displayVal){
+  if (state.mode !== "room" || !state.room || !state.studentId || !window.FirebaseBridge) return;
+  syncStudentToFirebase();
+  window.FirebaseBridge.appendAnswer(state.room, state.studentId, {
+    qId: q.id, expr: q.exprPlain, correct: isOk, submitted: displayVal,
+    expected: q.ansDen === 1 ? String(q.ansNum) : `${q.ansNum}/${q.ansDen}`,
+    answered_at: Date.now()
+  }).catch(() => {});
+}
+
+function renderStudentRankModal(){
+  const body = $("studentRankBody"); body.innerHTML = "";
+  const students = state.roomDataCache?.students || { self: { name: state.name, goldScore: state.goldScore } };
+  const sorted = Object.values(students).sort((a,b) => (b.goldScore||0) - (a.goldScore||0));
+  sorted.forEach((s, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>#${i+1}</b></td><td>${escapeHtml(s.name||"HS")}</td><td><b>${s.goldScore??0}</b></td>`;
+    body.appendChild(tr);
+  });
+}
+
+/* ==================== GV DASHBOARD ==================== */
+let gvRoom = "", gvFilter = "all", gvLastSeenTs = Date.now(), gvRoomData = null;
+function getRecentRooms(){ try { return JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY)||"[]"); } catch(e){ return []; } }
+function saveRecentRoom(code){ try { let a = getRecentRooms().filter(x=>x!==code); a.unshift(code); localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(a.slice(0,8))); renderRecentRooms(); } catch(e){} }
+function renderRecentRooms(){
+  const list = $("gvRecentList"); list.innerHTML = "";
+  const arr = getRecentRooms();
+  if (!arr.length){ list.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-top:4px">Chưa có phòng gần đây.</div>`; return; }
+  arr.forEach(c => {
+    const row = document.createElement("div"); row.className = "recent-item";
+    row.innerHTML = `<button class="btn btn-soft btn-sm" style="padding:2px 8px;border:none" data-open="${escapeHtml(c)}">${escapeHtml(c)}</button>
+                     <button class="btn btn-soft btn-sm" style="padding:1px 7px;border:none;color:var(--red)" data-del="${escapeHtml(c)}">×</button>`;
+    list.appendChild(row);
+  });
+  list.querySelectorAll("[data-open]").forEach(b => b.onclick = () => watchGvRoom(b.dataset.open));
+  list.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { try { localStorage.setItem(RECENT_ROOMS_KEY, JSON.stringify(getRecentRooms().filter(x=>x!==b.dataset.del))); } catch(e){} renderRecentRooms(); });
+}
+
+async function watchGvRoom(code){
+  code = code.trim().toUpperCase();
+  if (!code || !window.FirebaseBridge) { $("gvMsg").textContent = "Chưa kết nối Firebase."; return; }
+  try {
+    const meta = await window.FirebaseBridge.loadRoomMeta(code);
+    if (!meta){ $("gvMsg").textContent = `Không tìm thấy phòng ${code}.`; return; }
+    gvRoom = code; saveRecentRoom(code);
+    $("gvActiveRoomBox").classList.remove("hidden");
+    $("gvRoomCodeBig").textContent = code;
+    $("gvMsg").textContent = `Đang quản lý phòng ${code}`;
+    window.FirebaseBridge.watchRoom(code, data => { gvRoomData = data; renderGvDashboard(); });
+  } catch(e){ $("gvMsg").textContent = "Lỗi: " + (e?.code || e?.message); }
+}
+
+function renderGvDashboard(){
+  const status = gvRoomData?.meta?.status || "waiting";
+  $("gvRoomStatusBadge").textContent = status === "waiting" ? "● Đang chờ HS" : (status === "playing" ? "● Đang diễn ra" : "● Đã kết thúc");
+  $("gvStartGameBtn").classList.toggle("hidden", status === "playing");
+  $("gvEndGameBtn").classList.toggle("hidden", status !== "playing");
+
+  const students = gvRoomData?.students || {};
+  const entries = Object.entries(students).sort((a,b) => (b[1].goldScore||0) - (a[1].goldScore||0));
+  $("gvCount").textContent = entries.length;
+  const tbody = $("gvStudentRows"); tbody.innerHTML = "";
+  if (!entries.length) tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh nào trong phòng.</td></tr>`;
+  else entries.forEach(([id, s], idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>#${idx+1}</b></td><td><b>${escapeHtml(s.name||"HS")}</b></td><td>${escapeHtml(s.ip||"LOCAL")}</td><td><b>${s.goldScore??0}</b></td><td>${s.grabs??0}</td><td>${s.solvedCount??0}/8</td><td>${fmtTime(s.elapsed||0)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const grid = $("gvHistoryGrid"); grid.innerHTML = "";
+  let newWrong = null;
+  entries.forEach(([id, s]) => {
+    const ansList = Object.values(s.answers || {}).sort((a,b) => (b.answered_at||0) - (a.answered_at||0));
+    ansList.forEach(a => { if (!a.correct && (a.answered_at||0) > gvLastSeenTs) newWrong = { name: s.name, a }; });
+    const filtered = ansList.filter(a => gvFilter === "all" ? true : (gvFilter === "ok" ? a.correct : !a.correct));
+    const card = document.createElement("div"); card.className = "gv-s-card";
+    card.innerHTML = `<div style="display:flex;justify-content:space-between"><b>${escapeHtml(s.name||"HS")}</b><span style="font-size:12px;color:var(--muted)">${s.solvedCount??0}/8</span></div>`;
+    filtered.slice(0,8).forEach(a => {
+      const subChip = a.submitted && a.submitted.includes("/")
+        ? `<span class="gv-val-chip ${a.correct?"ok":"err"}">${fracHTML(escapeHtml(a.submitted.split("/")[0]), escapeHtml(a.submitted.split("/")[1]), true)}</span>`
+        : `<span class="gv-val-chip ${a.correct?"ok":"err"}">${escapeHtml(a.submitted||"Trống")}</span>`;
+      const row = document.createElement("div"); row.className = "gv-ans-row";
+      row.innerHTML = `<span><b>C${a.qId}</b></span> ${subChip} <span style="font-size:12px;color:var(--muted)">ĐA: ${escapeHtml(a.expected||"")}</span>`;
+      card.appendChild(row);
+    });
+    grid.appendChild(card);
+  });
+  if (newWrong){
+    gvLastSeenTs = newWrong.a.answered_at || Date.now(); playTone("err");
+    $("gvAlertText").textContent = `⚠ ${newWrong.name} vừa nộp SAI Câu ${newWrong.a.qId} (nhập: ${newWrong.a.submitted}, đúng: ${newWrong.a.expected})`;
+    $("gvAlertBanner").classList.remove("hidden");
+  }
+}
+
+/* ==================== UI EVENTS ==================== */
+function enterMineStage(){
+  $("lobbyView").classList.add("hidden");
+  $("waitingView").classList.add("hidden");
+  $("gvOpenBtn").classList.add("hidden");
+  $("gameView").classList.remove("hidden");
+  state.gameStarted = true; state.gameFinished = false;
+  spawnMineWorld(); updateHUD(); startTimer();
+  lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(gameLoop);
+}
+
+async function startSession(isDemo){
+  if (!debounceClick()) return;
+  const name = $("nameInput").value.trim() || (isDemo ? "Khách chơi thử" : "");
+  const room = $("roomInput").value.trim().toUpperCase();
+  if (!isDemo && (!name || !room)){ $("lobbyMsg").textContent = "Em hãy nhập đủ Mã phòng và Họ tên nhé!"; return; }
+  $("lobbyMsg").textContent = "";
+  state.name = name; state.mode = isDemo ? "demo" : "room"; state.room = isDemo ? "" : room;
+  if (isDemo){ enterMineStage(); return; }
+
+  const devId = getDeviceId();
+  try {
+    const meta = await window.FirebaseBridge.loadRoomMeta(room);
+    if (!meta){ $("lobbyMsg").textContent = "Không tìm thấy phòng học này!"; return; }
+    const students = await window.FirebaseBridge.loadRoomStudents(room);
+    state.studentId = devId;
+    if (!students[state.studentId] && Object.keys(students).length >= MAX_STUDENTS){
+      $("lobbyMsg").textContent = "Phòng đã đủ tối đa 10 học sinh!"; return;
+    }
+    state.ipLabel = `${await getPublicIp()} · ${devId}`;
+    syncStudentToFirebase();
+
+    $("lobbyView").classList.add("hidden"); $("gvOpenBtn").classList.add("hidden");
+    $("waitRoomCode").textContent = room;
+
+    window.FirebaseBridge.watchRoomForStudent(room, data => {
+      state.roomDataCache = data;
+      if (!$("rankModal").classList.contains("hidden")) renderStudentRankModal();
+      const st = data?.meta?.status || "waiting";
+      const plist = Object.values(data?.students || {});
+      $("waitCount").textContent = plist.length;
+      $("waitPlayersList").innerHTML = plist.map(s => `<div class="wait-chip">👤 ${escapeHtml(s.name||"HS")}</div>`).join("");
+
+      if (st === "waiting" && !state.gameStarted){
+        $("waitingView").classList.remove("hidden");
+      } else if (st === "playing" && !state.gameStarted){
+        enterMineStage();
+      } else if (st === "finished"){
+        state.gameFinished = true;
+        renderStudentRankModal();
+        $("rankModal").classList.remove("hidden");
+      }
+    });
+  } catch(e){ $("lobbyMsg").textContent = "Lỗi kết nối: " + (e?.code || e?.message); }
+}
+
+$("joinBtn").onclick = () => startSession(false);
+$("demoBtn").onclick = () => startSession(true);
+$("leaveWaitBtn").onclick = () => location.reload();
+$("resetAllLobbyBtn").onclick = () => { try { localStorage.removeItem(STORAGE_KEY); } catch(e){} location.reload(); };
+$("resetAllBtn").onclick = () => {
+  if (!confirm("Chơi lại từ đầu?")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  state.grabs=0; state.goldScore=0; state.elapsed=0; state.solved={}; state.attempts={};
+  state.pendingQ=null; state.pendingItem=null; state.lastAnswers={}; state.scratchData={}; state.slashed={}; state.slashVals={};
+  spawnMineWorld(); updateHUD(); syncStudentToFirebase();
+};
+$("dropBtn").onclick = dropHook;
+$("openPendingBtn").onclick = () => { if (state.pendingQ) openQuestion(state.pendingQ); };
+$("openRankBtn").onclick = () => { renderStudentRankModal(); $("rankModal").classList.remove("hidden"); };
+$("qSubmitBtn").onclick = checkQuestionAnswer;
+$("qContinueBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
+$("qCloseBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
+$("clearScratchBtn").onclick = () => { const sc = $("scratchCanvas"); sCtx.clearRect(0,0,sc.width,sc.height); if (state.activeQ){ delete state.scratchData[state.activeQ]; persistState(); } };
+document.querySelectorAll(".tool-btn[data-tool]").forEach(b => b.onclick = () => { document.querySelectorAll(".tool-btn[data-tool]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); sTool=b.dataset.tool; });
+$("knowledgeBtn").onclick = () => $("knowledgeModal").classList.remove("hidden");
+$("fxBtn").onclick = () => { fxOn = !fxOn; document.body.classList.toggle("reduce-fx", !fxOn); $("fxBtn").textContent = fxOn ? "✨ Hiệu ứng" : "✨ Tắt FX"; };
+$("soundBtn").onclick = () => { soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊 Âm thanh" : "🔇 Tắt âm"; };
+
+/* Floating Keypad */
+$("vpadClose").onclick = () => $("vpad").classList.add("hidden");
+$("vpadModeBtn").onclick = () => { if ($("toggleAnsModeBtn")) $("toggleAnsModeBtn").click(); };
+document.querySelectorAll(".vp-key").forEach(k => k.onclick = () => {
+  if (!activeInputEl) return;
+  const val = k.dataset.k;
+  if (val === "BS") activeInputEl.value = activeInputEl.value.slice(0, -1);
+  else if (val === "-") activeInputEl.value = activeInputEl.value.startsWith("-") ? activeInputEl.value.slice(1) : "-" + activeInputEl.value;
+  else if (activeInputEl.value.length < 5) activeInputEl.value += val;
+  if (activeInputEl.id.startsWith("ci-")) state.slashVals[activeInputEl.id.slice(3)] = activeInputEl.value.trim();
+  playTone("click");
+});
+(function initDragVpad(){
+  const pad = $("vpad"), handle = $("vpadHandle");
+  let dragging = false, sx=0, sy=0, ol=0, ot=0;
+  handle.onpointerdown = e => {
+    if (e.target.closest("button")) return;
+    handle.setPointerCapture(e.pointerId); dragging = true;
+    const r = pad.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ol=r.left; ot=r.top;
+    pad.style.right = "auto"; pad.style.bottom = "auto"; pad.style.left = ol + "px"; pad.style.top = ot + "px";
+  };
+  handle.onpointermove = e => {
+    if (!dragging) return;
+    pad.style.left = Math.max(4, Math.min(window.innerWidth - pad.offsetWidth - 4, ol + e.clientX - sx)) + "px";
+    pad.style.top = Math.max(4, Math.min(window.innerHeight - pad.offsetHeight - 4, ot + e.clientY - sy)) + "px";
+  };
+  handle.onpointerup = () => dragging = false;
+})();
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && $("qModal").classList.contains("hidden") && !$("gameView").classList.contains("hidden")){ e.preventDefault(); dropHook(); }
+  if (e.key === "Enter" && !$("qModal").classList.contains("hidden") && !$("qSubmitBtn").classList.contains("hidden")) checkQuestionAnswer();
+});
+
+/* Teacher Events */
+$("gvOpenBtn").onclick = () => { $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
+$("gvBackBtn").onclick = () => { $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
+$("gvCreateRoomBtn").onclick = async () => {
+  const code = $("gvNewRoomInput").value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số."; return; }
+  try { await window.FirebaseBridge.createRoom(code, { room_id: code, status: "waiting", max_students: 10, created_at: Date.now() }); watchGvRoom(code); }
+  catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
+};
+$("gvStartGameBtn").onclick = async () => { if (gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom, "playing"); };
+$("gvEndGameBtn").onclick = async () => { if (gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom, "finished"); };
+$("gvLoadOldBtn").onclick = () => watchGvRoom($("gvOldRoomInput").value);
+$("gvClearRecentBtn").onclick = () => { try { localStorage.removeItem(RECENT_ROOMS_KEY); } catch(e){} renderRecentRooms(); };
+$("gvCopyLinkBtn").onclick = () => {
+  const link = `${location.origin}${location.pathname}?room=${gvRoom}`;
+  navigator.clipboard?.writeText(link).then(() => $("gvMsg").textContent = "Đã sao chép link HS: " + link).catch(() => prompt("Sao chép link HS:", link));
+};
+$("gvAlertDismiss").onclick = () => $("gvAlertBanner").classList.add("hidden");
+document.querySelectorAll(".gv-flt").forEach(b => b.onclick = () => { document.querySelectorAll(".gv-flt").forEach(x=>x.classList.remove("active")); b.classList.add("active"); gvFilter=b.dataset.f; renderGvDashboard(); });
+$("gvPreviewKeyBtn").onclick = () => {
+  $("keyList").innerHTML = QUESTIONS.map(q =>
+    `<div class="step-box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><b>C${q.id}</b> (L${q.milestone}): ${q.exprHtml}</span><span style="color:var(--green-d)"><b>ĐA: ${q.ansDen===1 ? q.ansNum : fracHTML(q.ansNum,q.ansDen,true)}</b></span></div>`
+  ).join("");
+  $("keyModal").classList.remove("hidden");
+};
+</script>
+</body>
+</html>
