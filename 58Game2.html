@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v2</title>
+<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v3</title>
 <style>
 :root{
   --teal:#005B4F;--teal-d:#004038;--teal-dd:#002E28;
@@ -159,17 +159,33 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:12px;display:flex;flex-
 .q-chip.locked{opacity:.65;cursor:not-allowed}
 
 .stage-wrap{
-  position:relative;border:3px solid var(--teal-dd);border-bottom-width:7px;
-  border-radius:22px;overflow:hidden;background:#1A1109;
+  position:relative;border:3px solid #0F172A;border-bottom-width:7px;
+  border-radius:22px;overflow:hidden;background:#26170D;
 }
-#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:60dvh;touch-action:none;outline:none}
+#gameCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:62dvh;touch-action:none;outline:none}
 .toast-layer{
   position:absolute;top:12px;left:50%;transform:translateX(-50%);
-  padding:6px 15px;border-radius:999px;font-weight:900;font-size:14.5px;
-  background:#FFFBEB;border:2px solid #F59E0B;color:#78350F;
-  pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:8;
+  padding:6px 15px;border-radius:999px;font-weight:900;font-size:14px;
+  background:#FFFBEB;border:2.5px solid #F59E0B;color:#78350F;
+  pointer-events:none;opacity:0;transition:opacity .2s ease;z-index:8;white-space:nowrap;
 }
 .toast-layer.show{opacity:1}
+
+/* LIVE TOP 1-2-3 LEADERBOARD OVERLAY ON GAME VIEW */
+.live-top3{
+  position:absolute;top:10px;right:10px;z-index:7;
+  background:rgba(15,23,42,.82);border:2.5px solid #FFC857;border-radius:14px;
+  padding:7px 11px;min-width:168px;pointer-events:none;color:#fff;
+  font-size:12.5px;line-height:1.4;
+}
+.live-top3-title{
+  font-size:11px;font-weight:900;letter-spacing:.08em;color:#FFC857;
+  margin-bottom:3px;text-align:center;border-bottom:1px solid rgba(255,200,87,.3);padding-bottom:2px;
+}
+.top3-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.top3-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:96px}
+.top3-row .sc{color:#FDE047}
+
 #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999}
 
 /* On-screen Touch D-Pad */
@@ -358,6 +374,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
   .lobby-row{grid-template-columns:1fr}
   .hud-bar{padding:6px 10px}
   .pill{font-size:12.5px;padding:4px 9px}
+  .live-top3{min-width:136px;padding:5px 8px;font-size:11px}
   #vpad{width:240px;right:8px;bottom:8px}
 }
 </style>
@@ -387,7 +404,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
       <div class="card-25" style="display:flex;flex-direction:column;justify-content:center">
         <div class="eyebrow">SPARK MATH • TOÁN 6 • BÀI 58U2</div>
         <h1 class="hero-title">⛏ CUỘC ĐUA<br>ĐÀO VÀNG</h1>
-        <p class="hero-sub">Đào sâu 20 tầng đất để săn <b>Kim Cương Khổng Lồ 3×3</b>!</p>
+        <p class="hero-sub">Cùng nhau đào chung 1 hầm mỏ sâu 20 tầng để săn <b>Hồng Ngọc 3×3</b>!</p>
         <div class="field">
           <label for="roomInput">Mã phòng học</label>
           <input id="roomInput" maxlength="10" placeholder="VD: SM58U2">
@@ -415,9 +432,9 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
             <small>Phím ↑↓←→ / WASD hoặc nút chạm</small>
           </div>
           <div class="icon-tile">
-            <span class="ico">💥 / ⛏️</span>
-            Nhiều nhịp đập
-            <small>Ô càng quý càng cứng</small>
+            <span class="ico">👥</span>
+            Đào chung phòng
+            <small>Thấy trực tiếp bạn cùng đào</small>
           </div>
           <div class="icon-tile">
             <span class="ico">💣</span>
@@ -425,9 +442,9 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
             <small>Nổ về vạch xuất phát (giữ câu đã giải)</small>
           </div>
           <div class="icon-tile">
-            <span class="ico">💎</span>
-            Kim Cương 3×3
-            <small>Nằm sâu tầng 17–20</small>
+            <span class="ico">♦️</span>
+            Hồng Ngọc 3×3
+            <small>1 viên khổng lồ ở tầng 17–20</small>
           </div>
         </div>
       </div>
@@ -449,7 +466,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
         </div>
         <div class="hud-group">
           <span class="pill gold">🏆 Tổng điểm vàng: <strong id="hudGold">0</strong></span>
-          <button id="openRankBtn" class="btn btn-soft btn-sm">📊 Bảng xếp hạng</button>
+          <button id="openRankBtn" class="btn btn-soft btn-sm">📊 BXH đầy đủ</button>
           <button id="resetAllBtn" class="btn btn-soft btn-sm">↺ Chơi lại</button>
         </div>
       </div>
@@ -464,6 +481,10 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
 
       <div class="stage-wrap">
         <canvas id="gameCanvas" width="960" height="540" tabindex="0"></canvas>
+        <div id="liveTop3" class="live-top3">
+          <div class="live-top3-title">🏆 TOP 3 TRỰC TIẾP</div>
+          <div id="liveTop3List"></div>
+        </div>
         <div id="stageToast" class="toast-layer"></div>
       </div>
 
@@ -506,6 +527,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
             <div style="display:grid;gap:6px">
               <button id="gvStartGameBtn" class="btn btn-primary btn-sm">▶ BẮT ĐẦU GAME</button>
               <button id="gvEndGameBtn" class="btn btn-danger btn-sm hidden">⏹ KẾT THÚC GAME</button>
+              <button id="gvCloseRoomBtn" class="btn btn-soft btn-sm">🔒 Đóng phòng</button>
               <button id="gvCopyLinkBtn" class="btn btn-gold btn-sm">🔗 Sao chép link HS</button>
               <button id="gvPreviewKeyBtn" class="btn btn-soft btn-sm">📋 Xem đề &amp; Đáp án</button>
             </div>
@@ -710,6 +732,9 @@ window.FirebaseBridge = {
     return res.user;
   },
   async createRoom(code, payload){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/meta`), payload); },
+  async setSharedWorld(code, gridData){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/world`), gridData); },
+  async updateWorldCell(code, r, c, cell){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/world/cells/${r}_${c}`), cell); },
+  async updateGiantCrystal(code, data){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/world/giant`), data); },
   async updateRoomStatus(code, status){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { status, updated_at: Date.now() }); },
   async loadRoomMeta(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/meta`)); return s.exists() ? s.val() : null; },
   async loadRoomStudents(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/students`)); return s.exists() ? s.val() : {}; },
@@ -731,7 +756,7 @@ if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbS
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "sparkmath_58u2_race_v2";
+const STORAGE_KEY = "sparkmath_58u2_race_v3";
 const RECENT_ROOMS_KEY = "sparkmath_58u2_recent_rooms";
 const DEVICE_KEY = "sparkmath_device_id";
 const MAX_STUDENTS = 10;
@@ -797,12 +822,12 @@ function fireConfetti(){
   if (!fxOn) return;
   const c = $("confettiCanvas"), ctx = c.getContext("2d");
   c.width = window.innerWidth; c.height = window.innerHeight;
-  const colors = ["#005B4F","#FFC857","#16A34A","#22D3EE","#DC2626"];
-  const ps = Array.from({length:65}, () => ({ x:c.width/2+(Math.random()-.5)*180, y:c.height*.42, vx:(Math.random()-.5)*12, vy:-Math.random()*11-3, r:4+Math.random()*5, col:colors[Math.floor(Math.random()*colors.length)], life:44 }));
+  const colors = ["#005B4F","#FFC857","#16A34A","#EC4899","#F43F5E","#38BDF8"];
+  const ps = Array.from({length:75}, () => ({ x:c.width/2+(Math.random()-.5)*200, y:c.height*.42, vx:(Math.random()-.5)*13, vy:-Math.random()*12-3, r:5+Math.random()*5, col:colors[Math.floor(Math.random()*colors.length)], life:46 }));
   if (confettiRaf) cancelAnimationFrame(confettiRaf);
   function tick(){
     ctx.clearRect(0,0,c.width,c.height); let alive=0;
-    ps.forEach(p=>{ if(p.life<=0) return; alive++; p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.life--; ctx.globalAlpha=Math.max(0,p.life/44); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.r,p.r*.7); });
+    ps.forEach(p=>{ if(p.life<=0) return; alive++; p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.life--; ctx.globalAlpha=Math.max(0,p.life/46); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.r,p.r*.7); });
     ctx.globalAlpha=1; if(alive>0) confettiRaf=requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height);
   }
   tick();
@@ -858,6 +883,22 @@ function startTimer(){
   timerInt = setInterval(()=>{ if(state.gameFinished||state.isPractice) return; state.elapsed++; $("hudTimer").textContent=fmtTime(state.elapsed); }, 1000);
 }
 
+/* ==================== LIVE TOP 1-2-3 LEADERBOARD ==================== */
+function renderLiveTop3(){
+  const el = $("liveTop3List");
+  const students = state.roomDataCache?.students
+    ? Object.values(state.roomDataCache.students)
+    : [{ name: state.name || "Em", goldScore: state.goldScore }];
+  const sorted = [...students].sort((a,b)=>(b.goldScore||0)-(a.goldScore||0)).slice(0,3);
+  const medals = ["🥇","🥈","🥉"];
+  el.innerHTML = sorted.map((s,i)=>`
+    <div class="top3-row">
+      <span class="nm">${medals[i]} ${escapeHtml(s.name||"HS")}</span>
+      <span class="sc">${s.goldScore??0}</span>
+    </div>
+  `).join("");
+}
+
 function updateHUD(){
   $("hudName").textContent = state.name||"Học sinh";
   $("hudTimer").textContent = fmtTime(state.elapsed);
@@ -865,6 +906,7 @@ function updateHUD(){
   $("hudGrabs").textContent = state.grabs;
   $("hudGold").textContent = state.goldScore;
   $("openPendingBtn").classList.toggle("hidden", !state.pendingQ);
+  renderLiveTop3();
 
   const box=$("milestoneChips"); box.innerHTML="";
   QUESTIONS.forEach(q=>{
@@ -880,128 +922,230 @@ function updateHUD(){
 
 function showToast(msg){
   const t=$("stageToast"); t.textContent=msg; t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"), 1700);
+  setTimeout(()=>t.classList.remove("show"), 1800);
 }
 
-/* ==================== 20-ROW DEEP MINE + 3x3 GIANT DIAMOND + CAMERA PAN + HP + BOMBS ==================== */
-const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
-const COLS = 16, ROWS = 21, TILE = 60; // World: 960 x 1260
-let grid = [], player = { c: 7, r: 0, dir: 1, swing: 0 };
-let camY = 0, targetCamY = 0, introPan = null; // Camera intro pan: down to 3x3 diamond then back up!
-let particles = [], bats = [], raf = 0, shakeT = 0;
+/* ==================== WAY 1: HIGH-DETAIL CACHED SPRITE ATLAS (120x120 RETINA) ==================== */
+const TILE = 60, COLS = 16, ROWS = 21; // World: 960 x 1260
+const SPR = {};
+function makeSpr(w, h, drawFn){
+  const c = document.createElement("canvas");
+  c.width = w * 2; c.height = h * 2; // 2x Retina sharpness
+  const g = c.getContext("2d"); g.scale(2, 2);
+  drawFn(g, w, h);
+  return c;
+}
+function rr(g, x, y, w, h, r){
+  g.beginPath();
+  if (g.roundRect) g.roundRect(x, y, w, h, r);
+  else g.rect(x, y, w, h);
+}
 
-function generateGrid(){
-  grid = []; bats = [];
-  for (let r = 0; r < ROWS; r++){
-    const row = [];
-    for (let c = 0; c < COLS; c++){
-      if (r === 0){ row.push({ type:"empty", pts:0, hp:0, maxHp:0 }); continue; }
+function buildSprites(){
+  // Brown dirt with pebbles & thick comic outline
+  SPR.dirt = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#7C3414"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#A1451B"; rr(g,4,4,w-8,h-11,5); g.fill();
+    g.fillStyle="#C45C29"; rr(g,6,6,w-12,8,3); g.fill();
+    g.fillStyle="#5D240B";
+    [[16,24,6,4],[42,32,7,5],[24,44,8,4],[46,16,4,3],[14,38,4,3]].forEach(([x,y,rx,ry])=>{ g.beginPath(); g.ellipse(x,y,rx,ry,0.2,0,7); g.fill(); });
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // Gray rock with angular facets
+  SPR.rock = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#475569"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#94A3B8"; rr(g,4,4,w-8,h-10,5); g.fill();
+    g.fillStyle="#CBD5E1"; g.beginPath(); g.moveTo(8,18); g.lineTo(20,8); g.lineTo(38,12); g.lineTo(28,26); g.lineTo(12,24); g.closePath(); g.fill();
+    g.fillStyle="#64748B"; g.beginPath(); g.moveTo(30,28); g.lineTo(48,22); g.lineTo(52,44); g.lineTo(32,48); g.closePath(); g.fill();
+    g.fillStyle="#E2E8F0"; g.beginPath(); g.moveTo(10,44); g.lineTo(22,34); g.lineTo(30,48); g.closePath(); g.fill();
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // Golden sand / nugget block (like Crazy Miners yellow ore!)
+  SPR.gold = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#B45309"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#F59E0B"; rr(g,4,4,w-8,h-10,5); g.fill();
+    g.fillStyle="#FCD34D"; rr(g,6,6,w-12,9,3); g.fill();
+    g.fillStyle="#FEF08A";
+    [[18,24,7,5],[40,20,5,4],[36,38,8,6],[18,44,5,4]].forEach(([x,y,rx,ry])=>{ g.beginPath(); g.ellipse(x,y,rx,ry,-0.3,0,7); g.fill(); });
+    g.fillStyle="#D97706"; [[44,44,4,3],[14,16,3,2]].forEach(([x,y,rx,ry])=>{ g.beginPath(); g.ellipse(x,y,rx,ry,0,0,7); g.fill(); });
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // Small blue diamond embedded in gold ore
+  SPR.diamond = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.drawImage(SPR.gold, 0, 0, w, h);
+    g.save(); g.translate(w/2, h/2);
+    g.fillStyle="#0EA5E9"; g.strokeStyle="#0F172A"; g.lineWidth=3;
+    g.beginPath(); g.moveTo(0,-17); g.lineTo(17,-3); g.lineTo(0,18); g.lineTo(-17,-3); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle="#7DD3FC"; g.beginPath(); g.moveTo(0,-14); g.lineTo(12,-3); g.lineTo(0,2); g.lineTo(-12,-3); g.closePath(); g.fill();
+    g.fillStyle="#FFFFFF"; g.beginPath(); g.moveTo(-4,-10); g.lineTo(3,-10); g.lineTo(-1,-1); g.closePath(); g.fill();
+    g.restore();
+  });
+
+  // Wooden ? Mystery Chest crate
+  SPR.chest = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#5C2809"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#A16207"; rr(g,5,5,w-10,h-10,4); g.fill();
+    g.fillStyle="#CA8A04"; g.fillRect(6,14,w-12,9); g.fillRect(6,36,w-12,9);
+    g.strokeStyle="#0F172A"; g.lineWidth=3; g.strokeRect(10,10,w-20,h-20);
+    g.font="900 32px 'Segoe UI',sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    g.lineWidth=5; g.strokeStyle="#0F172A"; g.strokeText("?", w/2, h/2+2);
+    g.fillStyle="#4ADE80"; g.fillText("?", w/2, h/2+2);
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // Steel metal block with 4 corner rivets & embossed X
+  SPR.metal = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#1E3A5F"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#2563EB"; g.globalAlpha=0.25; rr(g,4,4,w-8,12,4); g.fill(); g.globalAlpha=1;
+    g.strokeStyle="#0F172A"; g.lineWidth=3; rr(g,9,9,w-18,h-18,4); g.stroke();
+    // Rivets
+    g.fillStyle="#93C5FD"; [[7,7],[w-7,7],[7,h-7],[w-7,h-7]].forEach(([rx,ry])=>{ g.beginPath(); g.arc(rx,ry,2.5,0,7); g.fill(); });
+    // Bold X
+    g.lineCap="round"; g.strokeStyle="#0F172A"; g.lineWidth=9;
+    g.beginPath(); g.moveTo(20,20); g.lineTo(40,40); g.moveTo(40,20); g.lineTo(20,40); g.stroke();
+    g.strokeStyle="#38BDF8"; g.lineWidth=4.5;
+    g.beginPath(); g.moveTo(20,20); g.lineTo(40,40); g.moveTo(40,20); g.lineTo(20,40); g.stroke();
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // TNT Bomb crate with dynamite sticks
+  SPR.bomb = makeSpr(TILE, TILE, (g,w,h)=>{
+    g.fillStyle="#7F1D1D"; rr(g,1,1,w-2,h-2,6); g.fill();
+    g.fillStyle="#B91C1C"; rr(g,5,5,w-10,h-10,4); g.fill();
+    // 3 dynamite sticks
+    g.fillStyle="#EF4444"; g.strokeStyle="#0F172A"; g.lineWidth=2.5;
+    [-12,0,12].forEach(ox=>{ rr(g,w/2+ox-5,16,10,30,3); g.fill(); g.stroke(); });
+    // Band & spark
+    g.fillStyle="#1E293B"; g.fillRect(12,27,36,8);
+    g.fillStyle="#FACC15"; g.beginPath(); g.arc(w/2+6,12,6,0,7); g.fill();
+    g.fillStyle="#FFFFFF"; g.beginPath(); g.arc(w/2+6,12,2.5,0,7); g.fill();
+    g.lineWidth=3.5; g.strokeStyle="#0F172A"; rr(g,2,2,w-4,h-4,6); g.stroke();
+  });
+
+  // GIANT 3x3 RUBY/MAGENTA CRYSTAL (180x180) — COMPLETELY DIFFERENT COLOR FROM BLUE 1x1 DIAMONDS!
+  SPR.giantRuby = makeSpr(TILE*3, TILE*3, (g,w,h)=>{
+    // Dark stone bed behind crystal
+    const rad = g.createRadialGradient(w/2,h/2,18,w/2,h/2,88);
+    rad.addColorStop(0,"rgba(244,63,94,0.55)"); rad.addColorStop(1,"rgba(136,19,55,0)");
+    g.fillStyle=rad; g.fillRect(0,0,w,h);
+
+    g.save(); g.translate(w/2, h/2);
+    // Outer crystal silhouette
+    g.beginPath();
+    g.moveTo(0,-76); g.lineTo(66,-22); g.lineTo(44,66); g.lineTo(-44,66); g.lineTo(-66,-22);
+    g.closePath();
+    const grad = g.createLinearGradient(-60,-70,60,70);
+    grad.addColorStop(0,"#FDA4AF"); grad.addColorStop(0.35,"#F43F5E"); grad.addColorStop(0.7,"#BE123C"); grad.addColorStop(1,"#881337");
+    g.fillStyle=grad; g.fill();
+    g.lineWidth=6; g.strokeStyle="#0F172A"; g.stroke();
+
+    // Inner facets
+    g.beginPath(); g.moveTo(0,-44); g.lineTo(36,-12); g.lineTo(22,38); g.lineTo(-22,38); g.lineTo(-36,-12); g.closePath();
+    g.fillStyle="rgba(255,255,255,0.28)"; g.fill();
+    g.lineWidth=3; g.strokeStyle="rgba(255,255,255,0.65)"; g.stroke();
+
+    // Facet lines
+    g.beginPath();
+    g.moveTo(0,-76); g.lineTo(0,-44);
+    g.moveTo(66,-22); g.lineTo(36,-12);
+    g.moveTo(44,66); g.lineTo(22,38);
+    g.moveTo(-44,66); g.lineTo(-22,38);
+    g.moveTo(-66,-22); g.lineTo(-36,-12);
+    g.stroke();
+
+    // Sparkle highlight
+    g.fillStyle="#FFFFFF";
+    g.beginPath(); g.moveTo(-18,-36); g.lineTo(-13,-24); g.lineTo(-1,-20); g.lineTo(-13,-16); g.lineTo(-18,-4); g.lineTo(-23,-16); g.lineTo(-35,-20); g.lineTo(-23,-24); g.closePath(); g.fill();
+    g.restore();
+  });
+}
+
+/* ==================== SHARED MULTIPLAYER WORLD (20 ROWS + 1 SINGLE 3x3 GIANT RUBY) ==================== */
+let grid = [], giant = { r:17, c:6, hp:10, maxHp:10, broken:false };
+let player = { c:7, r:0, dir:1, swing:0 };
+let camY = 0, targetCamY = 0, introPan = null, particles = [], bats = [], raf = 0, shakeT = 0;
+
+function buildFreshWorldObj(){
+  const cells = {};
+  for (let r=1; r<ROWS; r++){
+    for (let c=0; c<COLS; c++){
+      if (r>=17 && r<=19 && c>=6 && c<=8) continue; // Single giant 3x3 ruby occupies here
       const rnd = Math.random();
-      if (r >= 17 && r <= 19 && c >= 6 && c <= 8){
-        row.push({ type:"giant_d", pts:1000, hp:5, maxHp:5, label:"Kim cương khổng lồ" });
-      } else if (rnd < 0.06){
-        row.push({ type:"bomb", pts:0, hp:1, maxHp:1, label:"Bom TNT" });
-      } else if (rnd < 0.13){
-        row.push({ type:"metal", pts:0, hp:999, maxHp:999, label:"Đá thép" });
-      } else if (rnd < 0.19){
-        row.push({ type:"chest", pts:250, hp:3, maxHp:3, label:"Rương bí ẩn" });
-      } else if (rnd < 0.30){
-        row.push({ type:"diamond", pts:200, hp:3, maxHp:3, label:"Khối kim cương" });
-      } else if (rnd < 0.56){
-        row.push({ type:"gold", pts:100, hp:2, maxHp:2, label:"Khối vàng" });
-      } else if (rnd < 0.72){
-        row.push({ type:"rock", pts:50, hp:2, maxHp:2, label:"Đá quặng" });
-      } else {
-        row.push({ type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" });
-      }
+      if (r===1 && c===7) cells[`${r}_${c}`] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" };
+      else if (rnd<0.06) cells[`${r}_${c}`] = { type:"bomb", pts:0, hp:1, maxHp:1, label:"Bom TNT" };
+      else if (rnd<0.13) cells[`${r}_${c}`] = { type:"metal", pts:0, hp:999, maxHp:999, label:"Đá thép" };
+      else if (rnd<0.19) cells[`${r}_${c}`] = { type:"chest", pts:250, hp:3, maxHp:3, label:"Rương ?" };
+      else if (rnd<0.30) cells[`${r}_${c}`] = { type:"diamond", pts:200, hp:3, maxHp:3, label:"Kim cương xanh" };
+      else if (rnd<0.56) cells[`${r}_${c}`] = { type:"gold", pts:100, hp:2, maxHp:2, label:"Khối vàng" };
+      else if (rnd<0.72) cells[`${r}_${c}`] = { type:"rock", pts:50, hp:2, maxHp:2, label:"Đá quặng" };
+      else cells[`${r}_${c}`] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" };
+    }
+  }
+  return { cells, giant: { r:17, c:6, hp:10, maxHp:10, broken:false } };
+}
+
+function applyWorldObj(w){
+  grid = [];
+  for (let r=0; r<ROWS; r++){
+    const row = [];
+    for (let c=0; c<COLS; c++){
+      if (r===0){ row.push({ type:"empty", pts:0, hp:0, maxHp:0 }); continue; }
+      if (r>=17 && r<=19 && c>=6 && c<=8){ row.push({ type:"giant_ref", pts:0, hp:0, maxHp:0 }); continue; }
+      const cell = w?.cells?.[`${r}_${c}`];
+      row.push(cell ? { ...cell } : { type:"empty", pts:0, hp:0, maxHp:0 });
     }
     grid.push(row);
   }
-  player = { c: 7, r: 0, dir: 1, swing: 0 };
-  grid[0][7] = { type:"empty", pts:0, hp:0, maxHp:0 };
-  grid[1][7] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" }; // Safe start below player
+  giant = w?.giant ? { ...w.giant } : { r:17, c:6, hp:10, maxHp:10, broken:false };
+}
 
-  // Cute cave bats flying in deep layers
-  bats.push({ x: 180, y: 7*TILE+30, vx: 1.8 });
-  bats.push({ x: 760, y: 13*TILE+30, vx: -2.1 });
+function initBats(){
+  bats = [{ x:180, y:7*TILE+30, vx:1.8 }, { x:760, y:13*TILE+30, vx:-2.1 }];
 }
 
 function startIntroPan(){
   const maxCam = ROWS * TILE - canvas.height;
   introPan = { phase:"down", timer:0, maxCam };
-  showToast("👀 Quan sát Kim Cương Khổng Lồ 3×3 ở tầng 17–20!");
+  showToast("👀 Săn Hồng Ngọc Khổng Lồ 3×3 ở tầng 17–20!");
 }
 
-function drawBlock3D(x, y, base, topCol, sideCol){
-  ctx.fillStyle = sideCol; ctx.fillRect(x+1, y+1, TILE-2, TILE-2);
-  ctx.fillStyle = base; ctx.fillRect(x+3, y+3, TILE-6, TILE-10);
-  ctx.fillStyle = topCol; ctx.fillRect(x+5, y+5, TILE-10, 7);
-  ctx.strokeStyle = "#18100A"; ctx.lineWidth = 2.5; ctx.strokeRect(x+1, y+1, TILE-2, TILE-2);
-}
+const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
 
-function drawTile(c, r, cell){
-  const x = c * TILE, y = r * TILE;
-  if (cell.type === "empty") return;
-
-  if (cell.type === "dirt") drawBlock3D(x, y, "#92400E", "#B45309", "#5C2809");
-  else if (cell.type === "rock") drawBlock3D(x, y, "#64748B", "#94A3B8", "#334155");
-  else if (cell.type === "gold"){
-    drawBlock3D(x, y, "#D97706", "#FDE047", "#92400E");
-    ctx.fillStyle = "#FEF08A";
-    ctx.beginPath(); ctx.arc(x+22,y+24,7,0,7); ctx.arc(x+38,y+36,6,0,7); ctx.fill();
-  } else if (cell.type === "diamond"){
-    drawBlock3D(x, y, "#0E7490", "#67E8F9", "#155E75");
-    ctx.fillStyle = "#CFFAFE";
-    ctx.beginPath(); ctx.moveTo(x+30,y+12); ctx.lineTo(x+44,y+28); ctx.lineTo(x+30,y+44); ctx.lineTo(x+16,y+28); ctx.closePath(); ctx.fill();
-  } else if (cell.type === "giant_d"){
-    // Part of the giant 3x3 diamond cluster!
-    drawBlock3D(x, y, "#0284C7", "#BAE6FD", "#075985");
-    ctx.fillStyle = "#E0F2FE";
-    ctx.beginPath(); ctx.moveTo(x+30,y+8); ctx.lineTo(x+50,y+28); ctx.lineTo(x+30,y+48); ctx.lineTo(x+10,y+28); ctx.closePath(); ctx.fill();
-  } else if (cell.type === "chest"){
-    drawBlock3D(x, y, "#B45309", "#FBBF24", "#78350F");
-    ctx.fillStyle = "#22C55E"; ctx.font = "900 28px sans-serif"; ctx.textAlign="center";
-    ctx.fillText("?", x+30, y+39);
-  } else if (cell.type === "bomb"){
-    drawBlock3D(x, y, "#7F1D1D", "#F87171", "#450A0A");
-    ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(x+30, y+32, 14, 0, 7); ctx.fill();
-    ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(x+38, y+17, 5, 0, 7); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "900 11px sans-serif"; ctx.textAlign="center"; ctx.fillText("TNT", x+30, y+36);
-  } else if (cell.type === "metal"){
-    drawBlock3D(x, y, "#1E293B", "#475569", "#0F172A");
-    ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(x+18,y+18); ctx.lineTo(x+42,y+42); ctx.moveTo(x+42,y+18); ctx.lineTo(x+18,y+42); ctx.stroke();
-  }
-
-  // Crack overlay + HP pips when block is damaged (multi-hit challenge!)
-  if (cell.hp > 0 && cell.hp < cell.maxHp){
-    const dmg = cell.maxHp - cell.hp;
-    ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(x+15, y+12); ctx.lineTo(x+30, y+30); ctx.lineTo(x+46, y+22);
-    if (dmg >= 2){ ctx.moveTo(x+30, y+30); ctx.lineTo(x+20, y+48); ctx.moveTo(x+30, y+30); ctx.lineTo(x+48, y+46); }
-    ctx.stroke();
-    // Tiny HP bar at bottom of block
-    ctx.fillStyle = "#0F172A"; ctx.fillRect(x+8, y+TILE-11, TILE-16, 6);
-    ctx.fillStyle = "#22C55E"; ctx.fillRect(x+9, y+TILE-10, (TILE-18)*(cell.hp/cell.maxHp), 4);
-  }
-}
-
-function drawMinerSprite(x, y, dir, swing, label){
+function drawMinerSprite(x, y, dir, swing, label, isSelf){
   ctx.save(); ctx.translate(x + TILE/2, y + TILE/2);
-  ctx.fillStyle = "rgba(0,46,40,.9)"; ctx.font = "800 12px sans-serif"; ctx.textAlign="center";
-  ctx.fillText(label.slice(0,12), 0, -28);
+  // Name tag
+  ctx.font = "900 12px 'Segoe UI',sans-serif"; ctx.textAlign="center";
+  const tag = (label||"HS").slice(0,12);
+  const tw = Math.max(40, ctx.measureText(tag).width + 10);
+  ctx.fillStyle = isSelf ? "rgba(0,46,40,.92)" : "rgba(30,41,59,.85)";
+  rr(ctx, -tw/2, -38, tw, 17, 6); ctx.fill();
+  ctx.fillStyle = isSelf ? "#FFC857" : "#FFFFFF";
+  ctx.fillText(tag, 0, -25);
+
   ctx.scale(dir, 1);
-  // 2.5D rounded miner character
-  ctx.fillStyle = "#004038"; ctx.fillRect(-13, -3, 26, 22);
-  ctx.fillStyle = "#005B4F"; ctx.fillRect(-12, -4, 24, 18);
-  ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(0, -11, 13, 0, 7); ctx.fill();
-  ctx.fillStyle = "#FACC15"; ctx.beginPath(); ctx.arc(0, -15, 14, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = "#FEF9C3"; ctx.beginPath(); ctx.arc(9, -18, 4.5, 0, 7); ctx.fill();
-  ctx.fillStyle = "#0F172A"; ctx.fillRect(4, -12, 4, 4);
-  ctx.save(); ctx.translate(10, 0); ctx.rotate(swing);
-  ctx.strokeStyle = "#78350F"; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(17,-14); ctx.stroke();
-  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(10,-21); ctx.lineTo(23,-8); ctx.stroke();
+  // Backpack
+  ctx.fillStyle="#F59E0B"; ctx.strokeStyle="#0F172A"; ctx.lineWidth=2.5;
+  rr(ctx,-17,-2,9,18,3); ctx.fill(); ctx.stroke();
+  // Legs
+  ctx.fillStyle="#334155"; ctx.fillRect(-10,14,8,8); ctx.fillRect(2,14,8,8);
+  // Torso
+  ctx.fillStyle = isSelf ? "#008573" : "#2563EB";
+  rr(ctx,-12,-4,24,20,5); ctx.fill(); ctx.stroke();
+  // Head
+  ctx.fillStyle="#FDE68A"; rr(ctx,-11,-18,22,16,6); ctx.fill(); ctx.stroke();
+  // Helmet + lamp
+  ctx.fillStyle="#FACC15"; ctx.beginPath(); ctx.arc(0,-15,13,Math.PI,0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="#FEF9C3"; ctx.beginPath(); ctx.arc(9,-18,4.5,0,7); ctx.fill(); ctx.stroke();
+  // Eye
+  ctx.fillStyle="#0F172A"; ctx.fillRect(3,-12,4,5);
+  // Pickaxe
+  ctx.save(); ctx.translate(9,2); ctx.rotate(swing);
+  ctx.strokeStyle="#78350F"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(18,-14); ctx.stroke();
+  ctx.strokeStyle="#0F172A"; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(11,-22); ctx.lineTo(24,-8); ctx.stroke();
+  ctx.strokeStyle="#E2E8F0"; ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(11,-22); ctx.lineTo(24,-8); ctx.stroke();
   ctx.restore();
   ctx.restore();
 }
@@ -1009,282 +1153,269 @@ function drawMinerSprite(x, y, dir, swing, label){
 function renderGame(){
   ctx.save();
   if (shakeT > 0){ shakeT--; ctx.translate((Math.random()-.5)*10, (Math.random()-.5)*10); }
-  ctx.fillStyle = "#26170D"; ctx.fillRect(0, 0, 960, 540);
+  ctx.fillStyle = "#2A180D"; ctx.fillRect(0, 0, 960, 540);
   ctx.translate(0, -camY);
 
   // Sky at top
   ctx.fillStyle = "#004038"; ctx.fillRect(0, 0, 960, TILE);
   ctx.fillStyle = "#10B981"; ctx.fillRect(0, TILE-6, 960, 6);
 
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) drawTile(c, r, grid[r][c]);
+  // Background soil subtle texture dots
+  ctx.fillStyle = "rgba(0,0,0,0.14)";
+  for (let i=0;i<60;i++) ctx.beginPath(), ctx.arc((i*131)%950, 75+((i*89)%1160), 3+(i%3)*2, 0, 7), ctx.fill();
 
-  // Glowing frame around 3x3 giant diamond zone (rows 17-19, cols 6-8)
-  ctx.save();
-  ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4;
-  ctx.strokeRect(6*TILE, 17*TILE, 3*TILE, 3*TILE);
-  ctx.restore();
+  // Draw tiles from cached Retina sprites
+  for (let r=1; r<ROWS; r++){
+    for (let c=0; c<COLS; c++){
+      const cell = grid[r][c];
+      if (!cell || cell.type==="empty" || cell.type==="giant_ref") continue;
+      const spr = SPR[cell.type];
+      if (spr) ctx.drawImage(spr, c*TILE, r*TILE, TILE, TILE);
 
-  // Cave bats
-  bats.forEach(b => {
-    ctx.save(); ctx.translate(b.x, b.y);
-    ctx.fillStyle = "#1E1B4B"; ctx.beginPath(); ctx.ellipse(0,0,12,8,0,0,7); ctx.fill();
-    ctx.fillStyle = "#DC2626"; ctx.beginPath(); ctx.arc(-4,-1,2.5,0,7); ctx.arc(4,-1,2.5,0,7); ctx.fill();
+      if (cell.hp > 0 && cell.hp < cell.maxHp){
+        const x = c*TILE, y = r*TILE;
+        ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x+14,y+12); ctx.lineTo(x+30,y+30); ctx.lineTo(x+48,y+20);
+        if (cell.maxHp - cell.hp >= 2){ ctx.moveTo(x+30,y+30); ctx.lineTo(x+18,y+48); ctx.moveTo(x+30,y+30); ctx.lineTo(x+48,y+46); }
+        ctx.stroke();
+        ctx.fillStyle="#0F172A"; ctx.fillRect(x+8,y+TILE-11,TILE-16,6);
+        ctx.fillStyle="#22C55E"; ctx.fillRect(x+9,y+TILE-10,(TILE-18)*(cell.hp/cell.maxHp),4);
+      }
+    }
+  }
+
+  // Draw THE SINGLE GIANT 3x3 RUBY CRYSTAL (180x180)
+  if (!giant.broken){
+    const gx = giant.c * TILE, gy = giant.r * TILE;
+    ctx.drawImage(SPR.giantRuby, gx, gy, TILE*3, TILE*3);
+    // HP bar across bottom of giant ruby
+    if (giant.hp < giant.maxHp){
+      ctx.fillStyle="#0F172A"; ctx.fillRect(gx+20, gy+TILE*3-18, TILE*3-40, 12);
+      ctx.fillStyle="#F43F5E"; ctx.fillRect(gx+22, gy+TILE*3-16, (TILE*3-44)*(giant.hp/giant.maxHp), 8);
+    }
+    ctx.fillStyle="#FFF1F2"; ctx.font="900 13px sans-serif"; ctx.textAlign="center";
+    ctx.fillText(`HỒNG NGỌC 3×3 (${giant.hp}/${giant.maxHp})`, gx+TILE*1.5, gy+14);
+  }
+
+  // Bats
+  bats.forEach(b=>{
+    ctx.save(); ctx.translate(b.x,b.y);
+    ctx.fillStyle="#0F172A"; ctx.beginPath(); ctx.ellipse(-10,-2,10,5,-0.4,0,7); ctx.ellipse(10,-2,10,5,0.4,0,7); ctx.fill();
+    ctx.fillStyle="#DC2626"; ctx.beginPath(); ctx.ellipse(0,0,10,7,0,0,7); ctx.fill();
+    ctx.fillStyle="#FFFFFF"; ctx.fillRect(-5,-2,3,3); ctx.fillRect(2,-2,3,3);
     ctx.restore();
   });
 
   // Particles
-  particles.forEach(p => {
-    ctx.globalAlpha = Math.max(0, p.life/20); ctx.fillStyle = p.col;
-    ctx.fillRect(p.x, p.y, p.sz, p.sz);
-  });
-  ctx.globalAlpha = 1;
+  particles.forEach(p=>{ ctx.globalAlpha=Math.max(0,p.life/20); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,p.sz,p.sz); });
+  ctx.globalAlpha=1;
 
-  drawMinerSprite(player.c*TILE, player.r*TILE, player.dir, player.swing, state.name||"Em");
+  // Draw OTHER STUDENTS in the SAME shared mine!
+  if (state.mode==="room" && state.roomDataCache?.students){
+    Object.entries(state.roomDataCache.students).forEach(([id, s])=>{
+      if (id === state.studentId) return;
+      if (typeof s.c === "number" && typeof s.r === "number"){
+        drawMinerSprite(s.c*TILE, s.r*TILE, s.dir||1, 0, s.name||"Bạn", false);
+      }
+    });
+  }
+
+  // Draw self on top
+  drawMinerSprite(player.c*TILE, player.r*TILE, player.dir, player.swing, state.name||"Em", true);
   ctx.restore();
 
-  // Score badge pinned top-left
+  // Score badge top-left
   ctx.save();
-  ctx.fillStyle = "rgba(0,46,40,.9)"; ctx.strokeStyle = "#FFC857"; ctx.lineWidth = 2.5;
-  ctx.fillRect(10, 8, 185, 42); ctx.strokeRect(10, 8, 185, 42);
-  ctx.fillStyle = "#FFC857"; ctx.font = "900 18px sans-serif"; ctx.textAlign="left";
-  ctx.fillText(`🪙 ${state.goldScore} điểm`, 20, 35);
+  ctx.fillStyle="rgba(15,23,42,.86)"; ctx.strokeStyle="#FFC857"; ctx.lineWidth=2.5;
+  rr(ctx,10,10,175,40,12); ctx.fill(); ctx.stroke();
+  ctx.fillStyle="#FFC857"; ctx.font="900 18px sans-serif"; ctx.textAlign="left";
+  ctx.fillText(`🪙 ${state.goldScore} điểm`, 22, 36);
   ctx.restore();
 }
 
 function spawnDigBurst(c, r, col, count=10){
   if (!fxOn) return;
-  for (let i=0;i<count;i++) particles.push({ x:c*TILE+30, y:r*TILE+30, vx:(Math.random()-.5)*8, vy:(Math.random()-.5)*8, sz:5+Math.random()*5, col, life:20 });
+  for(let i=0;i<count;i++) particles.push({ x:c*TILE+30, y:r*TILE+30, vx:(Math.random()-.5)*8, vy:(Math.random()-.5)*8, sz:5+Math.random()*5, col, life:20 });
 }
 
 function tryMove(dc, dr){
   if (introPan || state.gameFinished || state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
   const nc = player.c + dc, nr = player.r + dr;
-  if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) return;
-  if (dc !== 0) player.dir = dc > 0 ? 1 : -1;
+  if (nc<0 || nc>=COLS || nr<0 || nr>=ROWS) return;
+  if (dc!==0) player.dir = dc>0?1:-1;
   const cell = grid[nr][nc];
-  if (cell.type === "metal"){ playTone("click"); showToast("Không đào được đá thép!"); return; }
+  if (cell.type==="metal"){ playTone("click"); showToast("Không đào được đá thép!"); return; }
 
-  player.swing = 0.75; setTimeout(() => { player.swing = 0; }, 110);
+  player.swing = 0.78; setTimeout(()=>{ player.swing=0; }, 110);
 
-  if (cell.type === "bomb"){
-    playTone("boom"); shakeT = 18;
-    spawnDigBurst(nc, nr, "#F97316", 24);
-    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
-    player.c = 7; player.r = 0;
-    showToast("💥 Trúng bom! Quay về vạch xuất phát (giữ nguyên câu đã giải)");
-    updateHUD();
+  // Hitting the SINGLE Giant 3x3 Ruby!
+  if (cell.type==="giant_ref" && !giant.broken){
+    giant.hp = Math.max(0, giant.hp - 1);
+    spawnDigBurst(nc, nr, "#F43F5E", 10);
+    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
+      window.FirebaseBridge.updateGiantCrystal(state.room, { hp: giant.hp, broken: giant.hp<=0 });
+    }
+    if (giant.hp > 0){
+      playTone("dig"); showToast(`♦️ Hồng Ngọc 3×3 cứng! Đập thêm ${giant.hp} nhịp!`); return;
+    }
+    giant.broken = true;
+    playTone("gold"); fireConfetti();
+    state.goldScore += 1500;
+    showToast("🎉 PHÁ VỠ HỒNG NGỌC 3×3! +1500 điểm vàng!");
+    updateHUD(); persistState(); syncStudentToFirebase();
     return;
   }
 
-  if (cell.type !== "empty"){
+  if (cell.type==="bomb"){
+    playTone("boom"); shakeT = 18;
+    spawnDigBurst(nc, nr, "#F97316", 24);
+    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
+    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
+      window.FirebaseBridge.updateWorldCell(state.room, nr, nc, grid[nr][nc]);
+    }
+    player.c = 7; player.r = 0;
+    showToast("💥 Trúng TNT! Quay về vạch xuất phát (giữ câu đã giải)");
+    updateHUD(); syncStudentToFirebase(); return;
+  }
+
+  if (cell.type!=="empty" && cell.type!=="giant_ref"){
     cell.hp--;
     if (cell.hp > 0){
-      // Multi-hit challenge! Block cracks and stays in place until HP reaches 0
-      playTone("dig");
-      spawnDigBurst(nc, nr, "#FACC15", 6);
-      showToast(`⛏ ${cell.label} cứng! Đập thêm ${cell.hp} nhịp nữa!`);
-      return;
+      playTone("dig"); spawnDigBurst(nc, nr, "#FACC15", 6);
+      if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
+        window.FirebaseBridge.updateWorldCell(state.room, nr, nc, cell);
+      }
+      showToast(`⛏ ${cell.label} cứng! Đập thêm ${cell.hp} nhịp!`); return;
     }
-
     const mined = { ...cell };
     grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
-    spawnDigBurst(nc, nr, mined.type==="giant_d"||mined.type==="diamond"?"#38BDF8":(mined.type==="gold"?"#FACC15":"#B45309"), 14);
-    playTone(mined.pts >= 100 ? "gold" : "dig");
+    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
+      window.FirebaseBridge.updateWorldCell(state.room, nr, nc, grid[nr][nc]);
+    }
+    spawnDigBurst(nc, nr, mined.type==="diamond"?"#38BDF8":(mined.type==="gold"?"#FACC15":"#B45309"), 14);
+    playTone(mined.pts>=100?"gold":"dig");
     player.c = nc; player.r = nr;
 
     if (state.isPractice){ showToast(`Đào thử: ${mined.label} (+${mined.pts}đ)`); updateHUD(); return; }
 
     state.grabs++;
-    const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
+    const qMatch = QUESTIONS.find(q=>q.milestone===state.grabs && !state.solved[q.id]);
     if (qMatch){
       state.pendingQ = qMatch.id; state.pendingItem = { label: mined.label, pts: mined.pts };
       showToast(`🎁 ${mined.label} (${mined.pts}đ) mở ra Câu ${qMatch.id}!`);
       updateHUD(); persistState(); syncStudentToFirebase();
-      setTimeout(() => openQuestion(qMatch.id), 250);
+      setTimeout(()=>openQuestion(qMatch.id), 250);
     } else {
       state.goldScore += mined.pts;
-      if (mined.type === "giant_d"){ fireConfetti(); showToast(`💎 TUYỆT VỜI! +1000đ Kim Cương Khổng Lồ!`); }
-      else showToast(`+${mined.pts} điểm vàng! (${mined.label})`);
+      showToast(`+${mined.pts} điểm vàng! (${mined.label})`);
       updateHUD(); persistState(); syncStudentToFirebase();
     }
   } else {
     player.c = nc; player.r = nr;
-    updateHUD();
+    updateHUD(); syncStudentToFirebase();
   }
 }
 
 function loop(){
-  bats.forEach(b => { b.x += b.vx; if (b.x < 40 || b.x > 920) b.vx *= -1; });
-  particles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.life--; });
-  particles = particles.filter(p => p.life > 0);
+  bats.forEach(b=>{ b.x+=b.vx; if(b.x<40||b.x>920) b.vx*=-1; });
+  particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.life--; });
+  particles = particles.filter(p=>p.life>0);
 
   if (introPan){
-    if (introPan.phase === "down"){
-      camY += 9;
-      if (camY >= introPan.maxCam){ camY = introPan.maxCam; introPan.phase = "hold"; introPan.timer = 55; }
-    } else if (introPan.phase === "hold"){
-      introPan.timer--;
-      if (introPan.timer <= 0) introPan.phase = "up";
-    } else {
-      camY -= 12;
-      if (camY <= 0){ camY = 0; introPan = null; }
-    }
+    if (introPan.phase==="down"){ camY+=9; if(camY>=introPan.maxCam){ camY=introPan.maxCam; introPan.phase="hold"; introPan.timer=55; } }
+    else if (introPan.phase==="hold"){ introPan.timer--; if(introPan.timer<=0) introPan.phase="up"; }
+    else { camY-=12; if(camY<=0){ camY=0; introPan=null; } }
   } else {
     const maxCam = ROWS * TILE - canvas.height;
-    targetCamY = Math.max(0, Math.min(maxCam, player.r * TILE - canvas.height * 0.42));
+    targetCamY = Math.max(0, Math.min(maxCam, player.r*TILE - canvas.height*0.42));
     camY += (targetCamY - camY) * 0.14;
   }
-
   renderGame();
   raf = requestAnimationFrame(loop);
 }
 
-/* ==================== QUESTION MODAL (PRESERVES RECIPROCAL INPUT ON SLASH!) ==================== */
-let activeInputEl = null, sCtx = null, sDrawing = false, sTool = "pen";
+/* ==================== QUESTION MODAL (PRESERVES STEP 1 RECIPROCAL) ==================== */
+let activeInputEl=null, sCtx=null, sDrawing=false, sTool="pen";
 function initScratchCanvas(){
-  const wrap = $("scratchWrap"), sc = $("scratchCanvas"), rect = wrap.getBoundingClientRect();
-  sc.width = Math.max(260, rect.width); sc.height = Math.max(190, rect.height);
-  sCtx = sc.getContext("2d"); sCtx.lineCap="round"; sCtx.lineJoin="round";
-  if (state.activeQ && state.scratchData[state.activeQ]){
-    const img = new Image(); img.onload = () => sCtx.drawImage(img,0,0,sc.width,sc.height); img.src = state.scratchData[state.activeQ];
-  }
-  const getPos = e => { const r=sc.getBoundingClientRect(); return {x:(e.clientX-r.left)*(sc.width/r.width), y:(e.clientY-r.top)*(sc.height/r.height)}; };
-  sc.onpointerdown = e => { sc.setPointerCapture(e.pointerId); sDrawing=true; const p=getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x,p.y); };
-  sc.onpointermove = e => {
-    if(!sDrawing) return; const p=getPos(e);
-    if(sTool==="eraser"){ sCtx.globalCompositeOperation="destination-out"; sCtx.lineWidth=22; }
-    else if(sTool==="bold"){ sCtx.globalCompositeOperation="source-over"; sCtx.strokeStyle="#005B4F"; sCtx.lineWidth=4.5; }
-    else { sCtx.globalCompositeOperation="source-over"; sCtx.strokeStyle="#0F172A"; sCtx.lineWidth=2.2; }
-    sCtx.lineTo(p.x,p.y); sCtx.stroke();
-  };
-  sc.onpointerup = () => { sDrawing=false; if(state.activeQ){ state.scratchData[state.activeQ]=sc.toDataURL(); persistState(); } };
+  const wrap=$("scratchWrap"), sc=$("scratchCanvas"), rect=wrap.getBoundingClientRect();
+  sc.width=Math.max(260,rect.width); sc.height=Math.max(190,rect.height);
+  sCtx=sc.getContext("2d"); sCtx.lineCap="round"; sCtx.lineJoin="round";
+  if(state.activeQ&&state.scratchData[state.activeQ]){ const img=new Image(); img.onload=()=>sCtx.drawImage(img,0,0,sc.width,sc.height); img.src=state.scratchData[state.activeQ]; }
+  const getPos=e=>{ const r=sc.getBoundingClientRect(); return {x:(e.clientX-r.left)*(sc.width/r.width), y:(e.clientY-r.top)*(sc.height/r.height)}; };
+  sc.onpointerdown=e=>{ sc.setPointerCapture(e.pointerId); sDrawing=true; const p=getPos(e); sCtx.beginPath(); sCtx.moveTo(p.x,p.y); };
+  sc.onpointermove=e=>{ if(!sDrawing) return; const p=getPos(e); if(sTool==="eraser"){sCtx.globalCompositeOperation="destination-out";sCtx.lineWidth=22;} else if(sTool==="bold"){sCtx.globalCompositeOperation="source-over";sCtx.strokeStyle="#005B4F";sCtx.lineWidth=4.5;} else{sCtx.globalCompositeOperation="source-over";sCtx.strokeStyle="#0F172A";sCtx.lineWidth=2.2;} sCtx.lineTo(p.x,p.y); sCtx.stroke(); };
+  sc.onpointerup=()=>{ sDrawing=false; if(state.activeQ){ state.scratchData[state.activeQ]=sc.toDataURL(); persistState(); } };
 }
-
 function saveCurrentInputsToState(){
-  if (!state.activeQ) return;
-  const qId = state.activeQ;
-  const prev = state.lastAnswers[qId] || {};
-  state.lastAnswers[qId] = {
-    mode: state.ansMode,
-    recNum: $("inpRecNum") ? $("inpRecNum").value : (prev.recNum || ""),
-    recDen: $("inpRecDen") ? $("inpRecDen").value : (prev.recDen || ""),
-    num: $("inpAnsNum") ? $("inpAnsNum").value : (prev.num || ""),
-    den: $("inpAnsDen") ? $("inpAnsDen").value : (prev.den || ""),
-    intVal: $("inpAnsInt") ? $("inpAnsInt").value : (prev.intVal || "")
-  };
+  if(!state.activeQ) return; const qId=state.activeQ, prev=state.lastAnswers[qId]||{};
+  state.lastAnswers[qId]={ mode:state.ansMode, recNum:$("inpRecNum")?$("inpRecNum").value:(prev.recNum||""), recDen:$("inpRecDen")?$("inpRecDen").value:(prev.recDen||""), num:$("inpAnsNum")?$("inpAnsNum").value:(prev.num||""), den:$("inpAnsDen")?$("inpAnsDen").value:(prev.den||""), intVal:$("inpAnsInt")?$("inpAnsInt").value:(prev.intVal||"") };
 }
-
 function makeMathInput(id){ return `<input id="${id}" class="math-inp" ${IS_DESKTOP_FINE?"":`readonly inputmode="none"`} autocomplete="off">`; }
 function renderSlashPart(part){
-  if (part.txt) return `<span style="margin:0 3px;font-weight:900">${part.txt}</span>`;
-  const k = part.key, slashed = !!state.slashed[k], val = state.slashVals[k] || "";
+  if(part.txt) return `<span style="margin:0 3px;font-weight:900">${part.txt}</span>`;
+  const k=part.key, slashed=!!state.slashed[k], val=state.slashVals[k]||"";
   return `<span class="cancel-wrap ${slashed?"slashed":""}" ondragover="event.preventDefault()" ondrop="onDropSlash(event,'${k}')" onclick="onClickCancel('${k}')">
     <span class="cancel-val">${part.val}<span class="cancel-slash-mark" onclick="event.stopPropagation();undoSlash('${k}')"></span></span>
-    <input type="text" class="cancel-circle-input" id="ci-${k}" value="${escapeHtml(val)}" maxlength="3" ${IS_DESKTOP_FINE?"":`readonly inputmode="none"`}
-           onclick="event.stopPropagation();showVpadFor(this)" onfocus="showVpadFor(this)" oninput="state.slashVals['${k}']=this.value.trim()">
+    <input type="text" class="cancel-circle-input" id="ci-${k}" value="${escapeHtml(val)}" maxlength="3" ${IS_DESKTOP_FINE?"":`readonly inputmode="none"`} onclick="event.stopPropagation();showVpadFor(this)" onfocus="showVpadFor(this)" oninput="state.slashVals['${k}']=this.value.trim()">
   </span>`;
 }
-window.onDropSlash = (e,k) => {
-  e.preventDefault();
-  if(e.dataTransfer.getData("text/plain")==="SLASH"){
-    saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
-    state.slashed[k]=true; playTone("click");
-    renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
-  }
-};
-window.onClickCancel = k => {
-  if(!state.slashed[k]){
-    saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
-    state.slashed[k]=true; playTone("click");
-    renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
-    setTimeout(()=>{const i=$("ci-"+k); if(i) showVpadFor(i);},50);
-  }
-};
-window.undoSlash = k => {
-  saveCurrentInputsToState(); // FIX: preserve Step 1 reciprocal & Step 3 values!
-  delete state.slashed[k]; delete state.slashVals[k];
-  renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ));
-};
+window.onDropSlash=(e,k)=>{ e.preventDefault(); if(e.dataTransfer.getData("text/plain")==="SLASH"){ saveCurrentInputsToState(); state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); } };
+window.onClickCancel=k=>{ if(!state.slashed[k]){ saveCurrentInputsToState(); state.slashed[k]=true; playTone("click"); renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); setTimeout(()=>{const i=$("ci-"+k); if(i) showVpadFor(i);},50); } };
+window.undoSlash=k=>{ saveCurrentInputsToState(); delete state.slashed[k]; delete state.slashVals[k]; renderWorkArea(QUESTIONS.find(x=>x.id===state.activeQ)); };
 
 function openQuestion(qId){
-  const q = QUESTIONS.find(x=>x.id===qId); if(!q) return;
-  state.activeQ = qId; state.ansMode = (state.lastAnswers[qId]?.mode)||q.ansMode||"frac";
-  const st = state.solved[qId], att = state.attempts[qId]||0;
-  const stakePts = (state.pendingQ===qId && state.pendingItem) ? state.pendingItem.pts : 100;
-  $("qBadge").textContent = `CÂU ${q.id}/8` + (q.star?" ★":"");
-  $("qBadge").className = "q-badge" + (q.star?" star":"");
-  $("qPoints").textContent = `Phần thưởng: ${stakePts} điểm vàng`;
-  $("qAttemptTag").textContent = st ? "Đã kết thúc" : `Lần thử: ${Math.min(2,att+1)}/2`;
-  $("qExpr").innerHTML = q.exprHtml;
-
-  const locked = !!st;
-  $("qCloseBtn").classList.toggle("hidden", !locked);
-  $("qContinueBtn").classList.toggle("hidden", !locked);
-  $("qSubmitBtn").classList.toggle("hidden", locked);
-  $("qFeedback").className = "feedback-bar" + (st==="lost"?" err":(st?" ok":""));
-  $("qFeedback").innerHTML = st==="lost" ? `💥 Hết lượt (0đ). ${escapeHtml(q.fixExplain)}` : (st?"✓ Đã hoàn thành!":"Hoàn thành các bước rồi bấm Kiểm tra / Nộp bài.");
-  renderWorkArea(q);
-  $("qModal").classList.remove("hidden");
-  setTimeout(initScratchCanvas, 60);
+  const q=QUESTIONS.find(x=>x.id===qId); if(!q) return;
+  state.activeQ=qId; state.ansMode=(state.lastAnswers[qId]?.mode)||q.ansMode||"frac";
+  const st=state.solved[qId], att=state.attempts[qId]||0, stakePts=(state.pendingQ===qId&&state.pendingItem)?state.pendingItem.pts:100;
+  $("qBadge").textContent=`CÂU ${q.id}/8`+(q.star?" ★":""); $("qBadge").className="q-badge"+(q.star?" star":"");
+  $("qPoints").textContent=`Phần thưởng: ${stakePts} điểm vàng`; $("qAttemptTag").textContent=st?"Đã kết thúc":`Lần thử: ${Math.min(2,att+1)}/2`;
+  $("qExpr").innerHTML=q.exprHtml;
+  const locked=!!st;
+  $("qCloseBtn").classList.toggle("hidden",!locked); $("qContinueBtn").classList.toggle("hidden",!locked); $("qSubmitBtn").classList.toggle("hidden",locked);
+  $("qFeedback").className="feedback-bar"+(st==="lost"?" err":(st?" ok":""));
+  $("qFeedback").innerHTML=st==="lost"?`💥 Hết lượt (0đ). ${escapeHtml(q.fixExplain)}`:(st?"✓ Đã hoàn thành!":"Hoàn thành các bước rồi bấm Kiểm tra / Nộp bài.");
+  renderWorkArea(q); $("qModal").classList.remove("hidden"); setTimeout(initScratchCanvas,60);
 }
-
 function renderWorkArea(q){
-  const prev = state.lastAnswers[q.id]||{}, area = $("qWorkArea");
-  let html = "";
-  if (q.type === "basic3"){
-    html += `<div class="step-box"><div class="step-label">Bước 1: Điền phân số nghịch đảo</div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:6px"><span>${q.recipLeft}</span>
-        <span class="frac-inp">${makeMathInput("inpRecNum")}<span class="frac-bar"></span>${makeMathInput("inpRecDen")}</span></div></div>`;
-    html += `<div class="step-box"><div class="step-label"><span>Bước 2: Kéo \\ rút gọn</span><span class="slash-dock"><span class="slash-token" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','SLASH')">\\</span><span>hoặc chạm</span></span></div>
-      <div style="text-align:center"><span class="frac"><span class="num">${q.reduceSpec.numParts.map(renderSlashPart).join("")}</span><span class="den">${q.reduceSpec.denParts.map(renderSlashPart).join("")}</span></span></div></div>`;
+  const prev=state.lastAnswers[q.id]||{}, area=$("qWorkArea"); let html="";
+  if(q.type==="basic3"){
+    html+=`<div class="step-box"><div class="step-label">Bước 1: Điền phân số nghịch đảo</div><div style="display:flex;align-items:center;justify-content:center;gap:6px"><span>${q.recipLeft}</span><span class="frac-inp">${makeMathInput("inpRecNum")}<span class="frac-bar"></span>${makeMathInput("inpRecDen")}</span></div></div>`;
+    html+=`<div class="step-box"><div class="step-label"><span>Bước 2: Kéo \\ rút gọn</span><span class="slash-dock"><span class="slash-token" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','SLASH')">\\</span><span>hoặc chạm</span></span></div><div style="text-align:center"><span class="frac"><span class="num">${q.reduceSpec.numParts.map(renderSlashPart).join("")}</span><span class="den">${q.reduceSpec.denParts.map(renderSlashPart).join("")}</span></span></div></div>`;
   }
-  const isFrac = state.ansMode === "frac";
-  html += `<div class="step-box" style="align-items:center"><div class="step-label">${q.type==="basic3"?"Bước 3: Kết quả tối giản":"Điền kết quả tối giản"}</div>
-    <div style="margin:4px 0">${isFrac?`<span class="frac-inp">${makeMathInput("inpAnsNum")}<span class="frac-bar"></span>${makeMathInput("inpAnsDen")}</span>`:makeMathInput("inpAnsInt")}</div>
-    <button type="button" class="btn btn-soft btn-sm" id="toggleAnsModeBtn">${isFrac?"Viết số nguyên":"Viết phân số"}</button></div>`;
-  area.innerHTML = html;
-  if ($("inpRecNum")) $("inpRecNum").value = prev.recNum||"";
-  if ($("inpRecDen")) $("inpRecDen").value = prev.recDen||"";
-  if ($("inpAnsNum")) $("inpAnsNum").value = prev.num||"";
-  if ($("inpAnsDen")) $("inpAnsDen").value = prev.den||"";
-  if ($("inpAnsInt")) $("inpAnsInt").value = prev.intVal||"";
-  area.querySelectorAll(".math-inp").forEach(el => {
-    el.addEventListener("focus",()=>showVpadFor(el));
-    el.addEventListener("click",()=>showVpadFor(el));
-    el.addEventListener("input", saveCurrentInputsToState);
-  });
-  $("toggleAnsModeBtn").onclick = () => { saveCurrentInputsToState(); state.ansMode = state.ansMode==="frac"?"int":"frac"; renderWorkArea(q); };
+  const isFrac=state.ansMode==="frac";
+  html+=`<div class="step-box" style="align-items:center"><div class="step-label">${q.type==="basic3"?"Bước 3: Kết quả tối giản":"Điền kết quả tối giản"}</div><div style="margin:4px 0">${isFrac?`<span class="frac-inp">${makeMathInput("inpAnsNum")}<span class="frac-bar"></span>${makeMathInput("inpAnsDen")}</span>`:makeMathInput("inpAnsInt")}</div><button type="button" class="btn btn-soft btn-sm" id="toggleAnsModeBtn">${isFrac?"Viết số nguyên":"Viết phân số"}</button></div>`;
+  area.innerHTML=html;
+  if($("inpRecNum")) $("inpRecNum").value=prev.recNum||""; if($("inpRecDen")) $("inpRecDen").value=prev.recDen||"";
+  if($("inpAnsNum")) $("inpAnsNum").value=prev.num||""; if($("inpAnsDen")) $("inpAnsDen").value=prev.den||""; if($("inpAnsInt")) $("inpAnsInt").value=prev.intVal||"";
+  area.querySelectorAll(".math-inp").forEach(el=>{ el.addEventListener("focus",()=>showVpadFor(el)); el.addEventListener("click",()=>showVpadFor(el)); el.addEventListener("input",saveCurrentInputsToState); });
+  $("toggleAnsModeBtn").onclick=()=>{ saveCurrentInputsToState(); state.ansMode=state.ansMode==="frac"?"int":"frac"; renderWorkArea(q); };
 }
-
 function showVpadFor(el){
   document.querySelectorAll(".math-inp,.cancel-circle-input").forEach(i=>i.classList.remove("active-inp"));
-  activeInputEl = el; el.classList.add("active-inp"); $("vpad").classList.remove("hidden");
-  $("vpadModeWrap").classList.toggle("hidden", !el.id.startsWith("inpAns"));
-  $("vpadModeBtn").textContent = state.ansMode==="frac"?"Viết số nguyên":"Viết phân số";
+  activeInputEl=el; el.classList.add("active-inp"); $("vpad").classList.remove("hidden");
+  $("vpadModeWrap").classList.toggle("hidden",!el.id.startsWith("inpAns"));
+  $("vpadModeBtn").textContent=state.ansMode==="frac"?"Viết số nguyên":"Viết phân số";
 }
-
 function checkQuestionAnswer(){
-  if (!debounceClick()) return;
-  const q = QUESTIONS.find(x=>x.id===state.activeQ); if(!q || state.solved[q.id]) return;
+  if(!debounceClick()) return; const q=QUESTIONS.find(x=>x.id===state.activeQ); if(!q||state.solved[q.id]) return;
   saveCurrentInputsToState();
-  const fb = $("qFeedback"), parse = v => { const t=String(v||"").trim().replace(/[−–—]/g,"-"); return (t!=="" && /^-?\d+$/.test(t))?Number(t):null; };
+  const fb=$("qFeedback"), parse=v=>{ const t=String(v||"").trim().replace(/[−–—]/g,"-"); return (t!==""&&/^-?\d+$/.test(t))?Number(t):null; };
   $("qWorkArea").querySelectorAll(".math-inp,.cancel-circle-input").forEach(i=>i.classList.remove("ok","err"));
 
-  const missing = [];
-  if (q.type==="basic3"){
-    if (($("inpRecNum")?.value||"").trim()==="" || ($("inpRecDen")?.value||"").trim()==="") missing.push("chưa điền Bước 1 (nghịch đảo)");
-    const keys = [...q.reduceSpec.numParts,...q.reduceSpec.denParts].filter(p=>p.key);
-    if (keys.some(p=>!state.slashed[p.key])) missing.push("chưa gạch chéo rút gọn Bước 2");
-    else if (keys.some(p=>String(state.slashVals[p.key]||"").trim()==="")) missing.push("chưa điền số sau rút gọn Bước 2");
+  const missing=[];
+  if(q.type==="basic3"){
+    if(($("inpRecNum")?.value||"").trim()===""||($("inpRecDen")?.value||"").trim()==="") missing.push("chưa điền Bước 1 (nghịch đảo)");
+    const keys=[...q.reduceSpec.numParts,...q.reduceSpec.denParts].filter(p=>p.key);
+    if(keys.some(p=>!state.slashed[p.key])) missing.push("chưa gạch chéo rút gọn Bước 2");
+    else if(keys.some(p=>String(state.slashVals[p.key]||"").trim()==="")) missing.push("chưa điền số sau rút gọn Bước 2");
   }
-  if (state.ansMode==="frac"){ if(($("inpAnsNum")?.value||"").trim()===""||($("inpAnsDen")?.value||"").trim()==="") missing.push("chưa điền đủ tử/mẫu kết quả"); }
+  if(state.ansMode==="frac"){ if(($("inpAnsNum")?.value||"").trim()===""||($("inpAnsDen")?.value||"").trim()==="") missing.push("chưa điền đủ tử/mẫu kết quả"); }
   else { if(($("inpAnsInt")?.value||"").trim()==="") missing.push("chưa điền kết quả số nguyên"); }
-  if (missing.length){ playTone("click"); fb.className="feedback-bar warn"; fb.innerHTML=`📝 Em ${missing.join(", ")}. Hoàn thành rồi bấm nộp nhé! <i>(Chưa bị trừ điểm)</i>`; return; }
+  if(missing.length){ playTone("click"); fb.className="feedback-bar warn"; fb.innerHTML=`📝 Em ${missing.join(", ")}. Hoàn thành rồi bấm nộp nhé! <i>(Chưa bị trừ điểm)</i>`; return; }
 
   let recOk=true, slashOk=true, recN="", recD="";
-  if (q.type==="basic3"){
-    recN=$("inpRecNum").value; recD=$("inpRecDen").value;
-    const rn=parse(recN), rd=parse(recD);
+  if(q.type==="basic3"){
+    recN=$("inpRecNum").value; recD=$("inpRecDen").value; const rn=parse(recN), rd=parse(recD);
     if(rn!==null&&rd!==null&&rd!==0&&rn*q.recipAns.den===q.recipAns.num*rd){ $("inpRecNum").classList.add("ok"); $("inpRecDen").classList.add("ok"); }
     else { recOk=false; $("inpRecNum").classList.add("err"); $("inpRecDen").classList.add("err"); }
     [...q.reduceSpec.numParts,...q.reduceSpec.denParts].filter(p=>p.key).forEach(p=>{
@@ -1293,9 +1424,8 @@ function checkQuestionAnswer(){
     });
   }
   let ansOk=false, ansDisplay="";
-  if (state.ansMode==="frac"){
-    const nR=$("inpAnsNum").value, dR=$("inpAnsDen").value; ansDisplay=`${nR}/${dR}`;
-    const n=parse(nR), d=parse(dR);
+  if(state.ansMode==="frac"){
+    const nR=$("inpAnsNum").value, dR=$("inpAnsDen").value; ansDisplay=`${nR}/${dR}`; const n=parse(nR), d=parse(dR);
     if(n!==null&&d!==null&&d>0&&n*q.ansDen===q.ansNum*d&&gcd(n,d)===1){ ansOk=true; $("inpAnsNum").classList.add("ok"); $("inpAnsDen").classList.add("ok"); }
     else { $("inpAnsNum").classList.add("err"); $("inpAnsDen").classList.add("err"); }
     state.lastAnswers[q.id]={mode:"frac",num:nR,den:dR,recNum:recN,recDen:recD};
@@ -1305,26 +1435,25 @@ function checkQuestionAnswer(){
     state.lastAnswers[q.id]={mode:"int",intVal:iR,recNum:recN,recDen:recD};
   }
 
-  const basePts = (state.pendingQ===q.id && state.pendingItem) ? state.pendingItem.pts : 100;
-  if (recOk && slashOk && ansOk){
-    const prevAtt = state.attempts[q.id]||0, earned = prevAtt===0?basePts:Math.round(basePts*0.5);
-    state.solved[q.id] = prevAtt===0?"ok":"half"; state.goldScore += earned;
+  const basePts=(state.pendingQ===q.id&&state.pendingItem)?state.pendingItem.pts:100;
+  if(recOk&&slashOk&&ansOk){
+    const prevAtt=state.attempts[q.id]||0, earned=prevAtt===0?basePts:Math.round(basePts*0.5);
+    state.solved[q.id]=prevAtt===0?"ok":"half"; state.goldScore+=earned;
     if(state.pendingQ===q.id){ state.pendingQ=null; state.pendingItem=null; }
     playTone("ok"); fireConfetti();
     fb.className="feedback-bar ok"; fb.innerHTML=`🎉 Chính xác! +<b>${earned} điểm vàng</b> (${prevAtt===0?"100%":"50%"}).`;
     $("qAttemptTag").textContent="Hoàn thành"; $("qSubmitBtn").classList.add("hidden"); $("qContinueBtn").classList.remove("hidden"); $("qCloseBtn").classList.remove("hidden"); $("vpad").classList.add("hidden");
     updateHUD(); persistState(); logAnswerToFirebase(q,true,ansDisplay);
   } else {
-    state.attempts[q.id] = (state.attempts[q.id]||0) + 1; const att = state.attempts[q.id];
-    playTone("err");
+    state.attempts[q.id]=(state.attempts[q.id]||0)+1; const att=state.attempts[q.id]; playTone("err");
     const ws=[]; if(!recOk) ws.push("Bước 1 (nghịch đảo)"); if(!slashOk) ws.push("Bước 2 (rút gọn)"); if(!ansOk) ws.push(q.type==="basic3"?"Bước 3 (kết quả)":"kết quả tối giản");
-    if (att===1){
-      const hp = Math.round(basePts*0.5); $("qAttemptTag").textContent=`Lần thử: 2/2 (còn ${hp}đ)`;
+    if(att===1){
+      const hp=Math.round(basePts*0.5); $("qAttemptTag").textContent=`Lần thử: 2/2 (còn ${hp}đ)`;
       fb.className="feedback-bar warn shake"; setTimeout(()=>fb.classList.remove("shake"),320);
       fb.innerHTML=`⚠ Sai lần 1 (còn <b>${hp} điểm vàng</b>). Kiểm tra lại: <b>${ws.join(", ")}</b>.`;
     } else {
       state.solved[q.id]="lost"; if(state.pendingQ===q.id){ state.pendingQ=null; state.pendingItem=null; }
-      const at = q.ansDen===1?q.ansNum:`${q.ansNum}/${q.ansDen}`;
+      const at=q.ansDen===1?q.ansNum:`${q.ansNum}/${q.ansDen}`;
       $("qAttemptTag").textContent="Hết lượt (0đ)"; fb.className="feedback-bar err";
       fb.innerHTML=`💥 <b>Sai lần 2 — 0 điểm!</b> Sai ở: <b>${ws.join(", ")}</b>.<br>${escapeHtml(q.fixExplain)} Đáp án: <b>${at}</b>`;
       $("qSubmitBtn").classList.add("hidden"); $("qContinueBtn").classList.remove("hidden"); $("qCloseBtn").classList.remove("hidden"); $("vpad").classList.add("hidden");
@@ -1335,57 +1464,52 @@ function checkQuestionAnswer(){
 
 /* ==================== MULTIPLAYER & GV DASHBOARD ==================== */
 function syncStudentToFirebase(){
-  if (state.mode!=="room"||!state.room||!state.studentId||!window.FirebaseBridge) return;
+  if(state.mode!=="room"||!state.room||!state.studentId||!window.FirebaseBridge) return;
   window.FirebaseBridge.saveStudentProgress(state.room, state.studentId, {
     name:state.name, ip:state.ipLabel, goldScore:state.goldScore,
-    solvedCount:Object.keys(state.solved).length, grabs:state.grabs, elapsed:state.elapsed, updated_at:Date.now()
+    solvedCount:Object.keys(state.solved).length, grabs:state.grabs, elapsed:state.elapsed,
+    c:player.c, r:player.r, dir:player.dir, updated_at:Date.now()
   }).catch(()=>{});
 }
 function logAnswerToFirebase(q, isOk, val){
-  if (state.mode!=="room"||!state.room||!state.studentId||!window.FirebaseBridge) return;
+  if(state.mode!=="room"||!state.room||!state.studentId||!window.FirebaseBridge) return;
   syncStudentToFirebase();
-  window.FirebaseBridge.appendAnswer(state.room, state.studentId, {
-    qId:q.id, expr:q.exprPlain, correct:isOk, submitted:val,
-    expected:q.ansDen===1?String(q.ansNum):`${q.ansNum}/${q.ansDen}`, answered_at:Date.now()
-  }).catch(()=>{});
+  window.FirebaseBridge.appendAnswer(state.room, state.studentId, { qId:q.id, expr:q.exprPlain, correct:isOk, submitted:val, expected:q.ansDen===1?String(q.ansNum):`${q.ansNum}/${q.ansDen}`, answered_at:Date.now() }).catch(()=>{});
 }
 function renderStudentRankModal(){
-  const body = $("studentRankBody"); body.innerHTML = "";
-  const sorted = Object.values(state.roomDataCache?.students || {self:{name:state.name,goldScore:state.goldScore}}).sort((a,b)=>(b.goldScore||0)-(a.goldScore||0));
+  const body=$("studentRankBody"); body.innerHTML="";
+  const sorted=Object.values(state.roomDataCache?.students||{self:{name:state.name,goldScore:state.goldScore}}).sort((a,b)=>(b.goldScore||0)-(a.goldScore||0));
   sorted.forEach((s,i)=>{ const tr=document.createElement("tr"); tr.innerHTML=`<td><b>#${i+1}</b></td><td>${escapeHtml(s.name||"HS")}</td><td><b>${s.goldScore??0}</b></td>`; body.appendChild(tr); });
 }
 
 let gvRoom="", gvFilter="all", gvLastSeenTs=Date.now(), gvRoomData=null;
-function getRecentRooms(){ try { return JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY)||"[]"); } catch(e){ return []; } }
-function saveRecentRoom(c){ try { let a=getRecentRooms().filter(x=>x!==c); a.unshift(c); localStorage.setItem(RECENT_ROOMS_KEY,JSON.stringify(a.slice(0,8))); renderRecentRooms(); } catch(e){} }
+function getRecentRooms(){ try{return JSON.parse(localStorage.getItem(RECENT_ROOMS_KEY)||"[]");}catch(e){return [];} }
+function saveRecentRoom(c){ try{let a=getRecentRooms().filter(x=>x!==c); a.unshift(c); localStorage.setItem(RECENT_ROOMS_KEY,JSON.stringify(a.slice(0,8))); renderRecentRooms();}catch(e){} }
 function renderRecentRooms(){
   const list=$("gvRecentList"); list.innerHTML=""; const arr=getRecentRooms();
   if(!arr.length){ list.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-top:4px">Chưa có phòng gần đây.</div>`; return; }
-  arr.forEach(c=>{
-    const row=document.createElement("div"); row.className="recent-item";
-    row.innerHTML=`<button class="btn btn-soft btn-sm" style="padding:2px 8px;border:none" data-open="${escapeHtml(c)}">${escapeHtml(c)}</button>
-                   <button class="btn btn-soft btn-sm" style="padding:1px 7px;border:none;color:var(--red)" data-del="${escapeHtml(c)}">×</button>`;
-    list.appendChild(row);
-  });
+  arr.forEach(c=>{ const row=document.createElement("div"); row.className="recent-item"; row.innerHTML=`<button class="btn btn-soft btn-sm" style="padding:2px 8px;border:none" data-open="${escapeHtml(c)}">${escapeHtml(c)}</button><button class="btn btn-soft btn-sm" style="padding:1px 7px;border:none;color:var(--red)" data-del="${escapeHtml(c)}">×</button>`; list.appendChild(row); });
   list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>watchGvRoom(b.dataset.open));
   list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ try{localStorage.setItem(RECENT_ROOMS_KEY,JSON.stringify(getRecentRooms().filter(x=>x!==b.dataset.del)));}catch(e){} renderRecentRooms(); });
 }
 async function watchGvRoom(code){
   code=code.trim().toUpperCase();
   if(!code||!window.FirebaseBridge){ $("gvMsg").textContent="Chưa kết nối Firebase."; return; }
-  try {
+  try{
     const meta=await window.FirebaseBridge.loadRoomMeta(code);
     if(!meta){ $("gvMsg").textContent=`Không tìm thấy phòng ${code}.`; return; }
     gvRoom=code; saveRecentRoom(code); $("gvActiveRoomBox").classList.remove("hidden"); $("gvRoomCodeBig").textContent=code;
     $("gvMsg").textContent=`Đang quản lý phòng ${code}`;
     window.FirebaseBridge.watchRoom(code, d=>{ gvRoomData=d; renderGvDashboard(); });
-  } catch(e){ $("gvMsg").textContent="Lỗi: "+(e?.code||e?.message); }
+  }catch(e){ $("gvMsg").textContent="Lỗi: "+(e?.code||e?.message); }
 }
 function renderGvDashboard(){
   const st=gvRoomData?.meta?.status||"waiting";
-  $("gvRoomStatusBadge").textContent=st==="waiting"?"● Đang chờ HS":(st==="playing"?"● Đang diễn ra":"● Đã kết thúc");
+  $("gvRoomStatusBadge").textContent=st==="waiting"?"● Đang chờ HS":(st==="playing"?"● Đang diễn ra":(st==="closed"?"● Đã đóng phòng":"● Đã kết thúc"));
   $("gvStartGameBtn").classList.toggle("hidden", st==="playing");
   $("gvEndGameBtn").classList.toggle("hidden", st!=="playing");
+  $("gvCloseRoomBtn").textContent = st==="closed" ? "🔓 Mở lại phòng" : "🔒 Đóng phòng";
+
   const entries=Object.entries(gvRoomData?.students||{}).sort((a,b)=>(b[1].goldScore||0)-(a[1].goldScore||0));
   $("gvCount").textContent=entries.length; const tbody=$("gvStudentRows"); tbody.innerHTML="";
   if(!entries.length) tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--muted)">Chưa có học sinh.</td></tr>`;
@@ -1407,103 +1531,99 @@ function renderGvDashboard(){
 
 /* ==================== UI EVENTS ==================== */
 function openGameScreen(isPractice){
-  state.isPractice = !!isPractice;
+  state.isPractice=!!isPractice;
   $("lobbyView").classList.add("hidden"); $("gvOpenBtn").classList.add("hidden");
   $("gameView").classList.remove("hidden");
   $("waitingBanner").classList.toggle("hidden", !state.isPractice);
-  generateGrid(); updateHUD(); startTimer();
-  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  initBats(); updateHUD(); startTimer();
+  cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   startIntroPan();
 }
 
 async function startSession(isDemo){
-  if (!debounceClick()) return;
-  const name = $("nameInput").value.trim() || (isDemo ? "Khách chơi thử" : "");
-  const room = $("roomInput").value.trim().toUpperCase();
-  if (!isDemo && (!name || !room)){ $("lobbyMsg").textContent = "Em hãy nhập đủ Mã phòng và Họ tên nhé!"; return; }
-  $("lobbyMsg").textContent = "";
-  state.name = name; state.mode = isDemo?"demo":"room"; state.room = isDemo?"":room;
-  if (isDemo){ state.gameStarted=true; openGameScreen(false); return; }
+  if(!debounceClick()) return;
+  const name=$("nameInput").value.trim()||(isDemo?"Khách chơi thử":"");
+  const room=$("roomInput").value.trim().toUpperCase();
+  if(!isDemo&&(!name||!room)){ $("lobbyMsg").textContent="Em hãy nhập đủ Mã phòng và Họ tên nhé!"; return; }
+  $("lobbyMsg").textContent="";
+  state.name=name; state.mode=isDemo?"demo":"room"; state.room=isDemo?"":room;
+  if(isDemo){ state.gameStarted=true; applyWorldObj(buildFreshWorldObj()); openGameScreen(false); return; }
 
-  const devId = getDeviceId();
-  try {
-    const meta = await window.FirebaseBridge.loadRoomMeta(room);
-    if (!meta){ $("lobbyMsg").textContent = "Không tìm thấy phòng học này!"; return; }
-    const students = await window.FirebaseBridge.loadRoomStudents(room);
-    state.studentId = devId;
-    if (!students[state.studentId] && Object.keys(students).length >= MAX_STUDENTS){ $("lobbyMsg").textContent = "Phòng đã đủ tối đa 10 học sinh!"; return; }
-    state.ipLabel = `${await getPublicIp()} · ${devId}`;
+  const devId=getDeviceId();
+  try{
+    const meta=await window.FirebaseBridge.loadRoomMeta(room);
+    if(!meta){ $("lobbyMsg").textContent="Không tìm thấy phòng học này!"; return; }
+    if(meta.status==="closed"){ $("lobbyMsg").textContent="Phòng này đã được giáo viên đóng!"; return; }
+    const students=await window.FirebaseBridge.loadRoomStudents(room);
+    state.studentId=devId;
+    if(!students[state.studentId]&&Object.keys(students).length>=MAX_STUDENTS){ $("lobbyMsg").textContent="Phòng đã đủ tối đa 10 học sinh!"; return; }
+    state.ipLabel=`${await getPublicIp()} · ${devId}`;
     syncStudentToFirebase();
-    $("waitRoomCode").textContent = room;
+    $("waitRoomCode").textContent=room;
 
-    window.FirebaseBridge.watchRoomForStudent(room, data => {
-      state.roomDataCache = data;
-      if (!$("rankModal").classList.contains("hidden")) renderStudentRankModal();
-      const st = data?.meta?.status || "waiting";
-      $("waitCount").textContent = Object.keys(data?.students||{}).length;
-      if (st === "waiting" && !state.gameStarted) openGameScreen(true);
-      else if (st === "playing" && !state.gameStarted){
-        state.gameStarted = true; state.isPractice = false;
+    window.FirebaseBridge.watchRoomForStudent(room, data=>{
+      state.roomDataCache=data;
+      if(data?.world) applyWorldObj(data.world);
+      renderLiveTop3();
+      if(!$("rankModal").classList.contains("hidden")) renderStudentRankModal();
+      const st=data?.meta?.status||"waiting";
+      $("waitCount").textContent=Object.keys(data?.students||{}).length;
+      if(st==="waiting"&&!state.gameStarted) openGameScreen(true);
+      else if(st==="playing"&&!state.gameStarted){
+        state.gameStarted=true; state.isPractice=false;
         $("waitingBanner").classList.add("hidden");
-        generateGrid(); updateHUD(); startIntroPan();
-      } else if (st === "finished"){
-        state.gameFinished = true; renderStudentRankModal(); $("rankModal").classList.remove("hidden");
+        player.c=7; player.r=0; updateHUD(); startIntroPan();
+      } else if(st==="finished"||st==="closed"){
+        state.gameFinished=true; renderStudentRankModal(); $("rankModal").classList.remove("hidden");
       }
     });
-  } catch(e){ $("lobbyMsg").textContent = "Lỗi kết nối: " + (e?.code || e?.message); }
+  }catch(e){ $("lobbyMsg").textContent="Lỗi kết nối: "+(e?.code||e?.message); }
 }
 
-$("joinBtn").onclick = () => startSession(false);
-$("demoBtn").onclick = () => startSession(true);
-$("leaveWaitBtn").onclick = () => location.reload();
-$("resetAllLobbyBtn").onclick = () => { try{localStorage.removeItem(STORAGE_KEY);}catch(e){} location.reload(); };
-$("resetAllBtn").onclick = () => {
-  if (!confirm("Chơi lại từ đầu?")) return;
+$("joinBtn").onclick=()=>startSession(false);
+$("demoBtn").onclick=()=>startSession(true);
+$("leaveWaitBtn").onclick=()=>location.reload();
+$("resetAllLobbyBtn").onclick=()=>{ try{localStorage.removeItem(STORAGE_KEY);}catch(e){} location.reload(); };
+$("resetAllBtn").onclick=()=>{
+  if(!confirm("Chơi lại từ đầu?")) return;
   try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
   state.grabs=0; state.goldScore=0; state.elapsed=0; state.solved={}; state.attempts={};
   state.pendingQ=null; state.pendingItem=null; state.lastAnswers={}; state.scratchData={}; state.slashed={}; state.slashVals={};
-  generateGrid(); updateHUD(); syncStudentToFirebase(); startIntroPan();
+  if(state.mode==="demo") applyWorldObj(buildFreshWorldObj());
+  player.c=7; player.r=0; updateHUD(); syncStudentToFirebase(); startIntroPan();
 };
-$("openPendingBtn").onclick = () => { if (state.pendingQ) openQuestion(state.pendingQ); };
-$("openRankBtn").onclick = () => { renderStudentRankModal(); $("rankModal").classList.remove("hidden"); };
-$("qSubmitBtn").onclick = checkQuestionAnswer;
-$("qContinueBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
-$("qCloseBtn").onclick = () => { $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
-$("clearScratchBtn").onclick = () => { const sc=$("scratchCanvas"); sCtx.clearRect(0,0,sc.width,sc.height); if(state.activeQ){ delete state.scratchData[state.activeQ]; persistState(); } };
+$("openPendingBtn").onclick=()=>{ if(state.pendingQ) openQuestion(state.pendingQ); };
+$("openRankBtn").onclick=()=>{ renderStudentRankModal(); $("rankModal").classList.remove("hidden"); };
+$("qSubmitBtn").onclick=checkQuestionAnswer;
+$("qContinueBtn").onclick=()=>{ $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
+$("qCloseBtn").onclick=()=>{ $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden"); };
+$("clearScratchBtn").onclick=()=>{ const sc=$("scratchCanvas"); sCtx.clearRect(0,0,sc.width,sc.height); if(state.activeQ){ delete state.scratchData[state.activeQ]; persistState(); } };
 document.querySelectorAll(".tool-btn[data-tool]").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tool-btn[data-tool]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); sTool=b.dataset.tool; });
-$("knowledgeBtn").onclick = () => $("knowledgeModal").classList.remove("hidden");
-$("fxBtn").onclick = () => { fxOn=!fxOn; document.body.classList.toggle("reduce-fx",!fxOn); $("fxBtn").textContent=fxOn?"✨ Hiệu ứng":"✨ Tắt FX"; };
-$("soundBtn").onclick = () => { soundOn=!soundOn; $("soundBtn").textContent=soundOn?"🔊 Âm thanh":"🔇 Tắt âm"; };
+$("knowledgeBtn").onclick=()=>$("knowledgeModal").classList.remove("hidden");
+$("fxBtn").onclick=()=>{ fxOn=!fxOn; document.body.classList.toggle("reduce-fx",!fxOn); $("fxBtn").textContent=fxOn?"✨ Hiệu ứng":"✨ Tắt FX"; };
+$("soundBtn").onclick=()=>{ soundOn=!soundOn; $("soundBtn").textContent=soundOn?"🔊 Âm thanh":"🔇 Tắt âm"; };
 
-document.querySelectorAll(".dpad-btn").forEach(b => {
-  b.addEventListener("pointerdown", e => {
-    e.preventDefault();
-    const d = b.dataset.dir;
-    if (d==="up") tryMove(0,-1); else if (d==="down") tryMove(0,1); else if (d==="left") tryMove(-1,0); else if (d==="right") tryMove(1,0);
-  });
+document.querySelectorAll(".dpad-btn").forEach(b=>{
+  b.addEventListener("pointerdown",e=>{ e.preventDefault(); const d=b.dataset.dir; if(d==="up")tryMove(0,-1); else if(d==="down")tryMove(0,1); else if(d==="left")tryMove(-1,0); else if(d==="right")tryMove(1,0); });
 });
-document.addEventListener("keydown", e => {
-  if (!$("qModal").classList.contains("hidden")){
-    if (e.key==="Enter" && !$("qSubmitBtn").classList.contains("hidden")) checkQuestionAnswer();
-    return;
-  }
-  if ($("gameView").classList.contains("hidden")) return;
-  if (["ArrowUp","KeyW"].includes(e.code)){ e.preventDefault(); tryMove(0,-1); }
-  else if (["ArrowDown","KeyS"].includes(e.code)){ e.preventDefault(); tryMove(0,1); }
-  else if (["ArrowLeft","KeyA"].includes(e.code)){ e.preventDefault(); tryMove(-1,0); }
-  else if (["ArrowRight","KeyD"].includes(e.code)){ e.preventDefault(); tryMove(1,0); }
+document.addEventListener("keydown",e=>{
+  if(!$("qModal").classList.contains("hidden")){ if(e.key==="Enter"&&!$("qSubmitBtn").classList.contains("hidden")) checkQuestionAnswer(); return; }
+  if($("gameView").classList.contains("hidden")) return;
+  if(["ArrowUp","KeyW"].includes(e.code)){e.preventDefault();tryMove(0,-1);}
+  else if(["ArrowDown","KeyS"].includes(e.code)){e.preventDefault();tryMove(0,1);}
+  else if(["ArrowLeft","KeyA"].includes(e.code)){e.preventDefault();tryMove(-1,0);}
+  else if(["ArrowRight","KeyD"].includes(e.code)){e.preventDefault();tryMove(1,0);}
 });
 
-/* Floating Keypad */
-$("vpadClose").onclick = () => $("vpad").classList.add("hidden");
-$("vpadModeBtn").onclick = () => { if($("toggleAnsModeBtn")) $("toggleAnsModeBtn").click(); };
+$("vpadClose").onclick=()=>$("vpad").classList.add("hidden");
+$("vpadModeBtn").onclick=()=>{ if($("toggleAnsModeBtn")) $("toggleAnsModeBtn").click(); };
 document.querySelectorAll(".vp-key").forEach(k=>k.onclick=()=>{
   if(!activeInputEl) return; const val=k.dataset.k;
   if(val==="BS") activeInputEl.value=activeInputEl.value.slice(0,-1);
   else if(val==="-") activeInputEl.value=activeInputEl.value.startsWith("-")?activeInputEl.value.slice(1):"-"+activeInputEl.value;
   else if(activeInputEl.value.length<5) activeInputEl.value+=val;
   if(activeInputEl.id.startsWith("ci-")) state.slashVals[activeInputEl.id.slice(3)]=activeInputEl.value.trim();
-  else saveCurrentInputsToState(); // FIX: sync keypad edits immediately!
+  else saveCurrentInputsToState();
   playTone("click");
 });
 (function initDragVpad(){
@@ -1514,29 +1634,40 @@ document.querySelectorAll(".vp-key").forEach(k=>k.onclick=()=>{
 })();
 
 /* Teacher Events */
-$("gvOpenBtn").onclick = () => { $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
-$("gvBackBtn").onclick = () => { $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
-$("gvCreateRoomBtn").onclick = async () => {
-  let code = $("gvNewRoomInput").value.trim().toUpperCase();
-  if (!code) { code = genRoomCode(); $("gvNewRoomInput").value = code; }
-  if (!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số."; return; }
-  try { await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", max_students:10, created_at:Date.now() }); watchGvRoom(code); }
-  catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
+$("gvOpenBtn").onclick=()=>{ $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
+$("gvBackBtn").onclick=()=>{ $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
+$("gvCreateRoomBtn").onclick=async()=>{
+  let code=$("gvNewRoomInput").value.trim().toUpperCase();
+  if(!code){ code=genRoomCode(); $("gvNewRoomInput").value=code; }
+  if(!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent="Mã phòng gồm 4–8 ký tự chữ/số."; return; }
+  try{
+    await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", max_students:10, created_at:Date.now() });
+    await window.FirebaseBridge.setSharedWorld(code, buildFreshWorldObj());
+    watchGvRoom(code);
+  }catch(e){ $("gvMsg").textContent="Lỗi tạo phòng: "+(e?.code||e?.message); }
 };
-$("gvStartGameBtn").onclick = async () => { if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"playing"); };
-$("gvEndGameBtn").onclick = async () => { if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"finished"); };
-$("gvLoadOldBtn").onclick = () => watchGvRoom($("gvOldRoomInput").value);
-$("gvClearRecentBtn").onclick = () => { try{localStorage.removeItem(RECENT_ROOMS_KEY);}catch(e){} renderRecentRooms(); };
-$("gvCopyLinkBtn").onclick = () => {
+$("gvStartGameBtn").onclick=async()=>{ if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"playing"); };
+$("gvEndGameBtn").onclick=async()=>{ if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"finished"); };
+$("gvCloseRoomBtn").onclick=async()=>{
+  if(!gvRoom) return;
+  const cur=gvRoomData?.meta?.status;
+  await window.FirebaseBridge.updateRoomStatus(gvRoom, cur==="closed" ? "waiting" : "closed");
+};
+$("gvLoadOldBtn").onclick=()=>watchGvRoom($("gvOldRoomInput").value);
+$("gvClearRecentBtn").onclick=()=>{ try{localStorage.removeItem(RECENT_ROOMS_KEY);}catch(e){} renderRecentRooms(); };
+$("gvCopyLinkBtn").onclick=()=>{
   const link=`${location.origin}${location.pathname}?room=${gvRoom}`;
   navigator.clipboard?.writeText(link).then(()=>$("gvMsg").textContent="Đã sao chép link HS: "+link).catch(()=>prompt("Sao chép link HS:",link));
 };
-$("gvAlertDismiss").onclick = () => $("gvAlertBanner").classList.add("hidden");
+$("gvAlertDismiss").onclick=()=>$("gvAlertBanner").classList.add("hidden");
 document.querySelectorAll(".gv-flt").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".gv-flt").forEach(x=>x.classList.remove("active")); b.classList.add("active"); gvFilter=b.dataset.f; renderGvDashboard(); });
-$("gvPreviewKeyBtn").onclick = () => {
-  $("keyList").innerHTML = QUESTIONS.map(q=>`<div class="step-box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><b>C${q.id}</b> (L${q.milestone}): ${q.exprHtml}</span><span style="color:var(--green-d)"><b>ĐA: ${q.ansDen===1?q.ansNum:fracHTML(q.ansNum,q.ansDen,true)}</b></span></div>`).join("");
+$("gvPreviewKeyBtn").onclick=()=>{
+  $("keyList").innerHTML=QUESTIONS.map(q=>`<div class="step-box" style="flex-direction:row;justify-content:space-between;align-items:center"><span><b>C${q.id}</b> (L${q.milestone}): ${q.exprHtml}</span><span style="color:var(--green-d)"><b>ĐA: ${q.ansDen===1?q.ansNum:fracHTML(q.ansNum,q.ansDen,true)}</b></span></div>`).join("");
   $("keyModal").classList.remove("hidden");
 };
+
+buildSprites();
+applyWorldObj(buildFreshWorldObj());
 </script>
 </body>
 </html>
