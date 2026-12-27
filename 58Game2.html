@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v3</title>
+<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v4</title>
 <style>
 :root{
   --teal:#005B4F;--teal-d:#004038;--teal-dd:#002E28;
@@ -155,7 +155,9 @@ main{flex:1;width:min(1260px,100%);margin:0 auto;padding:12px;display:flex;flex-
 }
 .q-chip.done{background:var(--green-s);border-color:var(--green);color:var(--green-d);cursor:pointer}
 .q-chip.lost{background:var(--red-s);border-color:var(--red);color:var(--red-d);cursor:pointer}
-.q-chip.current{background:#FFFBEB;border-color:#F59E0B;color:#92400E}
+.q-chip.next{background:#EFF6FF;border-color:#3B82F6;color:#1D4ED8}
+@keyframes pulseChip{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.q-chip.current{background:#FEF3C7;border-color:#D97706;color:#92400E;animation:pulseChip 1.1s ease-in-out infinite;cursor:pointer}
 .q-chip.locked{opacity:.65;cursor:not-allowed}
 
 .stage-wrap{
@@ -527,7 +529,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
             <div style="display:grid;gap:6px">
               <button id="gvStartGameBtn" class="btn btn-primary btn-sm">▶ BẮT ĐẦU GAME</button>
               <button id="gvEndGameBtn" class="btn btn-danger btn-sm hidden">⏹ KẾT THÚC GAME</button>
-              <button id="gvCloseRoomBtn" class="btn btn-soft btn-sm">🔒 Đóng phòng</button>
+              <button id="gvCloseRoomBtn" class="btn btn-danger btn-sm">🔒 ĐÓNG PHÒNG</button>
               <button id="gvCopyLinkBtn" class="btn btn-gold btn-sm">🔗 Sao chép link HS</button>
               <button id="gvPreviewKeyBtn" class="btn btn-soft btn-sm">📋 Xem đề &amp; Đáp án</button>
             </div>
@@ -732,10 +734,15 @@ window.FirebaseBridge = {
     return res.user;
   },
   async createRoom(code, payload){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/meta`), payload); },
-  async setSharedWorld(code, gridData){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/world`), gridData); },
-  async updateWorldCell(code, r, c, cell){ await this.ensureAuth(); return set(ref(db, `rooms/${code}/world/cells/${r}_${c}`), cell); },
-  async updateGiantCrystal(code, data){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/world/giant`), data); },
-  async updateRoomStatus(code, status){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { status, updated_at: Date.now() }); },
+  async updateRoomMeta(code, patch){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { ...patch, updated_at: Date.now() }); },
+  async updateRoomStatus(code, status, extra={}){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/meta`), { status, ...extra, updated_at: Date.now() }); },
+  async recordStudentHit(code, studentId, key, delta=1){
+    await this.ensureAuth();
+    const hitRef = ref(db, `rooms/${code}/students/${studentId}/hits/${key}`);
+    const s = await get(hitRef);
+    const cur = s.exists() ? (Number(s.val()) || 0) : 0;
+    return set(hitRef, cur + delta);
+  },
   async loadRoomMeta(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/meta`)); return s.exists() ? s.val() : null; },
   async loadRoomStudents(code){ await this.ensureAuth(); const s = await get(ref(db, `rooms/${code}/students`)); return s.exists() ? s.val() : {}; },
   async saveStudentProgress(code, studentId, data){ await this.ensureAuth(); return fbUpdate(ref(db, `rooms/${code}/students/${studentId}`), data); },
@@ -756,7 +763,7 @@ if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbS
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "sparkmath_58u2_race_v3";
+const STORAGE_KEY = "sparkmath_58u2_race_v4";
 const RECENT_ROOMS_KEY = "sparkmath_58u2_recent_rooms";
 const DEVICE_KEY = "sparkmath_device_id";
 const MAX_STUDENTS = 10;
@@ -846,6 +853,7 @@ if (paramRoom){ $("roomInput").value = paramRoom; $("gvOpenBtn").classList.add("
 let state = {
   mode:"demo", room:"", studentId:"", name:"", ipLabel:"LOCAL",
   isPractice:false, gameStarted:false, gameFinished:false,
+  hasOpenedScreen:false, lastPanTag:"", roomSeed:12345, localHits:{},
   grabs:0, goldScore:0, elapsed:0,
   solved:{}, attempts:{}, pendingQ:null, pendingItem:null, lastAnswers:{}, scratchData:{},
   slashed:{}, slashVals:{}, activeQ:null, ansMode:"frac", roomDataCache:null
@@ -909,11 +917,14 @@ function updateHUD(){
   renderLiveTop3();
 
   const box=$("milestoneChips"); box.innerHTML="";
+  const nextUnanswered = QUESTIONS.find(q => !state.solved[q.id] && state.pendingQ !== q.id);
   QUESTIONS.forEach(q=>{
     const st=state.solved[q.id], isPending=state.pendingQ===q.id;
+    const isNext = !isPending && !st && nextUnanswered && nextUnanswered.id === q.id;
     const btn=document.createElement("button");
-    btn.className="q-chip "+(st==="lost"?"lost":(st?"done":(isPending?"current":"locked")));
-    btn.textContent=st==="lost"?`✕ C${q.id}`:(st?`✓ C${q.id}`:(isPending?`▶ C${q.id}`:`🔒 C${q.id}`));
+    btn.className="q-chip "+(st==="lost"?"lost":(st?"done":(isPending?"current":(isNext?"next":"locked"))));
+    const label = st==="lost" ? `✕ C${q.id}` : (st ? `✓ C${q.id}` : (isPending ? `⚡ C${q.id} (MỞ)` : (isNext ? `🎯 C${q.id} (${state.grabs}/${q.milestone})` : `🔒 C${q.id} (L${q.milestone})`)));
+    btn.textContent = label;
     btn.disabled=!(st||isPending);
     btn.onclick=()=>{ if(st||isPending) openQuestion(q.id); };
     box.appendChild(btn);
@@ -1063,43 +1074,112 @@ function buildSprites(){
   });
 }
 
-/* ==================== SHARED MULTIPLAYER WORLD (20 ROWS + 1 SINGLE 3x3 GIANT RUBY) ==================== */
-let grid = [], giant = { r:17, c:6, hp:10, maxHp:10, broken:false };
+/* ==================== SHARED MULTIPLAYER WORLD (DETERMINISTIC SEED + SHARED HITS) ==================== */
+let baseGrid = [], grid = [], giant = { r:17, c:6, hp:10, maxHp:10, broken:false };
 let player = { c:7, r:0, dir:1, swing:0 };
 let camY = 0, targetCamY = 0, introPan = null, particles = [], bats = [], raf = 0, shakeT = 0;
 
-function buildFreshWorldObj(){
-  const cells = {};
-  for (let r=1; r<ROWS; r++){
-    for (let c=0; c<COLS; c++){
-      if (r>=17 && r<=19 && c>=6 && c<=8) continue; // Single giant 3x3 ruby occupies here
-      const rnd = Math.random();
-      if (r===1 && c===7) cells[`${r}_${c}`] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" };
-      else if (rnd<0.06) cells[`${r}_${c}`] = { type:"bomb", pts:0, hp:1, maxHp:1, label:"Bom TNT" };
-      else if (rnd<0.13) cells[`${r}_${c}`] = { type:"metal", pts:0, hp:999, maxHp:999, label:"Đá thép" };
-      else if (rnd<0.19) cells[`${r}_${c}`] = { type:"chest", pts:250, hp:3, maxHp:3, label:"Rương ?" };
-      else if (rnd<0.30) cells[`${r}_${c}`] = { type:"diamond", pts:200, hp:3, maxHp:3, label:"Kim cương xanh" };
-      else if (rnd<0.56) cells[`${r}_${c}`] = { type:"gold", pts:100, hp:2, maxHp:2, label:"Khối vàng" };
-      else if (rnd<0.72) cells[`${r}_${c}`] = { type:"rock", pts:50, hp:2, maxHp:2, label:"Đá quặng" };
-      else cells[`${r}_${c}`] = { type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" };
-    }
-  }
-  return { cells, giant: { r:17, c:6, hp:10, maxHp:10, broken:false } };
+function mulberry32(a){
+  return function(){
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
-function applyWorldObj(w){
-  grid = [];
+function generateDeterministicWorld(seed){
+  state.roomSeed = Number(seed) || 12345;
+  const rng = mulberry32(state.roomSeed);
+  baseGrid = [];
   for (let r=0; r<ROWS; r++){
     const row = [];
     for (let c=0; c<COLS; c++){
       if (r===0){ row.push({ type:"empty", pts:0, hp:0, maxHp:0 }); continue; }
       if (r>=17 && r<=19 && c>=6 && c<=8){ row.push({ type:"giant_ref", pts:0, hp:0, maxHp:0 }); continue; }
-      const cell = w?.cells?.[`${r}_${c}`];
-      row.push(cell ? { ...cell } : { type:"empty", pts:0, hp:0, maxHp:0 });
+      const rnd = rng();
+      if (r===1 && (c>=5 && c<=9)) row.push({ type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" });
+      else if (rnd<0.06) row.push({ type:"bomb", pts:0, hp:1, maxHp:1, label:"Bom TNT" });
+      else if (rnd<0.13) row.push({ type:"metal", pts:0, hp:999, maxHp:999, label:"Đá thép" });
+      else if (rnd<0.19) row.push({ type:"chest", pts:250, hp:3, maxHp:3, label:"Rương ?" });
+      else if (rnd<0.30) row.push({ type:"diamond", pts:200, hp:3, maxHp:3, label:"Kim cương xanh" });
+      else if (rnd<0.56) row.push({ type:"gold", pts:100, hp:2, maxHp:2, label:"Khối vàng" });
+      else if (rnd<0.72) row.push({ type:"rock", pts:50, hp:2, maxHp:2, label:"Đá quặng" });
+      else row.push({ type:"dirt", pts:25, hp:1, maxHp:1, label:"Đất mỏ" });
+    }
+    baseGrid.push(row);
+  }
+  rebuildWorldFromHits();
+}
+
+function getAggregatedHits(){
+  const agg = { ...state.localHits };
+  if (state.mode === "room" && !state.isPractice && state.roomDataCache?.students){
+    Object.values(state.roomDataCache.students).forEach(st => {
+      if (!st || !st.hits) return;
+      Object.entries(st.hits).forEach(([k, v]) => {
+        agg[k] = (agg[k] || 0) + (Number(v) || 0);
+      });
+    });
+    // Note: state.localHits holds optimistic local hits not yet echoed or demo hits;
+    // when room mode is active, we clear localHits once echoed, or just store myHits separately!
+  }
+  return agg;
+}
+
+function rebuildWorldFromHits(){
+  if (!baseGrid.length) generateDeterministicWorld(state.roomSeed);
+  const totalHits = {};
+  if (state.mode === "room" && !state.isPractice && state.roomDataCache?.students){
+    Object.entries(state.roomDataCache.students).forEach(([sid, st]) => {
+      const hmap = (sid === state.studentId) ? mergeMaxHits(st?.hits, state.localHits) : (st?.hits || {});
+      Object.entries(hmap).forEach(([k, v]) => {
+        totalHits[k] = (totalHits[k] || 0) + (Number(v) || 0);
+      });
+    });
+    // If self isn't in roomDataCache yet, include state.localHits
+    if (!state.roomDataCache.students[state.studentId]){
+      Object.entries(state.localHits).forEach(([k, v]) => { totalHits[k] = (totalHits[k] || 0) + (Number(v) || 0); });
+    }
+  } else {
+    Object.entries(state.localHits).forEach(([k, v]) => { totalHits[k] = (Number(v) || 0); });
+  }
+
+  grid = [];
+  for (let r=0; r<ROWS; r++){
+    const row = [];
+    for (let c=0; c<COLS; c++){
+      const b = baseGrid[r][c];
+      if (!b || b.type==="empty" || b.type==="giant_ref"){ row.push({ ...b }); continue; }
+      const dmg = totalHits[`${r}_${c}`] || 0;
+      const rem = b.maxHp - dmg;
+      if (rem <= 0) row.push({ type:"empty", pts:0, hp:0, maxHp:0 });
+      else row.push({ ...b, hp: rem });
     }
     grid.push(row);
   }
-  giant = w?.giant ? { ...w.giant } : { r:17, c:6, hp:10, maxHp:10, broken:false };
+  const gDmg = totalHits["giant"] || 0;
+  const gRem = Math.max(0, 10 - gDmg);
+  giant = { r:17, c:6, hp:gRem, maxHp:10, broken: gRem <= 0 };
+}
+
+function mergeMaxHits(remoteHits, localMyHits){
+  const out = { ...(remoteHits || {}) };
+  Object.entries(localMyHits || {}).forEach(([k, v]) => {
+    out[k] = Math.max(Number(out[k]) || 0, Number(v) || 0);
+  });
+  return out;
+}
+
+function addHitAt(key, delta=1){
+  state.localHits[key] = (Number(state.localHits[key]) || 0) + delta;
+  rebuildWorldFromHits();
+  if (state.mode === "room" && !state.isPractice && state.room && state.studentId && window.FirebaseBridge){
+    window.FirebaseBridge.saveStudentProgress(state.room, state.studentId, {
+      [`hits/${key}`]: state.localHits[key],
+      c: player.c, r: player.r, dir: player.dir, updated_at: Date.now()
+    }).catch(()=>{});
+  }
 }
 
 function initBats(){
@@ -1224,6 +1304,22 @@ function renderGame(){
   drawMinerSprite(player.c*TILE, player.r*TILE, player.dir, player.swing, state.name||"Em", true);
   ctx.restore();
 
+  // Milestone dramatic flash banner on canvas
+  if (milestoneFlash && milestoneFlash.life > 0){
+    milestoneFlash.life--;
+    ctx.save();
+    ctx.fillStyle = "rgba(217, 119, 6, 0.94)";
+    ctx.strokeStyle = "#FEF08A";
+    ctx.lineWidth = 4;
+    rr(ctx, 210, 215, 540, 86, 20);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 24px 'Segoe UI',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(milestoneFlash.text, 480, 266);
+    ctx.restore();
+  }
+
   // Score badge top-left
   ctx.save();
   ctx.fillStyle="rgba(15,23,42,.86)"; ctx.strokeStyle="#FFC857"; ctx.lineWidth=2.5;
@@ -1238,6 +1334,38 @@ function spawnDigBurst(c, r, col, count=10){
   for(let i=0;i<count;i++) particles.push({ x:c*TILE+30, y:r*TILE+30, vx:(Math.random()-.5)*8, vy:(Math.random()-.5)*8, sz:5+Math.random()*5, col, life:20 });
 }
 
+let milestoneFlash = null; // { text, life }
+
+function triggerMilestonePopup(qMatch, itemLabel, itemPts){
+  state.pendingQ = qMatch.id;
+  state.pendingItem = { label: itemLabel, pts: itemPts };
+  milestoneFlash = { text: `⚡ CỘT MỐC LƯỢT ${qMatch.milestone} — CÂU HỎI ${qMatch.id}/8!`, life: 44 };
+  playTone("ok"); fireConfetti();
+  showToast(`⚡ MỐC LƯỢT ${qMatch.milestone}: Mở thử thách Câu ${qMatch.id} (${itemPts}đ)!`);
+  updateHUD(); persistState(); syncStudentToFirebase();
+  setTimeout(()=>openQuestion(qMatch.id), 650);
+}
+
+function registerSuccessfulDig(minedLabel, minedPts, minedType){
+  if (state.isPractice){
+    // Even in practice mode while waiting, let them preview a sample notice without locking real progress
+    showToast(`⛏ Đào thử: ${minedLabel} (+${minedPts}đ) — Chờ GV bấm Bắt đầu để tính điểm nhé!`);
+    updateHUD();
+    return;
+  }
+  state.grabs++;
+  const qMatch = QUESTIONS.find(q => q.milestone === state.grabs && !state.solved[q.id]);
+  if (qMatch){
+    triggerMilestonePopup(qMatch, minedLabel, minedPts);
+  } else {
+    state.goldScore += minedPts;
+    const nextQ = QUESTIONS.find(q => q.milestone > state.grabs && !state.solved[q.id]);
+    const nextHint = nextQ ? ` · Còn ${nextQ.milestone - state.grabs} lượt tới Câu ${nextQ.id}` : "";
+    showToast(`+${minedPts}đ (${minedLabel})${nextHint}`);
+    updateHUD(); persistState(); syncStudentToFirebase();
+  }
+}
+
 function tryMove(dc, dr){
   if (introPan || state.gameFinished || state.pendingQ || !$("qModal").classList.contains("hidden") || $("gameView").classList.contains("hidden")) return;
   const nc = player.c + dc, nr = player.r + dr;
@@ -1250,66 +1378,38 @@ function tryMove(dc, dr){
 
   // Hitting the SINGLE Giant 3x3 Ruby!
   if (cell.type==="giant_ref" && !giant.broken){
-    giant.hp = Math.max(0, giant.hp - 1);
-    spawnDigBurst(nc, nr, "#F43F5E", 10);
-    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
-      window.FirebaseBridge.updateGiantCrystal(state.room, { hp: giant.hp, broken: giant.hp<=0 });
-    }
-    if (giant.hp > 0){
+    spawnDigBurst(nc, nr, "#F43F5E", 12);
+    addHitAt("giant", 1);
+    if (!giant.broken){
       playTone("dig"); showToast(`♦️ Hồng Ngọc 3×3 cứng! Đập thêm ${giant.hp} nhịp!`); return;
     }
-    giant.broken = true;
     playTone("gold"); fireConfetti();
-    state.goldScore += 1500;
-    showToast("🎉 PHÁ VỠ HỒNG NGỌC 3×3! +1500 điểm vàng!");
-    updateHUD(); persistState(); syncStudentToFirebase();
+    registerSuccessfulDig("Hồng Ngọc 3×3", 1500, "giant_ruby");
     return;
   }
 
   if (cell.type==="bomb"){
     playTone("boom"); shakeT = 18;
     spawnDigBurst(nc, nr, "#F97316", 24);
-    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
-    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
-      window.FirebaseBridge.updateWorldCell(state.room, nr, nc, grid[nr][nc]);
-    }
     player.c = 7; player.r = 0;
-    showToast("💥 Trúng TNT! Quay về vạch xuất phát (giữ câu đã giải)");
+    addHitAt(`${nr}_${nc}`, 99);
+    showToast("💥 Trúng TNT! Quay về vạch xuất phát (giữ nguyên điểm & câu đã giải)");
     updateHUD(); syncStudentToFirebase(); return;
   }
 
   if (cell.type!=="empty" && cell.type!=="giant_ref"){
-    cell.hp--;
-    if (cell.hp > 0){
+    const before = { ...cell };
+    addHitAt(`${nr}_${nc}`, 1);
+    const after = grid[nr][nc];
+    if (after.type !== "empty" && after.hp > 0){
       playTone("dig"); spawnDigBurst(nc, nr, "#FACC15", 6);
-      if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
-        window.FirebaseBridge.updateWorldCell(state.room, nr, nc, cell);
-      }
-      showToast(`⛏ ${cell.label} cứng! Đập thêm ${cell.hp} nhịp!`); return;
+      showToast(`⛏ ${before.label} cứng! Đập thêm ${after.hp} nhịp!`);
+      return;
     }
-    const mined = { ...cell };
-    grid[nr][nc] = { type:"empty", pts:0, hp:0, maxHp:0 };
-    if (state.mode==="room" && !state.isPractice && window.FirebaseBridge){
-      window.FirebaseBridge.updateWorldCell(state.room, nr, nc, grid[nr][nc]);
-    }
-    spawnDigBurst(nc, nr, mined.type==="diamond"?"#38BDF8":(mined.type==="gold"?"#FACC15":"#B45309"), 14);
-    playTone(mined.pts>=100?"gold":"dig");
+    spawnDigBurst(nc, nr, before.type==="diamond"?"#38BDF8":(before.type==="gold"?"#FACC15":"#B45309"), 14);
+    playTone(before.pts>=100?"gold":"dig");
     player.c = nc; player.r = nr;
-
-    if (state.isPractice){ showToast(`Đào thử: ${mined.label} (+${mined.pts}đ)`); updateHUD(); return; }
-
-    state.grabs++;
-    const qMatch = QUESTIONS.find(q=>q.milestone===state.grabs && !state.solved[q.id]);
-    if (qMatch){
-      state.pendingQ = qMatch.id; state.pendingItem = { label: mined.label, pts: mined.pts };
-      showToast(`🎁 ${mined.label} (${mined.pts}đ) mở ra Câu ${qMatch.id}!`);
-      updateHUD(); persistState(); syncStudentToFirebase();
-      setTimeout(()=>openQuestion(qMatch.id), 250);
-    } else {
-      state.goldScore += mined.pts;
-      showToast(`+${mined.pts} điểm vàng! (${mined.label})`);
-      updateHUD(); persistState(); syncStudentToFirebase();
-    }
+    registerSuccessfulDig(before.label, before.pts, before.type);
   } else {
     player.c = nc; player.r = nr;
     updateHUD(); syncStudentToFirebase();
@@ -1530,14 +1630,39 @@ function renderGvDashboard(){
 }
 
 /* ==================== UI EVENTS ==================== */
-function openGameScreen(isPractice){
-  state.isPractice=!!isPractice;
+function openGameScreen(isPractice, panTag="init"){
+  state.isPractice = !!isPractice;
   $("lobbyView").classList.add("hidden"); $("gvOpenBtn").classList.add("hidden");
   $("gameView").classList.remove("hidden");
   $("waitingBanner").classList.toggle("hidden", !state.isPractice);
-  initBats(); updateHUD(); startTimer();
-  cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
-  startIntroPan();
+  if (!state.hasOpenedScreen){
+    state.hasOpenedScreen = true;
+    initBats(); startTimer();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  updateHUD();
+  if (panTag && state.lastPanTag !== panTag){
+    state.lastPanTag = panTag;
+    startIntroPan();
+  }
+}
+
+function resetForOfficialStart(seed, spawnCol=7){
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  state.grabs = 0; state.goldScore = 0; state.elapsed = 0;
+  state.solved = {}; state.attempts = {}; state.pendingQ = null; state.pendingItem = null;
+  state.lastAnswers = {}; state.scratchData = {}; state.slashed = {}; state.slashVals = {};
+  state.localHits = {};
+  $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden");
+  player.c = spawnCol; player.r = 0; player.dir = 1; camY = 0; targetCamY = 0;
+  generateDeterministicWorld(seed);
+  updateHUD();
+  if (state.mode==="room" && state.room && state.studentId && window.FirebaseBridge){
+    window.FirebaseBridge.saveStudentProgress(state.room, state.studentId, {
+      name: state.name, ip: state.ipLabel, goldScore: 0, solvedCount: 0, grabs: 0, elapsed: 0,
+      c: player.c, r: 0, dir: 1, hits: null, updated_at: Date.now()
+    }).catch(()=>{});
+  }
 }
 
 async function startSession(isDemo){
@@ -1547,7 +1672,12 @@ async function startSession(isDemo){
   if(!isDemo&&(!name||!room)){ $("lobbyMsg").textContent="Em hãy nhập đủ Mã phòng và Họ tên nhé!"; return; }
   $("lobbyMsg").textContent="";
   state.name=name; state.mode=isDemo?"demo":"room"; state.room=isDemo?"":room;
-  if(isDemo){ state.gameStarted=true; applyWorldObj(buildFreshWorldObj()); openGameScreen(false); return; }
+  if(isDemo){
+    state.gameStarted = true; state.localHits = {};
+    generateDeterministicWorld(Date.now() % 1000000);
+    openGameScreen(false, "demo_start");
+    return;
+  }
 
   const devId=getDeviceId();
   try{
@@ -1556,25 +1686,78 @@ async function startSession(isDemo){
     if(meta.status==="closed"){ $("lobbyMsg").textContent="Phòng này đã được giáo viên đóng!"; return; }
     const students=await window.FirebaseBridge.loadRoomStudents(room);
     state.studentId=devId;
-    if(!students[state.studentId]&&Object.keys(students).length>=MAX_STUDENTS){ $("lobbyMsg").textContent="Phòng đã đủ tối đa 10 học sinh!"; return; }
+    const existingKeys = Object.keys(students);
+    if(!students[state.studentId] && existingKeys.length >= MAX_STUDENTS){
+      $("lobbyMsg").textContent="Phòng đã đủ tối đa 10 học sinh!"; return;
+    }
+    const myIdx = students[state.studentId] ? existingKeys.indexOf(state.studentId) : existingKeys.length;
+    const spawnCols = [7, 8, 6, 9, 5, 10, 4, 11, 3, 12];
+    const mySpawnCol = spawnCols[Math.max(0, myIdx) % spawnCols.length];
+
     state.ipLabel=`${await getPublicIp()} · ${devId}`;
+    // If joining an already-started room as an existing student, restore their score; if waiting, start fresh practice!
+    if (meta.status === "waiting"){
+      state.grabs = 0; state.goldScore = 0; state.elapsed = 0; state.solved = {}; state.attempts = {};
+      state.localHits = {}; player.c = mySpawnCol; player.r = 0;
+    } else if (students[state.studentId]){
+      const me = students[state.studentId];
+      state.goldScore = me.goldScore || 0; state.grabs = me.grabs || 0; state.elapsed = me.elapsed || 0;
+      state.localHits = me.hits || {};
+      player.c = typeof me.c === "number" ? me.c : mySpawnCol;
+      player.r = typeof me.r === "number" ? me.r : 0;
+    } else {
+      state.grabs = 0; state.goldScore = 0; state.elapsed = 0; state.solved = {}; state.attempts = {};
+      state.localHits = {}; player.c = mySpawnCol; player.r = 0;
+    }
     syncStudentToFirebase();
     $("waitRoomCode").textContent=room;
 
+    let lastSeenStartedAt = meta.started_at || 0;
+
     window.FirebaseBridge.watchRoomForStudent(room, data=>{
       state.roomDataCache=data;
-      if(data?.world) applyWorldObj(data.world);
+      const st = data?.meta?.status || "waiting";
+      const seed = data?.meta?.seed || 12345;
+      const startedAt = data?.meta?.started_at || 0;
+
+      if (seed !== state.roomSeed) generateDeterministicWorld(seed);
+      else rebuildWorldFromHits();
+
       renderLiveTop3();
       if(!$("rankModal").classList.contains("hidden")) renderStudentRankModal();
-      const st=data?.meta?.status||"waiting";
-      $("waitCount").textContent=Object.keys(data?.students||{}).length;
-      if(st==="waiting"&&!state.gameStarted) openGameScreen(true);
-      else if(st==="playing"&&!state.gameStarted){
-        state.gameStarted=true; state.isPractice=false;
-        $("waitingBanner").classList.add("hidden");
-        player.c=7; player.r=0; updateHUD(); startIntroPan();
-      } else if(st==="finished"||st==="closed"){
-        state.gameFinished=true; renderStudentRankModal(); $("rankModal").classList.remove("hidden");
+      $("waitCount").textContent = Object.keys(data?.students||{}).length;
+
+      if (st === "waiting"){
+        state.gameStarted = false; state.gameFinished = false;
+        // Open practice ONCE (never re-trigger introPan on every Firebase update!)
+        if (!state.hasOpenedScreen){
+          state.localHits = {};
+          generateDeterministicWorld(seed + 999); // separate practice map
+          openGameScreen(true, "practice_once");
+        } else {
+          state.isPractice = true;
+          $("waitingBanner").classList.remove("hidden");
+        }
+      } else if (st === "playing"){
+        // Reload cleanly from scratch when transitioning from waiting->playing OR when GV starts a new round!
+        if (!state.gameStarted || (startedAt && startedAt !== lastSeenStartedAt)){
+          const wasWaitingPractice = state.hasOpenedScreen && !state.gameStarted;
+          lastSeenStartedAt = startedAt;
+          state.gameStarted = true; state.isPractice = false; state.gameFinished = false;
+          $("waitingBanner").classList.add("hidden");
+          if (wasWaitingPractice || (startedAt && startedAt > 0 && state.grabs === 0)){
+            resetForOfficialStart(seed, mySpawnCol);
+          } else {
+            generateDeterministicWorld(seed);
+          }
+          openGameScreen(false, "official_" + (startedAt || seed));
+          showToast("🚀 TRÒ CHƠI CHÍNH THỨC BẮT ĐẦU! Đào tới mốc lượt 2 để mở Câu 1!");
+        }
+      } else if (st === "finished" || st === "closed"){
+        state.gameFinished = true;
+        $("qModal").classList.add("hidden"); $("vpad").classList.add("hidden");
+        renderStudentRankModal(); $("rankModal").classList.remove("hidden");
+        showToast(st === "closed" ? "🔒 Giáo viên đã đóng phòng!" : "🏁 Trò chơi đã kết thúc!");
       }
     });
   }catch(e){ $("lobbyMsg").textContent="Lỗi kết nối: "+(e?.code||e?.message); }
@@ -1589,7 +1772,7 @@ $("resetAllBtn").onclick=()=>{
   try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
   state.grabs=0; state.goldScore=0; state.elapsed=0; state.solved={}; state.attempts={};
   state.pendingQ=null; state.pendingItem=null; state.lastAnswers={}; state.scratchData={}; state.slashed={}; state.slashVals={};
-  if(state.mode==="demo") applyWorldObj(buildFreshWorldObj());
+  state.localHits={}; if(state.mode==="demo") generateDeterministicWorld(Date.now() % 1000000); else rebuildWorldFromHits();
   player.c=7; player.r=0; updateHUD(); syncStudentToFirebase(); startIntroPan();
 };
 $("openPendingBtn").onclick=()=>{ if(state.pendingQ) openQuestion(state.pendingQ); };
@@ -1641,17 +1824,31 @@ $("gvCreateRoomBtn").onclick=async()=>{
   if(!code){ code=genRoomCode(); $("gvNewRoomInput").value=code; }
   if(!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent="Mã phòng gồm 4–8 ký tự chữ/số."; return; }
   try{
-    await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", max_students:10, created_at:Date.now() });
-    await window.FirebaseBridge.setSharedWorld(code, buildFreshWorldObj());
+    const seed = Math.floor(100000 + Math.random() * 899999);
+    await window.FirebaseBridge.createRoom(code, { room_id:code, status:"waiting", seed, max_students:10, created_at:Date.now() });
     watchGvRoom(code);
   }catch(e){ $("gvMsg").textContent="Lỗi tạo phòng: "+(e?.code||e?.message); }
 };
-$("gvStartGameBtn").onclick=async()=>{ if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"playing"); };
-$("gvEndGameBtn").onclick=async()=>{ if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"finished"); };
+$("gvStartGameBtn").onclick=async()=>{
+  if(!gvRoom) return;
+  const seed = gvRoomData?.meta?.seed || Math.floor(100000 + Math.random() * 899999);
+  // Reset any practice hits on existing students before starting official round
+  const sts = gvRoomData?.students || {};
+  await Promise.all(Object.keys(sts).map(sid =>
+    window.FirebaseBridge.saveStudentProgress(gvRoom, sid, { goldScore:0, grabs:0, solvedCount:0, elapsed:0, r:0, hits:null }).catch(()=>{})
+  ));
+  await window.FirebaseBridge.updateRoomStatus(gvRoom, "playing", { seed, started_at: Date.now() });
+  $("gvMsg").textContent = "🚀 Đã bắt đầu game cho toàn bộ học sinh!";
+};
+$("gvEndGameBtn").onclick=async()=>{
+  if(gvRoom) await window.FirebaseBridge.updateRoomStatus(gvRoom,"finished");
+};
 $("gvCloseRoomBtn").onclick=async()=>{
   if(!gvRoom) return;
   const cur=gvRoomData?.meta?.status;
-  await window.FirebaseBridge.updateRoomStatus(gvRoom, cur==="closed" ? "waiting" : "closed");
+  const next = cur==="closed" ? "waiting" : "closed";
+  await window.FirebaseBridge.updateRoomStatus(gvRoom, next);
+  $("gvMsg").textContent = next==="closed" ? "🔒 Đã đóng phòng." : "🔓 Đã mở lại phòng chờ.";
 };
 $("gvLoadOldBtn").onclick=()=>watchGvRoom($("gvOldRoomInput").value);
 $("gvClearRecentBtn").onclick=()=>{ try{localStorage.removeItem(RECENT_ROOMS_KEY);}catch(e){} renderRecentRooms(); };
@@ -1667,7 +1864,7 @@ $("gvPreviewKeyBtn").onclick=()=>{
 };
 
 buildSprites();
-applyWorldObj(buildFreshWorldObj());
+generateDeterministicWorld(12345);
 </script>
 </body>
 </html>
