@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v4</title>
+<title>Spark Math · Cuộc Đua Đào Vàng (58U2) v5</title>
 <style>
 :root{
   --teal:#005B4F;--teal-d:#004038;--teal-dd:#002E28;
@@ -763,7 +763,7 @@ if (window.FirebaseBridge) window.FirebaseBridge.ensureAuth().catch(() => setFbS
 
 <script>
 const $ = id => document.getElementById(id);
-const STORAGE_KEY = "sparkmath_58u2_race_v4";
+const STORAGE_KEY = "sparkmath_58u2_race_v5";
 const RECENT_ROOMS_KEY = "sparkmath_58u2_recent_rooms";
 const DEVICE_KEY = "sparkmath_device_id";
 const MAX_STUDENTS = 10;
@@ -917,14 +917,11 @@ function updateHUD(){
   renderLiveTop3();
 
   const box=$("milestoneChips"); box.innerHTML="";
-  const nextUnanswered = QUESTIONS.find(q => !state.solved[q.id] && state.pendingQ !== q.id);
   QUESTIONS.forEach(q=>{
     const st=state.solved[q.id], isPending=state.pendingQ===q.id;
-    const isNext = !isPending && !st && nextUnanswered && nextUnanswered.id === q.id;
     const btn=document.createElement("button");
-    btn.className="q-chip "+(st==="lost"?"lost":(st?"done":(isPending?"current":(isNext?"next":"locked"))));
-    const label = st==="lost" ? `✕ C${q.id}` : (st ? `✓ C${q.id}` : (isPending ? `⚡ C${q.id} (MỞ)` : (isNext ? `🎯 C${q.id} (${state.grabs}/${q.milestone})` : `🔒 C${q.id} (L${q.milestone})`)));
-    btn.textContent = label;
+    btn.className="q-chip "+(st==="lost"?"lost":(st?"done":(isPending?"current":"locked")));
+    btn.textContent = st==="lost" ? `✕ C${q.id}` : (st ? `✓ C${q.id}` : (isPending ? `⚡ C${q.id} (MỞ)` : `🔒 C${q.id}`));
     btn.disabled=!(st||isPending);
     btn.onclick=()=>{ if(st||isPending) openQuestion(q.id); };
     box.appendChild(btn);
@@ -1339,9 +1336,9 @@ let milestoneFlash = null; // { text, life }
 function triggerMilestonePopup(qMatch, itemLabel, itemPts){
   state.pendingQ = qMatch.id;
   state.pendingItem = { label: itemLabel, pts: itemPts };
-  milestoneFlash = { text: `⚡ CỘT MỐC LƯỢT ${qMatch.milestone} — CÂU HỎI ${qMatch.id}/8!`, life: 44 };
+  milestoneFlash = { text: `⚡ THỬ THÁCH BẤT NGỜ — CÂU ${qMatch.id}/8!`, life: 44 };
   playTone("ok"); fireConfetti();
-  showToast(`⚡ MỐC LƯỢT ${qMatch.milestone}: Mở thử thách Câu ${qMatch.id} (${itemPts}đ)!`);
+  showToast(`🎁 ${itemLabel} (${itemPts}đ) ẩn chứa Câu hỏi ${qMatch.id}!`);
   updateHUD(); persistState(); syncStudentToFirebase();
   setTimeout(()=>openQuestion(qMatch.id), 650);
 }
@@ -1359,9 +1356,7 @@ function registerSuccessfulDig(minedLabel, minedPts, minedType){
     triggerMilestonePopup(qMatch, minedLabel, minedPts);
   } else {
     state.goldScore += minedPts;
-    const nextQ = QUESTIONS.find(q => q.milestone > state.grabs && !state.solved[q.id]);
-    const nextHint = nextQ ? ` · Còn ${nextQ.milestone - state.grabs} lượt tới Câu ${nextQ.id}` : "";
-    showToast(`+${minedPts}đ (${minedLabel})${nextHint}`);
+    showToast(`+${minedPts}đ (${minedLabel})`);
     updateHUD(); persistState(); syncStudentToFirebase();
   }
 }
@@ -1751,7 +1746,7 @@ async function startSession(isDemo){
             generateDeterministicWorld(seed);
           }
           openGameScreen(false, "official_" + (startedAt || seed));
-          showToast("🚀 TRÒ CHƠI CHÍNH THỨC BẮT ĐẦU! Đào tới mốc lượt 2 để mở Câu 1!");
+          showToast("🚀 TRÒ CHƠI CHÍNH THỨC BẮT ĐẦU!");
         }
       } else if (st === "finished" || st === "closed"){
         state.gameFinished = true;
