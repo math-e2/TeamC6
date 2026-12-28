@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Spark Math · Đào Vàng Phép Nhân Phân Số (58U1) v2</title>
+<title> Đào Vàng Phép Nhân Phân Số </title>
 <style>
 :root{
   --teal:#008573;--teal-d:#00695C;--teal-dd:#004D40;
@@ -412,6 +412,7 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
           <span class="pill gold">🪙 Điểm Vàng: <strong id="hudGold">0</strong></span>
           <span class="pill total">🏆 Tổng điểm: <strong id="hudTotal">0</strong></span>
           <button id="resetAllBtn" class="btn btn-soft btn-sm">↺ Làm lại tất cả</button>
+          <button id="backToLobbyBtn" class="btn btn-soft btn-sm">🏠 Cổng chính</button>
         </div>
       </div>
 
@@ -449,8 +450,8 @@ th{background:var(--mint-s);color:var(--teal-dd);font-weight:900}
             <button id="gvBackBtn" class="btn btn-soft btn-sm">← Về Cổng HS</button>
           </div>
           <div class="field" style="margin:0">
-            <label>Tạo phòng mới (tối đa 10 HS)</label>
-            <input id="gvNewRoomInput" maxlength="8" placeholder="VD: SM58U1">
+            <label>Tạo phòng mới (tối đa 10 HS — để trống tự sinh mã)</label>
+            <input id="gvNewRoomInput" maxlength="8" placeholder="Để trống hoặc nhập VD: SM58U1">
           </div>
           <button id="gvCreateRoomBtn" class="btn btn-primary">➕ Tạo phòng mới</button>
 
@@ -862,7 +863,7 @@ function persistState(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       grabs: state.grabs, goldScore: state.goldScore, mathScore: state.mathScore,
       elapsed: state.elapsed, solved: state.solved, attempts: state.attempts,
-      pendingQ: state.pendingQ, lastAnswers: state.lastAnswers, scratchData: state.scratchData,
+      pendingQ: state.pendingQ, pendingItem: state.pendingItem, lastAnswers: state.lastAnswers, scratchData: state.scratchData,
       slashed: state.slashed, slashVals: state.slashVals, name: state.name
     }));
   } catch(e){}
@@ -874,7 +875,7 @@ function loadPersisted(){
     if (d && typeof d === "object") Object.assign(state, {
       grabs: d.grabs||0, goldScore: d.goldScore||0, mathScore: d.mathScore||0,
       elapsed: d.elapsed||0, solved: d.solved||{}, attempts: d.attempts||{},
-      pendingQ: d.pendingQ||null, lastAnswers: d.lastAnswers||{}, scratchData: d.scratchData||{},
+      pendingQ: d.pendingQ||null, pendingItem: d.pendingItem||null, lastAnswers: d.lastAnswers||{}, scratchData: d.scratchData||{},
       slashed: d.slashed||{}, slashVals: d.slashVals||{}
     });
     if (!$("nameInput").value && d.name) $("nameInput").value = d.name;
@@ -1586,7 +1587,7 @@ async function watchGvRoom(code){
   try {
     const meta = await window.FirebaseBridge.loadRoomMeta(code);
     if (!meta){ $("gvMsg").textContent = `Không tìm thấy phòng ${code}.`; return; }
-    gvRoom = code; saveRecentRoom(code);
+    gvRoom = code; gvLastSeenTs = Date.now(); $("gvAlertBanner").classList.add("hidden"); saveRecentRoom(code);
     $("gvActiveRoomBox").classList.remove("hidden");
     $("gvRoomCodeBig").textContent = code;
     $("gvRoomStatusBadge").textContent = meta.status === "open" ? "● Đang mở" : "● Đã đóng";
@@ -1610,10 +1611,10 @@ function renderGvDashboard(){
     });
   }
   const grid = $("gvHistoryGrid"); grid.innerHTML = "";
-  let newWrong = null;
+  const newWrongs = [];
   entries.forEach(([id, s]) => {
     const ansList = Object.values(s.answers || {}).sort((a,b) => (b.answered_at||0) - (a.answered_at||0));
-    ansList.forEach(a => { if (!a.correct && (a.answered_at||0) > gvLastSeenTs) newWrong = { name: s.name, a }; });
+    ansList.forEach(a => { if (!a.correct && (a.answered_at||0) > gvLastSeenTs) newWrongs.push({ name: s.name || "HS", a }); });
     const filtered = ansList.filter(a => gvFilter === "all" ? true : (gvFilter === "ok" ? a.correct : !a.correct));
     const card = document.createElement("div"); card.className = "gv-s-card";
     card.innerHTML = `<div style="display:flex;justify-content:space-between"><b>${escapeHtml(s.name||"HS")}</b><span style="font-size:12px;color:var(--muted)">${s.solvedCount??0}/7</span></div>`;
@@ -1627,10 +1628,13 @@ function renderGvDashboard(){
     });
     grid.appendChild(card);
   });
-  if (newWrong){
-    gvLastSeenTs = newWrong.a.answered_at || Date.now();
+  if (newWrongs.length > 0){
+    newWrongs.sort((x, y) => (y.a.answered_at||0) - (x.a.answered_at||0));
+    gvLastSeenTs = newWrongs[0].a.answered_at || Date.now();
     playTone("err");
-    $("gvAlertText").textContent = `⚠ ${newWrong.name} vừa nộp SAI Câu ${newWrong.a.qId} (nhập: ${newWrong.a.submitted}, đúng: ${newWrong.a.expected})`;
+    const latest = newWrongs[0];
+    const extra = newWrongs.length > 1 ? ` (+${newWrongs.length - 1} lượt sai khác)` : "";
+    $("gvAlertText").textContent = `⚠ ${latest.name} vừa nộp SAI Câu ${latest.a.qId} (nhập: ${latest.a.submitted}, đúng: ${latest.a.expected})${extra}`;
     $("gvAlertBanner").classList.remove("hidden");
   }
 }
@@ -1649,7 +1653,12 @@ async function startSession(isDemo){
       const meta = await window.FirebaseBridge.loadRoomMeta(room);
       if (!meta || meta.status !== "open"){ $("lobbyMsg").textContent = "Phòng không tồn tại hoặc đã đóng!"; return; }
       const students = await window.FirebaseBridge.loadRoomStudents(room);
-      state.studentId = devId;
+      let tabSid = "";
+      try {
+        tabSid = sessionStorage.getItem("sparkmath_58u1_sid_" + room);
+        if (!tabSid) { tabSid = `${devId}_${Date.now().toString(36)}`; sessionStorage.setItem("sparkmath_58u1_sid_" + room, tabSid); }
+      } catch(e) { tabSid = `${devId}_${Date.now().toString(36)}`; }
+      state.studentId = tabSid;
       if (!students[state.studentId] && Object.keys(students).length >= MAX_STUDENTS){
         $("lobbyMsg").textContent = "Phòng đã đủ tối đa 10 học sinh!"; return;
       }
@@ -1666,11 +1675,20 @@ async function startSession(isDemo){
 $("joinBtn").onclick = () => startSession(false);
 $("demoBtn").onclick = () => startSession(true);
 $("resetAllLobbyBtn").onclick = () => { try { localStorage.removeItem(STORAGE_KEY); } catch(e){} location.reload(); };
+$("backToLobbyBtn").onclick = () => {
+  cancelAnimationFrame(raf);
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  $("qModal").classList.add("hidden");
+  $("vpad").classList.add("hidden");
+  $("gameView").classList.add("hidden");
+  $("lobbyView").classList.remove("hidden");
+  if (!paramRoom) $("gvOpenBtn").classList.remove("hidden");
+};
 $("resetAllBtn").onclick = () => {
   if (!confirm("Làm lại toàn bộ từ đầu?")) return;
   try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
   state.grabs=0; state.goldScore=0; state.mathScore=0; state.elapsed=0;
-  state.solved={}; state.attempts={}; state.pendingQ=null; state.lastAnswers={}; state.scratchData={};
+  state.solved={}; state.attempts={}; state.pendingQ=null; state.pendingItem=null; state.lastAnswers={}; state.scratchData={};
   state.slashed={}; state.slashVals={};
   spawnMineWorld(); updateHUD(); syncStudentToFirebase();
 };
@@ -1728,20 +1746,67 @@ document.addEventListener("keydown", e => {
 $("gvOpenBtn").onclick = () => { $("lobbyView").classList.add("hidden"); $("teacherView").classList.remove("hidden"); renderRecentRooms(); };
 $("gvBackBtn").onclick = () => { $("teacherView").classList.add("hidden"); $("lobbyView").classList.remove("hidden"); };
 $("gvCreateRoomBtn").onclick = async () => {
-  const code = $("gvNewRoomInput").value.trim().toUpperCase();
-  if (!/^[A-Z0-9]{4,8}$/.test(code)){ $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số."; return; }
-  try { await window.FirebaseBridge.createRoom(code, { room_id: code, status: "open", max_students: 10, created_at: Date.now() }); watchGvRoom(code); }
-  catch(e){ $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message); }
+  if (!window.FirebaseBridge) { $("gvMsg").textContent = "Chưa kết nối Firebase (kiểm tra mạng hoặc trình duyệt)."; return; }
+  let code = $("gvNewRoomInput").value.trim().toUpperCase();
+  if (!code) {
+    code = "S58" + Math.floor(100 + Math.random() * 900);
+    $("gvNewRoomInput").value = code;
+  } else if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+    $("gvMsg").textContent = "Mã phòng gồm 4–8 ký tự chữ/số (hoặc để trống để tự sinh mã).";
+    return;
+  }
+  $("gvMsg").textContent = "Đang tạo phòng...";
+  try {
+    await window.FirebaseBridge.createRoom(code, { room_id: code, status: "open", max_students: 10, created_at: Date.now() });
+    watchGvRoom(code);
+  } catch(e) {
+    $("gvMsg").textContent = "Lỗi tạo phòng: " + (e?.code || e?.message);
+  }
 };
 $("gvLoadOldBtn").onclick = () => watchGvRoom($("gvOldRoomInput").value);
 $("gvClearRecentBtn").onclick = () => { try { localStorage.removeItem(RECENT_ROOMS_KEY); } catch(e){} renderRecentRooms(); };
 $("gvCopyLinkBtn").onclick = () => {
-  const link = `${location.origin}${location.pathname}?room=${gvRoom}`;
-  navigator.clipboard?.writeText(link).then(() => $("gvMsg").textContent = "Đã sao chép link HS: " + link).catch(() => prompt("Sao chép link HS:", link));
+  if (!gvRoom) { $("gvMsg").textContent = "Vui lòng tạo phòng hoặc vào một phòng trước khi sao chép link!"; return; }
+  const shareUrl = new URL(window.location.href);
+  shareUrl.search = "";
+  shareUrl.hash = "";
+  shareUrl.searchParams.set("room", gvRoom);
+  const link = shareUrl.toString();
+
+  const onOk = () => { $("gvMsg").textContent = "✓ Đã sao chép link HS: " + link; };
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, link.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) { onOk(); return; }
+    } catch(e) {}
+    $("gvMsg").textContent = "Link phòng " + gvRoom + ": " + link;
+    window.prompt("Sao chép link gửi học sinh (Ctrl+C / Cmd+C):", link);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(link).then(onOk).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
 };
 $("gvToggleRoomBtn").onclick = async () => {
-  if (!gvRoom || !gvRoomData?.meta) return;
-  await window.FirebaseBridge.updateRoomStatus(gvRoom, gvRoomData.meta.status === "open" ? "closed" : "open");
+  if (!gvRoom || !gvRoomData?.meta || !window.FirebaseBridge) return;
+  try {
+    await window.FirebaseBridge.updateRoomStatus(gvRoom, gvRoomData.meta.status === "open" ? "closed" : "open");
+  } catch(e) {
+    $("gvMsg").textContent = "Lỗi cập nhật trạng thái phòng: " + (e?.code || e?.message);
+  }
 };
 $("gvAlertDismiss").onclick = () => $("gvAlertBanner").classList.add("hidden");
 document.querySelectorAll(".gv-flt").forEach(b => b.onclick = () => {
