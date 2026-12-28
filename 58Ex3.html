@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Spark Math · Toán 6 – Luyện tập Tìm x (Ex-Practice)</title>
+  <title>Spark Math · Toán 6 – Luyện tập Toán Đố Nhân & Chia Phân Số (Ex-Practice)</title>
   <style>
     :root {
-      --brand-teal: #0E7490;
-      --brand-teal-dark: #155E75;
-      --brand-teal-deep: #164E63;
-      --brand-gradient: linear-gradient(90deg, #0E7490 0%, #155E75 100%);
-      --mint-soft: #CFFAFE;
-      --mint-subtle: #ECFEFF;
-      --mint-border: #67E8F9;
-      --bg-canvas: #F4F8FA;
+      /* Theme chính: Spark Emerald Studio / Jade từ 58U4.html */
+      --brand-teal: #047857;
+      --brand-teal-dark: #065F46;
+      --brand-teal-deep: #064E3B;
+      --brand-gradient: linear-gradient(90deg, #047857 0%, #065F46 100%);
+      --mint-soft: #D1FAE5;
+      --mint-subtle: #ECFDF5;
+      --mint-border: #6EE7B7;
+      --bg-canvas: #F4F9F7;
       --surface: #FFFFFF;
-      --surface-soft: #ECF2F5;
-      --border-subtle: #CBD5E1;
+      --surface-soft: #EEF4F1;
+      --border-subtle: #D5E2DC;
       --text-main: #0F172A;
       --text-secondary: #475569;
       --math-coral: #DC2626;
@@ -207,7 +208,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 12px;
     }
 
@@ -223,21 +224,58 @@
       overflow-y: auto;
     }
 
-    .expr-box {
+    .problem-box {
       border-radius: 14px;
-      background: var(--bg-canvas);
-      border: 1.5px solid var(--border-subtle);
-      padding: 12px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 23px;
-      font-weight: 800;
-      min-height: 76px;
+      background: var(--mint-subtle);
+      border: 1.5px solid var(--mint-border);
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
     }
 
+    /* Fill in the blanks lời giải (Câu 1 & 2) */
+    .sol-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sol-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+    }
+    .sol-row.locked {
+      display: none;
+    }
+    .sol-row.ok {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+    }
+    .sol-row.err {
+      background: var(--error-soft);
+      border-color: var(--error-red);
+    }
+    .sol-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--brand-teal-deep);
+    }
+    .sol-eq {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* Multi-part card (Câu 3 & 4) */
     .part-card {
       border: 1.5px solid var(--border-subtle);
       border-radius: 14px;
@@ -251,14 +289,17 @@
       border-color: var(--success-green);
       background: var(--success-soft);
     }
-    .part-expr {
+    .part-card.err {
+      border-color: var(--error-red);
+      background: var(--error-soft);
+    }
+    .part-head {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 21px;
-      font-weight: 800;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
     }
     .part-label {
       display: inline-flex;
@@ -272,107 +313,44 @@
       font-size: 14px;
       font-weight: 800;
       flex-shrink: 0;
+      margin-top: 2px;
     }
     .part-card.ok .part-label {
       background: var(--success-green);
     }
-
-    /* Hộp bí mật */
-    .secret-dock {
-      border: 2px dashed var(--math-coral);
-      border-radius: 12px;
-      background: var(--error-soft);
-      padding: 6px 12px;
+    .part-ans-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
-    }
-    .secret-token {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 2px solid var(--math-coral);
-      background: #FFFFFF;
-      color: var(--math-coral);
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 800;
-      cursor: grab;
-      display: inline-flex;
-      align-items: center;
-      user-select: none;
-    }
-    .secret-token.selected {
-      background: var(--math-coral);
-      color: #FFFFFF;
-    }
-    .secret-zone {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 8px;
-      border-radius: 10px;
-      border: 2.5px dashed transparent;
-      cursor: pointer;
-    }
-    .secret-zone.drag-over {
-      border-color: var(--math-coral);
-      background: var(--error-soft);
-    }
-    .secret-zone.boxed {
-      border-style: solid;
-      border-color: var(--math-coral);
-      background: #FEF2F2;
+      padding-top: 2px;
     }
 
-    /* Fill in the blanks steps (Câu 1 & 2) */
-    .steps-list {
-      display: flex;
+    /* Phân số đứng 100% */
+    .frac {
+      display: inline-flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .step-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--bg-canvas);
-      border: 1.5px solid var(--border-subtle);
-      font-size: 20px;
+      vertical-align: middle;
+      margin: 0 3px;
       font-weight: 800;
+      line-height: 1.1;
     }
-    .step-row.locked {
-      display: none;
+    .frac .num {
+      padding: 0 6px 2px;
+      border-bottom: 2.5px solid currentColor;
+      min-width: 24px;
+      text-align: center;
     }
-    .step-row.ok {
-      background: var(--success-soft);
-      border-color: var(--success-green);
-    }
-    .step-row.err {
-      background: var(--error-soft);
-      border-color: var(--error-red);
-    }
-    .step-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--mint-soft);
-      border: 1px solid var(--mint-border);
-      color: var(--brand-teal-deep);
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .step-eq {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
+    .frac .den {
+      padding: 2px 6px 0;
+      min-width: 24px;
+      text-align: center;
     }
 
-    /* Ô chọn phép tính (+, −, ·, :) */
+    /* Ô chọn phép tính */
     .op-slot {
       min-width: 44px;
       height: 44px;
@@ -405,32 +383,6 @@
       border-color: var(--error-red) !important;
       background: var(--error-soft) !important;
       color: var(--error-red-dark) !important;
-    }
-
-    /* Phân số đứng 100% */
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-    .frac .num {
-      padding: 0 6px 2px;
-      border-bottom: 2.6px solid currentColor;
-      min-width: 24px;
-      text-align: center;
-    }
-    .frac .den {
-      padding: 2px 6px 0;
-      min-width: 24px;
-      text-align: center;
-    }
-    .math-var {
-      font-style: italic;
-      font-family: Georgia, "Times New Roman", serif;
     }
 
     /* Ô nhập đáp số chống bẹp phân số */
@@ -613,7 +565,7 @@
       flex-wrap: wrap;
     }
 
-    /* Bàn phím nổi ẩn mặc định ở cạnh dưới (số + phép tính) */
+    /* Bàn phím nổi ẩn mặc định */
     .keypad {
       position: fixed;
       left: 50%;
@@ -685,6 +637,131 @@
       .canvas-wrap { min-height: 200px; }
       .title-text { font-size: 15px; }
     }
+  
+    /* === PHÂN TẦNG MÀU SẮC RÕ RÀNG (CÙNG THEME EMERALD) === */
+    .problem-box {
+      background: #D1FAE5 !important;
+      border: 2px solid #059669 !important;
+      border-left: 6px solid #065F46 !important;
+      color: #064E3B !important;
+      position: relative;
+      padding-top: 24px !important;
+    }
+    .problem-box::before {
+      content: "ĐỀ BÀI";
+      position: absolute;
+      top: -1px;
+      left: 10px;
+      background: #065F46;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 0 0 8px 8px;
+      letter-spacing: 0.05em;
+    }
+    .sol-row {
+      background: #FFFFFF !important;
+      border: 1.5px solid #94A3B8 !important;
+      border-left: 5px solid #047857 !important;
+    }
+    .sol-row.ok {
+      background: #ECFDF3 !important;
+      border-color: #16A34A !important;
+      border-left: 5px solid #15803D !important;
+    }
+    .sol-row.err {
+      background: #FEF2F2 !important;
+      border-color: #DC2626 !important;
+      border-left: 5px solid #B91C1C !important;
+    }
+    .sol-text {
+      color: #065F46 !important;
+      background: #ECFDF5;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #A7F3D0;
+      display: inline-block;
+      align-self: flex-start;
+    }
+    .part-card {
+      background: #ECFDF5 !important;
+      border: 1.5px solid #6EE7B7 !important;
+      border-left: 5px solid #059669 !important;
+    }
+    .part-card.ok {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      border-left: 5px solid #15803D !important;
+    }
+    .part-card.err {
+      background: #FEF2F2 !important;
+      border-color: #DC2626 !important;
+      border-left: 5px solid #B91C1C !important;
+    }
+    .btn-step-check {
+      background: #059669;
+      border-color: #047857;
+      color: #FFFFFF;
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    .btn-full-grade {
+      background: linear-gradient(90deg, #047857 0%, #064E3B 100%);
+      border-color: #065F46;
+      color: #FFFFFF;
+      min-height: 48px;
+      padding: 0 20px;
+      font-size: 15.5px;
+      border-radius: 12px;
+    }
+    .sol-eq-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+  
+    /* === NÚT TICK TRÒN TINH GỌN CÙNG THEME EMERALD === */
+    .btn-step-check {
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      min-width: 40px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      background: #059669 !important;
+      border: 2px solid #047857 !important;
+      color: #FFFFFF !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-step-check:hover {
+      background: #047857 !important;
+    }
+    .step-done-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -700,7 +777,7 @@
           />
           <span id="logo-fb" class="logo-fallback">SPARK MATH</span>
         </div>
-        <div class="title-text">Toán 6 · Luyện tập Tìm <span class="math-var">x</span></div>
+        <div class="title-text">Toán 6 · Toán Đố Nhân &amp; Chia Phân Số</div>
       </div>
       <div class="meta-pills">
         <span class="pill" id="timer-pill">00:00</span>
@@ -723,7 +800,7 @@
         <div class="feedback" id="feedback"></div>
 
         <div class="action-row">
-          <button type="button" class="btn btn-primary" onclick="checkCurrent()">Kiểm tra &amp; Chấm điểm</button>
+          <button type="button" id="main-check-btn" class="btn btn-full-grade" onclick="checkCurrent()">✓ Chấm điểm câu này</button>
           <button type="button" class="btn" onclick="resetCurrent()">Làm lại câu này</button>
         </div>
       </section>
@@ -803,70 +880,78 @@
     const QUESTIONS = [
       {
         id: 1, title: "Câu 1", points: 2, type: "steps",
-        secretKey: "q1",
-        buildExpr: (boxed) => `
-          <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, 'q1')" onclick="applySecret('q1')">
-            <span class="math-var">x</span> : ${f("15","4")}
-          </span>
-          <span>= ${f("−3","10")} · ${f("−5","9")}</span>
-        `,
+        problem: `Để pha <strong>8 cốc</strong> nước cam, Minh cần ${f("4","5")} lít nước cốt cam. Hỏi nếu Minh chỉ muốn pha <strong>6 cốc</strong> nước cam thì cần bao nhiêu lít nước cốt cam?`,
         steps: [
           {
-            key: "1s1", label: "Bước 1 · Thu gọn vế phải",
-            prefix: `<span class="math-var">x</span> : ${f("15","4")} =`,
+            key: "1s1",
+            label: "Lượng nước cốt cam cần để pha 1 cốc nước cam là:",
+            unit: "(lít)",
             tokens: [
-              { id: "1s1_a", kind: "frac", num: 1, den: 6 }
+              { id: "1s1_a", kind: "frac", num: 4, den: 5, mode: "frac", fixed: true, html: f("4","5") },
+              { id: "1s1_op", kind: "op", ans: ":" },
+              { id: "1s1_b", kind: "frac", num: 8, den: 1, mode: "int", fixed: true, html: `<span>8</span>` },
+              { id: "1s1_eq", kind: "eq" },
+              { id: "1s1_res", kind: "frac", num: 1, den: 10, mode: "frac" }
             ]
           },
           {
-            key: "1s2", label: "Bước 2 · Tìm x",
-            prefix: `<span class="math-var">x</span> =`,
+            key: "1s2",
+            label: "Lượng nước cốt cam cần để pha 6 cốc nước cam là:",
+            unit: "(lít)",
+            commutativePair: true,
             tokens: [
-              { id: "1s2_a", kind: "frac", num: 1, den: 6 },
+              { id: "1s2_a", kind: "frac", num: 1, den: 10, mode: "frac" },
               { id: "1s2_op", kind: "op", ans: "·" },
-              { id: "1s2_b", kind: "frac", num: 15, den: 4 }
+              { id: "1s2_b", kind: "frac", num: 6, den: 1, mode: "int", fixed: true, html: `<span>6</span>` },
+              { id: "1s2_eq", kind: "eq" },
+              { id: "1s2_res", kind: "frac", num: 3, den: 5, mode: "frac" }
             ]
           },
           {
-            key: "1s3", label: "Bước 3 · Kết quả tối giản",
-            prefix: `<span class="math-var">x</span> =`,
+            key: "1s3",
+            label: "Đáp số:",
+            unit: "lít nước cốt cam",
             tokens: [
-              { id: "1s3_a", kind: "frac", num: 5, den: 8 }
+              { id: "1s3_res", kind: "frac", num: 3, den: 5, mode: "frac" }
             ]
           }
         ]
       },
       {
         id: 2, title: "Câu 2", points: 2, type: "steps",
-        secretKey: "q2",
-        buildExpr: (boxed) => `
-          <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, 'q2')" onclick="applySecret('q2')">
-            ${f("3","5")} · <span class="math-var">x</span>
-          </span>
-          <span>− ${f("1","4")} = ${f("1","2")}</span>
-        `,
+        problem: `Cô Lan dùng ${f("2","3")} m ruy băng để gói <strong>4 hộp quà</strong> giống nhau. Hỏi để gói <strong>9 hộp quà</strong> như thế thì cô Lan cần bao nhiêu mét ruy băng?`,
         steps: [
           {
-            key: "2s1", label: "Bước 1 · Tìm Hộp bí mật",
-            prefix: `${f("3","5")} · <span class="math-var">x</span> =`,
+            key: "2s1",
+            label: "Chiều dài ruy băng cần để gói 1 hộp quà là:",
+            unit: "(m)",
             tokens: [
-              { id: "2s1_a", kind: "frac", num: 3, den: 4 }
+              { id: "2s1_a", kind: "frac", num: 2, den: 3, mode: "frac" },
+              { id: "2s1_op", kind: "op", ans: ":" },
+              { id: "2s1_b", kind: "frac", num: 4, den: 1, mode: "int" },
+              { id: "2s1_eq", kind: "eq" },
+              { id: "2s1_res", kind: "frac", num: 1, den: 6, mode: "frac" }
             ]
           },
           {
-            key: "2s2", label: "Bước 2 · Tìm x",
-            prefix: `<span class="math-var">x</span> =`,
+            key: "2s2",
+            label: "Chiều dài ruy băng cần để gói 9 hộp quà là:",
+            unit: "(m)",
+            commutativePair: true,
             tokens: [
-              { id: "2s2_a", kind: "frac", num: 3, den: 4 },
-              { id: "2s2_op", kind: "op", ans: ":" },
-              { id: "2s2_b", kind: "frac", num: 3, den: 5 }
+              { id: "2s2_a", kind: "frac", num: 1, den: 6, mode: "frac" },
+              { id: "2s2_op", kind: "op", ans: "·" },
+              { id: "2s2_b", kind: "frac", num: 9, den: 1, mode: "int" },
+              { id: "2s2_eq", kind: "eq" },
+              { id: "2s2_res", kind: "frac", num: 3, den: 2, mode: "frac" }
             ]
           },
           {
-            key: "2s3", label: "Bước 3 · Kết quả tối giản",
-            prefix: `<span class="math-var">x</span> =`,
+            key: "2s3",
+            label: "Đáp số:",
+            unit: "m",
             tokens: [
-              { id: "2s3_a", kind: "frac", num: 5, den: 4 }
+              { id: "2s3_res", kind: "frac", num: 3, den: 2, mode: "frac" }
             ]
           }
         ]
@@ -875,23 +960,12 @@
         id: 3, title: "Câu 3", points: 3, type: "multi",
         parts: [
           {
-            key: "3a", label: "a", num: 5, den: 7, pts: 1.5,
-            buildExpr: (boxed) => `
-              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '3a')" onclick="applySecret('3a')">
-                ${f("5","6")} : <span class="math-var">x</span>
-              </span>
-              <span>+ ${f("1","3")} = ${f("3","2")}</span>
-            `
+            key: "3a", label: "a", unit: "lít xăng", num: 5, den: 4, pts: 1.5, defaultMode: "frac",
+            text: `Bác An đi xe máy hết ${f("5","6")} lít xăng để đi được <strong>10 km</strong>. Hỏi với <strong>15 km</strong> cùng điều kiện đó, xe máy cần bao nhiêu lít xăng?`
           },
           {
-            key: "3b", label: "b", num: 9, den: 8, pts: 1.5,
-            buildExpr: (boxed) => `
-              <span>${f("5","4")} −</span>
-              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '3b')" onclick="applySecret('3b')">
-                ${f("2","3")} · <span class="math-var">x</span>
-              </span>
-              <span>= ${f("1","2")}</span>
-            `
+            key: "3b", label: "b", unit: "kg", num: 1, den: 2, pts: 1.5, defaultMode: "frac",
+            text: `Một cửa hàng chia đều ${f("3","5")} kg hạt điều vào <strong>6 túi</strong>. Hỏi <strong>5 túi</strong> như thế nặng bao nhiêu kg?`
           }
         ]
       },
@@ -899,23 +973,12 @@
         id: 4, title: "Câu 4 ★", points: 3, type: "multi",
         parts: [
           {
-            key: "4a", label: "a", num: 1, den: 12, pts: 1.5,
-            buildExpr: (boxed) => `
-              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '4a')" onclick="applySecret('4a')">
-                (<span class="math-var">x</span> − ${f("1","3")})
-              </span>
-              <span>: ${f("5","6")} = ${f("−2","5")} · ${f("3","4")}</span>
-            `
+            key: "4a", label: "a", unit: "bể", num: 1, den: 1, pts: 1.5, defaultMode: "int",
+            text: `Trong <strong>12 phút</strong>, một vòi nước chảy được ${f("3","4")} bể. Hỏi trong <strong>16 phút</strong>, vòi đó chảy được bao nhiêu phần bể?`
           },
           {
-            key: "4b", label: "b", num: 1, den: 2, pts: 1.5,
-            buildExpr: (boxed) => `
-              <span>${f("3","2")} −</span>
-              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '4b')" onclick="applySecret('4b')">
-                ${f("4","5")} · (${f("1","2")} + <span class="math-var">x</span>)
-              </span>
-              <span>= ${f("7","10")}</span>
-            `
+            key: "4b", label: "b", unit: "triệu đồng", num: 6, den: 1, pts: 1.5, defaultMode: "int",
+            text: `Một mảnh vườn thu hoạch được ${f("9","10")} tấn cà chua trong <strong>6 ngày</strong>. Nếu bán hết số cà chua thu được trong <strong>4 ngày</strong> với giá <strong>10 triệu đồng / 1 tấn</strong>, hỏi thu được bao nhiêu triệu đồng?`
           }
         ]
       }
@@ -924,7 +987,6 @@
     let curQIdx = 0;
     let unlockedMax = 0;
     let fxOn = true;
-    let secretTool = false;
     let activeKey = null;
     let activeKind = "frac"; // "frac" | "op"
     let kpTarget = "num";
@@ -932,12 +994,11 @@
 
     const slots = {};
     const stepDone = {};
-    const boxedMap = {};
     const feedbackMap = {};
     const canvasData = {};
 
-    function getSlot(key) {
-      if (!slots[key]) slots[key] = { mode: "frac", int: "", num: "", den: "", op: "", status: "none" };
+    function getSlot(key, defaultMode = "frac") {
+      if (!slots[key]) slots[key] = { mode: defaultMode, int: "", num: "", den: "", op: "", status: "none" };
       return slots[key];
     }
 
@@ -984,7 +1045,7 @@
     function isQDone(idx) {
       const q = QUESTIONS[idx];
       if (q.type === "steps") return q.steps.every(st => !!stepDone[st.key]);
-      return q.parts.every(pt => getSlot(pt.key).status === "ok");
+      return q.parts.every(pt => getSlot(pt.key, pt.defaultMode).status === "ok");
     }
 
     function totalScore() {
@@ -993,14 +1054,14 @@
         if (q.type === "steps") {
           if (isQDone(idx)) sc += q.points;
         } else {
-          q.parts.forEach(pt => { if (getSlot(pt.key).status === "ok") sc += pt.pts; });
+          q.parts.forEach(pt => { if (getSlot(pt.key, pt.defaultMode).status === "ok") sc += pt.pts; });
         }
       });
       return sc;
     }
 
-    function buildFracSlotHtml(key) {
-      const s = getSlot(key);
+    function buildNumSlotHtml(key, defaultMode = "frac") {
+      const s = getSlot(key, defaultMode);
       const isActive = activeKey === key && activeKind === "frac" && document.getElementById("keypad").classList.contains("open");
       const stCls = s.status === "ok" ? "slot-ok" : (s.status === "err" ? "slot-err" : "");
       if (s.mode === "int") {
@@ -1016,7 +1077,7 @@
     }
 
     function buildOpSlotHtml(key) {
-      const s = getSlot(key);
+      const s = getSlot(key, "op");
       const isActive = activeKey === key && activeKind === "op" && document.getElementById("keypad").classList.contains("open");
       const stCls = s.status === "ok" ? "slot-ok" : (s.status === "err" ? "slot-err" : "");
       return `<span class="op-slot ${stCls} ${isActive ? 'slot-active' : ''}" onclick="openOpKeypad('${key}', event)">${s.op}</span>`;
@@ -1039,39 +1100,44 @@
       document.getElementById("q-label").textContent = `${q.title} · ${q.points}đ`;
       const body = document.getElementById("question-body");
 
-      let html = `<div class="secret-dock">
-        <div class="secret-token ${secretTool ? 'selected' : ''}" id="secret-token" draggable="true" ondragstart="onDragSecret(event)" onclick="toggleSecretTool()">
-          ☐ Hộp bí mật
-        </div>
-        <div style="font-size:13px;font-weight:800;color:var(--math-coral);text-align:right;">Kéo thả hoặc chạm cụm chứa <span class="math-var">x</span></div>
-      </div>`;
-
+      let html = "";
       if (q.type === "steps") {
-        html += `<div class="expr-box">${q.buildExpr(!!boxedMap[q.secretKey])}</div>`;
-        html += `<div class="steps-list">`;
+        html += `<div class="problem-box">${q.problem}</div>`;
+        html += `<div class="sol-list">`;
         q.steps.forEach((st, i) => {
           const unlocked = i === 0 || !!stepDone[q.steps[i - 1].key];
           const done = !!stepDone[st.key];
-          const hasErr = st.tokens.some(t => getSlot(t.id).status === "err");
+          const hasErr = st.tokens.some(t => !t.fixed && t.kind !== "eq" && getSlot(t.id, t.mode).status === "err");
           const rowCls = !unlocked ? "locked" : (done ? "ok" : (hasErr ? "err" : ""));
-          const tokensHtml = st.tokens.map(t => t.kind === "op" ? buildOpSlotHtml(t.id) : buildFracSlotHtml(t.id)).join("");
-          html += `<div class="step-row ${rowCls}">
-            <span class="step-badge">${st.label}</span>
-            <span class="step-eq">${st.prefix} ${tokensHtml}</span>
+          const eqHtml = st.tokens.map(t => {
+            if (t.kind === "eq") return `<span>=</span>`;
+            if (t.fixed) return t.html;
+            if (t.kind === "op") return buildOpSlotHtml(t.id);
+            return buildNumSlotHtml(t.id, t.mode || "frac");
+          }).join("");
+          const isCurrentStep = unlocked && !done;
+          const stepBtn = isCurrentStep ? `<button type="button" class="btn btn-step-check" onclick="checkCurrent()" title="Kiểm tra lời giải" aria-label="Kiểm tra lời giải">✓</button>` : (done ? `<span class="step-done-dot" title="Đạt">✓</span>` : "");
+          html += `<div class="sol-row ${rowCls}">
+            <div class="sol-text">${st.label}</div>
+            <div class="sol-eq-bar">
+              <div class="sol-eq">${eqHtml}<span style="font-size:15px;color:var(--text-secondary);margin-left:4px;">${st.unit}</span></div>
+              ${stepBtn}
+            </div>
           </div>`;
         });
         html += `</div>`;
       } else {
         q.parts.forEach(pt => {
-          const s = getSlot(pt.key);
-          html += `<div class="part-card ${s.status === 'ok' ? 'ok' : ''}">
-            <div style="display:flex;align-items:center;gap:8px;">
+          const s = getSlot(pt.key, pt.defaultMode);
+          html += `<div class="part-card ${s.status === 'ok' ? 'ok' : (s.status === 'err' ? 'err' : '')}">
+            <div class="part-head">
               <span class="part-label">${pt.label}</span>
-              <div class="part-expr" style="flex:1;">${pt.buildExpr(!!boxedMap[pt.key])}</div>
+              <div>${pt.text}</div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:800;">
-              <span><span class="math-var">x</span> =</span>
-              ${buildFracSlotHtml(pt.key)}
+            <div class="part-ans-row">
+              <span>Đáp số:</span>
+              ${buildNumSlotHtml(pt.key, pt.defaultMode)}
+              <span style="font-size:15.5px;color:var(--text-secondary);">${pt.unit}</span>
             </div>
           </div>`;
         });
@@ -1102,6 +1168,15 @@
       nextBtn.classList.toggle("next-highlight", doneCur && curQIdx < QUESTIONS.length - 1);
       nextBtn.classList.toggle("pulse-cta", doneCur && curQIdx < QUESTIONS.length - 1 && fxOn);
 
+      const mainBtn = document.getElementById("main-check-btn");
+      if (mainBtn) {
+        if (q.type === "steps") {
+          mainBtn.style.display = "none";
+        } else {
+          mainBtn.style.display = "inline-flex";
+          mainBtn.textContent = "✓ Chấm điểm cả câu (a & b)";
+        }
+      }
       renderTabs();
     }
 
@@ -1117,24 +1192,6 @@
     function moveQ(delta) {
       const next = curQIdx + delta;
       if (next >= 0 && next < QUESTIONS.length && next <= unlockedMax) selectQ(next);
-    }
-
-    /* Hộp bí mật */
-    function toggleSecretTool() {
-      secretTool = !secretTool;
-      renderMain();
-    }
-    function onDragSecret(e) { e.dataTransfer.setData("text/plain", "SECRET"); }
-    function onDropSecret(e, targetKey) {
-      e.preventDefault();
-      e.currentTarget.classList.remove("drag-over");
-      if (e.dataTransfer.getData("text/plain") === "SECRET") applySecret(targetKey);
-    }
-    function applySecret(targetKey) {
-      boxedMap[targetKey] = true;
-      secretTool = false;
-      beep(true);
-      renderMain();
     }
 
     /* Keypad */
@@ -1232,23 +1289,25 @@
       const s = getSlot(key);
       let n, d;
       if (s.mode === "int") {
-        if (!s.int) return { ok: false, msg: "✕ Chưa nhập đủ phân số" };
+        if (s.int === "") return { ok: false, msg: "✕ Chưa nhập đủ đáp án" };
         n = Number(s.int); d = 1;
       } else {
-        if (!s.num || !s.den) return { ok: false, msg: "✕ Nhập đủ tử và mẫu" };
+        if (s.num === "" || s.den === "") return { ok: false, msg: "✕ Nhập đủ tử và mẫu" };
         n = Number(s.num); d = Number(s.den);
       }
       if (Number.isNaN(n) || Number.isNaN(d) || d === 0) return { ok: false, msg: "✕ Mẫu phải khác 0" };
       if (n * targetDen === targetNum * d) {
         if (d < 0) return { ok: false, msg: "✕ Đưa dấu − lên tử" };
         if (gcd(n, d) > 1) return { ok: false, msg: "✕ Hãy rút gọn tối giản" };
+        if (targetDen === 1 && s.mode === "frac" && d !== 1) return { ok: false, msg: "✕ Rút gọn về số nguyên nhé" };
         return { ok: true };
       }
-      return { ok: false, msg: "✕ Chưa đúng, kiểm tra lại dấu & phép tính" };
+      return { ok: false, msg: "✕ Chưa đúng, kiểm tra lại phép tính" };
     }
 
     function gradeToken(t) {
-      const s = getSlot(t.id);
+      if (t.fixed || t.kind === "eq") return { ok: true };
+      const s = getSlot(t.id, t.mode);
       if (t.kind === "op") {
         if (!s.op) return { ok: false, msg: "✕ Chọn phép tính (+, −, ·, :)" };
         return s.op === t.ans ? { ok: true } : { ok: false, msg: "✕ Sai phép tính!" };
@@ -1272,7 +1331,8 @@
         let allOk = true;
         let firstErr = "";
         const ts = curStep.tokens;
-        if (ts.length === 3 && ts[1].kind === "op" && (ts[1].ans === "·" || ts[1].ans === "+") && ts[0].kind === "frac" && ts[2].kind === "frac") {
+
+        if (curStep.commutativePair && ts.length >= 3 && !ts[0].fixed && !ts[2].fixed && ts[1].kind === "op" && (ts[1].ans === "·" || ts[1].ans === "+")) {
           const rOp = gradeToken(ts[1]);
           const rA_norm = gradeFrac(ts[0].id, ts[0].num, ts[0].den);
           const rB_norm = gradeFrac(ts[2].id, ts[2].num, ts[2].den);
@@ -1283,28 +1343,34 @@
           const okSwap = rA_swap.ok && rB_swap.ok;
 
           if (rOp.ok && (okNormal || okSwap)) {
-            ts.forEach(t => { getSlot(t.id).status = "ok"; });
-            allOk = true;
+            [ts[0], ts[1], ts[2]].forEach(t => { getSlot(t.id).status = "ok"; });
           } else {
             allOk = false;
             getSlot(ts[1].id).status = rOp.ok ? "ok" : "err";
             if (!rOp.ok) firstErr = rOp.msg;
-
             const isAOk = rA_norm.ok || rA_swap.ok;
             const isBOk = rB_norm.ok || rB_swap.ok;
             if (isAOk && isBOk && rA_norm.ok === rB_norm.ok && rA_swap.ok === rB_swap.ok) {
-              // Both match the same side only (duplicated)
               getSlot(ts[0].id).status = "ok";
               getSlot(ts[2].id).status = "err";
-              if (!firstErr) firstErr = "✕ Bạn đang nhập trùng một phân số!";
+              if (!firstErr) firstErr = "✕ Bạn đang nhập trùng một số!";
             } else {
               getSlot(ts[0].id).status = isAOk ? "ok" : "err";
               getSlot(ts[2].id).status = isBOk ? "ok" : "err";
-              if (!firstErr) firstErr = !isAOk ? (rA_norm.msg || rA_swap.msg) : (rB_norm.msg || rB_swap.msg);
+              if (!firstErr) firstErr = !isAOk ? rA_norm.msg : rB_norm.msg;
             }
+          }
+          // Check remaining tokens (e.g. result after '=')
+          for (let i = 3; i < ts.length; i++) {
+            const t = ts[i];
+            if (t.fixed || t.kind === "eq") continue;
+            const res = gradeToken(t);
+            getSlot(t.id).status = res.ok ? "ok" : "err";
+            if (!res.ok) { allOk = false; if (!firstErr) firstErr = res.msg; }
           }
         } else {
           ts.forEach(t => {
+            if (t.fixed || t.kind === "eq") return;
             const res = gradeToken(t);
             getSlot(t.id).status = res.ok ? "ok" : "err";
             if (!res.ok) { allOk = false; if (!firstErr) firstErr = res.msg; }
@@ -1318,7 +1384,7 @@
             if (curQIdx === unlockedMax && unlockedMax < QUESTIONS.length - 1) unlockedMax++;
             feedbackMap[curQIdx] = { ok: true, msg: "✓ Chính xác! Hãy thử câu tiếp theo nhé!" };
           } else {
-            feedbackMap[curQIdx] = { ok: true, msg: "✓ Đúng rồi! Mở bước tiếp theo!" };
+            feedbackMap[curQIdx] = { ok: true, msg: "✓ Đúng rồi! Mở lời giải tiếp theo!" };
           }
         } else {
           beep(false);
@@ -1329,7 +1395,7 @@
         let firstErr = "";
         q.parts.forEach(pt => {
           const res = gradeFrac(pt.key, pt.num, pt.den);
-          getSlot(pt.key).status = res.ok ? "ok" : "err";
+          getSlot(pt.key, pt.defaultMode).status = res.ok ? "ok" : "err";
           if (!res.ok) { allOk = false; if (!firstErr) firstErr = `Ý ${pt.label}): ${res.msg}`; }
         });
         if (allOk) {
@@ -1352,9 +1418,8 @@
           delete stepDone[st.key];
           st.tokens.forEach(t => delete slots[t.id]);
         });
-        delete boxedMap[q.secretKey];
       } else {
-        q.parts.forEach(pt => { delete slots[pt.key]; delete boxedMap[pt.key]; });
+        q.parts.forEach(pt => delete slots[pt.key]);
       }
       delete feedbackMap[curQIdx];
       delete canvasData[q.id];
@@ -1366,7 +1431,6 @@
       if (!debounceOk()) return;
       Object.keys(slots).forEach(k => delete slots[k]);
       Object.keys(stepDone).forEach(k => delete stepDone[k]);
-      Object.keys(boxedMap).forEach(k => delete boxedMap[k]);
       Object.keys(feedbackMap).forEach(k => delete feedbackMap[k]);
       Object.keys(canvasData).forEach(k => delete canvasData[k]);
       curQIdx = 0; unlockedMax = 0; sec = 0;
@@ -1434,7 +1498,7 @@
       if (!drawing) return;
       const p = ptPos(e);
       if (tool === "eraser") { ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = 22; }
-      else if (tool === "bold") { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#0E7490"; ctx.lineWidth = 4; }
+      else if (tool === "bold") { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#047857"; ctx.lineWidth = 4; }
       else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2; }
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
