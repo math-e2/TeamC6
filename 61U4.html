@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Spark Math · Toán 6 – Bài 61: Điểm và Đường thẳng (UDSC 4 v2 – Thước kiểm tra song song)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* THEME OVERRIDE LOCK: Family Shade Lock từ UDSC 1, 2, 3 (#A66E38, #FFAD60, #FFEEAD, #96CEB4) */
+      --brand-primary: #A66E38;
+      --brand-primary-dark: #845529;
+      --brand-primary-deep: #5E3B1B;
+      --brand-gradient: linear-gradient(90deg, #A66E38 0%, #FFAD60 100%);
+
+      --accent-mid: #FFAD60;
+      --accent-soft: #96CEB4;
+      --accent-subtle: #EAF6F0;
+
+      --bg-canvas: #FFEEAD;
+      --bg-stage-soft: #FFFDF2;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF6DC;
+      --border-subtle: #E2CFA0;
+
+      --text-main: #3D2814;
+      --text-secondary: #6E5236;
+
+      /* Semantic Color-Code cho 3 cặp đường thẳng song song ở D -> C */
+      --pair-1: #6D28D9;   /* FE // BC */
+      --pair-2: #1D4ED8;   /* AB // DE */
+      --pair-3: #0F766E;   /* AC // FD */
+
+      --success-green: #16A34A;
+      --success-green-dark: #166534;
+      --success-soft: #ECFDF3;
+      --error-red: #DC2626;
+      --error-red-dark: #991B1B;
+      --error-soft: #FEF2F2;
+      --warn-amber-soft: #FEF3C7;
+      --yellow-box-bg: #FEF9C3;
+      --yellow-box-border: #D97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+      overscroll-behavior: none; touch-action: manipulation;
+      background-color: #2A2118;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Baloo 2", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.45; color: var(--text-main);
+    }
+
+    h1, h2, h3, strong, .nav-btn, .ctrl-btn, .dock-btn, .u-try-cta, .step-badge, .problem-tag, .d-sticky-head {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    #stage {
+      position: relative; width: 1280px; height: 720px; transform-origin: center center;
+      background-color: var(--bg-canvas); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+      display: flex; flex-direction: column;
+    }
+    #stage.reduce-fx * { animation: none !important; transition: none !important; }
+
+    .app-shell { display: flex; width: 100%; height: 100%; padding: 10px 18px 50px 0; gap: 12px; overflow: hidden; }
+
+    /* Thanh tab nổi trái U-D-S-C */
+    .nav-rail { flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; z-index: 45; }
+    .nav-btn {
+      width: 52px; height: 54px; border: 1.5px solid var(--brand-primary); border-left: 0;
+      border-radius: 0 14px 14px 0; background: var(--surface); color: var(--text-secondary);
+      font-size: 20px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(61, 40, 20, 0.14);
+      transition: transform 0.16s ease, background-color 0.16s ease, width 0.16s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-btn:hover { background: var(--accent-subtle); color: var(--brand-primary-deep); transform: translateX(3px); }
+    .nav-btn.active { width: 62px; background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary-dark); box-shadow: 0 4px 12px rgba(166, 110, 56, 0.4); }
+    .nav-btn.done:not(.active) { background: var(--accent-soft); color: var(--brand-primary-deep); border-color: var(--brand-primary); }
+
+    .stage-container { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+
+    .top-header-bar {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 16px;
+      padding: 5px 18px; box-shadow: 0 3px 12px rgba(61, 40, 20, 0.08); position: relative; overflow: hidden;
+    }
+    .top-header-bar::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--brand-gradient); }
+    .brand-box { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-logo-img { height: 46px; width: auto; object-fit: contain; display: block; }
+    .brand-fallback-badge { display: none; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 12px; background: var(--brand-gradient); color: #FFFFFF; font-family: Verdana, sans-serif; font-weight: 800; font-size: 14px; }
+    .brand-divider { width: 1.5px; height: 26px; background: var(--border-subtle); }
+    .problem-title-area { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+    .problem-text { font-size: 18px; font-weight: 700; color: var(--text-main); }
+    .problem-tag { display: inline-block; padding: 2px 10px; border-radius: 8px; background: var(--brand-primary); color: #FFFFFF; font-size: 12px; font-weight: 700; margin-right: 8px; }
+    .stage-pill-info { padding: 4px 14px; border-radius: 999px; background: var(--accent-soft); border: 1.5px solid var(--brand-primary); font-family: Verdana, sans-serif; font-size: 12.5px; font-weight: 700; color: var(--brand-primary-deep); white-space: nowrap; }
+
+    .panel { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 8px; }
+    .panel.active { display: flex; }
+
+    .ctrl-btn {
+      min-width: 36px; height: 32px; padding: 0 12px; border-radius: 10px;
+      border: 1.5px solid var(--brand-primary); background: var(--surface); color: var(--text-main);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) { background: var(--accent-subtle); transform: translateY(-1px); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ctrl-btn.cta-primary { background: var(--brand-primary); border-color: var(--brand-primary-dark); color: #FFFFFF; }
+    .ctrl-btn.cta-primary:hover:not(:disabled) { background: var(--brand-primary-dark); }
+    .ctrl-btn.cta-ruler {
+      background: #FEF3C7; border-color: #D97706; color: #92400E;
+      box-shadow: 0 2px 0 #D97706;
+    }
+    .ctrl-btn.cta-ruler:active { transform: translateY(1px); box-shadow: none; }
+
+    .step-badge {
+      padding: 3px 10px; border-radius: 999px; background: var(--accent-soft);
+      border: 1.5px solid var(--brand-primary); color: var(--brand-primary-deep);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+
+    .scenic-stage {
+      flex: 1; min-height: 0; border-radius: 20px; border: 1.5px solid var(--border-subtle);
+      background: var(--bg-stage-soft); box-shadow: 0 8px 24px rgba(61, 40, 20, 0.08);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .scenic-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .stage-foreground { position: relative; z-index: 5; flex: 1; min-height: 0; padding: 10px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+
+    .pinned-problem-bar {
+      flex: 0 0 auto; width: 100%; background: var(--surface); border: 1.5px solid var(--border-subtle);
+      border-radius: 14px; padding: 6px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 15.5px; font-weight: 700; color: var(--text-main);
+    }
+
+    /* Đồng nhất ô điền khuyết (?) */
+    .blank-wrap { position: relative; display: inline-block; margin: 0 2px; vertical-align: middle; }
+    .ans-slot-btn {
+      min-width: 56px; height: 36px; padding: 0 10px;
+      border: 2px solid var(--yellow-box-border); border-radius: 9px; background: var(--yellow-box-bg);
+      color: var(--text-main); font-family: Verdana, sans-serif; font-size: 15px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      vertical-align: middle; line-height: 1;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ans-slot-btn.slot-active { border-color: var(--brand-primary) !important; box-shadow: 0 0 0 3px rgba(166, 110, 56, 0.28); }
+    .ans-slot-btn.slot-valid { border-color: var(--success-green) !important; background: var(--success-soft) !important; color: var(--success-green-dark) !important; }
+    .ans-slot-btn.slot-invalid { border-color: var(--error-red) !important; background: var(--error-soft) !important; color: var(--error-red-dark) !important; }
+
+    .picker-popup {
+      position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+      background: #FFFFFF; border: 2.5px solid var(--brand-primary); border-radius: 12px;
+      padding: 6px 8px; box-shadow: 0 12px 28px rgba(61, 40, 20, 0.24);
+      display: flex; gap: 5px; z-index: 260; visibility: hidden; opacity: 0; pointer-events: none; white-space: nowrap;
+    }
+    .picker-popup.open { visibility: visible; opacity: 1; pointer-events: auto; }
+    .picker-opt {
+      min-width: 40px; height: 34px; padding: 0 9px; border-radius: 8px;
+      border: 1.5px solid var(--border-subtle); background: var(--surface-soft);
+      color: var(--text-main); font-family: Verdana, sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .picker-opt:hover { background: var(--accent-mid); border-color: var(--brand-primary); }
+
+    .svg-line-hit { cursor: pointer; transition: opacity 0.2s ease; }
+
+    /* Hiệu ứng hiện thước kẻ + kí hiệu vuông góc */
+    .ruler-overlay {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .ruler-overlay.shown { opacity: 1; }
+
+    /* === [MODULE U - CSS] COPY_START === */
+    .u-try-cta {
+      height: 32px; padding: 0 16px; border-radius: 999px;
+      border: 2px solid var(--brand-primary-dark);
+      background: linear-gradient(135deg, #FFAD60 0%, #D97706 100%); color: #FFFFFF;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 3px 0 var(--brand-primary-dark);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .u-try-cta:active { transform: translateY(2px); box-shadow: none; }
+    .u-stage-grid { flex: 1; min-height: 0; display: grid; grid-template-rows: 235px 1fr; gap: 10px; }
+    .u-fig-card {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .u-bulb-btn {
+      position: absolute; top: 12px; right: 14px; width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid #D97706; background: var(--warn-amber-soft); font-size: 19px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; z-index: 15;
+    }
+    .u-work-card {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 16px;
+      padding: 14px 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .u-prompt-line { font-size: 19px; line-height: 2; font-weight: 600; color: var(--text-main); }
+    .u-conv-bubble {
+      position: absolute; right: 20px; bottom: 52px; width: 410px;
+      background: var(--accent-subtle); border: 2px solid var(--brand-primary); border-radius: 14px;
+      padding: 10px 14px; box-shadow: 0 8px 20px rgba(61, 40, 20, 0.14); z-index: 25;
+      visibility: visible; opacity: 1; transition: opacity 0.2s ease;
+    }
+    .u-conv-bubble.hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+    .u-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    /* === [MODULE U - CSS] COPY_END === */
+
+    /* ==================== TAB D: D1 + THƯỚC KẺ KIỂM TRA VUÔNG GÓC + STICKY ==================== */
+    .d-guide-bar {
+      flex: 0 0 50px; height: 50px; background: var(--surface); border: 1.5px solid var(--border-subtle);
+      border-radius: 14px; padding: 6px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .d-guide-q { font-size: 16px; font-weight: 700; color: var(--brand-primary-deep); }
+    .d-two-col { flex: 1; min-height: 0; display: grid; grid-template-columns: 52% 1fr; gap: 12px; align-items: stretch; }
+    .d-left-card {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 18px;
+      padding: 12px 16px; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    }
+    .d-right-col {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 18px;
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+    }
+    .d-sticky-head {
+      font-size: 12.5px; font-weight: 700; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.4px;
+      padding-bottom: 5px; border-bottom: 1.5px dashed var(--border-subtle);
+    }
+    .d-sticky-stack { display: flex; flex-direction: column; gap: 6px; }
+    .d-sticky-item {
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--accent-subtle); border: 1.5px solid var(--brand-primary);
+      border-left: 5px solid var(--brand-primary);
+      font-size: 14px; font-weight: 700; color: var(--brand-primary-deep);
+      display: none;
+    }
+    .d-sticky-item.shown { display: block; }
+    .d-active-work { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .d-concl-card {
+      background: var(--surface-soft); border: 1.5px solid var(--border-subtle);
+      border-radius: 12px; padding: 12px 14px;
+      font-size: 16.5px; line-height: 1.7; font-weight: 600; color: var(--text-main);
+    }
+    .d-deduce-box {
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--success-soft); border: 2px solid var(--success-green);
+      color: var(--success-green-dark); font-size: 15px; font-weight: 700;
+      display: none;
+    }
+    .d-deduce-box.shown { display: block; }
+
+    /* === [MODULE S - CSS] COPY_START === */
+    .s-two-col { flex: 1; min-height: 0; display: grid; grid-template-columns: 44% 1fr; gap: 14px; }
+    .s-fig-card {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 18px;
+      padding: 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    }
+    .s-form-card {
+      background: var(--surface); border: 1.5px solid var(--border-subtle); border-radius: 18px;
+      padding: 18px 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .s-block {
+      background: var(--surface-soft); border: 1.5px solid var(--border-subtle);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
+    }
+    .s-line { font-size: 19px; line-height: 2; font-weight: 600; color: var(--text-main); }
+    .s-footer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 8px; border-top: 1.5px dashed var(--border-subtle);
+    }
+    /* === [MODULE S - CSS] COPY_END === */
+
+    /* ==================== TAB C: C2 ==================== */
+    .c-rules-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 0 0 auto; }
+    .c-rule-card {
+      background: var(--surface); border: 1.5px solid var(--brand-primary); border-left: 5px solid var(--brand-primary);
+      border-radius: 14px; padding: 8px 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .c-rule-head { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--brand-primary-deep); }
+    .c-rule-pill { padding: 1px 9px; border-radius: 999px; background: var(--brand-primary); color: #FFFFFF; font-size: 11px; font-weight: 700; }
+    .c-rule-body { font-size: 14.5px; font-weight: 600; color: var(--text-main); }
+
+    .c-checklist-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr 1fr auto auto; gap: 6px; }
+    .c-check-item {
+      visibility: hidden; opacity: 0; border: 1.5px solid var(--border-subtle); border-radius: 13px;
+      padding: 4px 14px; background: var(--surface); display: flex; align-items: center; gap: 14px; cursor: pointer;
+      font-size: 16.5px; font-weight: 700; transition: opacity 0.22s ease;
+    }
+    .c-check-item.visible { visibility: visible; opacity: 1; }
+    .c-check-item.checked { background: var(--success-soft); border-color: #86EFAC; color: var(--success-green-dark); }
+    .c-check-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--success-green); flex-shrink: 0; cursor: pointer; }
+    .c-mini-svg { width: 112px; height: 52px; flex-shrink: 0; background: var(--bg-stage-soft); border: 1px solid var(--border-subtle); border-radius: 9px; }
+
+    .c-ccq-box {
+      visibility: hidden; opacity: 0; display: flex; flex-direction: column; gap: 6px;
+      border: 1.5px solid var(--brand-primary); border-radius: 13px; padding: 8px 14px; background: var(--surface);
+      transition: opacity 0.22s ease;
+    }
+    .c-ccq-box.visible { visibility: visible; opacity: 1; }
+    .c-mc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .c-opt-btn {
+      min-height: 44px; padding: 4px 10px; border-radius: 11px; border: 2px solid var(--border-subtle);
+      border-bottom: 3.5px solid var(--brand-primary); background: var(--bg-stage-soft);
+      color: var(--text-main); font-family: Verdana, sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .c-opt-btn.selected-ok { background: var(--success-soft); border-color: var(--success-green); border-bottom-color: var(--success-green-dark); color: var(--success-green-dark); }
+    .c-opt-btn.selected-err { background: var(--error-soft); border-color: var(--error-red); border-bottom-color: var(--error-red-dark); color: var(--error-red-dark); }
+    .c-summary-banner {
+      visibility: hidden; opacity: 0; padding: 6px 14px; border-radius: 11px;
+      background: var(--success-soft); border: 1.5px solid #86EFAC; color: var(--success-green-dark);
+      font-size: 15px; font-weight: 700; text-align: center;
+    }
+    .c-summary-banner.visible { visibility: visible; opacity: 1; }
+
+    .modal-overlay { position: absolute; inset: 0; background: rgba(42, 33, 24, 0.72); z-index: 200; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-overlay.open { display: flex; }
+    .pin-modal-card { width: 100%; max-width: 480px; background: #FFFFFF; border: 2.5px solid var(--brand-primary); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .pin-input { width: 100%; height: 42px; border: 1.5px solid var(--border-subtle); border-radius: 10px; padding: 0 12px; font-size: 16px; }
+    .scratch-btn { height: 26px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--border-subtle); background: var(--surface-soft); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    .bottom-dock { position: absolute; bottom: 7px; left: 0; right: 0; padding: 0 20px 0 74px; z-index: 60; pointer-events: none; }
+    .bottom-dock-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dock-group { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; }
+    .dock-btn { height: 35px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .dock-btn:hover:not(:disabled) { color: var(--brand-primary-deep); border-color: var(--brand-primary); background: var(--accent-subtle); }
+    .dock-btn.fx-off { background: var(--warn-amber-soft); border-color: #F59E0B; color: #92400E; }
+    .next-tab-cta { height: 35px; padding: 0 16px; border-radius: 999px; border: none; background: var(--brand-primary); color: #FFFFFF; font-family: Verdana, sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; display: none; align-items: center; gap: 5px; }
+    .bottom-brand-line { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--brand-gradient); z-index: 70; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="app-shell">
+      <nav class="nav-rail" aria-label="Tiến trình bài học">
+        <button class="nav-btn active" id="nav-U" onclick="switchTab('U')" title="Understand (1)">U</button>
+        <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
+        <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
+        <button class="nav-btn" id="nav-C" onclick="switchTab('C')" title="Check (4)">C</button>
+      </nav>
+
+      <main class="stage-container">
+        <header class="top-header-bar">
+          <div class="brand-box">
+            <img src="[SPARK MATH] NEW LOGO.jpg" alt="Spark Math" class="brand-logo-img"
+                 onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';" />
+            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
+          </div>
+          <div class="brand-divider"></div>
+          <div class="problem-title-area">
+            <div class="problem-text"><span class="problem-tag">BÀI 61 · UDSC 4</span> Các cặp đường thẳng song song</div>
+            <div class="stage-pill-info" id="stage-subtitle">U · Đọc hiểu</div>
+          </div>
+        </header>
+
+        <!-- === [MODULE U - HTML] COPY_START === -->
+        <section id="panel-U" class="panel active">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="u-bg-svg"></div>
+            <div class="stage-foreground">
+              <div class="pinned-problem-bar">
+                <span>Hãy liệt kê các <strong>cặp đường thẳng song song</strong> trong hình bên.</span>
+                <button type="button" class="u-try-cta" onclick="PartUModule.jumpToTry()">Bắt đầu thử! 🚀</button>
+              </div>
+
+              <div class="u-stage-grid">
+                <div class="u-fig-card">
+                  <button type="button" class="u-bulb-btn" onclick="PartUModule.openBulb()" title="Gợi ý">💡</button>
+                  <svg width="390" height="220" viewBox="0 0 390 220" style="font-family:Verdana,sans-serif;">
+                    <line x1="25" y1="178" x2="355" y2="178" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="35" y1="110" x2="295" y2="110" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="138" y1="10" x2="48" y2="210" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="226" y1="50" x2="154" y2="212" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="88" y1="12" x2="322" y2="214" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="48" y1="72" x2="206" y2="210" stroke="#A66E38" stroke-width="4" stroke-linecap="round"/>
+
+                    <circle cx="122" cy="42" r="5.5" fill="#A66E38"/><text x="134" y="42" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">A</text>
+                    <circle cx="92" cy="110" r="5.5" fill="#A66E38"/><text x="68" y="100" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">F</text>
+                    <circle cx="62" cy="178" r="5.5" fill="#A66E38"/><text x="38" y="168" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">B</text>
+                    <circle cx="200" cy="110" r="5.5" fill="#A66E38"/><text x="208" y="100" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">E</text>
+                    <circle cx="170" cy="178" r="5.5" fill="#A66E38"/><text x="166" y="204" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">D</text>
+                    <circle cx="278" cy="178" r="5.5" fill="#A66E38"/><text x="278" y="164" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">C</text>
+                  </svg>
+                </div>
+
+                <div class="u-work-card">
+                  <div>
+                    <div class="u-prompt-line">
+                      • Cặp 1: <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p1a">?</button></span> // <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p1b">?</button></span>
+                    </div>
+                    <div class="u-prompt-line">
+                      • Cặp 2: <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p2a">?</button></span> // <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p2b">?</button></span>
+                    </div>
+                    <div class="u-prompt-line">
+                      • Cặp 3: <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p3a">?</button></span> // <span class="blank-wrap"><button type="button" class="ans-slot-btn" data-scope="U" data-slot="p3b">?</button></span>
+                    </div>
+                  </div>
+
+                  <div id="u-conv-bubble" class="u-conv-bubble">
+                    <div style="font-family:Verdana,sans-serif;font-size:11px;font-weight:700;color:var(--brand-primary);margin-bottom:3px;" id="u-conv-tag">NHỊP 1/2</div>
+                    <div style="font-size:15.5px;font-weight:600;margin-bottom:6px;" id="u-conv-text">Đề bài cho gì? Hỏi gì?</div>
+                    <div style="display:flex;justify-content:flex-end;">
+                      <button type="button" class="ctrl-btn cta-primary" style="height:26px;font-size:12px;" id="u-conv-next" onclick="PartUModule.nextConv()">Tiếp theo →</button>
+                    </div>
+                  </div>
+
+                  <div class="u-footer-row">
+                    <span id="u-msg" style="font-size:14.5px;font-weight:700;">Điền đủ 3 cặp đường thẳng song song rồi bấm Kiểm tra.</span>
+                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkAll()">Kiểm tra</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-overlay" id="u-bulb-modal" onclick="if(event.target===this) PartUModule.closeBulb()">
+              <div class="pin-modal-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <strong style="font-size:16px;">💡 Gợi ý</strong>
+                  <button type="button" class="scratch-btn" onclick="PartUModule.closeBulb()">✕</button>
+                </div>
+                <p style="font-size:15.5px;font-weight:600;">
+                  • <strong>Hai đường thẳng song song (//)</strong> là hai đường thẳng không cắt nhau và luôn cách đều nhau.<br/>
+                  • Cách kiểm tra chính xác: <strong>dùng thước kẻ đo vuông góc</strong> giữa 2 đường.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- === [MODULE U - HTML] COPY_END === -->
+
+        <!-- ==================== TAB D: D1 + THƯỚC KẺ KIỂM TRA VUÔNG GÓC + STICKY ==================== -->
+        <section id="panel-D" class="panel">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="d-bg-svg"></div>
+            <div class="stage-foreground">
+              <div class="d-guide-bar">
+                <div class="d-guide-q" id="d-guide-q">1. Dùng thước kẻ kiểm tra vuông góc giữa cặp FE và BC</div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="step-badge" id="d-step-badge">1/3</span>
+                  <button type="button" class="ctrl-btn" id="d-prev-btn" onclick="stepD(-1)" disabled>◀</button>
+                  <button type="button" class="ctrl-btn cta-primary" id="d-next-btn" onclick="stepD(1)">▶</button>
+                </div>
+              </div>
+
+              <div class="d-two-col">
+                <div class="d-left-card">
+                  <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <strong style="font-size:13.5px;">Hình vẽ (Đặt thước kiểm tra)</strong>
+                    <button type="button" class="ctrl-btn cta-ruler" id="d-ruler-btn" onclick="toggleRulerForStep()">📐 Đặt thước kiểm tra</button>
+                  </div>
+
+                  <svg id="d-main-svg" width="420" height="295" viewBox="0 0 390 230" style="font-family:Verdana,sans-serif;width:100%;height:auto;">
+                    <!-- 6 Lines: A(122,48), F(92,116), B(62,184), E(200,116), D(170,184), C(278,184) -->
+                    <g id="d-ln-BC" class="svg-line-hit"><line x1="25" y1="184" x2="355" y2="184" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="d-ln-FE" class="svg-line-hit"><line x1="35" y1="116" x2="295" y2="116" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="d-ln-AB" class="svg-line-hit"><line x1="138" y1="16" x2="48" y2="216" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="d-ln-DE" class="svg-line-hit"><line x1="226" y1="56" x2="154" y2="218" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="d-ln-AC" class="svg-line-hit"><line x1="88" y1="18" x2="322" y2="220" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="d-ln-FD" class="svg-line-hit"><line x1="48" y1="78" x2="206" y2="216" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+
+                    <!-- RULER OVERLAY 1: FE // BC (thước thẳng đứng tại x=130, từ y=116 đến y=184) -->
+                    <g id="ruler-p1" class="ruler-overlay">
+                      <line x1="130" y1="116" x2="130" y2="184" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="5 3"/>
+                      <!-- Thước eke / thước kẻ -->
+                      <rect x="130" y="106" width="22" height="88" rx="2" fill="#FEF3C7" fill-opacity="0.92" stroke="#D97706" stroke-width="2"/>
+                      <line x1="130" y1="124" x2="138" y2="124" stroke="#92400E" stroke-width="1.5"/>
+                      <line x1="130" y1="140" x2="138" y2="140" stroke="#92400E" stroke-width="1.5"/>
+                      <line x1="130" y1="156" x2="138" y2="156" stroke="#92400E" stroke-width="1.5"/>
+                      <line x1="130" y1="172" x2="138" y2="172" stroke="#92400E" stroke-width="1.5"/>
+                      <!-- Kí hiệu vuông góc tại FE (y=116) và BC (y=184) -->
+                      <polyline points="120,116 120,126 130,126" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                      <polyline points="120,184 120,174 130,174" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                      <text x="158" y="155" font-size="13" font-weight="700" fill="#DC2626">⊥</text>
+                    </g>
+
+                    <!-- RULER OVERLAY 2: AB // DE (đoạn vuông góc nối F(92,116) tới DE hoặc tại giữa) -->
+                    <g id="ruler-p2" class="ruler-overlay">
+                      <!-- Vector AB = (-30, 68), vuông góc = (68, 30) -> đơn vị (0.915, 0.404) -->
+                      <g transform="translate(86, 130) rotate(23.8)">
+                        <line x1="0" y1="0" x2="78" y2="0" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="5 3"/>
+                        <rect x="-4" y="0" width="86" height="22" rx="2" fill="#FEF3C7" fill-opacity="0.92" stroke="#D97706" stroke-width="2"/>
+                        <line x1="14" y1="0" x2="14" y2="8" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="30" y1="0" x2="30" y2="8" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="46" y1="0" x2="46" y2="8" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="62" y1="0" x2="62" y2="8" stroke="#92400E" stroke-width="1.5"/>
+                        <polyline points="0,-10 10,-10 10,0" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                        <polyline points="78,-10 68,-10 68,0" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                        <text x="35" y="16" font-size="12" font-weight="700" fill="#DC2626">⊥</text>
+                      </g>
+                    </g>
+
+                    <!-- RULER OVERLAY 3: AC // FD (vector FD=(78,68), xoay khoảng 41 độ) -->
+                    <g id="ruler-p3" class="ruler-overlay">
+                      <g transform="translate(155, 80) rotate(41)">
+                        <line x1="0" y1="0" x2="0" y2="72" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="5 3"/>
+                        <rect x="0" y="-4" width="22" height="80" rx="2" fill="#FEF3C7" fill-opacity="0.92" stroke="#D97706" stroke-width="2"/>
+                        <line x1="0" y1="14" x2="8" y2="14" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="0" y1="30" x2="8" y2="30" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="0" y1="46" x2="8" y2="46" stroke="#92400E" stroke-width="1.5"/>
+                        <line x1="0" y1="62" x2="8" y2="62" stroke="#92400E" stroke-width="1.5"/>
+                        <polyline points="-10,0 -10,10 0,10" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                        <polyline points="-10,72 -10,62 0,62" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+                      </g>
+                    </g>
+
+                    <!-- Points -->
+                    <circle cx="122" cy="48" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="134" y="48" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">A</text>
+                    <circle cx="92" cy="116" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="68" y="106" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">F</text>
+                    <circle cx="62" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="38" y="174" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">B</text>
+                    <circle cx="200" cy="116" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="208" y="106" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">E</text>
+                    <circle cx="170" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="166" y="210" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">D</text>
+                    <circle cx="278" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="278" y="170" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">C</text>
+                  </svg>
+                  <div style="font-size:13.5px;font-weight:700;color:var(--text-secondary);" id="d-ruler-hint">Bấm nút 📐 Đặt thước kiểm tra để đo tính vuông góc!</div>
+                </div>
+
+                <aside class="d-right-col">
+                  <div class="d-sticky-head">📌 Phương pháp: Dùng thước kiểm tra vuông góc</div>
+                  <div class="d-sticky-stack">
+                    <div class="d-sticky-item" id="d-sticky-1" style="border-left-color:var(--pair-1);">1. Thước vuông góc cả FE &amp; BC → <strong style="color:var(--pair-1);">FE // BC</strong></div>
+                    <div class="d-sticky-item" id="d-sticky-2" style="border-left-color:var(--pair-2);">2. Thước vuông góc cả AB &amp; DE → <strong style="color:var(--pair-2);">AB // DE</strong></div>
+                    <div class="d-sticky-item" id="d-sticky-3" style="border-left-color:var(--pair-3);">3. Thước vuông góc cả AC &amp; FD → <strong style="color:var(--pair-3);">AC // FD</strong></div>
+                  </div>
+                  <div class="d-active-work" id="d-active-work"></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- === [MODULE S - HTML] COPY_START === -->
+        <section id="panel-S" class="panel">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="s-bg-svg"></div>
+            <div class="stage-foreground">
+              <div class="pinned-problem-bar">
+                <span><strong>ĐỀ BÀI:</strong> Liệt kê các cặp đường thẳng song song trong hình bên.</span>
+              </div>
+
+              <div class="s-two-col">
+                <div class="s-fig-card">
+                  <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13.5px;">Hình vẽ (Bấm cặp để kiểm tra)</strong>
+                    <button type="button" class="ctrl-btn" style="height:24px;font-size:11px;" onclick="highlightPair('s','all')">Tất cả</button>
+                  </div>
+                  <svg width="390" height="240" viewBox="0 0 390 230" style="font-family:Verdana,sans-serif;width:100%;height:auto;">
+                    <g id="s-ln-BC"><line x1="25" y1="184" x2="355" y2="184" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="s-ln-FE"><line x1="35" y1="116" x2="295" y2="116" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="s-ln-AB"><line x1="138" y1="16" x2="48" y2="216" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="s-ln-DE"><line x1="226" y1="56" x2="154" y2="218" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="s-ln-AC"><line x1="88" y1="18" x2="322" y2="220" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="s-ln-FD"><line x1="48" y1="78" x2="206" y2="216" stroke="#A66E38" stroke-width="5" stroke-linecap="round"/></g>
+                    <circle cx="122" cy="48" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="134" y="48" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">A</text>
+                    <circle cx="92" cy="116" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="68" y="106" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">F</text>
+                    <circle cx="62" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="38" y="174" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">B</text>
+                    <circle cx="200" cy="116" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="208" y="106" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">E</text>
+                    <circle cx="170" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="166" y="210" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">D</text>
+                    <circle cx="278" cy="184" r="6" fill="#5E3B1B" stroke="#FFF" stroke-width="1.5"/><text x="278" y="170" font-size="18" font-weight="700" fill="#5E3B1B" font-style="italic">C</text>
+                  </svg>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="ctrl-btn" onclick="highlightPair('s','1')">Cặp ngang</button>
+                    <button type="button" class="ctrl-btn" onclick="highlightPair('s','2')">Cặp xiên 1</button>
+                    <button type="button" class="ctrl-btn" onclick="highlightPair('s','3')">Cặp xiên 2</button>
+                  </div>
+                </div>
+
+                <div class="s-form-card">
+                  <div>
+                    <div class="s-block">
+                      <div class="s-line"><strong>Cặp 1:</strong> &nbsp;
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p1a">?</button></span> //
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p1b">?</button></span>
+                      </div>
+                    </div>
+                    <div class="s-block">
+                      <div class="s-line"><strong>Cặp 2:</strong> &nbsp;
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p2a">?</button></span> //
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p2b">?</button></span>
+                      </div>
+                    </div>
+                    <div class="s-block">
+                      <div class="s-line"><strong>Cặp 3:</strong> &nbsp;
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p3a">?</button></span> //
+                        <span class="blank-wrap"><button type="button" class="ans-slot-btn" id="s-p3b">?</button></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="s-footer-bar">
+                    <span id="s-msg" style="font-size:15px;font-weight:700;">Điền đủ 3 cặp (không phân biệt thứ tự) rồi bấm Kiểm tra.</span>
+                    <button type="button" class="ctrl-btn cta-primary" onclick="PartSModule.checkAll()">Kiểm tra</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- === [MODULE S - HTML] COPY_END === -->
+
+        <!-- ==================== TAB C: C2 ==================== -->
+        <section id="panel-C" class="panel">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="c-bg-svg"></div>
+            <div class="stage-foreground" style="padding:10px 20px;gap:8px;">
+              <div class="c-rules-row">
+                <div class="c-rule-card">
+                  <div class="c-rule-head"><span class="c-rule-pill">PHƯƠNG PHÁP</span> Dùng thước kiểm tra vuông góc</div>
+                  <div class="c-rule-body">Đặt thước vuông góc với đường thứ nhất → nếu cũng <strong>vuông góc (⊥)</strong> với đường thứ hai thì hai đường đó <strong>song song (//)</strong>.</div>
+                </div>
+                <div class="c-rule-card">
+                  <div class="c-rule-head"><span class="c-rule-pill">GHI NHỚ</span> Hai đường thẳng song song</div>
+                  <div class="c-rule-body">Hai đường thẳng <strong>song song (//)</strong> không bao giờ cắt nhau và luôn cách đều nhau.</div>
+                </div>
+              </div>
+
+              <div class="c-checklist-stack">
+                <label class="c-check-item visible" id="c-item-1">
+                  <input type="checkbox" id="c-chk-1" onchange="handleCCheck(1)" />
+                  <svg class="c-mini-svg" viewBox="0 0 112 52">
+                    <line x1="12" y1="14" x2="100" y2="14" stroke="#6D28D9" stroke-width="3"/>
+                    <line x1="12" y1="38" x2="100" y2="38" stroke="#6D28D9" stroke-width="3"/>
+                    <line x1="56" y1="14" x2="56" y2="38" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>
+                    <polyline points="48,14 48,22 56,22" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+                    <polyline points="48,38 48,30 56,30" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+                  </svg>
+                  <span>Thước vuông góc cả FE và BC → <strong style="color:var(--pair-1);">FE // BC</strong></span>
+                </label>
+
+                <label class="c-check-item" id="c-item-2">
+                  <input type="checkbox" id="c-chk-2" onchange="handleCCheck(2)" />
+                  <svg class="c-mini-svg" viewBox="0 0 112 52">
+                    <line x1="42" y1="8" x2="22" y2="44" stroke="#1D4ED8" stroke-width="3"/>
+                    <line x1="88" y1="8" x2="68" y2="44" stroke="#1D4ED8" stroke-width="3"/>
+                    <line x1="34" y1="22" x2="77" y2="28" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>
+                  </svg>
+                  <span>Thước vuông góc cả AB và DE → <strong style="color:var(--pair-2);">AB // DE</strong></span>
+                </label>
+
+                <label class="c-check-item" id="c-item-3">
+                  <input type="checkbox" id="c-chk-3" onchange="handleCCheck(3)" />
+                  <svg class="c-mini-svg" viewBox="0 0 112 52">
+                    <line x1="22" y1="10" x2="64" y2="44" stroke="#0F766E" stroke-width="3"/>
+                    <line x1="56" y1="10" x2="98" y2="44" stroke="#0F766E" stroke-width="3"/>
+                    <line x1="42" y1="26" x2="69" y2="19" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>
+                  </svg>
+                  <span>Thước vuông góc cả AC và FD → <strong style="color:var(--pair-3);">AC // FD</strong></span>
+                </label>
+
+                <div class="c-ccq-box" id="c-item-4">
+                  <div style="font-size:16px;font-weight:700;">✓ Hai đường thẳng <strong>AB</strong> và <strong>AC</strong> trong hình có song song với nhau không?</div>
+                  <div class="c-mc-grid" id="c-ccq-grid"></div>
+                  <div id="c-ccq-msg" style="font-size:14.5px;font-weight:700;min-height:18px;"></div>
+                </div>
+
+                <div class="c-summary-banner" id="c-summary-banner">🎉 Hoàn thành Bài 61 - UDSC 4 (Các cặp đường thẳng song song)!</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- === [MODULE S - POPUPS HTML] COPY_START === -->
+    <div class="modal-overlay" id="s-gv-ans-modal" onclick="if(event.target===this) PartSModule.closeGvAnswer()">
+      <div class="pin-modal-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:16px;">🔒 Đáp án mẫu (Giáo viên)</strong>
+          <button type="button" class="scratch-btn" onclick="PartSModule.closeGvAnswer()">✕</button>
+        </div>
+        <div id="s-gv-ans-lock-box" style="display:flex;flex-direction:column;gap:10px;">
+          <input type="password" id="s-gv-ans-pin-input" class="pin-input" placeholder="Nhập mã PIN Giáo viên (mặc định: toan6)" onkeydown="if(event.key==='Enter') PartSModule.unlockGvAnswer()" />
+          <div id="s-gv-ans-pin-msg" style="font-size:14px;font-weight:700;color:var(--error-red-dark);min-height:18px;"></div>
+          <button type="button" class="ctrl-btn cta-primary" onclick="PartSModule.unlockGvAnswer()">Mở khóa đáp án</button>
+        </div>
+        <div id="s-gv-ans-content-box" style="display:none;flex-direction:column;gap:8px;font-size:16px;font-weight:700;">
+          <div>• <strong style="color:var(--pair-1);">FE // BC</strong></div>
+          <div>• <strong style="color:var(--pair-2);">AB // DE</strong></div>
+          <div>• <strong style="color:var(--pair-3);">AC // FD</strong></div>
+        </div>
+      </div>
+    </div>
+    <!-- === [MODULE S - POPUPS HTML] COPY_END === -->
+
+    <div class="bottom-dock">
+      <div class="bottom-dock-inner">
+        <div class="dock-group">
+          <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Đặt lại tab">↺</button>
+          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()">✨ Hiệu ứng</button>
+        </div>
+        <div class="dock-group">
+          <button type="button" class="dock-btn" id="gv-s-ans-btn" style="display:none;" onclick="PartSModule.openGvAnswer()">🔒 GV: Đáp án</button>
+          <button type="button" class="next-tab-cta" id="next-tab-cta-btn" onclick="goNextTab()">Bước D →</button>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-brand-line"></div>
+  </div>
+
+  <script>
+    const GV_PIN = "toan6";
+    const TAB_ORDER = ["U", "D", "S", "C"];
+    const TAB_SUBTITLES = { U: "U · Đọc hiểu", D: "D · Khám phá", S: "S · Thực hành", C: "C · Kiểm tra" };
+    const LINE_OPTS = ["FE", "BC", "AB", "DE", "AC", "FD"];
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    function fitStageToWindow() {
+      const stage = document.getElementById("stage");
+      if (stage) stage.style.transform = `scale(${Math.min(window.innerWidth / 1280, window.innerHeight / 720)})`;
+    }
+    window.addEventListener("resize", fitStageToWindow);
+    window.addEventListener("orientationchange", () => setTimeout(fitStageToWindow, 120));
+    fitStageToWindow();
+
+    let effectsEnabled = true;
+    function toggleEffectsMode() {
+      effectsEnabled = !effectsEnabled;
+      document.getElementById("stage").classList.toggle("reduce-fx", !effectsEnabled);
+      const btn = document.getElementById("fx-toggle-btn");
+      btn.classList.toggle("fx-off", !effectsEnabled);
+      btn.textContent = effectsEnabled ? "✨ Hiệu ứng" : "✨ Tắt hiệu ứng";
+    }
+
+    let lastStepTime = 0;
+    function canStepNow() {
+      const now = Date.now();
+      if (now - lastStepTime < 180) return false;
+      lastStepTime = now;
+      return true;
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === "success") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.setValueAtTime(f, now + i * 0.06);
+            g.gain.setValueAtTime(0.12, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.24);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.26);
+          });
+        } else if (type === "error") {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sawtooth"; o.frequency.setValueAtTime(220, now); o.frequency.linearRampToValueAtTime(165, now + 0.16);
+          g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.18);
+        } else if (type === "pop") {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(480, now); o.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+          g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function buildPitchBg() {
+      return `<svg viewBox="0 0 1280 540" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+        <rect width="1280" height="540" fill="#FFFDF2" />
+        <g fill="none" stroke="#96CEB4" stroke-opacity="0.32" stroke-width="2.5">
+          <rect x="28" y="18" width="1224" height="504" rx="16"/>
+          <line x1="640" y1="18" x2="640" y2="522" stroke-dasharray="10 8"/>
+          <circle cx="640" cy="270" r="88"/>
+          <circle cx="640" cy="270" r="5" fill="#96CEB4"/>
+        </g>
+      </svg>`;
+    }
+
+    function closeAllPickers() {
+      document.querySelectorAll(".picker-popup").forEach(p => p.classList.remove("open"));
+      document.querySelectorAll(".ans-slot-btn").forEach(b => b.classList.remove("slot-active"));
+    }
+    function attachPicker(btn, options, onSelect) {
+      if (!btn) return;
+      const wrap = btn.parentElement;
+      const old = wrap.querySelector(".picker-popup"); if (old) old.remove();
+      const pop = document.createElement("div");
+      pop.className = "picker-popup";
+      options.forEach(opt => {
+        const ob = document.createElement("button");
+        ob.type = "button"; ob.className = "picker-opt"; ob.textContent = opt;
+        ob.addEventListener("click", (e) => {
+          e.stopPropagation();
+          btn.textContent = opt;
+          closeAllPickers();
+          if (onSelect) onSelect(opt, btn);
+        });
+        pop.appendChild(ob);
+      });
+      wrap.appendChild(pop);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = pop.classList.contains("open");
+        closeAllPickers();
+        if (!wasOpen) { pop.classList.add("open"); btn.classList.add("slot-active"); }
+      });
+    }
+    document.addEventListener("click", closeAllPickers);
+
+    const ALL_LINES = ["FE", "BC", "AB", "DE", "AC", "FD"];
+    const PAIR_DEF = {
+      "1": { lines: ["FE", "BC"], color: "#6D28D9" },
+      "2": { lines: ["AB", "DE"], color: "#1D4ED8" },
+      "3": { lines: ["AC", "FD"], color: "#0F766E" }
+    };
+
+    function highlightPair(scope, pairKey) {
+      ALL_LINES.forEach(k => {
+        const grp = document.getElementById(`${scope}-ln-${k}`);
+        if (!grp) return;
+        const ln = grp.querySelector("line");
+        if (pairKey === "all") {
+          grp.style.opacity = "1";
+          ln.setAttribute("stroke", "#A66E38");
+          ln.setAttribute("stroke-width", "5");
+        } else {
+          const def = PAIR_DEF[pairKey];
+          if (def.lines.includes(k)) {
+            grp.style.opacity = "1";
+            ln.setAttribute("stroke", def.color);
+            ln.setAttribute("stroke-width", "7.5");
+          } else {
+            grp.style.opacity = "0.18";
+            ln.setAttribute("stroke", "#A66E38");
+            ln.setAttribute("stroke-width", "4");
+          }
+        }
+      });
+      playSound("pop");
+    }
+
+    function checkThreePairs(stateObj, getElFn) {
+      const vals = Object.values(stateObj);
+      if (vals.some(v => !v)) return { incomplete: true, ok: false };
+      const canonPairs = [
+        [stateObj.p1a, stateObj.p1b],
+        [stateObj.p2a, stateObj.p2b],
+        [stateObj.p3a, stateObj.p3b]
+      ];
+      const targetKeys = new Set(["BC|FE", "AB|DE", "AC|FD"]);
+      const seenKeys = new Set();
+      let allOk = true;
+
+      canonPairs.forEach((p, idx) => {
+        const key = [...p].sort().join("|");
+        const isPairOk = targetKeys.has(key) && !seenKeys.has(key);
+        if (isPairOk) seenKeys.add(key);
+        else allOk = false;
+        const n = idx + 1;
+        [getElFn(`p${n}a`), getElFn(`p${n}b`)].forEach(el => {
+          if (el) { el.classList.toggle("slot-valid", isPairOk); el.classList.toggle("slot-invalid", !isPairOk); }
+        });
+      });
+      return { incomplete: false, ok: allOk };
+    }
+
+    /* === [MODULE U - JS] COPY_START === */
+    const stateU = { p1a:"", p1b:"", p2a:"", p2b:"", p3a:"", p3b:"" };
+    document.querySelectorAll('.ans-slot-btn[data-scope="U"]').forEach(btn => {
+      attachPicker(btn, LINE_OPTS, (opt, el) => {
+        el.classList.remove("slot-valid", "slot-invalid");
+        stateU[el.dataset.slot] = opt;
+      });
+    });
+
+    const PartUModule = (() => {
+      let bridge = null, convStep = 0, uSolved = false;
+      return {
+        mount(b) { bridge = b; },
+        nextConv() {
+          convStep++;
+          if (convStep === 1) {
+            document.getElementById("u-conv-tag").textContent = "NHỊP 2/2";
+            document.getElementById("u-conv-text").textContent = "Có tất cả 6 đường thẳng. Em hãy tìm các cặp đường thẳng không cắt nhau (song song)!";
+            document.getElementById("u-conv-next").textContent = "Xong ✓";
+          } else {
+            document.getElementById("u-conv-bubble").classList.add("hidden");
+          }
+          bridge.playSound("pop");
+        },
+        jumpToTry() { document.getElementById("u-conv-bubble").classList.add("hidden"); bridge.playSound("pop"); },
+        openBulb() { document.getElementById("u-bulb-modal").classList.add("open"); bridge.playSound("pop"); },
+        closeBulb() { document.getElementById("u-bulb-modal").classList.remove("open"); },
+        checkAll() {
+          const msg = document.getElementById("u-msg");
+          const res = checkThreePairs(stateU, sl => document.querySelector(`.ans-slot-btn[data-scope="U"][data-slot="${sl}"]`));
+          if (res.incomplete) { msg.style.color = "#B45309"; msg.textContent = "Hãy điền đủ cả 3 cặp đường thẳng nhé!"; bridge.playSound("error"); }
+          else if (res.ok) { uSolved = true; msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Chính xác cả 3 cặp! Đã mở khóa Bước D."; bridge.playSound("success"); bridge.onProgressChange(); }
+          else { msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Có cặp chưa đúng hoặc bị trùng, hãy kiểm tra lại nhé!"; bridge.playSound("error"); }
+        },
+        reset() {
+          uSolved = false; convStep = 0; Object.keys(stateU).forEach(k => stateU[k] = "");
+          document.querySelectorAll('.ans-slot-btn[data-scope="U"]').forEach(b => { b.textContent = "?"; b.classList.remove("slot-valid","slot-invalid"); });
+          document.getElementById("u-conv-tag").textContent = "NHỊP 1/2";
+          document.getElementById("u-conv-text").textContent = "Đề bài cho gì? Hỏi gì?";
+          document.getElementById("u-conv-next").textContent = "Tiếp theo →";
+          document.getElementById("u-conv-bubble").classList.remove("hidden");
+          document.getElementById("u-msg").style.color = "var(--text-main)";
+          document.getElementById("u-msg").textContent = "Điền đủ 3 cặp đường thẳng song song rồi bấm Kiểm tra.";
+        },
+        isDone() { return uSolved; }
+      };
+    })();
+    /* === [MODULE U - JS] COPY_END === */
+
+    /* ==================== TAB D: D1 + THƯỚC KẺ VUÔNG GÓC (3 NHỊP) ==================== */
+    let dStep = 1;
+    const dChecked = { 1: false, 2: false, 3: false };
+    const dPrompts = {
+      1: "1. Dùng thước kẻ kiểm tra vuông góc giữa cặp FE và BC",
+      2: "2. Dùng thước kẻ kiểm tra vuông góc giữa cặp AB và DE",
+      3: "3. Dùng thước kẻ kiểm tra vuông góc giữa cặp AC và FD"
+    };
+
+    function hideAllRulers() {
+      [1,2,3].forEach(i => document.getElementById(`ruler-p${i}`)?.classList.remove("shown"));
+    }
+
+    function toggleRulerForStep() {
+      const ruler = document.getElementById(`ruler-p${dStep}`);
+      if (!ruler) return;
+      dChecked[dStep] = true;
+      hideAllRulers();
+      ruler.classList.add("shown");
+      document.getElementById(`d-sticky-${dStep}`)?.classList.add("shown");
+      const ded = document.getElementById("d-deduce-box");
+      if (ded) ded.classList.add("shown");
+      document.getElementById("d-ruler-hint").textContent = "✓ Thước vuông góc với cả 2 đường thẳng → Hai đường thẳng song song!";
+      playSound("success");
+    }
+
+    function renderDStep() {
+      document.getElementById("d-step-badge").textContent = `${dStep}/3`;
+      document.getElementById("d-guide-q").textContent = dPrompts[dStep];
+      document.getElementById("d-prev-btn").disabled = dStep <= 1;
+      document.getElementById("d-next-btn").disabled = dStep >= 3;
+
+      hideAllRulers();
+      highlightPair("d", String(dStep));
+
+      document.getElementById("d-sticky-1").classList.toggle("shown", dChecked[1] || dStep > 1);
+      document.getElementById("d-sticky-2").classList.toggle("shown", dChecked[2] || dStep > 2);
+      document.getElementById("d-sticky-3").classList.toggle("shown", dChecked[3]);
+
+      const pairTexts = {
+        1: { name: "FE và BC", color: "var(--pair-1)", concl: "FE // BC" },
+        2: { name: "AB và DE", color: "var(--pair-2)", concl: "AB // DE" },
+        3: { name: "AC và FD", color: "var(--pair-3)", concl: "AC // FD" }
+      };
+      const pt = pairTexts[dStep];
+      document.getElementById("d-ruler-hint").textContent = dChecked[dStep]
+        ? "✓ Thước vuông góc với cả 2 đường thẳng → Hai đường thẳng song song!"
+        : "Bấm nút 📐 Đặt thước kiểm tra để đo tính vuông góc!";
+
+      const area = document.getElementById("d-active-work");
+      area.innerHTML = `
+        <div class="d-concl-card">
+          Đặt thước kẻ vuông góc vào khoảng cách giữa hai đường thẳng <strong style="color:${pt.color};">${pt.name}</strong>.<br/>
+          <span style="font-size:15px;color:var(--text-secondary);">Nếu thước tạo <strong>góc vuông (⊥)</strong> với cả hai đường thẳng thì chúng song song với nhau.</span>
+        </div>
+        <div id="d-deduce-box" class="d-deduce-box ${dChecked[dStep] ? "shown" : ""}">
+          ✓ Phát hiện kí hiệu vuông góc (⊥) ở cả hai đường → Kết luận: <strong>${pt.concl}</strong>
+        </div>`;
+
+      if (dChecked[dStep]) {
+        document.getElementById(`ruler-p${dStep}`)?.classList.add("shown");
+      }
+      checkTabCompletion();
+    }
+    function stepD(delta) {
+      if (!canStepNow()) return;
+      const n = dStep + delta;
+      if (n < 1 || n > 3) return;
+      dStep = n; playSound("pop"); renderDStep();
+    }
+
+    /* === [MODULE S - JS] COPY_START === */
+    const stateS = { p1a:"", p1b:"", p2a:"", p2b:"", p3a:"", p3b:"" };
+    Object.keys(stateS).forEach(k => {
+      attachPicker(document.getElementById(`s-${k}`), LINE_OPTS, (opt, el) => {
+        el.classList.remove("slot-valid","slot-invalid"); stateS[k] = opt;
+      });
+    });
+
+    const PartSModule = (() => {
+      let bridge = null, sSolved = false;
+      return {
+        mount(b) { bridge = b; },
+        checkAll() {
+          const msg = document.getElementById("s-msg");
+          const res = checkThreePairs(stateS, sl => document.getElementById(`s-${sl}`));
+          if (res.incomplete) { msg.style.color = "#B45309"; msg.textContent = "Hãy điền đủ cả 3 cặp đường thẳng nhé!"; bridge.playSound("error"); }
+          else if (res.ok) { sSolved = true; msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Xuất sắc! Đã mở khóa Bước C."; bridge.playSound("success"); bridge.onProgressChange(); }
+          else { msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Một số cặp chưa chính xác hoặc bị trùng, kiểm tra lại nhé!"; bridge.playSound("error"); }
+        },
+        openGvAnswer() {
+          document.getElementById("s-gv-ans-pin-input").value = "";
+          document.getElementById("s-gv-ans-pin-msg").textContent = "";
+          document.getElementById("s-gv-ans-lock-box").style.display = "flex";
+          document.getElementById("s-gv-ans-content-box").style.display = "none";
+          document.getElementById("s-gv-ans-modal").classList.add("open");
+        },
+        closeGvAnswer() { document.getElementById("s-gv-ans-modal").classList.remove("open"); },
+        unlockGvAnswer() {
+          if (document.getElementById("s-gv-ans-pin-input").value.trim() !== bridge.gvPin) {
+            document.getElementById("s-gv-ans-pin-msg").textContent = "Sai mã PIN!"; return;
+          }
+          document.getElementById("s-gv-ans-lock-box").style.display = "none";
+          document.getElementById("s-gv-ans-content-box").style.display = "flex";
+        },
+        reset() {
+          sSolved = false; Object.keys(stateS).forEach(k => stateS[k] = "");
+          document.querySelectorAll("#panel-S .ans-slot-btn").forEach(b => { b.textContent = "?"; b.classList.remove("slot-valid","slot-invalid"); });
+          document.getElementById("s-msg").style.color = "var(--text-main)";
+          document.getElementById("s-msg").textContent = "Điền đủ 3 cặp (không phân biệt thứ tự) rồi bấm Kiểm tra.";
+          highlightPair("s", "all");
+        },
+        isDone() { return sSolved; }
+      };
+    })();
+    /* === [MODULE S - JS] COPY_END === */
+
+    /* ==================== TAB C: C2 ==================== */
+    let cAllDone = false;
+    function handleCCheck(step) {
+      const ok = document.getElementById(`c-chk-${step}`).checked;
+      document.getElementById(`c-item-${step}`).classList.toggle("checked", ok);
+      if (step === 1) document.getElementById("c-item-2").classList.toggle("visible", ok);
+      if (step === 2) document.getElementById("c-item-3").classList.toggle("visible", ok);
+      if (step === 3) document.getElementById("c-item-4").classList.toggle("visible", ok);
+    }
+    function renderCCQOptions() {
+      const grid = document.getElementById("c-ccq-grid");
+      const opts = shuffleArr([
+        { ok: false, label: "A. Có, vì chúng cùng đi qua điểm E." },
+        { ok: true,  label: "B. Không, vì chúng cắt nhau tại điểm A." },
+        { ok: false, label: "C. Có, vì chúng không cắt nhau." }
+      ]);
+      grid.innerHTML = opts.map(o => `<button type="button" class="c-opt-btn" onclick="chooseCCQ(${o.ok}, this)">${o.label}</button>`).join("");
+    }
+    function chooseCCQ(isRight, btn) {
+      const msg = document.getElementById("c-ccq-msg");
+      document.querySelectorAll("#c-ccq-grid .c-opt-btn").forEach(b => b.classList.remove("selected-ok","selected-err"));
+      if (isRight) {
+        btn.classList.add("selected-ok");
+        msg.style.color = "var(--success-green-dark)";
+        msg.textContent = "✓ Chính xác! AB và AC cắt nhau tại điểm A nên không song song.";
+        document.getElementById("c-summary-banner").classList.add("visible");
+        cAllDone = true; playSound("success"); checkTabCompletion();
+      } else {
+        btn.classList.add("selected-err");
+        msg.style.color = "var(--error-red-dark)";
+        msg.textContent = "✕ Chưa đúng! Hai đường thẳng có chung điểm A nên cắt nhau.";
+        playSound("error");
+      }
+    }
+
+    let activeTab = "U";
+    function checkTabCompletion() {
+      let done = false;
+      if (activeTab === "U") done = PartUModule.isDone();
+      if (activeTab === "D") done = dStep >= 3;
+      if (activeTab === "S") done = PartSModule.isDone();
+      if (activeTab === "C") done = cAllDone;
+      document.getElementById(`nav-${activeTab}`).classList.toggle("done", done);
+      const nextBtn = document.getElementById("next-tab-cta-btn"), idx = TAB_ORDER.indexOf(activeTab);
+      if (done && idx < TAB_ORDER.length - 1) { nextBtn.textContent = `Bước ${TAB_ORDER[idx + 1]} →`; nextBtn.style.display = "inline-flex"; }
+      else nextBtn.style.display = "none";
+    }
+    function switchTab(tab) {
+      closeAllPickers(); activeTab = tab;
+      TAB_ORDER.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
+      document.getElementById("stage-subtitle").textContent = TAB_SUBTITLES[tab];
+      document.getElementById("gv-s-ans-btn").style.display = tab === "S" ? "inline-flex" : "none";
+      checkTabCompletion();
+    }
+    function goNextTab() { const i = TAB_ORDER.indexOf(activeTab); if (i < TAB_ORDER.length - 1) switchTab(TAB_ORDER[i + 1]); }
+    function resetActiveTab() {
+      closeAllPickers();
+      document.getElementById(`nav-${activeTab}`).classList.remove("done");
+      if (activeTab === "U") PartUModule.reset();
+      else if (activeTab === "D") { dStep = 1; dChecked[1] = dChecked[2] = dChecked[3] = false; renderDStep(); }
+      else if (activeTab === "S") PartSModule.reset();
+      else if (activeTab === "C") {
+        cAllDone = false;
+        [1,2,3].forEach(i => { document.getElementById(`c-chk-${i}`).checked = false; document.getElementById(`c-item-${i}`).classList.remove("checked"); if (i >= 2) document.getElementById(`c-item-${i}`).classList.remove("visible"); });
+        document.getElementById("c-item-4").classList.remove("visible");
+        document.getElementById("c-summary-banner").classList.remove("visible");
+        document.getElementById("c-ccq-msg").textContent = ""; renderCCQOptions();
+      }
+      checkTabCompletion();
+    }
+
+    const bgSvg = buildPitchBg();
+    ["u-bg-svg","d-bg-svg","s-bg-svg","c-bg-svg"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = bgSvg; });
+    renderCCQOptions();
+    const sharedBridge = { gvPin: GV_PIN, playSound, canStepNow, onProgressChange: checkTabCompletion };
+    PartUModule.mount(sharedBridge);
+    PartSModule.mount(sharedBridge);
+    renderDStep();
+  </script>
+</body>
+</html>

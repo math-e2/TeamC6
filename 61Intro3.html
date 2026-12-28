@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mô phỏng: Song song, Cắt nhau, Trùng nhau - Spark Math</title>
+  <style>
+    /* =====================================================================
+       1. HỆ THỐNG BIẾN MÀU - THEME ĐỒNG BỘ SPARK MATH
+       ===================================================================== */
+    :root {
+      --brand-primary: #EA580C;
+      --brand-primary-dark: #C2410C;
+      --navy: #1E3A8A;
+      --bg-canvas: #FFFBEB;
+      --surface: #FFFFFF;
+      --success-green: #16A34A;
+      --error-red: #DC2626;
+      --info-blue: #2563EB;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-soft: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #E2E8F0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+    }
+
+    #viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Sân khấu cố định 1280x720 - Zero Layout Shift */
+    #stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, rgba(30, 58, 138, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 58, 138, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      border-radius: 16px;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    /* =====================================================================
+       2. HEADER
+       ===================================================================== */
+    header {
+      height: 70px;
+      background: var(--surface);
+      border-bottom: 3px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 190px;
+    }
+
+    .logo-wrap img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+      text-align: center;
+    }
+
+    .header-title span {
+      color: var(--brand-primary);
+    }
+
+    .header-actions {
+      min-width: 190px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 2px solid var(--navy);
+      background: #EFF6FF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-top.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-top:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================================================================
+       3. KHU VỰC CHÍNH: 3 THẺ TÌNH HUỐNG + HỘP BÍ KÍP GHI NHỚ
+       ===================================================================== */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 24px 12px;
+      min-height: 0;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .sim-card {
+      background: var(--surface);
+      border: 2.5px solid #FDE68A;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 18px rgba(30, 58, 138, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sim-card.correct {
+      border-color: var(--success-green);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.16);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .num-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-card.correct .num-badge {
+      background: var(--success-green);
+    }
+
+    .card-state-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--text-muted);
+    }
+
+    .sim-card.correct .card-state-badge {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    /* Sân khấu SVG giao thông */
+    .scene-box {
+      width: 100%;
+      height: 215px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .scene-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Nút Play/Pause riêng trên từng khung mô phỏng */
+    .card-play-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .card-play-btn:hover {
+      background: #EFF6FF;
+    }
+
+    .card-play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .card-play-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Khu vực gắn nhãn (Label) & Số điểm chung */
+    .quiz-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .quiz-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .quiz-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .opt-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1.8px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--navy);
+      background: #F1F5F9;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.95);
+    }
+
+    .opt-btn.selected-correct {
+      background: #DCFCE7;
+      border-color: var(--success-green);
+      color: #14532D;
+    }
+
+    .opt-btn.selected-wrong {
+      background: #FEE2E2;
+      border-color: var(--error-red);
+      color: #991B1B;
+    }
+
+    /* Hộp bí kíp ghi nhớ ở phía dưới */
+    .summary-bar {
+      height: 112px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+      border: 2.5px solid #334155;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .summary-bar.unlocked {
+      border-color: #22C55E;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .summary-intro {
+      max-width: 310px;
+    }
+
+    .summary-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FDE047;
+      margin: 0 0 4px 0;
+    }
+
+    .summary-desc {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .tip-item {
+      background: #1E293B;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1.5px solid #334155;
+      opacity: 0.45;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .tip-item.revealed {
+      opacity: 1;
+      border-color: #475569;
+    }
+
+    .tip-num {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .tip-num.c0 { color: #22C55E; }
+    .tip-num.c1 { color: #3B82F6; }
+    .tip-num.cInf { color: #F97316; }
+
+    .tip-text strong {
+      display: block;
+      font-size: 15px;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .tip-text span {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* =====================================================================
+       4. THANH ĐÁY (BOTTOM DOCK) TỐI GIẢN
+       ===================================================================== */
+    footer.bottom-dock {
+      height: 66px;
+      background: var(--surface);
+      border-top: 2px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+      flex-shrink: 0;
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .dock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-reset {
+      background: #FFF7ED;
+      color: #9A3412;
+      border-color: #FDBA74;
+    }
+
+    .btn-fx {
+      background: #F1F5F9;
+      color: var(--text-main);
+      border-color: #CBD5E1;
+    }
+
+    .btn-fx.active {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary-dark);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 2px solid;
+      background: #EFF6FF;
+      color: var(--navy);
+      border-color: #BFDBFE;
+    }
+
+    .status-pill.done {
+      background: #F0FDF4;
+      color: var(--success-green);
+      border-color: #86EFAC;
+    }
+
+    /* =====================================================================
+       5. ANIMATION GIAO THÔNG
+       ===================================================================== */
+    @keyframes moveRight {
+      0% { transform: translateX(-85px); }
+      100% { transform: translateX(410px); }
+    }
+
+    @keyframes moveLeft {
+      0% { transform: translateX(410px); }
+      100% { transform: translateX(-85px); }
+    }
+
+    @keyframes crossA {
+      0% { transform: translate(-40px, -20px); }
+      100% { transform: translate(400px, 230px); }
+    }
+
+    @keyframes crossB {
+      0% { transform: translate(-40px, 230px); }
+      100% { transform: translate(400px, -20px); }
+    }
+
+    @keyframes chaseRoad {
+      0% { transform: translateX(-110px); }
+      100% { transform: translateX(420px); }
+    }
+
+    @keyframes pulsePoint {
+      0%, 100% { r: 7; opacity: 1; }
+      50% { r: 11; opacity: 0.7; }
+    }
+
+    .playing .train-top {
+      animation: moveRight 3.6s linear infinite;
+    }
+
+    .playing .train-bottom {
+      animation: moveRight 3.6s linear infinite;
+    }
+
+    .playing .car-cross-1 {
+      animation: crossA 3.4s linear infinite;
+    }
+
+    .playing .car-cross-2 {
+      animation: crossB 3.4s linear infinite;
+    }
+
+    .playing .car-chase-group {
+      animation: chaseRoad 3.4s linear infinite;
+    }
+
+    /* Cho phép chạy/dừng độc lập từng thẻ */
+    .scene-box.paused * {
+      animation-play-state: paused !important;
+    }
+
+    .effects-on .pulse-dot {
+      animation: pulsePoint 1.4s ease-in-out infinite;
+    }
+
+    .paused * {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage" class="effects-on playing">
+      <!-- HEADER -->
+      <header>
+        <div class="logo-wrap">
+          <img
+            src="[SPARK MATH] NEW LOGO.jpg"
+            height="44"
+            alt="Spark Math"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <div class="logo-fallback">SPARK MATH</div>
+        </div>
+
+        <h1 class="header-title">Hai đường thẳng: <span>Song song, Cắt nhau, Trùng nhau</span></h1>
+
+        <div class="header-actions">
+          <button id="btn-play" class="btn-top" type="button">
+            <span id="play-icon">▶</span>
+            <span id="play-label">Chạy tất cả</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KHU VỰC CHÍNH -->
+      <main>
+        <div class="cards-grid">
+          <!-- ==================== THẺ 1: 2 TÀU HỎA SONG SONG ==================== -->
+          <section class="sim-card" id="card-parallel">
+            <div class="card-head">
+              <div class="card-title"><span class="num-badge">1</span> 2 đoàn tàu hỏa</div>
+              <span class="card-state-badge" id="badge-parallel">Chưa hoàn thành</span>
+            </div>
+            <div class="scene-box paused" id="scene-parallel">
+              <button class="card-play-btn" type="button" data-scene="parallel" aria-label="Chạy/dừng mô phỏng 1">
+                <span class="cp-icon">▶</span>
+                <span class="cp-text">Chạy</span>
+              </button>
+              <svg viewBox="0 0 360 215" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">
+                <!-- Nền cỏ xanh dịu -->
+                <rect x="0" y="0" width="360" height="215" fill="#ECFDF5" />
+                <!-- Đường ray trên (a) -->
+                <line x1="0" y1="68" x2="360" y2="68" stroke="#475569" stroke-width="5" />
+                <line x1="0" y1="68" x2="360" y2="68" stroke="#94A3B8" stroke-width="14" stroke-dasharray="4 10" />
+                <line x1="0" y1="62" x2="360" y2="62" stroke="#1E293B" stroke-width="2.5" />
+                <line x1="0" y1="74" x2="360" y2="74" stroke="#1E293B" stroke-width="2.5" />
+                <text x="14" y="45" font-size="14" font-weight="800" fill="#166534">Đường a</text>
+
+                <!-- Đường ray dưới (b) -->
+                <line x1="0" y1="152" x2="360" y2="152" stroke="#475569" stroke-width="5" />
+                <line x1="0" y1="152" x2="360" y2="152" stroke="#94A3B8" stroke-width="14" stroke-dasharray="4 10" />
+                <line x1="0" y1="146" x2="360" y2="146" stroke="#1E293B" stroke-width="2.5" />
+                <line x1="0" y1="158" x2="360" y2="158" stroke="#1E293B" stroke-width="2.5" />
+                <text x="14" y="186" font-size="14" font-weight="800" fill="#166534">Đường b</text>
+
+                <!-- Mũi tên khoảng cách không đổi -->
+                <line x1="180" y1="78" x2="180" y2="142" stroke="#16A34A" stroke-width="2" stroke-dasharray="4 4" />
+
+                <!-- Tàu hỏa trên -->
+                <g class="train-top">
+                  <g transform="translate(0, 52)">
+                    <rect x="0" y="0" width="58" height="28" rx="6" fill="#2563EB" stroke="#1E3A8A" stroke-width="2" />
+                    <rect x="8" y="6" width="12" height="10" rx="2" fill="#BFDBFE" />
+                    <rect x="24" y="6" width="12" height="10" rx="2" fill="#BFDBFE" />
+                    <rect x="44" y="5" width="10" height="18" rx="2" fill="#FEF08A" />
+                    <text x="29" y="-6" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">Tàu 1</text>
+                  </g>
+                </g>
+
+                <!-- Tàu hỏa dưới -->
+                <g class="train-bottom">
+                  <g transform="translate(0, 136)">
+                    <rect x="0" y="0" width="58" height="28" rx="6" fill="#EA580C" stroke="#9A3412" stroke-width="2" />
+                    <rect x="8" y="6" width="12" height="10" rx="2" fill="#FFEDD5" />
+                    <rect x="24" y="6" width="12" height="10" rx="2" fill="#FFEDD5" />
+                    <rect x="44" y="5" width="10" height="18" rx="2" fill="#FEF08A" />
+                    <text x="29" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9A3412">Tàu 2</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Tên loại đường:</span><span id="fb-name-parallel"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="parallel" data-type="name" data-val="song-song">Song song</button>
+                  <button class="opt-btn" data-card="parallel" data-type="name" data-val="cat-nhau">Cắt nhau</button>
+                  <button class="opt-btn" data-card="parallel" data-type="name" data-val="trung-nhau">Trùng nhau</button>
+                </div>
+              </div>
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Số điểm chung:</span><span id="fb-pts-parallel"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="parallel" data-type="pts" data-val="0">0 điểm</button>
+                  <button class="opt-btn" data-card="parallel" data-type="pts" data-val="1">1 điểm</button>
+                  <button class="opt-btn" data-card="parallel" data-type="pts" data-val="inf">∞ (Vô số)</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== THẺ 2: NGÃ TƯ CẮT NHAU ==================== -->
+          <section class="sim-card" id="card-intersect">
+            <div class="card-head">
+              <div class="card-title"><span class="num-badge">2</span> Ngã tư giao nhau</div>
+              <span class="card-state-badge" id="badge-intersect">Chưa hoàn thành</span>
+            </div>
+            <div class="scene-box paused" id="scene-intersect">
+              <button class="card-play-btn" type="button" data-scene="intersect" aria-label="Chạy/dừng mô phỏng 2">
+                <span class="cp-icon">▶</span>
+                <span class="cp-text">Chạy</span>
+              </button>
+              <svg viewBox="0 0 360 215" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">
+                <rect x="0" y="0" width="360" height="215" fill="#EFF6FF" />
+
+                <!-- Hai con đường cắt chéo nhau tại điểm P (180, 108) -->
+                <line x1="-20" y1="-6" x2="380" y2="222" stroke="#334155" stroke-width="34" />
+                <line x1="-20" y1="222" x2="380" y2="-6" stroke="#334155" stroke-width="34" />
+                <!-- Vạch kẻ tim đường -->
+                <line x1="-20" y1="-6" x2="380" y2="222" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="10 8" />
+                <line x1="-20" y1="222" x2="380" y2="-6" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="10 8" />
+
+                <text x="16" y="42" font-size="14" font-weight="800" fill="#1E3A8A">Đường a</text>
+                <text x="16" y="180" font-size="14" font-weight="800" fill="#1E3A8A">Đường b</text>
+
+                <!-- Xe 1 đi theo đường a -->
+                <g class="car-cross-1">
+                  <g transform="rotate(29.7)">
+                    <rect x="-20" y="-11" width="40" height="22" rx="6" fill="#EF4444" stroke="#7F1D1D" stroke-width="2" />
+                    <rect x="4" y="-8" width="10" height="16" rx="2" fill="#FEE2E2" />
+                  </g>
+                </g>
+
+                <!-- Xe 2 đi theo đường b -->
+                <g class="car-cross-2">
+                  <g transform="rotate(-29.7)">
+                    <rect x="-20" y="-11" width="40" height="22" rx="6" fill="#3B82F6" stroke="#1E3A8A" stroke-width="2" />
+                    <rect x="4" y="-8" width="10" height="16" rx="2" fill="#DBEAFE" />
+                  </g>
+                </g>
+
+                <!-- Giao điểm P -->
+                <circle class="pulse-dot" cx="180" cy="108" r="8" fill="#FDE047" stroke="#DC2626" stroke-width="3" />
+                <rect x="192" y="88" width="76" height="22" rx="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+                <text x="230" y="103" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">Điểm P</text>
+              </svg>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Tên loại đường:</span><span id="fb-name-intersect"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="intersect" data-type="name" data-val="song-song">Song song</button>
+                  <button class="opt-btn" data-card="intersect" data-type="name" data-val="cat-nhau">Cắt nhau</button>
+                  <button class="opt-btn" data-card="intersect" data-type="name" data-val="trung-nhau">Trùng nhau</button>
+                </div>
+              </div>
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Số điểm chung:</span><span id="fb-pts-intersect"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="intersect" data-type="pts" data-val="0">0 điểm</button>
+                  <button class="opt-btn" data-card="intersect" data-type="pts" data-val="1">1 điểm</button>
+                  <button class="opt-btn" data-card="intersect" data-type="pts" data-val="inf">∞ (Vô số)</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== THẺ 3: 2 XE TRÊN CAO TỐC (TRÙNG NHAU) ==================== -->
+          <section class="sim-card" id="card-coincident">
+            <div class="card-head">
+              <div class="card-title"><span class="num-badge">3</span> 2 xe trên cao tốc</div>
+              <span class="card-state-badge" id="badge-coincident">Chưa hoàn thành</span>
+            </div>
+            <div class="scene-box paused" id="scene-coincident">
+              <button class="card-play-btn" type="button" data-scene="coincident" aria-label="Chạy/dừng mô phỏng 3">
+                <span class="cp-icon">▶</span>
+                <span class="cp-text">Chạy</span>
+              </button>
+              <svg viewBox="0 0 360 215" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">
+                <rect x="0" y="0" width="360" height="215" fill="#FFF7ED" />
+
+                <!-- 1 làn cao tốc duy nhất -->
+                <rect x="0" y="76" width="360" height="64" fill="#334155" />
+                <line x1="0" y1="80" x2="360" y2="80" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="136" x2="360" y2="136" stroke="#FFFFFF" stroke-width="3" />
+                <line x1="0" y1="108" x2="360" y2="108" stroke="#F97316" stroke-width="3.5" stroke-dasharray="12 10" />
+
+                <!-- 3 điểm A, B, C cùng nằm trên 1 đường thẳng -->
+                <circle cx="80" cy="108" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+                <text x="80" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">A</text>
+                <circle cx="180" cy="108" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+                <text x="180" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">B</text>
+                <circle cx="280" cy="108" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+                <text x="280" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">C</text>
+
+                <text x="180" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3412">Cùng tốc độ trên 1 đường AB ≡ BC</text>
+
+                <!-- 2 xe đuổi nhau cùng tốc độ -->
+                <g class="car-chase-group">
+                  <!-- Xe sau -->
+                  <g transform="translate(0, 96)">
+                    <rect x="0" y="0" width="42" height="24" rx="6" fill="#F97316" stroke="#7C2D12" stroke-width="2" />
+                    <rect x="26" y="4" width="10" height="16" rx="2" fill="#FFEDD5" />
+                  </g>
+                  <!-- Xe trước -->
+                  <g transform="translate(56, 96)">
+                    <rect x="0" y="0" width="42" height="24" rx="6" fill="#10B981" stroke="#065F46" stroke-width="2" />
+                    <rect x="26" y="4" width="10" height="16" rx="2" fill="#D1FAE5" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="quiz-section">
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Tên loại đường:</span><span id="fb-name-coincident"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="coincident" data-type="name" data-val="song-song">Song song</button>
+                  <button class="opt-btn" data-card="coincident" data-type="name" data-val="cat-nhau">Cắt nhau</button>
+                  <button class="opt-btn" data-card="coincident" data-type="name" data-val="trung-nhau">Trùng nhau</button>
+                </div>
+              </div>
+              <div class="quiz-row">
+                <div class="quiz-label"><span>Số điểm chung:</span><span id="fb-pts-coincident"></span></div>
+                <div class="btn-group">
+                  <button class="opt-btn" data-card="coincident" data-type="pts" data-val="0">0 điểm</button>
+                  <button class="opt-btn" data-card="coincident" data-type="pts" data-val="1">1 điểm</button>
+                  <button class="opt-btn" data-card="coincident" data-type="pts" data-val="inf">∞ (Vô số)</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- HỘP BÍ KÍP GHI NHỚ (TIÊU CHÍ: SỐ ĐIỂM CHUNG) -->
+        <section class="summary-bar" id="summary-bar">
+          <div class="summary-intro">
+            <h2 class="summary-title">💡 Bí kíp phân biệt</h2>
+            <p class="summary-desc">Tiêu chí duy nhất: <strong>SỐ ĐIỂM CHUNG</strong> giữa hai đường thẳng.</p>
+          </div>
+          <div class="summary-cards">
+            <div class="tip-item" id="tip-parallel">
+              <div class="tip-num c0">0</div>
+              <div class="tip-text">
+                <strong>Song song</strong>
+                <span>Không có điểm chung</span>
+              </div>
+            </div>
+            <div class="tip-item" id="tip-intersect">
+              <div class="tip-num c1">1</div>
+              <div class="tip-text">
+                <strong>Cắt nhau</strong>
+                <span>Có đúng 1 điểm chung</span>
+              </div>
+            </div>
+            <div class="tip-item" id="tip-coincident">
+              <div class="tip-num cInf">∞</div>
+              <div class="tip-text">
+                <strong>Trùng nhau</strong>
+                <span>Có vô số điểm chung</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- THANH ĐÁY TỐI GIẢN -->
+      <footer class="bottom-dock">
+        <div class="dock-left">
+          <button id="btn-reset" class="dock-btn btn-reset" type="button">
+            <span>↺</span>
+            <span>Đặt lại</span>
+          </button>
+          <button id="btn-fx" class="dock-btn btn-fx active" type="button">
+            <span>✨</span>
+            <span id="fx-label">Hiệu ứng: Bật</span>
+          </button>
+        </div>
+
+        <div id="status-pill" class="status-pill">
+          <span id="status-text">Tiến độ: 0 / 3 tình huống</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STAGE_W = 1280;
+      const STAGE_H = 720;
+
+      const stageEl = document.getElementById("stage");
+      const btnPlay = document.getElementById("btn-play");
+      const playIcon = document.getElementById("play-icon");
+      const playLabel = document.getElementById("play-label");
+      const btnReset = document.getElementById("btn-reset");
+      const btnFx = document.getElementById("btn-fx");
+      const fxLabel = document.getElementById("fx-label");
+      const statusPill = document.getElementById("status-pill");
+      const statusText = document.getElementById("status-text");
+      const summaryBar = document.getElementById("summary-bar");
+
+      let isPlaying = true;
+      let effectsOn = true;
+
+      // Trạng thái chạy/dừng độc lập của từng mô phỏng (mặc định dừng cho đỡ rối)
+      const scenePlaying = {
+        parallel: false,
+        intersect: false,
+        coincident: false
+      };
+
+      function syncSceneUI() {
+        let anyPlaying = false;
+        Object.keys(scenePlaying).forEach((key) => {
+          const playing = scenePlaying[key];
+          if (playing) anyPlaying = true;
+          const sceneEl = document.getElementById(`scene-${key}`);
+          const btn = document.querySelector(`.card-play-btn[data-scene="${key}"]`);
+          if (sceneEl) sceneEl.classList.toggle("paused", !playing);
+          if (btn) {
+            btn.classList.toggle("active", playing);
+            btn.querySelector(".cp-icon").textContent = playing ? "⏸" : "▶";
+            btn.querySelector(".cp-text").textContent = playing ? "Dừng" : "Chạy";
+          }
+        });
+        isPlaying = anyPlaying;
+        btnPlay.classList.toggle("active", isPlaying);
+        playIcon.textContent = isPlaying ? "⏸" : "▶";
+        playLabel.textContent = isPlaying ? "Dừng tất cả" : "Chạy tất cả";
+      }
+
+      // Đáp án chuẩn cho từng tình huống
+      const ANSWERS = {
+        parallel: { name: "song-song", pts: "0" },
+        intersect: { name: "cat-nhau", pts: "1" },
+        coincident: { name: "trung-nhau", pts: "inf" }
+      };
+
+      const state = {
+        parallel: { nameOk: false, ptsOk: false },
+        intersect: { nameOk: false, ptsOk: false },
+        coincident: { nameOk: false, ptsOk: false }
+      };
+
+      function fitStageToWindow() {
+        const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+        stageEl.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener("resize", fitStageToWindow);
+      fitStageToWindow();
+
+      function playTone(freq = 880, dur = 0.16) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function updateProgress() {
+        let doneCount = 0;
+        ["parallel", "intersect", "coincident"].forEach((key) => {
+          const isDone = state[key].nameOk && state[key].ptsOk;
+          const cardEl = document.getElementById(`card-${key}`);
+          const badgeEl = document.getElementById(`badge-${key}`);
+          const tipEl = document.getElementById(`tip-${key}`);
+
+          cardEl.classList.toggle("correct", isDone);
+          tipEl.classList.toggle("revealed", isDone);
+          badgeEl.textContent = isDone ? "✓ Chính xác" : "Chưa hoàn thành";
+          if (isDone) doneCount++;
+        });
+
+        statusText.textContent =
+          doneCount === 3
+            ? "✓ Tuyệt vời! Đã hoàn thành 3 / 3"
+            : `Tiến độ: ${doneCount} / 3 tình huống`;
+        statusPill.classList.toggle("done", doneCount === 3);
+        summaryBar.classList.toggle("unlocked", doneCount === 3);
+      }
+
+      // Xử lý bấm chọn Label và Số điểm chung
+      document.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cardKey = btn.dataset.card;
+          const type = btn.dataset.type;
+          const val = btn.dataset.val;
+          const isRight = ANSWERS[cardKey][type] === val;
+
+          // Xóa trạng thái cũ cùng nhóm
+          const siblings = btn.parentElement.querySelectorAll(".opt-btn");
+          siblings.forEach((s) => s.classList.remove("selected-correct", "selected-wrong"));
+
+          const fbEl = document.getElementById(`fb-${type}-${cardKey}`);
+          if (isRight) {
+            btn.classList.add("selected-correct");
+            fbEl.textContent = "✓";
+            fbEl.style.color = "#16A34A";
+            state[cardKey][type === "name" ? "nameOk" : "ptsOk"] = true;
+            playTone(987.7, 0.22);
+          } else {
+            btn.classList.add("selected-wrong");
+            fbEl.textContent = "Thử lại nhé";
+            fbEl.style.color = "#DC2626";
+            state[cardKey][type === "name" ? "nameOk" : "ptsOk"] = false;
+            playTone(320, 0.14);
+          }
+          updateProgress();
+        });
+      });
+
+      btnPlay.addEventListener("click", () => {
+        const nextState = !isPlaying;
+        Object.keys(scenePlaying).forEach((key) => {
+          scenePlaying[key] = nextState;
+        });
+        syncSceneUI();
+      });
+
+      document.querySelectorAll(".card-play-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.scene;
+          scenePlaying[key] = !scenePlaying[key];
+          syncSceneUI();
+        });
+      });
+
+      btnFx.addEventListener("click", () => {
+        effectsOn = !effectsOn;
+        stageEl.classList.toggle("effects-on", effectsOn);
+        btnFx.classList.toggle("active", effectsOn);
+        fxLabel.textContent = effectsOn ? "Hiệu ứng: Bật" : "Hiệu ứng: Tắt";
+      });
+
+      btnReset.addEventListener("click", () => {
+        ["parallel", "intersect", "coincident"].forEach((key) => {
+          state[key].nameOk = false;
+          state[key].ptsOk = false;
+          scenePlaying[key] = false;
+          document.getElementById(`fb-name-${key}`).textContent = "";
+          document.getElementById(`fb-pts-${key}`).textContent = "";
+        });
+        document.querySelectorAll(".opt-btn").forEach((b) => {
+          b.classList.remove("selected-correct", "selected-wrong");
+        });
+        syncSceneUI();
+        updateProgress();
+      });
+
+      syncSceneUI();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
