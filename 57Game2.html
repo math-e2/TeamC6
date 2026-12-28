@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>Spark Math · Toán 6 HK2 – Bài 57 (Ex-Game): Đập Thú Siêu Tốc</title>
+<title> Đập Thú Siêu Tốc</title>
 <style>
   :root {
     --spark-red: #EF2C21;
@@ -469,7 +469,7 @@
   }
   .problem-tag.adv { background: var(--spark-gradient); }
 
-  .s-solve-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: stretch; }
+  .s-solve-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 14px; align-items: stretch; }
   @media (max-width: 900px) { .s-solve-grid { grid-template-columns: 1fr; } }
   .scratch-pane {
     background: var(--surface);
@@ -1042,6 +1042,20 @@
       <div class="expr-banner" id="expr-banner"></div>
 
       <div class="s-solve-grid">
+        <div class="steps-pane">
+          <div id="steps-container" style="display:flex; flex-direction:column; gap:8px; flex:1;"></div>
+          <div class="feedback-bar" id="q-feedback"></div>
+          <div class="pane-actions">
+            <button type="button" class="btn-primary" onclick="checkCurrentQuestion()">✓ Kiểm tra / Nộp bài</button>
+            <button type="button" class="btn-mole-unlock hidden" id="btn-play-mole" onclick="startMoleRound(currentQ)">🐹 Mở khóa Đập Thú (10s)</button>
+            <div class="btn-row-2">
+              <button type="button" class="btn-secondary" onclick="resetCurrentQuestion()">↺ Làm lại câu này</button>
+              <button type="button" class="btn-secondary" onclick="resetAllQuestions()">⟲ Làm lại toàn bộ</button>
+            </div>
+            <button type="button" class="btn-secondary hidden" id="btn-view-final" onclick="showFinalSummary()">🏆 Xem tổng kết cuối</button>
+          </div>
+        </div>
+
         <div class="scratch-pane">
           <div class="scratch-toolbar">
             <span style="font-weight:800; color:var(--text-secondary);">Bảng nháp ô li</span>
@@ -1054,20 +1068,6 @@
           </div>
           <div class="scratch-canvas-wrap" id="scratch-wrap">
             <canvas id="scratch-canvas"></canvas>
-          </div>
-        </div>
-
-        <div class="steps-pane">
-          <div id="steps-container" style="display:flex; flex-direction:column; gap:8px; flex:1;"></div>
-          <div class="feedback-bar" id="q-feedback"></div>
-          <div class="pane-actions">
-            <button type="button" class="btn-primary" onclick="checkCurrentQuestion()">✓ Kiểm tra / Nộp bài</button>
-            <button type="button" class="btn-mole-unlock hidden" id="btn-play-mole" onclick="startMoleRound(currentQ)">🐹 Mở khóa Đập Thú (10s)</button>
-            <div class="btn-row-2">
-              <button type="button" class="btn-secondary" onclick="resetCurrentQuestion()">↺ Làm lại câu này</button>
-              <button type="button" class="btn-secondary" onclick="resetAllQuestions()">⟲ Làm lại toàn bộ</button>
-            </div>
-            <button type="button" class="btn-secondary hidden" id="btn-view-final" onclick="showFinalSummary()">🏆 Xem tổng kết cuối</button>
           </div>
         </div>
       </div>
@@ -2236,9 +2236,53 @@
     }
   }
   function gvCopyLink() {
-    if (!gvRoomCode) return;
-    const url = `${location.origin}${location.pathname}?room=${gvRoomCode}`;
-    navigator.clipboard?.writeText(url).then(() => { document.getElementById("gv-msg").textContent = `✓ Đã sao chép link phòng ${gvRoomCode}`; }).catch(() => { document.getElementById("gv-msg").textContent = url; });
+    const msg = document.getElementById("gv-msg");
+    if (!gvRoomCode) {
+      msg.style.color = "var(--error-red-dark)";
+      msg.textContent = "Vui lòng bấm '＋ Tạo phòng mới' hoặc vào một phòng trước khi sao chép link!";
+      return;
+    }
+
+    const shareUrl = new URL(window.location.href);
+    shareUrl.search = "";
+    shareUrl.hash = "";
+    shareUrl.searchParams.set("room", gvRoomCode);
+    const url = shareUrl.toString();
+
+    const onSuccess = () => {
+      msg.style.color = "var(--success-green-dark)";
+      msg.textContent = `✓ Đã sao chép link phòng ${gvRoomCode}: ${url}`;
+    };
+
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, url.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          onSuccess();
+          return;
+        }
+      } catch (e) {}
+      msg.style.color = "var(--academic-blue)";
+      msg.textContent = `Link phòng ${gvRoomCode}: ${url}`;
+      window.prompt("Sao chép link gửi học sinh (Ctrl+C / Cmd+C):", url);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(onSuccess).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
   }
   function setGvFilter(f) {
     gvFilter = f; document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.f === f)); renderGvTables();
