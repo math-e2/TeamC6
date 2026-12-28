@@ -901,10 +901,11 @@
     }
 
     .d-explain-board {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-subtle);
+      background: #FFF3DC;
+      border: 2.5px solid #E5B869;
       border-radius: 18px;
-      padding: 8px 14px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.14);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -917,8 +918,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 5px;
-      border-bottom: 1.5px solid var(--border-subtle);
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #E5B869;
     }
 
     .slash-dock {
@@ -927,7 +928,7 @@
       gap: 8px;
       padding: 3px 10px;
       border-radius: 11px;
-      background: var(--bg-canvas);
+      background: #FFFFFF;
       border: 1.5px dashed var(--math-coral);
       font-size: 13px;
       font-weight: 800;
@@ -973,15 +974,17 @@
     .d-step-row {
       visibility: hidden;
       opacity: 0;
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 14px;
-      border-radius: 12px;
-      background: var(--bg-canvas);
-      border: 1.5px solid var(--border-subtle);
-      font-size: 20px;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 6px 16px;
+      border-radius: 14px;
+      background: #FFFDF7;
+      border: 2px solid #E8C98D;
+      font-size: 25px;
       font-weight: 800;
       transition: opacity 0.22s ease;
     }
@@ -998,7 +1001,9 @@
     }
 
     .d-note-pill {
-      font-size: 13px;
+      position: absolute;
+      right: 14px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--brand-teal-deep);
       background: var(--mint-soft);
@@ -1968,6 +1973,337 @@
       font-family: inherit;
       font-size: 16px;
     }
+
+    /* ==================== MÀU KEM NỔI BẬT CHO CÁC WRAPPER SAU KHI CÀO ==================== */
+    .u-card-slot.scratched,
+    .s-ticket-card.scratched {
+      background: #FFF3DC;
+      border: 2.5px solid #E5B869;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.14);
+    }
+
+    .u-card-slot.scratched .scratch-box,
+    .s-ticket-card.scratched .scratch-box {
+      background: #FFF9ED;
+      border: 2px solid #E5B869;
+    }
+
+    .u-card-slot.scratched.solved,
+    .s-ticket-card.scratched.solved {
+      background: #ECFDF3;
+      border-color: var(--success-green);
+    }
+
+    .d-ticket.scratched {
+      background: #FFF3DC;
+      border-style: solid;
+      border-width: 2.5px;
+      border-color: #E5B869;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.14);
+    }
+
+    .d-ticket.scratched.active-ticket {
+      background: #FFEDD5;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(0, 133, 115, 0.22);
+    }
+
+    .d-ticket.scratched.done-ticket {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+    }
+
+    /* ==================== CÂU HỎI POPUP RÕ RÀNG: CLICK CÂU HỎI -> ẨN, HIỆN CÂU TRẢ LỜI ==================== */
+    .guide-strip {
+      overflow: hidden;
+      min-height: 76px;
+      height: auto;
+      padding: 10px 18px;
+    }
+
+    .guide-q-content.q-toggle-area {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 10px;
+      border-radius: 10px;
+      align-items: center;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .guide-q-content.q-toggle-area .guide-q-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #DC2626;
+      text-align: center;
+      width: 100%;
+      line-height: 1.3;
+    }
+
+    .guide-q-content.q-toggle-area:hover .guide-q-title {
+      color: #B91C1C;
+    }
+
+    .guide-q-title.is-hidden {
+      display: none;
+    }
+
+    .guide-q-ans {
+      display: none;
+      visibility: visible;
+      opacity: 1;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 6px 18px;
+      align-self: center;
+      text-align: center;
+    }
+
+    .guide-q-ans.visible {
+      display: inline-flex;
+      animation: qPopIn 0.22s ease-out forwards;
+    }
+
+    .guide-q-title.pop-in {
+      animation: qPopIn 0.22s ease-out forwards;
+    }
+
+    @keyframes qPopIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== TỐI GIẢN BỐ CỤC TAB D (GIẢM KHUNG LỒNG NHAU) ==================== */
+    .d-clean-stage {
+      background: #F5F8F7;
+      border: 1px solid #DCE5E3;
+      box-shadow: none;
+    }
+
+    .d-clean-body {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #panel-D .d-tickets-row {
+      flex: 0 0 68px;
+      gap: 12px;
+    }
+
+    #panel-D .d-ticket {
+      border: 1.5px solid #CFE3DF;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    #panel-D .d-ticket.scratched {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      box-shadow: none;
+    }
+
+    #panel-D .d-ticket.scratched.active-ticket {
+      background: #FFF8EB;
+      border: 2px solid #008573;
+      box-shadow: none;
+    }
+
+    #panel-D .d-ticket.scratched.done-ticket {
+      background: #ECFDF3;
+      border: 1.5px solid #86EFAC;
+      box-shadow: none;
+    }
+
+    #panel-D .d-explain-board {
+      flex: 1;
+      width: 100%;
+      background: #FFF8EB;
+      border: 1.5px solid #EBD5AA;
+      border-radius: 16px;
+      padding: 12px 22px 14px;
+      box-shadow: none;
+    }
+
+    #panel-D .d-board-top {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EBD5AA;
+    }
+
+    .d-top-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #panel-D .slash-dock {
+      padding: 3px 9px;
+      border-radius: 10px;
+      border: 1px solid #FECACA;
+      background: #FFFFFF;
+      font-size: 13px;
+      gap: 7px;
+    }
+
+    .d-bulb-inline {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      font-size: 17px;
+      border-width: 1.5px;
+      background: #FEF3C7;
+    }
+
+    #panel-D .d-steps-stack {
+      gap: 0;
+      padding: 4px 0 0;
+    }
+
+    #panel-D .d-step-row {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed #E5CFA2;
+      border-radius: 0;
+      padding: 10px 18px;
+      font-size: 26px;
+    }
+
+    #panel-D .d-step-row:last-child {
+      border-bottom: none;
+    }
+
+    #panel-D .d-step-row.final-row {
+      background: rgba(236, 253, 243, 0.75);
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    #panel-D .d-formula-popover {
+      position: absolute;
+      top: 56px;
+      right: 18px;
+      width: 248px;
+      height: 230px;
+      z-index: 40;
+      display: none;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    #panel-D .d-formula-popover.open {
+      display: flex;
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* ==================== NỔI BẬT MÀU SẮC WRAPPER PHẦN R (REVIEW) ==================== */
+    #r-left-col {
+      background: #FFF3DC;
+      border: 2px solid #E5B869;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.1);
+    }
+
+    #r-left-col .r-col-head {
+      color: #92400E;
+      border-bottom: 1.5px solid #E5B869;
+    }
+
+    #r-left-col .r-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E8C98D;
+      border-left: 5px solid var(--brand-teal);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.06);
+    }
+
+    /* Lý thuyết là ý chính: to, rõ, đậm */
+    #panel-R .r-card-title {
+      font-size: 19.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    #panel-R .r-card-desc {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    #panel-R .r-card-desc .frac.sm {
+      font-size: 17.5px;
+    }
+
+    /* Ví dụ phụ: thu gọn, nhẹ mắt hơn */
+    #r-left-col .r-example-strip {
+      background: #EDF7F5;
+      border: 1px dashed #86C8BC;
+      padding: 3px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      align-self: flex-start;
+      margin-top: 2px;
+      gap: 4px;
+    }
+
+    #r-left-col .r-example-strip .frac.sm {
+      font-size: 11.5px;
+    }
+
+    #r-left-col .r-example-strip .frac.sm .num {
+      padding: 0 3px 1px;
+      border-bottom-width: 1.5px;
+      min-width: 16px;
+    }
+
+    #r-left-col .r-example-strip .frac.sm .den {
+      padding: 1px 3px 0;
+      min-width: 16px;
+    }
+
+    #r-left-col .r-ex-badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      margin-right: 2px;
+      font-weight: 700;
+    }
+
+    #r-right-col {
+      background: #E6F4F1;
+      border: 2px solid #86C8BC;
+      box-shadow: 0 6px 16px rgba(0, 105, 92, 0.1);
+    }
+
+    #r-right-col .r-col-head {
+      color: var(--brand-teal-deep);
+      border-bottom: 1.5px solid #86C8BC;
+    }
+
+    #r-right-col .r-card {
+      background: #FFFFFF;
+      border: 1.5px solid #86C8BC;
+      border-left: 5px solid var(--brand-teal-dark);
+      box-shadow: 0 2px 8px rgba(0, 105, 92, 0.06);
+    }
+
+    #r-right-2 {
+      background: #EFF6FF !important;
+      border: 1.5px solid #93C5FD !important;
+      border-left: 5px solid #2563EB !important;
+    }
+
+    #r-right-2 .r-card-title {
+      color: #1D4ED8 !important;
+    }
+
+    #r-right-col .r-card.warn {
+      background: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      border-left: 5px solid #D97706;
+    }
   </style>
 </head>
 <body>
@@ -1985,17 +2321,16 @@
       <main class="stage-container">
         <!-- Header chung -->
         <header class="top-header-bar">
-          <div class="brand-box">
+          <div class="brand-box" id="brand-box">
             <img
               src="[SPARK MATH] NEW LOGO.jpg"
               alt="Spark Math"
               class="brand-logo-img"
-              onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
+              onerror="document.getElementById('brand-box').style.display='none'; document.getElementById('brand-divider').style.display='none';"
             />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
           </div>
 
-          <div class="brand-divider"></div>
+          <div class="brand-divider" id="brand-divider"></div>
 
           <div class="problem-title-area">
             <div class="problem-text">
@@ -2009,7 +2344,7 @@
         <!-- ==================== TAB U: QUẦY VÉ HỘI CHỢ (>65%) + HÃY THỬ NHÉ ==================== -->
         <section id="panel-U" class="panel active" onclick="handleStageClick(event)">
           <div class="guide-strip">
-            <div class="guide-q-content">
+            <div class="guide-q-content q-toggle-area interactive-zone" onclick="if(state.uStep < 7) stepU(1);" title="Chạm vào câu hỏi để mở đáp án">
               <div class="guide-q-title" id="u-q-text">Cào đủ &gt;65% mỗi vé a, b, c để mở phép tính!</div>
               <div class="guide-q-ans" id="u-a-text">&nbsp;</div>
             </div>
@@ -2035,7 +2370,7 @@
         <!-- ==================== TAB D: CÀO VÉ (>65%) + BÓNG ĐÈN VỪA KHÍT + KÉO \ TỰ DO ==================== -->
         <section id="panel-D" class="panel" onclick="handleStageClick(event)">
           <div class="guide-strip">
-            <div class="guide-q-content">
+            <div class="guide-q-content q-toggle-area interactive-zone" onclick="if(state.dActiveId && state.dStep < 5) stepD(1);" title="Chạm vào câu hỏi để mở đáp án">
               <div class="guide-q-title" id="d-q-text">Cào đủ &gt;65% một vé (a, b, c) để mở bảng giải thích!</div>
               <div class="guide-q-ans" id="d-a-text">&nbsp;</div>
             </div>
@@ -2046,61 +2381,53 @@
             </div>
           </div>
 
-          <div class="scenic-stage">
-            <div class="fair-booth-shell">
-              <div class="fair-awning" id="d-fair-awning"></div>
-              <div class="fair-booth-body" style="padding: 8px 14px; gap: 8px;">
-                <div class="d-tickets-row" id="d-tickets-row"></div>
+          <div class="scenic-stage d-clean-stage">
+            <div class="d-clean-body">
+              <div class="d-tickets-row" id="d-tickets-row"></div>
 
-                <div class="d-board-wrap">
-                  <div class="d-explain-board" id="d-explain-board">
-                    <div class="d-board-top">
-                      <div id="d-board-title" style="font-size: 16px; font-weight: 800; color: var(--brand-teal-deep);">
-                        Bảng giải thích
-                      </div>
-
-                      <div class="slash-dock" id="slash-dock"
-                           ondragover="event.preventDefault(); this.classList.add('drag-over');"
-                           ondragleave="this.classList.remove('drag-over');"
-                           ondrop="onDropReturnSlash(event)">
-                        <span>Rút gọn:</span>
-                        <div class="slash-token" id="slash-source" draggable="true"
-                             ondragstart="onDragStartSlash(event)"
-                             onclick="toggleSlashTool()"
-                             title="Kéo hoặc bấm chọn rồi chạm vào số cần rút gọn">\</div>
-                        <span style="font-size: 12px; color: var(--text-secondary);">Kéo vào / trả lại</span>
-                      </div>
-
-                      <button type="button" class="ctrl-btn" style="height: 28px; padding: 0 9px;" onclick="closeDBoard()" title="Đóng bảng">✕</button>
-                    </div>
-
-                    <div id="d-empty-hint" class="d-empty-hint">
-                      👆 Mở vé cào để thực hiện phương pháp giải.
-                    </div>
-
-                    <div class="d-steps-stack" id="d-steps-stack" style="display: none;"></div>
+              <div class="d-explain-board" id="d-explain-board">
+                <div class="d-board-top">
+                  <div id="d-board-title" style="font-size: 16px; font-weight: 800; color: var(--brand-teal-deep);">
+                    Bảng giải thích
                   </div>
 
-                  <!-- Cột bóng đèn công thức 2 mặt lật trang (hiển thị trọn vẹn 100%, không cắt đáy) -->
-                  <div class="d-bulb-side">
-                    <button type="button" class="bulb-trigger-btn" onclick="toggleFormulaCard()" title="Bật/tắt công thức">💡</button>
-
-                    <div class="formula-flip-card" id="formula-flip-card">
-                      <div class="flip-card-head">
-                        <span id="flip-card-title">Công thức nhân</span>
-                        <button type="button" class="scratch-btn" style="height: 24px; padding: 0 7px;" onclick="toggleFormulaCard(false)">✕</button>
-                      </div>
-
-                      <div class="flip-card-body" id="flip-card-body"></div>
-
-                      <div class="flip-card-foot">
-                        <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(-1)">◀</button>
-                        <span id="flip-page-tag" style="font-size: 12.5px; font-weight: 800; color: #92400E;">1/2</span>
-                        <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(1)">▶</button>
-                      </div>
+                  <div class="d-top-tools">
+                    <div class="slash-dock" id="slash-dock"
+                         title="Kéo dấu \ vào số cần rút gọn, hoặc kéo ngược lại đây để hoàn tác"
+                         ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                         ondragleave="this.classList.remove('drag-over');"
+                         ondrop="onDropReturnSlash(event)">
+                      <span>Rút gọn</span>
+                      <div class="slash-token" id="slash-source" draggable="true"
+                           ondragstart="onDragStartSlash(event)"
+                           onclick="toggleSlashTool()"
+                           title="Kéo hoặc bấm chọn rồi chạm vào số cần rút gọn">\</div>
                     </div>
+
+                    <button type="button" class="bulb-trigger-btn d-bulb-inline" onclick="toggleFormulaCard()" title="Bật/tắt công thức">💡</button>
+                    <button type="button" class="ctrl-btn" style="height: 32px; min-width: 32px; padding: 0 9px;" onclick="closeDBoard()" title="Đóng bảng">✕</button>
                   </div>
                 </div>
+
+                <!-- Popover công thức nổi gọn góc phải khi bấm 💡 -->
+                <div class="formula-flip-card d-formula-popover" id="formula-flip-card">
+                  <div class="flip-card-head">
+                    <span id="flip-card-title">Công thức nhân</span>
+                    <button type="button" class="scratch-btn" style="height: 24px; padding: 0 7px;" onclick="toggleFormulaCard(false)">✕</button>
+                  </div>
+                  <div class="flip-card-body" id="flip-card-body"></div>
+                  <div class="flip-card-foot">
+                    <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(-1)">◀</button>
+                    <span id="flip-page-tag" style="font-size: 12.5px; font-weight: 800; color: #92400E;">1/2</span>
+                    <button type="button" class="ctrl-btn" style="height: 28px; min-width: 32px; padding: 0 7px;" onclick="flipFormulaPage(1)">▶</button>
+                  </div>
+                </div>
+
+                <div id="d-empty-hint" class="d-empty-hint">
+                  👆 Mở vé cào để thực hiện phương pháp giải.
+                </div>
+
+                <div class="d-steps-stack" id="d-steps-stack" style="display: none;"></div>
               </div>
             </div>
           </div>
@@ -3028,7 +3355,7 @@
     function renderUCards() {
       const grid = document.getElementById("u-cards-grid");
       grid.innerHTML = ITEMS.map(item => `
-        <div class="u-card-slot ${state.uSolved[item.id] ? "solved" : ""}" id="u-card-${item.id}">
+        <div class="u-card-slot ${state.uScratched[item.id] ? "scratched" : ""} ${state.uSolved[item.id] ? "solved" : ""}" id="u-card-${item.id}">
           <div class="ticket-slot-lip"></div>
           <div class="u-card-header">
             <span class="letter-pill">${item.id}</span>
@@ -3061,7 +3388,7 @@
               document.getElementById(`u-canvas-${item.id}`),
               item.id,
               document.getElementById(`u-pct-${item.id}`),
-              () => { state.uScratched[item.id] = true; }
+              () => { state.uScratched[item.id] = true; const card = document.getElementById(`u-card-${item.id}`); if (card) card.classList.add("scratched"); }
             );
           }
           renderKeypadSlots(item.id);
@@ -3090,14 +3417,16 @@
       document.getElementById("u-prev-btn").disabled = s <= 0;
       document.getElementById("u-next-btn").disabled = s >= 7;
 
-      if (s === 0) { qEl.textContent = "Hãy mở phiếu cào để thực hiện giải"; aEl.classList.remove("visible"); }
-      else if (s === 1) { qEl.textContent = "1. Đề bài yêu cầu gì?"; aEl.classList.remove("visible"); }
-      else if (s === 2) { qEl.textContent = "1. Đề bài yêu cầu gì?"; aEl.innerHTML = "<strong>Tính phép nhân ➔ Viết tối giản</strong>"; aEl.classList.add("visible"); }
-      else if (s === 3) { qEl.textContent = "2. Làm sao để nhân hai phân số?"; aEl.classList.remove("visible"); }
-      else if (s === 4) { qEl.textContent = "2. Làm sao để nhân hai phân số?"; aEl.innerHTML = fracHtml("tử · tử", "mẫu · mẫu", "sm"); aEl.classList.add("visible"); }
-      else if (s === 5) { qEl.textContent = "3. Các phân số có gì đặc biệt?"; aEl.classList.remove("visible"); }
-      else if (s === 6) { qEl.textContent = "3. Các phân số có gì đặc biệt?"; aEl.innerHTML = "<strong>Có dấu âm · Có số nguyên (b) · Có thể rút gọn trước</strong>"; aEl.classList.add("visible"); }
-      else if (s === 7) { qEl.textContent = "Nhập kết quả tối giản cho cả 3 câu a, b, c:"; aEl.classList.remove("visible"); }
+      qEl.classList.remove("is-hidden", "pop-in");
+      void qEl.offsetWidth;
+      if (s === 0) { qEl.textContent = "Hãy mở phiếu cào để thực hiện giải"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+      else if (s === 1) { qEl.textContent = "1. Đề bài yêu cầu gì?"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+      else if (s === 2) { qEl.classList.add("is-hidden"); aEl.innerHTML = "<strong>Tính phép nhân ➔ Viết tối giản</strong>"; aEl.classList.add("visible"); }
+      else if (s === 3) { qEl.textContent = "2. Làm sao để nhân hai phân số?"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+      else if (s === 4) { qEl.classList.add("is-hidden"); aEl.innerHTML = fracHtml("tử · tử", "mẫu · mẫu", "sm"); aEl.classList.add("visible"); }
+      else if (s === 5) { qEl.textContent = "3. Các phân số có gì đặc biệt?"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+      else if (s === 6) { qEl.classList.add("is-hidden"); aEl.innerHTML = "<strong>Có dấu âm · Có số nguyên (b) · Có thể rút gọn trước</strong>"; aEl.classList.add("visible"); }
+      else if (s === 7) { qEl.textContent = "Nhập kết quả tối giản cho cả 3 câu a, b, c:"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
 
       document.getElementById("u-try-banner").classList.toggle("visible", s >= 7);
       ITEMS.forEach(item => {
@@ -3160,7 +3489,7 @@
     function renderDTickets() {
       const row = document.getElementById("d-tickets-row");
       row.innerHTML = ITEMS.map(item => `
-        <div class="d-ticket ${state.dActiveId === item.id ? "active-ticket" : ""} ${state.dDone[item.id] ? "done-ticket" : ""}"
+        <div class="d-ticket ${state.dScratched[item.id] || state.dDone[item.id] ? "scratched" : ""} ${state.dActiveId === item.id ? "active-ticket" : ""} ${state.dDone[item.id] ? "done-ticket" : ""}"
              id="d-ticket-${item.id}" onclick="if(state.dScratched['${item.id}']||state.dDone['${item.id}']) selectDTicket('${item.id}')">
           <div class="d-ticket-under">
             <span class="letter-pill" style="width:26px;height:26px;font-size:13.5px;">${item.id}</span>
@@ -3417,30 +3746,33 @@
 
       document.getElementById("formula-flip-card").classList.toggle("pulse-card", s === 3);
 
+      qEl.classList.remove("is-hidden", "pop-in");
+      void qEl.offsetWidth;
       if (!id) {
         qEl.textContent = "Cào đủ >65% một vé (a, b, c) để mở bảng giải thích!";
+        qEl.classList.add("pop-in");
         aEl.classList.remove("visible");
         return;
       }
 
       if (id === "a") {
-        if (s === 1) { qEl.textContent = "1. Làm sao để nhân hai phân số này? (Bấm 💡 nếu quên)"; aEl.classList.remove("visible"); }
-        if (s === 2) { qEl.textContent = "2. Mở khung phân số chung:"; aEl.innerHTML = "Nhân tử với tử, mẫu với mẫu"; aEl.classList.add("visible"); }
-        if (s === 3) { qEl.textContent = "3. Tử x Tử; Mẫu x Mẫu Kéo \\ rút gọn & điền đúng số mới."; aEl.innerHTML = "<strong>(−) · (+) = (−)</strong>"; aEl.classList.add("visible"); }
-        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
-        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (a):"; aEl.classList.remove("visible"); }
+        if (s === 1) { qEl.textContent = "1. Làm sao để nhân hai phân số này? (Bấm 💡 nếu quên)"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.classList.add("is-hidden"); aEl.innerHTML = "Nhân tử với tử, mẫu với mẫu"; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.classList.add("is-hidden"); aEl.innerHTML = "<strong>(−) · (+) = (−)</strong> &nbsp;|&nbsp; Kéo \\ rút gọn &amp; điền đúng số mới."; aEl.classList.add("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (a):"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
       } else if (id === "b") {
-        if (s === 1) { qEl.textContent = "1. Số nguyên 8 viết lại dưới dạng phân số như thế nào?"; aEl.classList.remove("visible"); }
-        if (s === 2) { qEl.innerHTML = `2. Viết lại 8 = ${fracHtml("8", "1", "sm")} rồi nhân tử · tử, mẫu · mẫu:`; aEl.innerHTML = "<strong>(+) · (−) = (−)</strong>"; aEl.classList.add("visible"); }
-        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ vào số cần rút gọn và điền số mới!"; aEl.classList.remove("visible"); }
-        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
-        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (b):"; aEl.classList.remove("visible"); }
+        if (s === 1) { qEl.textContent = "1. Số nguyên 8 viết lại dưới dạng phân số như thế nào?"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.classList.add("is-hidden"); aEl.innerHTML = `8 = ${fracHtml("8", "1", "sm")} &nbsp;|&nbsp; <strong>(+) · (−) = (−)</strong>`; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ vào số cần rút gọn và điền số mới!"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (b):"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
       } else {
-        if (s === 1) { qEl.textContent = "1. Viết chung 3 phân số thành 1 phân số như thế nào?"; aEl.classList.remove("visible"); }
-        if (s === 2) { qEl.textContent = "2. Hai dấu âm (−3) · (−5) đổi thành dấu gì? (Lật thẻ 💡)"; aEl.innerHTML = "<strong>(−) · (−) = (+)</strong>"; aEl.classList.add("visible"); }
-        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ vào các cặp số rút gọn và điền số mới!"; aEl.classList.remove("visible"); }
-        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; aEl.classList.remove("visible"); }
-        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (c):"; aEl.classList.remove("visible"); }
+        if (s === 1) { qEl.textContent = "1. Viết chung 3 phân số thành 1 phân số như thế nào?"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 2) { qEl.classList.add("is-hidden"); aEl.innerHTML = "<strong>(−) · (−) = (+)</strong>"; aEl.classList.add("visible"); }
+        if (s === 3) { qEl.textContent = "3. Kéo dấu \\ vào các cặp số rút gọn và điền số mới!"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 4) { qEl.textContent = "4. Rút gọn xong! Bấm ▶ để mở ô điền đáp án cuối."; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
+        if (s === 5) { qEl.textContent = "5. Điền kết quả tối giản của câu (c):"; qEl.classList.add("pop-in"); aEl.classList.remove("visible"); }
       }
     }
 
@@ -3494,7 +3826,7 @@
       document.getElementById("s-progress-badge").textContent = `✓ ${doneCount}/3`;
 
       grid.innerHTML = ITEMS.map(item => `
-        <div class="s-ticket-card ${state.sSolved[item.id] ? "solved" : ""}" id="s-card-${item.id}">
+        <div class="s-ticket-card ${state.sScratched[item.id] ? "scratched" : ""} ${state.sSolved[item.id] ? "solved" : ""}" id="s-card-${item.id}">
           <div class="ticket-slot-lip"></div>
           <div class="u-card-header">
             <span class="letter-pill">${item.id}</span>
@@ -3522,6 +3854,7 @@
               document.getElementById(`s-pct-${item.id}`),
               () => {
                 state.sScratched[item.id] = true;
+                const scard = document.getElementById(`s-card-${item.id}`); if (scard) scard.classList.add("scratched");
                 const btn = document.getElementById(`s-open-btn-${item.id}`);
                 if (btn) btn.disabled = false;
                 openSPopup(item.id);
