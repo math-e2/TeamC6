@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Spark Math · Ex-Practice — Cộng, Trừ Phân Số (Bàn Phím Nổi &amp; Canvas)</title>
+  <title>Cộng, Trừ Phân Số </title>
   <style>
     :root {
       --spark-red: #EF2C21;
@@ -74,46 +74,6 @@
       gap: 14px;
     }
 
-    /* Thanh trạng thái trên cùng */
-    .fb-status-pill {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: 16px;
-      padding: 8px 14px;
-      box-shadow: 0 3px 10px rgba(81, 47, 46, 0.05);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .fb-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-secondary);
-    }
-
-    .fb-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #F59E0B;
-      flex-shrink: 0;
-    }
-    .fb-dot.ok { background: var(--success-green); }
-    .fb-dot.err { background: var(--spark-red); }
-
-    .top-right-tools {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
     .ip-chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
@@ -142,11 +102,6 @@
       border-color: #F59E0B;
       color: #92400E;
     }
-    .mini-tool-btn.gv {
-      background: var(--spark-orange);
-      border-color: var(--spark-orange);
-      color: #FFFFFF;
-    }
 
     /* Logo */
     .logo-wrap {
@@ -162,16 +117,6 @@
       width: auto;
       object-fit: contain;
       display: block;
-    }
-    .brand-fallback {
-      display: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--spark-gradient);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.03em;
     }
 
     /* Buttons */
@@ -194,187 +139,6 @@
     .btn-warn { border: 1.5px solid #FDBA74; background: var(--warn-amber-soft); color: #C2410C; }
     .btn-danger { border: 1.5px solid #FCA5A5; background: var(--error-soft); color: var(--error-red-dark); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Cổng học sinh */
-    .lobby-card {
-      max-width: 480px;
-      width: 100%;
-      margin: 12px auto 0;
-      background: var(--surface);
-      border: 2px solid var(--border-warm);
-      border-top: 5px solid var(--spark-orange);
-      border-radius: 22px;
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 8px 24px rgba(81, 47, 46, 0.08);
-    }
-    .lobby-header {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .lobby-header h1 { font-size: 22px; font-weight: 800; color: var(--spark-brown-dark); }
-    .lobby-header p { font-size: 14.5px; font-weight: 600; color: var(--text-secondary); }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-label { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
-    .form-input {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 14px;
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-      background: #FFFFFF;
-      outline: none;
-    }
-    .form-input:focus { border-color: var(--spark-orange); }
-    .form-input.room-code {
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 20px;
-      color: var(--spark-orange);
-      border-style: dashed;
-      border-width: 2px;
-      background: var(--warn-amber-soft);
-    }
-    .lobby-alert {
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--error-soft);
-      border: 1.5px solid #FCA5A5;
-      color: var(--error-red-dark);
-      font-size: 14.5px;
-      font-weight: 700;
-    }
-
-    /* Dashboard Giáo viên */
-    .gv-wrapper { display: flex; flex-direction: column; gap: 14px; }
-    .gv-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: 0 4px 14px rgba(81, 47, 46, 0.05);
-    }
-    .gv-top-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-top: 4px solid var(--spark-orange);
-    }
-    .gv-title { font-size: 19px; font-weight: 800; color: var(--spark-brown-dark); }
-    .gv-grid {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 900px) { .gv-grid { grid-template-columns: 1fr; } }
-    .gv-section-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--spark-orange);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
-    }
-    .gv-room-box {
-      margin-top: 12px;
-      background: var(--warn-amber-soft);
-      border: 1.5px solid #FED7AA;
-      border-left: 4px solid var(--spark-orange);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .gv-room-code-big {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--spark-orange);
-    }
-    .gv-status-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-    .gv-status-open { background: var(--success-soft); color: var(--success-green-dark); border: 1px solid #86EFAC; }
-    .gv-status-closed { background: var(--error-soft); color: var(--error-red-dark); border: 1px solid #FCA5A5; }
-    .gv-share-box {
-      background: #FFFFFF;
-      border: 1.5px dashed #FDBA74;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      word-break: break-all;
-      user-select: text;
-    }
-    .recent-rooms-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .recent-room-chip {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--spark-brown-dark);
-      cursor: pointer;
-    }
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      max-height: 360px;
-      overflow-y: auto;
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 12px;
-    }
-    table.gv-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-    table.gv-table th {
-      background: var(--warn-amber-soft);
-      color: var(--spark-brown-dark);
-      font-weight: 800;
-      padding: 10px 12px;
-      border-bottom: 1.5px solid #FED7AA;
-      position: sticky;
-      top: 0;
-    }
-    table.gv-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-weight: 600; }
-    table.gv-table tr.row-wrong td { background: #FFF5F5; }
-    .q-mini-dots { display: inline-flex; gap: 5px; }
-    .q-mini-dot {
-      width: 26px; height: 26px; border-radius: 7px;
-      border: 1.5px solid var(--border-subtle);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12.5px; font-weight: 800;
-      color: var(--text-secondary); background: var(--surface-soft);
-    }
-    .q-mini-dot.solved { background: var(--success-green); border-color: var(--success-green); color: #FFFFFF; }
-    .q-mini-dot.has-wrong:not(.solved) { background: var(--error-soft); border-color: #FCA5A5; color: var(--error-red-dark); }
-    .tag-ok { display: inline-block; background: var(--success-soft); color: var(--success-green-dark); border: 1px solid #86EFAC; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
-    .tag-err { display: inline-block; background: var(--error-soft); color: var(--error-red-dark); border: 1px solid #FCA5A5; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
-    .filter-pills { display: inline-flex; gap: 4px; background: var(--surface-soft); border: 1.5px solid var(--border-subtle); padding: 4px; border-radius: 10px; }
-    .filter-pill { padding: 5px 12px; border: none; border-radius: 7px; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
-    .filter-pill.active { background: var(--spark-orange); color: #FFFFFF; }
-    .gv-history-groups { display: flex; flex-direction: column; gap: 12px; }
-    .gv-student-hist-card { border: 1.5px solid var(--border-warm); border-left: 5px solid var(--spark-orange); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
-    .gv-student-hist-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--warn-amber-soft); cursor: pointer; }
-    .gv-student-hist-body.collapsed { display: none; }
 
     /* Giao diện làm bài học sinh */
     .exercise-header {
@@ -436,7 +200,7 @@
       border: 1.5px solid #BFDBFE; color: var(--academic-blue); font-size: 14px; font-weight: 800;
     }
 
-    /* Bố cục 2 cột: Trái đề & ô đáp án, Phải Canvas */
+    /* Bố cục 2 cột: Trái bài tập, Phải bảng nháp */
     .split-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.18fr;
@@ -462,7 +226,6 @@
       gap: 10px; font-size: 21px; font-weight: 800; color: var(--spark-brown-dark);
     }
 
-    /* Phân số chuẩn gạch ngang đứng cho ĐỀ BÀI */
     .frac {
       display: inline-flex; flex-direction: column; align-items: center;
       vertical-align: middle; margin: 0 2px; font-weight: 800; line-height: 1.08;
@@ -470,7 +233,6 @@
     .frac .num { display: block; padding: 0 6px 3px; border-bottom: 2.5px solid currentColor; min-width: 26px; text-align: center; }
     .frac .den { display: block; padding: 3px 6px 0; min-width: 26px; text-align: center; }
 
-    /* Ô đáp án thông minh — sửa triệt để lỗi phân số bị dẹp */
     .ans-slot {
       display: inline-flex;
       align-items: center;
@@ -504,7 +266,6 @@
       color: var(--error-red-dark);
     }
 
-    /* Khung chỉnh sửa PHÂN SỐ rõ ràng: 2 hộp riêng + 1 thanh gạch ngang dày 3px */
     .frac-edit {
       display: inline-flex;
       flex-direction: column;
@@ -541,7 +302,6 @@
       flex-shrink: 0;
     }
 
-    /* Ô chỉnh sửa SỐ NGUYÊN rõ ràng */
     .int-edit-box {
       min-width: 68px;
       height: 44px;
@@ -603,7 +363,7 @@
     }
     .actions-left, .actions-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    /* BÀN PHÍM NỔI (ẨN MẶC ĐỊNH — HIỆN KHI BẤM VÀO Ô ĐÁP ÁN) */
+    /* BÀN PHÍM NỔI */
     .floating-vpad {
       position: fixed;
       left: 50%;
@@ -687,56 +447,23 @@
       color: var(--error-red-dark);
       font-size: 15px;
     }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 150;
-    }
-    .modal-box {
-      background: #FFFFFF; border: 2px solid var(--border-warm); border-top: 5px solid var(--spark-orange);
-      border-radius: 20px; padding: 26px 22px; max-width: 420px; width: 100%;
-      text-align: center; display: flex; flex-direction: column; gap: 12px;
-    }
   </style>
 </head>
 <body>
   <div class="app-wrap">
-    
-
-    <!-- 1. CỔNG HỌC SINH (OFFLINE THUẦN) -->
-    <section id="screenLobby" class="lobby-card">
-      <div class="lobby-header">
-        <div class="logo-wrap">
-          <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png" alt="Spark Math" class="brand-logo" onerror="this.style.display='none'; document.getElementById('lobbyLogoFallback').style.display='inline-flex';" />
-          <span id="lobbyLogoFallback" class="brand-fallback">SPARK MATH</span>
-        </div>
-        <h1>Cộng, Trừ Phân Số</h1>
-        <p>Toán 6 HK2 • 4 câu (10 điểm) • Bắt buộc đúng mới qua câu tiếp</p>
-      </div>
-      <div id="lobbyAlert" class="lobby-alert hidden"></div>
-      <div class="form-group">
-        <label class="form-label" for="inpStudentName">Họ và tên học sinh</label>
-        <input type="text" id="inpStudentName" class="form-input" maxlength="40" placeholder="" autocomplete="off" onkeydown="if(event.key==='Enter') startPracticeMode()" />
-      </div>
-      <button type="button" class="btn-primary" onclick="startPracticeMode()">▶ Bắt đầu làm bài</button>
-    </section>
-
-    
-
-    <!-- 3. MÀN HÌNH LÀM BÀI HỌC SINH -->
-    <main id="screenExercise" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+    <!-- MÀN HÌNH LÀM BÀI HỌC SINH -->
+    <main id="screenExercise" style="display:flex; flex-direction:column; gap:14px;">
       <div class="exercise-header">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <div class="logo-wrap">
             <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png" alt="Spark Math" class="brand-logo" style="height:36px;" onerror="this.style.display='none';" />
           </div>
-          <span class="ip-chip" id="studentRoomTag">PHÒNG: ------</span>
+          <span class="ip-chip" id="studentRoomTag">Toán 6 · Tự luyện</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="hud-pill timer" id="timer-display">⏱ 00:00</span>
           <span class="hud-pill score" id="total-score-display">⭐ 0 / 10 điểm</span>
           <button type="button" class="mini-tool-btn" id="fx-toggle-btn" onclick="toggleEffects()">✨ Hiệu ứng</button>
-          <button type="button" class="mini-tool-btn" onclick="openLobbyAsStudent()">Đổi tên</button>
         </div>
       </div>
 
@@ -758,7 +485,7 @@
         </div>
 
         <div class="split-grid">
-          <!-- Cột trái: Đề bài & ô đáp án duy nhất -->
+          <!-- Cột trái: Đề bài & ô đáp án -->
           <div class="answers-col">
             <div id="q-exprs-container" style="display:flex; flex-direction:column; gap:14px;"></div>
             <div style="font-size:13.5px; font-weight:700; color:var(--text-secondary); text-align:center;">
@@ -796,7 +523,7 @@
     </main>
   </div>
 
-  <!-- BÀN PHÍM NỔI (ẨN MẶC ĐỊNH — CHỈ HIỆN KHI BẤM VÀO Ô CẦN ĐIỀN) -->
+  <!-- BÀN PHÍM NỔI -->
   <div id="floating-vpad" class="floating-vpad" role="dialog" aria-label="Bàn phím toán học">
     <div class="vpad-head">
       <span id="vpad-active-label">⌨️ Đang nhập: --</span>
@@ -820,8 +547,6 @@
       <button type="button" class="vk-btn del" onclick="vkClearSlot()">Xóa ô</button>
     </div>
   </div>
-
-  
 
   <script>
     function fHtml(n, d) {
@@ -1024,7 +749,7 @@
       restoreCanvasForQ(currentQ);
     }
 
-    /* ---------- BÀN PHÍM NỔI (ẨN MẶC ĐỊNH) ---------- */
+    /* ---------- BÀN PHÍM NỔI ---------- */
     function openVpad(key, part) {
       activeKey = key;
       if (part) slotState[key].part = part;
@@ -1187,7 +912,6 @@
       renderCurrentQuestion();
     }
 
-    /* Đóng bàn phím khi bấm ra ngoài ô đáp án & bàn phím */
     document.addEventListener("pointerdown", (e) => {
       const vpad = document.getElementById("floating-vpad");
       if (!vpad.classList.contains("open")) return;
@@ -1195,9 +919,7 @@
       closeVpad();
     });
 
-    /* Hỗ trợ gõ phím vật lý trên máy tính */
     document.addEventListener("keydown", (e) => {
-      if (document.getElementById("screenExercise").classList.contains("hidden")) return;
       if (e.target.closest("input, textarea") || !activeKey) return;
       if (/^[0-9]$/.test(e.key)) vkPress(e.key);
       else if (e.key === "-") vkToggleMinus();
@@ -1243,8 +965,6 @@
       const q = QUESTIONS.find(x => x.id === currentQ);
       let qScore = 0;
       let allOk = true;
-      const subArr = [];
-      const expArr = [];
 
       q.parts.forEach(p => {
         const st = slotState[p.key];
@@ -1253,8 +973,6 @@
         st.fb = res.msg;
         if (res.ok) qScore += p.points;
         else allOk = false;
-        subArr.push(`${p.key}) ${res.sub}`);
-        expArr.push(`${p.key}) ${p.allowInt && p.ansDen === 1 ? p.ansNum : p.ansNum + "/" + p.ansDen}`);
       });
 
       scores[currentQ] = qScore;
@@ -1262,7 +980,6 @@
       else { wrongCounts[currentQ]++; playBeep("err"); }
 
       renderCurrentQuestion();
-      recordAnswerFirebase(currentQ, subArr.join(" | "), expArr.join(" | "), allOk);
     }
 
     function resetCurrentQuestion() {
@@ -1291,56 +1008,15 @@
       requestAnimationFrame(() => restoreCanvasForQ(1));
     }
 
-    /* ---------- CHẾ ĐỘ OFFLINE THUẦN (ĐÃ BỎ FIREBASE & LOGIN GV) ---------- */
-    const sessionState = { studentName: "" };
-
-    function recordAnswerFirebase() {}
-
-    function showLobbyAlert(msg) {
-      const el = document.getElementById("lobbyAlert");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-
-    function openLobbyAsStudent() {
-      if (typeof closeVpad === "function") closeVpad();
-      document.getElementById("screenExercise").classList.add("hidden");
-      document.getElementById("screenLobby").classList.remove("hidden");
-      document.getElementById("lobbyAlert").classList.add("hidden");
-    }
-
-    function startPracticeMode() {
-      const name = document.getElementById("inpStudentName").value.trim();
-      if (!name) {
-        showLobbyAlert("⚠️ Vui lòng nhập Họ và tên để bắt đầu làm bài!");
-        document.getElementById("inpStudentName").focus();
-        return;
-      }
-      sessionState.studentName = name;
-      enterExercise();
-    }
-
-    function enterExercise() {
-      document.getElementById("screenLobby").classList.add("hidden");
-      document.getElementById("screenExercise").classList.remove("hidden");
-      const tag = document.getElementById("studentRoomTag");
-      if (tag) tag.textContent = "HS: " + sessionState.studentName;
-      if (!scratchCtx) {
-        requestAnimationFrame(() => {
-          initSharedCanvas();
-          restoreCanvasForQ(currentQ);
-        });
-      }
-      resetAll();
-      startTimer();
-    }
-
+    /* ---------- KHỞI TẠO TRỰC TIẾP MÀN HÌNH LÀM BÀI ---------- */
     window.addEventListener("DOMContentLoaded", () => {
-      openLobbyAsStudent();
+      resetAll();
+      requestAnimationFrame(() => {
+        initSharedCanvas();
+        restoreCanvasForQ(currentQ);
+      });
+      startTimer();
     });
   </script>
-
-  
 </body>
 </html>
