@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Spark Math · Toán 6 – Luyện tập Tìm x (Ex-Practice)</title>
+  <style>
+    :root {
+      --brand-teal: #0E7490;
+      --brand-teal-dark: #155E75;
+      --brand-teal-deep: #164E63;
+      --brand-gradient: linear-gradient(90deg, #0E7490 0%, #155E75 100%);
+      --mint-soft: #CFFAFE;
+      --mint-subtle: #ECFEFF;
+      --mint-border: #67E8F9;
+      --bg-canvas: #F4F8FA;
+      --surface: #FFFFFF;
+      --surface-soft: #ECF2F5;
+      --border-subtle: #CBD5E1;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --math-coral: #DC2626;
+      --success-green: #16A34A;
+      --success-green-dark: #166534;
+      --success-soft: #ECFDF3;
+      --error-red: #DC2626;
+      --error-red-dark: #991B1B;
+      --error-soft: #FEF2F2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background: var(--bg-canvas);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      gap: 8px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .reduce-fx .pulse-cta {
+      animation: none !important;
+    }
+
+    /* Header */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--brand-gradient);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo-wrap {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 2px 6px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-fallback {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--brand-gradient);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .title-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand-teal-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meta-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--mint-subtle);
+      border: 1.5px solid var(--mint-border);
+      color: var(--brand-teal-deep);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.score {
+      background: var(--success-soft);
+      border-color: #86EFAC;
+      color: var(--success-green-dark);
+    }
+
+    /* Tabs */
+    .q-tabs {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .q-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .q-tab.active {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal-dark);
+      color: #FFFFFF;
+    }
+    .q-tab.done:not(.active) {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+      color: var(--success-green-dark);
+    }
+    .q-tab:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      background: var(--surface-soft);
+    }
+
+    /* Banner 10/10 */
+    .win-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 2px solid var(--success-green);
+      color: var(--success-green-dark);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .win-banner.show { display: flex; }
+
+    /* Workspace 2 cột kế thừa phần S */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .expr-box {
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      padding: 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 23px;
+      font-weight: 800;
+      min-height: 76px;
+    }
+
+    .part-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .part-card.ok {
+      border-color: var(--success-green);
+      background: var(--success-soft);
+    }
+    .part-expr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .part-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .part-card.ok .part-label {
+      background: var(--success-green);
+    }
+
+    /* Hộp bí mật */
+    .secret-dock {
+      border: 2px dashed var(--math-coral);
+      border-radius: 12px;
+      background: var(--error-soft);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .secret-token {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 2px solid var(--math-coral);
+      background: #FFFFFF;
+      color: var(--math-coral);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+    .secret-token.selected {
+      background: var(--math-coral);
+      color: #FFFFFF;
+    }
+    .secret-zone {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 2.5px dashed transparent;
+      cursor: pointer;
+    }
+    .secret-zone.drag-over {
+      border-color: var(--math-coral);
+      background: var(--error-soft);
+    }
+    .secret-zone.boxed {
+      border-style: solid;
+      border-color: var(--math-coral);
+      background: #FEF2F2;
+    }
+
+    /* Fill in the blanks steps (Câu 1 & 2) */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .step-row.locked {
+      display: none;
+    }
+    .step-row.ok {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+    }
+    .step-row.err {
+      background: var(--error-soft);
+      border-color: var(--error-red);
+    }
+    .step-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      color: var(--brand-teal-deep);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .step-eq {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* Ô chọn phép tính (+, −, ·, :) */
+    .op-slot {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 8px;
+      border: 2px dashed var(--math-coral);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 22px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .op-slot.slot-active {
+      border-style: solid !important;
+      border-color: var(--brand-teal) !important;
+      background: var(--mint-subtle) !important;
+    }
+    .op-slot.slot-ok {
+      border-style: solid !important;
+      border-color: var(--success-green) !important;
+      background: var(--success-soft) !important;
+      color: var(--success-green-dark) !important;
+    }
+    .op-slot.slot-err {
+      border-style: solid !important;
+      border-color: var(--error-red) !important;
+      background: var(--error-soft) !important;
+      color: var(--error-red-dark) !important;
+    }
+
+    /* Phân số đứng 100% */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .frac .num {
+      padding: 0 6px 2px;
+      border-bottom: 2.6px solid currentColor;
+      min-width: 24px;
+      text-align: center;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      min-width: 24px;
+      text-align: center;
+    }
+    .math-var {
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Ô nhập đáp số chống bẹp phân số */
+    .ans-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+    }
+    .int-slot {
+      min-width: 68px;
+      height: 44px;
+      padding: 0 10px;
+      border: 2px dashed var(--mint-border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 19px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .frac-group {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+    .frac-slot {
+      min-width: 68px;
+      height: 42px;
+      padding: 0 8px;
+      border: 2px dashed var(--mint-border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .frac-bar {
+      width: 72px;
+      height: 3.5px;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+    .slot-active {
+      border-style: solid !important;
+      border-color: var(--brand-teal) !important;
+      background: var(--mint-subtle) !important;
+    }
+    .slot-ok {
+      border-style: solid !important;
+      border-color: var(--success-green) !important;
+      background: var(--success-soft) !important;
+      color: var(--success-green-dark) !important;
+    }
+    .slot-err {
+      border-style: solid !important;
+      border-color: var(--error-red) !important;
+      background: var(--error-soft) !important;
+      color: var(--error-red-dark) !important;
+    }
+
+    .feedback {
+      min-height: 22px;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal-dark);
+      color: #FFFFFF;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 13.5px;
+      border-radius: 9px;
+    }
+    .btn-sm.active {
+      background: var(--mint-soft);
+      border-color: var(--brand-teal);
+      color: var(--brand-teal-deep);
+    }
+
+    @keyframes pulseCta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    .next-highlight {
+      background: var(--brand-gradient) !important;
+      color: #FFFFFF !important;
+      border-color: var(--brand-teal-dark) !important;
+    }
+    .pulse-cta {
+      animation: pulseCta 1.1s ease-in-out infinite;
+    }
+
+    /* Bảng nháp Canvas */
+    .scratch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scratch-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .canvas-wrap {
+      flex: 1;
+      min-height: 220px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1.5px dashed #94A3B8;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.5) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+    }
+    #scratch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Footer điều hướng */
+    .bottom-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Bàn phím nổi ẩn mặc định ở cạnh dưới (số + phép tính) */
+    .keypad {
+      position: fixed;
+      left: 50%;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 130%);
+      width: min(460px, calc(100vw - 16px));
+      background: #FFFFFF;
+      border: 2px solid var(--brand-teal);
+      border-radius: 18px;
+      padding: 10px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .keypad.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .kp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .kp-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .kp-op-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .kp-key {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .kp-key.op {
+      min-height: 54px;
+      font-size: 24px;
+      background: var(--mint-subtle);
+      border-color: var(--mint-border);
+      color: var(--brand-teal-deep);
+    }
+    .kp-key.done {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal-dark);
+      color: #FFFFFF;
+      grid-column: span 2;
+      font-size: 15px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .canvas-wrap { min-height: 200px; }
+      .title-text { font-size: 15px; }
+    }
+  
+    /* === PHÂN TẦNG MÀU SẮC RÕ RÀNG (CÙNG THEME OCEAN CYAN) === */
+    .expr-box {
+      background: #E0F2FE !important;
+      border: 2px solid #0284C7 !important;
+      border-left: 6px solid #0369A1 !important;
+      color: #0C4A6E !important;
+      position: relative;
+      padding-top: 22px !important;
+    }
+    .expr-box::before {
+      content: "ĐỀ BÀI";
+      position: absolute;
+      top: -1px;
+      left: 10px;
+      background: #0369A1;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 0 0 8px 8px;
+      letter-spacing: 0.05em;
+    }
+    .step-row {
+      background: #FFFFFF !important;
+      border: 1.5px solid #94A3B8 !important;
+      border-left: 5px solid #0E7490 !important;
+    }
+    .step-row.ok {
+      background: #ECFDF3 !important;
+      border-color: #16A34A !important;
+      border-left: 5px solid #15803D !important;
+    }
+    .step-row.err {
+      background: #FEF2F2 !important;
+      border-color: #DC2626 !important;
+      border-left: 5px solid #B91C1C !important;
+    }
+    .step-badge {
+      background: #0E7490 !important;
+      color: #FFFFFF !important;
+      border: none !important;
+    }
+    .part-card {
+      background: #F0F9FF !important;
+      border: 1.5px solid #7DD3FC !important;
+      border-left: 5px solid #0284C7 !important;
+    }
+    .part-card.ok {
+      background: #ECFDF3 !important;
+      border-color: #16A34A !important;
+      border-left: 5px solid #15803D !important;
+    }
+    .btn-step-check {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    .btn-full-grade {
+      background: linear-gradient(90deg, #0E7490 0%, #164E63 100%);
+      border-color: #0E7490;
+      color: #FFFFFF;
+      min-height: 48px;
+      padding: 0 20px;
+      font-size: 15.5px;
+      border-radius: 12px;
+    }
+    .step-right-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+  
+    /* === CĂN THẲNG HÀNG DẤU '=' & NÚT TICK TRÒN TINH GỌN === */
+    .btn-step-check {
+      width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      min-width: 40px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      background: #0284C7 !important;
+      border: 2px solid #0369A1 !important;
+      color: #FFFFFF !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-step-check:hover {
+      background: #0369A1 !important;
+    }
+    .step-done-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .eq-align-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .eq-lhs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .eq-sym {
+      font-weight: 900;
+      text-align: center;
+      padding: 0 2px;
+    }
+    .eq-rhs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .step-row:not(.locked) {
+      display: grid !important;
+      grid-template-columns: auto 1fr auto !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    .step-row.locked {
+      display: none !important;
+    }
+    .expr-box {
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+
+  
+    /* === ĐỒNG BỘ 3 CỘT GIỮA ĐỀ BÀI VÀ TẤT CẢ CÁC BƯỚC ĐỂ DẤU '=' THẲNG HÀNG 100% === */
+    .expr-box {
+      display: grid !important;
+      grid-template-columns: 205px 1fr 44px !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 24px 12px 12px 12px !important;
+    }
+    .step-row:not(.locked) {
+      display: grid !important;
+      grid-template-columns: 205px 1fr 44px !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 8px 12px !important;
+    }
+    .step-badge {
+      justify-self: start;
+      max-width: 100%;
+    }
+    .eq-align-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 24px 1fr !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+    .eq-lhs {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 4px !important;
+      white-space: nowrap;
+    }
+    .eq-sym {
+      font-weight: 900 !important;
+      text-align: center !important;
+    }
+    .eq-rhs {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 4px !important;
+      flex-wrap: nowrap;
+    }
+    .step-action-slot {
+      width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img
+            src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png"
+            alt="Spark Math"
+            class="logo-img"
+            onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='inline-block';"
+          />
+          <span id="logo-fb" class="logo-fallback">SPARK MATH</span>
+        </div>
+        <div class="title-text">Toán 6 · Luyện tập Tìm <span class="math-var">x</span></div>
+      </div>
+      <div class="meta-pills">
+        <span class="pill" id="timer-pill">00:00</span>
+        <span class="pill score" id="score-pill">0/10 đ</span>
+      </div>
+    </header>
+
+    <nav class="q-tabs" id="q-tabs"></nav>
+
+    <div class="win-banner" id="win-banner">Chúc mừng! Bạn đã hoàn thành xuất sắc 10/10 điểm!</div>
+
+    <main class="workspace">
+      <section class="card" id="left-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="pill" id="q-label">Câu 1 · 2đ</span>
+        </div>
+
+        <div id="question-body" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="action-row">
+          <button type="button" id="main-check-btn" class="btn btn-full-grade" onclick="checkCurrent()">✓ Chấm điểm câu này</button>
+          <button type="button" class="btn" onclick="resetCurrent()">Làm lại câu này</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="scratch-head">
+          <strong style="font-size:15px;color:var(--text-secondary);">Bảng nháp</strong>
+          <div class="scratch-tools">
+            <button type="button" class="btn btn-sm active" id="tool-pen" onclick="setTool('pen')">Bút mảnh</button>
+            <button type="button" class="btn btn-sm" id="tool-bold" onclick="setTool('bold')">Bút đậm</button>
+            <button type="button" class="btn btn-sm" id="tool-eraser" onclick="setTool('eraser')">Tẩy</button>
+            <button type="button" class="btn btn-sm" onclick="clearScratch()">Xóa nháp</button>
+          </div>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bar-group">
+        <button type="button" class="btn btn-sm" id="fx-btn" onclick="toggleFx()">✨ Hiệu ứng</button>
+        <button type="button" class="btn btn-sm" onclick="resetAll()">Làm lại toàn bộ</button>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-sm" id="prev-btn" onclick="moveQ(-1)" disabled>← Câu trước</button>
+        <button type="button" class="btn btn-sm" id="next-btn" onclick="moveQ(1)" disabled>Câu sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bàn phím nổi ẩn mặc định -->
+  <div class="keypad" id="keypad" onclick="event.stopPropagation()">
+    <div id="kp-num-view">
+      <div class="kp-top">
+        <button type="button" class="btn btn-sm" id="kp-mode-btn" onclick="toggleKpMode()">Số nguyên</button>
+        <button type="button" class="btn btn-sm" id="kp-part-btn" onclick="toggleKpPart()">Tử ↔ Mẫu</button>
+        <button type="button" class="btn btn-sm" onclick="clearActiveSlot()">Xóa ô</button>
+      </div>
+      <div class="kp-grid">
+        <button type="button" class="kp-key" onclick="kpPress('1')">1</button>
+        <button type="button" class="kp-key" onclick="kpPress('2')">2</button>
+        <button type="button" class="kp-key" onclick="kpPress('3')">3</button>
+        <button type="button" class="kp-key" onclick="kpPress('4')">4</button>
+        <button type="button" class="kp-key" onclick="kpPress('5')">5</button>
+        <button type="button" class="kp-key" onclick="kpPress('-')">−</button>
+        <button type="button" class="kp-key" onclick="kpPress('6')">6</button>
+        <button type="button" class="kp-key" onclick="kpPress('7')">7</button>
+        <button type="button" class="kp-key" onclick="kpPress('8')">8</button>
+        <button type="button" class="kp-key" onclick="kpPress('9')">9</button>
+        <button type="button" class="kp-key" onclick="kpPress('0')">0</button>
+        <button type="button" class="kp-key" onclick="kpBackspace()">⌫</button>
+        <button type="button" class="kp-key" style="grid-column:span 4;font-size:14px;" onclick="closeKeypad()">Ẩn bàn phím</button>
+        <button type="button" class="kp-key done" onclick="closeKeypad()">✓ Xong</button>
+      </div>
+    </div>
+
+    <div id="kp-op-view" style="display:none;">
+      <div class="kp-op-grid">
+        <button type="button" class="kp-key op" onclick="pickOp('+')">+</button>
+        <button type="button" class="kp-key op" onclick="pickOp('−')">−</button>
+        <button type="button" class="kp-key op" onclick="pickOp('·')">·</button>
+        <button type="button" class="kp-key op" onclick="pickOp(':')">:</button>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn btn-sm" onclick="closeKeypad()">✓ Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function f(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+
+    const QUESTIONS = [
+      {
+        id: 1, title: "Câu 1", points: 2, type: "steps",
+        secretKey: "q1",
+        buildExpr: (boxed) => `
+          <div class="eq-lhs">
+            <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, 'q1')" onclick="applySecret('q1')">
+              <span class="math-var">x</span> : ${f("15","4")}
+            </span>
+          </div>
+          <div class="eq-sym">=</div>
+          <div class="eq-rhs">${f("−3","10")} · ${f("−5","9")}</div>
+        `,
+        steps: [
+          {
+            key: "1s1", label: "Bước 1 · Thu gọn vế phải",
+            prefix: `<span class="math-var">x</span> : ${f("15","4")} =`,
+            tokens: [
+              { id: "1s1_a", kind: "frac", num: 1, den: 6 }
+            ]
+          },
+          {
+            key: "1s2", label: "Bước 2 · Tìm x",
+            prefix: `<span class="math-var">x</span> =`,
+            tokens: [
+              { id: "1s2_a", kind: "frac", num: 1, den: 6 },
+              { id: "1s2_op", kind: "op", ans: "·" },
+              { id: "1s2_b", kind: "frac", num: 15, den: 4 }
+            ]
+          },
+          {
+            key: "1s3", label: "Bước 3 · Kết quả tối giản",
+            prefix: `<span class="math-var">x</span> =`,
+            tokens: [
+              { id: "1s3_a", kind: "frac", num: 5, den: 8 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2, title: "Câu 2", points: 2, type: "steps",
+        secretKey: "q2",
+        buildExpr: (boxed) => `
+          <div class="eq-lhs">
+            <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, 'q2')" onclick="applySecret('q2')">
+              ${f("3","5")} · <span class="math-var">x</span>
+            </span>
+            <span>− ${f("1","4")}</span>
+          </div>
+          <div class="eq-sym">=</div>
+          <div class="eq-rhs">${f("1","2")}</div>
+        `,
+        steps: [
+          {
+            key: "2s1", label: "Bước 1 · Tìm Hộp bí mật",
+            prefix: `${f("3","5")} · <span class="math-var">x</span> =`,
+            tokens: [
+              { id: "2s1_a", kind: "frac", num: 3, den: 4 }
+            ]
+          },
+          {
+            key: "2s2", label: "Bước 2 · Tìm x",
+            prefix: `<span class="math-var">x</span> =`,
+            tokens: [
+              { id: "2s2_a", kind: "frac", num: 3, den: 4 },
+              { id: "2s2_op", kind: "op", ans: ":" },
+              { id: "2s2_b", kind: "frac", num: 3, den: 5 }
+            ]
+          },
+          {
+            key: "2s3", label: "Bước 3 · Kết quả tối giản",
+            prefix: `<span class="math-var">x</span> =`,
+            tokens: [
+              { id: "2s3_a", kind: "frac", num: 5, den: 4 }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3, title: "Câu 3", points: 3, type: "multi",
+        parts: [
+          {
+            key: "3a", label: "a", num: 5, den: 7, pts: 1.5,
+            buildExpr: (boxed) => `
+              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '3a')" onclick="applySecret('3a')">
+                ${f("5","6")} : <span class="math-var">x</span>
+              </span>
+              <span>+ ${f("1","3")} = ${f("3","2")}</span>
+            `
+          },
+          {
+            key: "3b", label: "b", num: 9, den: 8, pts: 1.5,
+            buildExpr: (boxed) => `
+              <span>${f("5","4")} −</span>
+              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '3b')" onclick="applySecret('3b')">
+                ${f("2","3")} · <span class="math-var">x</span>
+              </span>
+              <span>= ${f("1","2")}</span>
+            `
+          }
+        ]
+      },
+      {
+        id: 4, title: "Câu 4 ★", points: 3, type: "multi",
+        parts: [
+          {
+            key: "4a", label: "a", num: 1, den: 12, pts: 1.5,
+            buildExpr: (boxed) => `
+              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '4a')" onclick="applySecret('4a')">
+                (<span class="math-var">x</span> − ${f("1","3")})
+              </span>
+              <span>: ${f("5","6")} = ${f("−2","5")} · ${f("3","4")}</span>
+            `
+          },
+          {
+            key: "4b", label: "b", num: 1, den: 2, pts: 1.5,
+            buildExpr: (boxed) => `
+              <span>${f("3","2")} −</span>
+              <span class="secret-zone ${boxed ? 'boxed' : ''}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="onDropSecret(event, '4b')" onclick="applySecret('4b')">
+                ${f("4","5")} · (${f("1","2")} + <span class="math-var">x</span>)
+              </span>
+              <span>= ${f("7","10")}</span>
+            `
+          }
+        ]
+      }
+    ];
+
+    let curQIdx = 0;
+    let unlockedMax = 0;
+    let fxOn = true;
+    let secretTool = false;
+    let activeKey = null;
+    let activeKind = "frac"; // "frac" | "op"
+    let kpTarget = "num";
+    let lastClick = 0;
+
+    const slots = {};
+    const stepDone = {};
+    const boxedMap = {};
+    const feedbackMap = {};
+    const canvasData = {};
+
+    function getSlot(key) {
+      if (!slots[key]) slots[key] = { mode: "frac", int: "", num: "", den: "", op: "", status: "none" };
+      return slots[key];
+    }
+
+    function debounceOk() {
+      const now = Date.now();
+      if (now - lastClick < 180) return false;
+      lastClick = now;
+      return true;
+    }
+
+    /* Timer */
+    let sec = 0;
+    setInterval(() => {
+      sec++;
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      document.getElementById("timer-pill").textContent = `${m}:${s}`;
+    }, 1000);
+
+    /* Audio */
+    let audioCtx = null;
+    function beep(ok) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = ok ? "sine" : "sawtooth";
+        osc.frequency.setValueAtTime(ok ? 660 : 210, now);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.18);
+      } catch (e) {}
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    function isQDone(idx) {
+      const q = QUESTIONS[idx];
+      if (q.type === "steps") return q.steps.every(st => !!stepDone[st.key]);
+      return q.parts.every(pt => getSlot(pt.key).status === "ok");
+    }
+
+    function totalScore() {
+      let sc = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (q.type === "steps") {
+          if (isQDone(idx)) sc += q.points;
+        } else {
+          q.parts.forEach(pt => { if (getSlot(pt.key).status === "ok") sc += pt.pts; });
+        }
+      });
+      return sc;
+    }
+
+    function buildFracSlotHtml(key) {
+      const s = getSlot(key);
+      const isActive = activeKey === key && activeKind === "frac" && document.getElementById("keypad").classList.contains("open");
+      const stCls = s.status === "ok" ? "slot-ok" : (s.status === "err" ? "slot-err" : "");
+      if (s.mode === "int") {
+        return `<span class="ans-inline" onclick="event.stopPropagation()">
+          <span class="int-slot ${stCls} ${isActive && kpTarget === 'int' ? 'slot-active' : ''}" onclick="openNumKeypad('${key}', 'int', event)">${s.int}</span>
+        </span>`;
+      }
+      return `<span class="frac-group" onclick="event.stopPropagation()">
+        <span class="frac-slot ${stCls} ${isActive && kpTarget === 'num' ? 'slot-active' : ''}" onclick="openNumKeypad('${key}', 'num', event)">${s.num}</span>
+        <span class="frac-bar"></span>
+        <span class="frac-slot ${stCls} ${isActive && kpTarget === 'den' ? 'slot-active' : ''}" onclick="openNumKeypad('${key}', 'den', event)">${s.den}</span>
+      </span>`;
+    }
+
+    function buildOpSlotHtml(key) {
+      const s = getSlot(key);
+      const isActive = activeKey === key && activeKind === "op" && document.getElementById("keypad").classList.contains("open");
+      const stCls = s.status === "ok" ? "slot-ok" : (s.status === "err" ? "slot-err" : "");
+      return `<span class="op-slot ${stCls} ${isActive ? 'slot-active' : ''}" onclick="openOpKeypad('${key}', event)">${s.op}</span>`;
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("q-tabs");
+      wrap.innerHTML = QUESTIONS.map((q, i) => {
+        const done = isQDone(i);
+        const locked = i > unlockedMax;
+        return `<button type="button" class="q-tab ${i === curQIdx ? 'active' : ''} ${done ? 'done' : ''}" ${locked ? 'disabled' : ''} onclick="selectQ(${i})">${q.title}${locked ? ' 🔒' : (done ? ' ✓' : '')}</button>`;
+      }).join("");
+      const sc = totalScore();
+      document.getElementById("score-pill").textContent = `${sc}/10 đ`;
+      document.getElementById("win-banner").classList.toggle("show", sc === 10);
+    }
+
+    function renderMain() {
+      const q = QUESTIONS[curQIdx];
+      document.getElementById("q-label").textContent = `${q.title} · ${q.points}đ`;
+      const body = document.getElementById("question-body");
+
+      let html = `<div class="secret-dock">
+        <div class="secret-token ${secretTool ? 'selected' : ''}" id="secret-token" draggable="true" ondragstart="onDragSecret(event)" onclick="toggleSecretTool()">
+          ☐ Hộp bí mật
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--math-coral);text-align:right;">Kéo thả hoặc chạm cụm chứa <span class="math-var">x</span></div>
+      </div>`;
+
+      if (q.type === "steps") {
+        html += `<div class="expr-box"><div></div><div class="eq-align-grid">${q.buildExpr(!!boxedMap[q.secretKey])}</div><div></div></div>`;
+        html += `<div class="steps-list">`;
+        q.steps.forEach((st, i) => {
+          const unlocked = i === 0 || !!stepDone[q.steps[i - 1].key];
+          const done = !!stepDone[st.key];
+          const hasErr = st.tokens.some(t => getSlot(t.id).status === "err");
+          const rowCls = !unlocked ? "locked" : (done ? "ok" : (hasErr ? "err" : ""));
+          const tokensHtml = st.tokens.map(t => t.kind === "op" ? buildOpSlotHtml(t.id) : buildFracSlotHtml(t.id)).join("");
+          const isCurrentStep = unlocked && !done;
+          const stepBtn = isCurrentStep
+            ? `<button type="button" class="btn btn-step-check" onclick="checkCurrent()" title="Kiểm tra bước" aria-label="Kiểm tra bước">✓</button>`
+            : (done ? `<span class="step-done-dot" title="Đạt">✓</span>` : "");
+          const lhsText = st.prefix.replace(/\s*=\s*$/, "");
+          html += `<div class="step-row ${rowCls}">
+            <span class="step-badge">${st.label}</span>
+            <div class="eq-align-grid">
+              <div class="eq-lhs">${lhsText}</div>
+              <div class="eq-sym">=</div>
+              <div class="eq-rhs">${tokensHtml}</div>
+            </div>
+            <div class="step-action-slot">${stepBtn}</div>
+          </div>`;
+        });
+        html += `</div>`;
+      } else {
+        q.parts.forEach(pt => {
+          const s = getSlot(pt.key);
+          html += `<div class="part-card ${s.status === 'ok' ? 'ok' : ''}">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="part-label">${pt.label}</span>
+              <div class="part-expr" style="flex:1;">${pt.buildExpr(!!boxedMap[pt.key])}</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:21px;font-weight:800;">
+              <span><span class="math-var">x</span> =</span>
+              ${buildFracSlotHtml(pt.key)}
+            </div>
+          </div>`;
+        });
+      }
+
+      body.innerHTML = html;
+
+      const fb = document.getElementById("feedback");
+      const fbInfo = feedbackMap[curQIdx] || { msg: "", ok: false };
+      fb.textContent = fbInfo.msg;
+      fb.style.color = fbInfo.ok ? "var(--success-green-dark)" : "var(--error-red-dark)";
+
+      document.getElementById("kp-num-view").style.display = activeKind === "frac" ? "block" : "none";
+      document.getElementById("kp-op-view").style.display = activeKind === "op" ? "block" : "none";
+
+      if (activeKey && activeKind === "frac") {
+        const s = getSlot(activeKey);
+        document.getElementById("kp-mode-btn").textContent = s.mode === "int" ? "Phân số" : "Số nguyên";
+        document.getElementById("kp-part-btn").style.display = s.mode === "frac" ? "inline-flex" : "none";
+      }
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      prevBtn.disabled = curQIdx === 0;
+      const doneCur = isQDone(curQIdx);
+      const canNext = curQIdx < QUESTIONS.length - 1 && (doneCur || curQIdx < unlockedMax);
+      nextBtn.disabled = !canNext;
+      nextBtn.classList.toggle("next-highlight", doneCur && curQIdx < QUESTIONS.length - 1);
+      nextBtn.classList.toggle("pulse-cta", doneCur && curQIdx < QUESTIONS.length - 1 && fxOn);
+
+      const mainBtn = document.getElementById("main-check-btn");
+      if (mainBtn) {
+        if (q.type === "steps") {
+          mainBtn.style.display = isQDone(curQIdx) ? "none" : "none";
+        } else {
+          mainBtn.style.display = "inline-flex";
+          mainBtn.textContent = "✓ Chấm điểm cả câu (a & b)";
+        }
+      }
+      renderTabs();
+    }
+
+    function selectQ(idx) {
+      if (!debounceOk() || idx > unlockedMax) return;
+      saveCanvas();
+      closeKeypad();
+      curQIdx = idx;
+      renderMain();
+      loadCanvas();
+    }
+
+    function moveQ(delta) {
+      const next = curQIdx + delta;
+      if (next >= 0 && next < QUESTIONS.length && next <= unlockedMax) selectQ(next);
+    }
+
+    /* Hộp bí mật */
+    function toggleSecretTool() {
+      secretTool = !secretTool;
+      renderMain();
+    }
+    function onDragSecret(e) { e.dataTransfer.setData("text/plain", "SECRET"); }
+    function onDropSecret(e, targetKey) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      if (e.dataTransfer.getData("text/plain") === "SECRET") applySecret(targetKey);
+    }
+    function applySecret(targetKey) {
+      boxedMap[targetKey] = true;
+      secretTool = false;
+      beep(true);
+      renderMain();
+    }
+
+    /* Keypad */
+    function openNumKeypad(key, target, e) {
+      if (e) e.stopPropagation();
+      const s = getSlot(key);
+      if (s.status === "ok") return;
+      activeKey = key;
+      activeKind = "frac";
+      kpTarget = target;
+      document.getElementById("keypad").classList.add("open");
+      renderMain();
+    }
+    function openOpKeypad(key, e) {
+      if (e) e.stopPropagation();
+      const s = getSlot(key);
+      if (s.status === "ok") return;
+      activeKey = key;
+      activeKind = "op";
+      document.getElementById("keypad").classList.add("open");
+      renderMain();
+    }
+    function pickOp(sym) {
+      if (!activeKey || activeKind !== "op") return;
+      const s = getSlot(activeKey);
+      s.op = sym;
+      s.status = "none";
+      closeKeypad();
+    }
+    function closeKeypad() {
+      document.getElementById("keypad").classList.remove("open");
+      activeKey = null;
+      renderMain();
+    }
+    function toggleKpMode() {
+      if (!activeKey) return;
+      const s = getSlot(activeKey);
+      s.mode = s.mode === "int" ? "frac" : "int";
+      kpTarget = s.mode === "int" ? "int" : "num";
+      s.status = "none";
+      renderMain();
+    }
+    function toggleKpPart() {
+      kpTarget = kpTarget === "num" ? "den" : "num";
+      renderMain();
+    }
+    function kpPress(ch) {
+      if (!activeKey || activeKind !== "frac") return;
+      const s = getSlot(activeKey);
+      if (s.status === "ok") return;
+      let cur = s[kpTarget] || "";
+      if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+      else if (cur.length < 6) cur += ch;
+      s[kpTarget] = cur;
+      s.status = "none";
+      renderMain();
+    }
+    function kpBackspace() {
+      if (!activeKey || activeKind !== "frac") return;
+      const s = getSlot(activeKey);
+      s[kpTarget] = (s[kpTarget] || "").slice(0, -1);
+      s.status = "none";
+      renderMain();
+    }
+    function clearActiveSlot() {
+      if (!activeKey || activeKind !== "frac") return;
+      const s = getSlot(activeKey);
+      s[kpTarget] = "";
+      s.status = "none";
+      renderMain();
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#keypad, .int-slot, .frac-slot, .op-slot")) closeKeypad();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("keypad").classList.contains("open")) return;
+      if (activeKind === "frac") {
+        if (/^[0-9]$/.test(e.key)) kpPress(e.key);
+        else if (e.key === "-") kpPress("-");
+        else if (e.key === "Backspace") kpBackspace();
+        else if (e.key === "Enter") { closeKeypad(); checkCurrent(); }
+        else if (e.key === "Escape") closeKeypad();
+      } else {
+        if (e.key === "+") pickOp("+");
+        else if (e.key === "-") pickOp("−");
+        else if (e.key === "*" || e.key === ".") pickOp("·");
+        else if (e.key === ":" || e.key === "/") pickOp(":");
+        else if (e.key === "Escape") closeKeypad();
+      }
+    });
+
+    function gradeFrac(key, targetNum, targetDen) {
+      const s = getSlot(key);
+      let n, d;
+      if (s.mode === "int") {
+        if (!s.int) return { ok: false, msg: "✕ Chưa nhập đủ phân số" };
+        n = Number(s.int); d = 1;
+      } else {
+        if (!s.num || !s.den) return { ok: false, msg: "✕ Nhập đủ tử và mẫu" };
+        n = Number(s.num); d = Number(s.den);
+      }
+      if (Number.isNaN(n) || Number.isNaN(d) || d === 0) return { ok: false, msg: "✕ Mẫu phải khác 0" };
+      if (n * targetDen === targetNum * d) {
+        if (d < 0) return { ok: false, msg: "✕ Đưa dấu − lên tử" };
+        if (gcd(n, d) > 1) return { ok: false, msg: "✕ Hãy rút gọn tối giản" };
+        return { ok: true };
+      }
+      return { ok: false, msg: "✕ Chưa đúng, kiểm tra lại dấu & phép tính" };
+    }
+
+    function gradeToken(t) {
+      const s = getSlot(t.id);
+      if (t.kind === "op") {
+        if (!s.op) return { ok: false, msg: "✕ Chọn phép tính (+, −, ·, :)" };
+        return s.op === t.ans ? { ok: true } : { ok: false, msg: "✕ Sai phép tính!" };
+      }
+      return gradeFrac(t.id, t.num, t.den);
+    }
+
+    /* Chấm điểm */
+    function checkCurrent() {
+      if (!debounceOk()) return;
+      closeKeypad();
+      const q = QUESTIONS[curQIdx];
+
+      if (q.type === "steps") {
+        let curStep = null;
+        for (const st of q.steps) {
+          if (!stepDone[st.key]) { curStep = st; break; }
+        }
+        if (!curStep) return;
+
+        let allOk = true;
+        let firstErr = "";
+        const ts = curStep.tokens;
+        if (ts.length === 3 && ts[1].kind === "op" && (ts[1].ans === "·" || ts[1].ans === "+") && ts[0].kind === "frac" && ts[2].kind === "frac") {
+          const rOp = gradeToken(ts[1]);
+          const rA_norm = gradeFrac(ts[0].id, ts[0].num, ts[0].den);
+          const rB_norm = gradeFrac(ts[2].id, ts[2].num, ts[2].den);
+          const rA_swap = gradeFrac(ts[0].id, ts[2].num, ts[2].den);
+          const rB_swap = gradeFrac(ts[2].id, ts[0].num, ts[0].den);
+
+          const okNormal = rA_norm.ok && rB_norm.ok;
+          const okSwap = rA_swap.ok && rB_swap.ok;
+
+          if (rOp.ok && (okNormal || okSwap)) {
+            ts.forEach(t => { getSlot(t.id).status = "ok"; });
+            allOk = true;
+          } else {
+            allOk = false;
+            getSlot(ts[1].id).status = rOp.ok ? "ok" : "err";
+            if (!rOp.ok) firstErr = rOp.msg;
+
+            const isAOk = rA_norm.ok || rA_swap.ok;
+            const isBOk = rB_norm.ok || rB_swap.ok;
+            if (isAOk && isBOk && rA_norm.ok === rB_norm.ok && rA_swap.ok === rB_swap.ok) {
+              // Both match the same side only (duplicated)
+              getSlot(ts[0].id).status = "ok";
+              getSlot(ts[2].id).status = "err";
+              if (!firstErr) firstErr = "✕ Bạn đang nhập trùng một phân số!";
+            } else {
+              getSlot(ts[0].id).status = isAOk ? "ok" : "err";
+              getSlot(ts[2].id).status = isBOk ? "ok" : "err";
+              if (!firstErr) firstErr = !isAOk ? (rA_norm.msg || rA_swap.msg) : (rB_norm.msg || rB_swap.msg);
+            }
+          }
+        } else {
+          ts.forEach(t => {
+            const res = gradeToken(t);
+            getSlot(t.id).status = res.ok ? "ok" : "err";
+            if (!res.ok) { allOk = false; if (!firstErr) firstErr = res.msg; }
+          });
+        }
+
+        if (allOk) {
+          stepDone[curStep.key] = true;
+          beep(true);
+          if (isQDone(curQIdx)) {
+            if (curQIdx === unlockedMax && unlockedMax < QUESTIONS.length - 1) unlockedMax++;
+            feedbackMap[curQIdx] = { ok: true, msg: "✓ Chính xác! Hãy thử câu tiếp theo nhé!" };
+          } else {
+            feedbackMap[curQIdx] = { ok: true, msg: "✓ Đúng rồi! Mở bước tiếp theo!" };
+          }
+        } else {
+          beep(false);
+          feedbackMap[curQIdx] = { ok: false, msg: firstErr };
+        }
+      } else {
+        let allOk = true;
+        let firstErr = "";
+        q.parts.forEach(pt => {
+          const res = gradeFrac(pt.key, pt.num, pt.den);
+          getSlot(pt.key).status = res.ok ? "ok" : "err";
+          if (!res.ok) { allOk = false; if (!firstErr) firstErr = `Ý ${pt.label}): ${res.msg}`; }
+        });
+        if (allOk) {
+          beep(true);
+          if (curQIdx === unlockedMax && unlockedMax < QUESTIONS.length - 1) unlockedMax++;
+          feedbackMap[curQIdx] = { ok: true, msg: curQIdx < QUESTIONS.length - 1 ? "✓ Chính xác cả 2 ý! Hãy thử câu tiếp theo nhé!" : "✓ Hoàn thành xuất sắc!" };
+        } else {
+          beep(false);
+          feedbackMap[curQIdx] = { ok: false, msg: firstErr };
+        }
+      }
+      renderMain();
+    }
+
+    function resetCurrent() {
+      if (!debounceOk()) return;
+      const q = QUESTIONS[curQIdx];
+      if (q.type === "steps") {
+        q.steps.forEach(st => {
+          delete stepDone[st.key];
+          st.tokens.forEach(t => delete slots[t.id]);
+        });
+        delete boxedMap[q.secretKey];
+      } else {
+        q.parts.forEach(pt => { delete slots[pt.key]; delete boxedMap[pt.key]; });
+      }
+      delete feedbackMap[curQIdx];
+      delete canvasData[q.id];
+      clearScratchRaw();
+      renderMain();
+    }
+
+    function resetAll() {
+      if (!debounceOk()) return;
+      Object.keys(slots).forEach(k => delete slots[k]);
+      Object.keys(stepDone).forEach(k => delete stepDone[k]);
+      Object.keys(boxedMap).forEach(k => delete boxedMap[k]);
+      Object.keys(feedbackMap).forEach(k => delete feedbackMap[k]);
+      Object.keys(canvasData).forEach(k => delete canvasData[k]);
+      curQIdx = 0; unlockedMax = 0; sec = 0;
+      clearScratchRaw();
+      renderMain();
+    }
+
+    function toggleFx() {
+      fxOn = !fxOn;
+      document.getElementById("app").classList.toggle("reduce-fx", !fxOn);
+      document.getElementById("fx-btn").textContent = fxOn ? "✨ Hiệu ứng" : "✨ Đã tắt";
+    }
+
+    /* Canvas nháp riêng từng câu */
+    const canvas = document.getElementById("scratch-canvas");
+    const ctx = canvas.getContext("2d");
+    let tool = "pen";
+    let drawing = false;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById("canvas-wrap");
+      canvas.width = wrap.clientWidth || 500;
+      canvas.height = wrap.clientHeight || 300;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      loadCanvas();
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    function saveCanvas() {
+      try { canvasData[QUESTIONS[curQIdx].id] = canvas.toDataURL(); } catch (e) {}
+    }
+    function loadCanvas() {
+      clearScratchRaw();
+      const data = canvasData[QUESTIONS[curQIdx].id];
+      if (!data) return;
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0);
+      img.src = data;
+    }
+    function clearScratchRaw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    function clearScratch() {
+      clearScratchRaw();
+      delete canvasData[QUESTIONS[curQIdx].id];
+    }
+    function setTool(t) {
+      tool = t;
+      ["pen", "bold", "eraser"].forEach(id => document.getElementById(`tool-${id}`).classList.toggle("active", id === t));
+    }
+
+    function ptPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.onpointerdown = (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      const p = ptPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    };
+    canvas.onpointermove = (e) => {
+      if (!drawing) return;
+      const p = ptPos(e);
+      if (tool === "eraser") { ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = 22; }
+      else if (tool === "bold") { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#0E7490"; ctx.lineWidth = 4; }
+      else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 2.2; }
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    };
+    canvas.onpointerup = (e) => {
+      drawing = false;
+      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      saveCanvas();
+    };
+
+    renderMain();
+    requestAnimationFrame(resizeCanvas);
+  </script>
+</body>
+</html>
