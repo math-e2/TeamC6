@@ -2304,6 +2304,216 @@
       border: 1.5px solid #F59E0B;
       border-left: 5px solid #D97706;
     }
+
+    /* ==================== RESPONSIVE ĐIỆN THOẠI & IFRAME DỌC ==================== */
+    #stage.mobile-mode {
+      width: 100% !important;
+      height: 100% !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: none !important;
+    }
+
+    #stage.mobile-mode .app-shell {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      padding: 8px 10px 76px 10px;
+      gap: 8px;
+      overflow: visible;
+    }
+
+    #stage.mobile-mode .nav-rail {
+      flex-direction: row;
+      width: 100%;
+      gap: 6px;
+      padding-top: 0;
+      justify-content: space-between;
+    }
+
+    #stage.mobile-mode .nav-btn {
+      flex: 1;
+      width: auto !important;
+      height: 40px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 16px;
+      transform: none !important;
+    }
+
+    #stage.mobile-mode .top-header-bar {
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .brand-logo-img {
+      height: 32px;
+    }
+
+    #stage.mobile-mode .brand-divider {
+      display: none;
+    }
+
+    #stage.mobile-mode .problem-title-area {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #stage.mobile-mode .problem-text {
+      font-size: 15px;
+    }
+
+    #stage.mobile-mode .stage-pill-info {
+      font-size: 12.5px;
+      padding: 3px 10px;
+    }
+
+    #stage.mobile-mode .guide-strip,
+    #stage.mobile-mode .guide-strip.compact {
+      flex: 0 0 auto;
+      height: auto;
+      min-height: 54px;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .guide-q-content.q-toggle-area .guide-q-title,
+    #stage.mobile-mode .guide-q-title {
+      font-size: 16px !important;
+      line-height: 1.3;
+    }
+
+    #stage.mobile-mode .guide-q-ans {
+      font-size: 14.5px !important;
+      padding: 4px 10px;
+    }
+
+    #stage.mobile-mode .guide-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #stage.mobile-mode .scenic-stage {
+      flex: 0 0 auto;
+      min-height: 320px;
+      overflow: visible;
+    }
+
+    #stage.mobile-mode .fair-booth-shell {
+      overflow: visible;
+    }
+
+    #stage.mobile-mode .scratch-cards-grid,
+    #stage.mobile-mode .s-cards-grid,
+    #stage.mobile-mode .d-tickets-row {
+      grid-template-columns: 1fr !important;
+      gap: 10px;
+    }
+
+    #stage.mobile-mode .scratch-box {
+      min-height: 135px;
+    }
+
+    #stage.mobile-mode .scratch-math-under {
+      font-size: 22px;
+    }
+
+    #stage.mobile-mode .d-board-wrap {
+      grid-template-columns: 1fr !important;
+      gap: 10px;
+    }
+
+    #stage.mobile-mode .d-steps-stack {
+      grid-template-rows: auto !important;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .d-step-row {
+      flex-direction: column;
+      font-size: 18px !important;
+      padding: 8px 10px !important;
+    }
+
+    #stage.mobile-mode .d-note-pill {
+      position: static !important;
+      align-self: center;
+    }
+
+    #stage.mobile-mode .d-formula-popover {
+      position: static !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 170px;
+    }
+
+    #stage.mobile-mode .r-workspace,
+    #stage.mobile-mode .c-warmup-row,
+    #stage.mobile-mode .c-split-cols,
+    #stage.mobile-mode .c-ccq-grid,
+    #stage.mobile-mode .popup-body-s {
+      grid-template-columns: 1fr !important;
+    }
+
+    #stage.mobile-mode .popup-card-full {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    #stage.mobile-mode .s-scratch-canvas-wrap {
+      min-height: 220px;
+    }
+
+    #stage.mobile-mode .shell-modal-card {
+      width: 100%;
+      padding: 12px;
+    }
+
+    #stage.mobile-mode .shell-arena {
+      width: 100%;
+      height: 230px;
+    }
+
+    #stage.mobile-mode .floating-keypad {
+      position: fixed !important;
+      left: 50% !important;
+      top: auto !important;
+      bottom: 56px !important;
+      transform: translateX(-50%);
+      width: calc(100vw - 16px);
+      max-width: 360px;
+    }
+
+    #stage.mobile-mode .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 8px;
+      background: rgba(245, 248, 247, 0.96);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    #stage.mobile-mode .bottom-dock-inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #stage.mobile-mode .dock-btn,
+    #stage.mobile-mode .ex-open-btn,
+    #stage.mobile-mode .ex-lock-btn {
+      height: 34px;
+      padding: 0 9px;
+      font-size: 12.5px;
+    }
   </style>
 </head>
 <body>
@@ -2349,10 +2559,7 @@
               <div class="guide-q-ans" id="u-a-text">&nbsp;</div>
             </div>
             <div class="guide-controls interactive-zone">
-              <button class="ctrl-btn" onclick="resetUScratch()" title="Cào lại">↺</button>
-              <span class="step-badge" id="u-step-badge">0/7</span>
-              <button class="ctrl-btn" id="u-prev-btn" onclick="stepU(-1)" disabled title="Lùi">◀</button>
-              <button class="ctrl-btn cta-teal" id="u-next-btn" onclick="stepU(1)" title="Tiếp theo">▶</button>
+              <button type="button" class="ctrl-btn cta-teal" id="u-try-d-btn" onclick="event.stopPropagation(); showUTryFinalView();">Hãy làm thử nhé</button>
             </div>
           </div>
 
@@ -2887,7 +3094,18 @@
     function fitStageToWindow() {
       const stage = document.getElementById("stage");
       if (!stage) return;
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isPhoneOrPortrait = vw < 768 || (vw < 960 && vh > vw * 1.15);
+      if (isPhoneOrPortrait) {
+        stage.classList.add("mobile-mode");
+        stage.style.transform = "none";
+        document.body.style.overflow = "auto";
+        return;
+      }
+      stage.classList.remove("mobile-mode");
+      document.body.style.overflow = "hidden";
+      const scale = Math.min(vw / 1280, vh / 720);
       stage.style.transform = `scale(${scale})`;
     }
     window.addEventListener("resize", fitStageToWindow);
@@ -3413,9 +3631,12 @@
       const s = state.uStep;
       const qEl = document.getElementById("u-q-text");
       const aEl = document.getElementById("u-a-text");
-      document.getElementById("u-step-badge").textContent = `${s}/7`;
-      document.getElementById("u-prev-btn").disabled = s <= 0;
-      document.getElementById("u-next-btn").disabled = s >= 7;
+      const badgeEl = document.getElementById("u-step-badge");
+      if (badgeEl) badgeEl.textContent = `${s}/7`;
+      const prevBtn = document.getElementById("u-prev-btn");
+      if (prevBtn) prevBtn.disabled = s <= 0;
+      const nextBtn = document.getElementById("u-next-btn");
+      if (nextBtn) nextBtn.disabled = s >= 7;
 
       qEl.classList.remove("is-hidden", "pop-in");
       void qEl.offsetWidth;
@@ -3520,6 +3741,27 @@
       renderDTickets();
       renderDBoard();
       updateDGuide();
+    }
+
+    function showUTryFinalView() {
+      switchTab("U");
+      state.uScratched = { a: true, b: true, c: true };
+      state.uStep = 7;
+      closeKeypad();
+      updateUUI();
+      renderUCards();
+      ITEMS.forEach(item => {
+        const card = document.getElementById(`u-card-${item.id}`);
+        if (card) card.classList.add("scratched");
+        const pct = document.getElementById(`u-pct-${item.id}`);
+        if (pct) pct.textContent = "✓";
+        const cvs = document.getElementById(`u-canvas-${item.id}`);
+        if (cvs) cvs.classList.add("cleared");
+        const row = document.getElementById(`u-try-${item.id}`);
+        if (row) row.classList.add("visible");
+      });
+      document.getElementById("u-try-banner").classList.add("visible");
+      playSound("pop");
     }
 
     function closeDBoard() {
