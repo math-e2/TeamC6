@@ -418,6 +418,116 @@
       color: var(--text-main);
     }
 
+
+    /* ==================== DÒNG CHỮ CÂU HỎI / ĐÁP ÁN NỔI (KHÔNG KHUNG WRAPPER) ==================== */
+    .u-floating-popup {
+      position: absolute;
+      top: 26px;
+      z-index: 25;
+      width: auto;
+      max-width: 78%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: left 0.25s ease, right 0.25s ease, transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .u-floating-popup.pos-left {
+      left: 36px;
+      right: auto;
+      transform: translateX(0);
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .u-floating-popup.pos-right {
+      right: 36px;
+      left: auto;
+      transform: translateX(0);
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .u-floating-popup.pos-center {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      align-items: center;
+      text-align: center;
+      cursor: default;
+    }
+
+    .u-floating-q-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--spark-brown-dark);
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .u-floating-q-title.hidden-text {
+      display: none;
+    }
+
+    .u-floating-q-ans {
+      display: none;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--academic-blue);
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .u-floating-q-ans.visible {
+      display: block;
+      animation: fadeUp 0.24s ease-out forwards;
+    }
+
+    .u-floating-popup:hover .u-floating-q-title {
+      color: var(--spark-orange);
+    }
+
+    .stage-corner-pill {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 20;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #FED7AA;
+      color: var(--spark-brown-dark);
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(81, 47, 46, 0.08);
+    }
+    .stage-corner-title {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      z-index: 20;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(81, 47, 46, 0.08);
+    }
+    /* Slightly lower egg arena when floating popup is active on U */
+    #panel-U .egg-arena-grid {
+      padding-top: 72px;
+    }
+
     /* ==================== SÂN KHẤU PHONG CẢNH ẤM DỊU + 4 Ổ TRỨNG SO LE CÂN ĐỐI ==================== */
     .scenic-egg-stage {
       flex: 1;
@@ -1548,17 +1658,16 @@
       <main class="stage-container">
         <!-- Header chung -->
         <header class="top-header-bar">
-          <div class="brand-box">
+          <div class="brand-box" id="brand-box">
             <img
               src="[SPARK MATH] NEW LOGO.jpg"
               alt="Spark Math"
               class="brand-logo-img"
-              onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
+              onerror="document.getElementById('brand-box').style.display='none'; document.getElementById('brand-divider').style.display='none';"
             />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
           </div>
 
-          <div class="brand-divider"></div>
+          <div class="brand-divider" id="brand-divider"></div>
 
           <div class="problem-title-area">
             <div class="problem-text">
@@ -1574,38 +1683,24 @@
 
         <!-- ==================== TAB U: UNDERSTAND ==================== -->
         <section id="panel-U" class="panel active" onclick="handleStageClick(event)">
-          <div class="guide-strip">
-            <div class="guide-q-content">
-              <div class="guide-q-title" id="u-q-text">1. Đề bài yêu cầu tính những phép tính gì?</div>
-              <div class="guide-q-ans" id="u-a-text">
-                Cộng (<strong>a, c</strong>) và trừ (<strong>b, d</strong>) các phân số.
-              </div>
-            </div>
-            <div class="guide-controls interactive-zone">
-              <span class="step-badge" id="u-step-badge">1/5</span>
-              <button class="ctrl-btn" id="u-prev-btn" onclick="stepU(-1)" disabled title="Lùi">◀</button>
-              <button class="ctrl-btn cta-orange" id="u-next-btn" onclick="stepU(1)" title="Tiếp theo">▶</button>
-            </div>
-          </div>
-
           <div class="scenic-egg-stage">
             <div id="u-scenic-bg" class="scenic-bg-svg"></div>
+
+            <!-- Dòng chữ câu hỏi / đáp án nổi (click câu hỏi -> ẩn câu hỏi, hiện đáp án) -->
+            <div class="u-floating-popup pos-left interactive-zone" id="u-floating-popup" onclick="if(state.uStep < 5) stepU(1);">
+              <div class="u-floating-q-title" id="u-q-text">1. Đề bài yêu cầu tính những phép tính gì?</div>
+              <div class="u-floating-q-ans" id="u-a-text">Cộng và trừ phân số.</div>
+            </div>
+
             <div class="egg-arena-grid" id="u-egg-arena"></div>
           </div>
         </section>
 
         <!-- ==================== TAB D: DISCOVER ==================== -->
         <section id="panel-D" class="panel">
-          <div class="guide-strip">
-            <div class="guide-q-content">
-              <div class="guide-q-title">Đập từng trứng để khám phá cách giải!</div>
-            </div>
-            <div class="guide-controls interactive-zone">
-              <span class="step-badge" id="d-progress-badge">🥚 0/4</span>
-            </div>
-          </div>
-
           <div class="scenic-egg-stage">
+            <div class="stage-corner-title">Đập từng trứng để khám phá cách giải</div>
+            <div class="stage-corner-pill" id="d-progress-badge">🥚 0/4</div>
             <div id="d-scenic-bg" class="scenic-bg-svg"></div>
             <div class="egg-arena-grid" id="d-egg-arena"></div>
           </div>
@@ -1613,16 +1708,9 @@
 
         <!-- ==================== TAB S: SOLVE ==================== -->
         <section id="panel-S" class="panel">
-          <div class="guide-strip">
-            <div class="guide-q-content">
-              <div class="guide-q-title">Đập trứng, nháp và điền phân số tối giản!</div>
-            </div>
-            <div class="guide-controls interactive-zone">
-              <span class="step-badge" id="s-progress-badge">🥚 0/4</span>
-            </div>
-          </div>
-
           <div class="scenic-egg-stage">
+            <div class="stage-corner-title">Đập trứng, nháp và điền phân số tối giản</div>
+            <div class="stage-corner-pill" id="s-progress-badge">🥚 0/4</div>
             <div id="s-scenic-bg" class="scenic-bg-svg"></div>
             <div class="egg-arena-grid" id="s-egg-arena"></div>
           </div>
@@ -1972,22 +2060,15 @@
       </div>
     </div>
 
-    <!-- Thanh công cụ đáy nằm gọn trong sân khấu 16:9 -->
+    <!-- Thanh công cụ đáy tối giản trong sân khấu 16:9 -->
     <div class="bottom-dock">
       <div class="bottom-dock-inner">
         <div class="dock-group">
-          <a class="dock-btn" href="https://spark-education-sparkle.ai.studio/" title="Trang chủ">🏠</a>
           <button type="button" class="dock-btn" id="dock-prev-tab" onclick="switchPrevTab()" disabled title="Lùi tab">←</button>
           <button type="button" class="dock-btn" onclick="resetActiveTab()" title="Đặt lại tab">↺</button>
-
           <div class="ex-pill-group" id="ex-pill-group">
             <button type="button" class="ex-open-btn" onclick="openExerciseDirect()">↗ Exercise</button>
-            <button type="button" class="ex-lock-btn" id="ex-lock-btn" onclick="openTeacherLinkModal()" title="Khóa PIN">🔒</button>
           </div>
-
-          <button type="button" class="dock-btn" id="fx-toggle-btn" onclick="toggleEffectsMode()" title="Bật/tắt hiệu ứng động để mượt hơn trên ClassIn">
-            ✨ Hiệu ứng
-          </button>
         </div>
 
         <div class="dock-group">
@@ -2310,30 +2391,35 @@
     function updateUUI() {
       const qEl = document.getElementById("u-q-text");
       const aEl = document.getElementById("u-a-text");
-      const badge = document.getElementById("u-step-badge");
-      const prevBtn = document.getElementById("u-prev-btn");
-      const nextBtn = document.getElementById("u-next-btn");
-
-      badge.textContent = `${state.uStep}/5`;
-      prevBtn.disabled = state.uStep <= 1;
-      nextBtn.disabled = state.uStep >= 5;
+      const popup = document.getElementById("u-floating-popup");
+      if (popup) {
+        popup.classList.remove("pos-left", "pos-right", "pos-center");
+      }
 
       if (state.uStep === 1) {
+        if (popup) popup.classList.add("pos-left");
         qEl.textContent = "1. Đề bài yêu cầu tính những phép tính gì?";
+        qEl.classList.remove("hidden-text");
         aEl.classList.remove("visible");
       } else if (state.uStep === 2) {
-        qEl.textContent = "1. Đề bài yêu cầu tính những phép tính gì?";
-        aEl.innerHTML = "Cộng (<strong>a, c</strong>) và trừ (<strong>b, d</strong>) các phân số.";
+        if (popup) popup.classList.add("pos-left");
+        qEl.classList.add("hidden-text");
+        aEl.textContent = "Cộng và trừ phân số.";
         aEl.classList.add("visible");
       } else if (state.uStep === 3) {
+        if (popup) popup.classList.add("pos-right");
         qEl.textContent = "2. Câu a, b là cộng trừ phân số như thế nào? Câu c, d thì sao?";
+        qEl.classList.remove("hidden-text");
         aEl.classList.remove("visible");
       } else if (state.uStep === 4) {
-        qEl.textContent = "2. Câu a, b là cộng trừ phân số như thế nào? Câu c, d thì sao?";
+        if (popup) popup.classList.add("pos-right");
+        qEl.classList.add("hidden-text");
         aEl.innerHTML = "<strong>a, b:</strong> Cùng mẫu &nbsp;|&nbsp; <strong>c, d:</strong> Khác mẫu";
         aEl.classList.add("visible");
       } else if (state.uStep === 5) {
-        qEl.textContent = "3. Hãy thử nhé! Nhập kết quả tối giản để đập trứng:";
+        if (popup) popup.classList.add("pos-center");
+        qEl.textContent = "3. Nhập kết quả tối giản bên dưới để đập từng trứng!";
+        qEl.classList.remove("hidden-text");
         aEl.classList.remove("visible");
       }
 
@@ -2835,7 +2921,7 @@
       if (state.rRightCount === 3) {
         document.getElementById("r-right-btn").style.display = "none";
         document.getElementById("ex-pill-group").classList.add("unlocked");
-        document.getElementById("ex-lock-btn").style.display = "none";
+        const lockBtn = document.getElementById("ex-lock-btn"); if (lockBtn) lockBtn.style.display = "none";
         playSound("success");
         checkTabCompletion();
       }
