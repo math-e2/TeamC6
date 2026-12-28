@@ -1570,6 +1570,258 @@
       background: var(--brand-gradient);
       z-index: 70;
     }
+
+    /* ==================== RESPONSIVE ĐIỆN THOẠI & IFRAME DỌC ==================== */
+    #stage.mobile-mode {
+      width: 100% !important;
+      height: 100% !important;
+      transform: none !important;
+      border-radius: 0 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: none !important;
+    }
+
+    #stage.mobile-mode .app-shell {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      padding: 8px 10px 76px 10px;
+      gap: 8px;
+      overflow: visible;
+    }
+
+    #stage.mobile-mode .nav-rail {
+      flex-direction: row;
+      width: 100%;
+      gap: 6px;
+      padding-top: 0;
+      justify-content: space-between;
+    }
+
+    #stage.mobile-mode .nav-btn {
+      flex: 1;
+      width: auto !important;
+      height: 40px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 16px;
+      transform: none !important;
+    }
+
+    #stage.mobile-mode .top-header-bar {
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .brand-logo-img {
+      height: 32px;
+    }
+
+    #stage.mobile-mode .brand-divider {
+      display: none;
+    }
+
+    #stage.mobile-mode .problem-title-area {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    #stage.mobile-mode .problem-text {
+      font-size: 15px;
+    }
+
+    #stage.mobile-mode .stage-pill-info {
+      font-size: 12.5px;
+      padding: 3px 10px;
+    }
+
+    #stage.mobile-mode .guide-strip,
+    #stage.mobile-mode .guide-strip.compact {
+      flex: 0 0 auto;
+      height: auto;
+      min-height: 54px;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .guide-q-title {
+      font-size: 16.5px !important;
+      line-height: 1.3;
+    }
+
+    #stage.mobile-mode .guide-q-ans {
+      font-size: 14.5px !important;
+      padding: 4px 10px;
+    }
+
+    #stage.mobile-mode .guide-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #stage.mobile-mode .guide-controls .ctrl-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 15px;
+    }
+
+    #stage.mobile-mode .scenic-stage {
+      flex: 0 0 auto;
+      min-height: 320px;
+      overflow: visible;
+    }
+
+    #stage.mobile-mode .u-cards-grid,
+    #stage.mobile-mode .d-folder-body,
+    #stage.mobile-mode .s-workspace,
+    #stage.mobile-mode .r-workspace,
+    #stage.mobile-mode .c-warmup-row,
+    #stage.mobile-mode .c-split-cols,
+    #stage.mobile-mode .mc-tray {
+      grid-template-columns: 1fr !important;
+      gap: 10px;
+    }
+
+    #stage.mobile-mode .d-method-pane {
+      border-left: none;
+      border-top: 2px solid var(--border-subtle);
+      padding-left: 0;
+      padding-top: 12px;
+    }
+
+    #stage.mobile-mode .d-steps-stack {
+      grid-template-rows: auto !important;
+      gap: 8px;
+    }
+
+    #stage.mobile-mode .d-step-row {
+      flex-direction: column;
+      font-size: 17px !important;
+      padding: 8px 10px !important;
+      text-align: center;
+    }
+
+    #stage.mobile-mode .s-scratch-canvas-wrap {
+      min-height: 220px;
+    }
+
+    #stage.mobile-mode .floating-keypad {
+      position: fixed !important;
+      left: 50% !important;
+      top: auto !important;
+      bottom: 56px !important;
+      transform: translateX(-50%);
+      width: calc(100vw - 16px);
+      max-width: 360px;
+    }
+
+    #stage.mobile-mode .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 8px;
+      background: rgba(244, 248, 250, 0.96);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    #stage.mobile-mode .bottom-dock-inner {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #stage.mobile-mode .dock-btn,
+    #stage.mobile-mode .ex-open-btn,
+    #stage.mobile-mode .ex-lock-btn {
+      height: 34px;
+      padding: 0 9px;
+      font-size: 12.5px;
+    }
+
+    /* ==================== MÀU KEM CHO WRAPPER, CÂU HỎI ĐỎ GIỮA, PHÉP TÍNH D NỔI BẬT ==================== */
+    .u-card,
+    .d-folder-body,
+    .s-left-pane,
+    .s-scratch-pane {
+      background: #FFF3DC;
+      border-color: #E5B869;
+    }
+
+    .u-expr-stage,
+    .d-target-bar,
+    .s-expr-box {
+      background: #FFF9ED;
+      border-color: #E5B869;
+    }
+
+    .d-folder-tab.active {
+      background: #FFF3DC;
+      border-color: #E5B869;
+    }
+
+    .d-method-pane {
+      border-left-color: #E5B869;
+    }
+
+    .guide-q-content {
+      align-items: center;
+      text-align: center;
+    }
+
+    .guide-q-title {
+      color: #DC2626;
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      width: 100%;
+    }
+
+    .guide-q-ans {
+      align-self: center;
+      text-align: center;
+    }
+
+    /* Phần D: phép tính căn giữa, to rõ, nổi bật trên nền kem */
+    .d-step-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #FFFDF7;
+      border: 2px solid #E8C98D;
+      font-size: 24px;
+      font-weight: 800;
+      padding: 6px 16px;
+    }
+
+    .d-step-row > div:first-child {
+      margin: 0 auto;
+    }
+
+    .d-step-row .d-note-pill {
+      position: absolute;
+      right: 14px;
+      font-size: 12.5px;
+    }
+
+    .d-step-row.final-row {
+      background: #ECFDF3;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    #stage.mobile-mode .d-step-row .d-note-pill {
+      position: static;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1587,17 +1839,16 @@
       <main class="stage-container">
         <!-- Header chung -->
         <header class="top-header-bar">
-          <div class="brand-box">
+          <div class="brand-box" id="brand-box">
             <img
               src="[SPARK MATH] NEW LOGO.jpg"
               alt="Spark Math"
               class="brand-logo-img"
-              onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';"
+              onerror="document.getElementById('brand-box').style.display='none'; document.getElementById('brand-divider').style.display='none';"
             />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
           </div>
 
-          <div class="brand-divider"></div>
+          <div class="brand-divider" id="brand-divider"></div>
 
           <div class="problem-title-area">
             <div class="problem-text">
@@ -1616,10 +1867,7 @@
               <div class="guide-q-ans" id="u-a-text">&nbsp;</div>
             </div>
             <div class="guide-controls interactive-zone">
-              <button class="ctrl-btn" onclick="PartUModule.reset()" title="Làm lại">↺</button>
-              <span class="step-badge" id="u-step-badge">1/7</span>
-              <button class="ctrl-btn" id="u-prev-btn" onclick="PartUModule.step(-1)" disabled title="Lùi">◀</button>
-              <button class="ctrl-btn cta-teal" id="u-next-btn" onclick="PartUModule.step(1)" title="Tiếp theo">▶</button>
+              <button type="button" class="ctrl-btn cta-teal" id="u-try-btn" onclick="event.stopPropagation(); PartUModule.showTryFinalView();">Hãy làm thử nhé</button>
             </div>
           </div>
 
@@ -2070,7 +2318,18 @@
     function fitStageToWindow() {
       const stage = document.getElementById("stage");
       if (!stage) return;
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isPhoneOrPortrait = vw < 768 || (vw < 960 && vh > vw * 1.15);
+      if (isPhoneOrPortrait) {
+        stage.classList.add("mobile-mode");
+        stage.style.transform = "none";
+        document.body.style.overflow = "auto";
+        return;
+      }
+      stage.classList.remove("mobile-mode");
+      document.body.style.overflow = "hidden";
+      const scale = Math.min(vw / 1280, vh / 720);
       stage.style.transform = `scale(${scale})`;
     }
     window.addEventListener("resize", fitStageToWindow);
@@ -2376,9 +2635,12 @@
         const s = uStep;
         const qEl = document.getElementById("u-q-text");
         const aEl = document.getElementById("u-a-text");
-        document.getElementById("u-step-badge").textContent = `${s}/7`;
-        document.getElementById("u-prev-btn").disabled = s <= 1;
-        document.getElementById("u-next-btn").disabled = s >= 7;
+        const uBadge = document.getElementById("u-step-badge");
+        if (uBadge) uBadge.textContent = `${s}/7`;
+        const uPrev = document.getElementById("u-prev-btn");
+        if (uPrev) uPrev.disabled = s <= 1;
+        const uNext = document.getElementById("u-next-btn");
+        if (uNext) uNext.disabled = s >= 7;
 
         if (s === 1) { qEl.textContent = "1. Đề bài yêu cầu chúng ta làm gì?"; aEl.classList.remove("visible"); }
         else if (s === 2) { qEl.textContent = "1. Đề bài yêu cầu chúng ta làm gì?"; aEl.innerHTML = "<strong>Tìm x</strong> sao cho đúng điều kiện phương trình"; aEl.classList.add("visible"); }
@@ -2413,6 +2675,30 @@
           generateNonOverlappingMC();
           renderCards();
           updateUI();
+        },
+        showTryFinalView() {
+          switchTab("U");
+          uStep = 7;
+          bridge.closeKeypad();
+          updateUI();
+          renderCards();
+          bridge.items.forEach(item => {
+            const card = document.getElementById(`u-card-${item.id}`);
+            if (card) card.classList.add("scratched");
+            const pct = document.getElementById(`u-pct-${item.id}`);
+            if (pct) pct.textContent = "✓";
+            const cvs = document.getElementById(`u-canvas-${item.id}`);
+            if (cvs) cvs.classList.add("cleared");
+            const expr = document.getElementById(`u-expr-${item.id}`);
+            if (expr) expr.innerHTML = item.exprColor;
+            const pos = document.getElementById(`u-pos-${item.id}`);
+            if (pos) pos.classList.add("visible");
+            const mc = document.getElementById(`u-mc-${item.id}`);
+            if (mc) mc.classList.add("visible");
+          });
+          const banner = document.getElementById("u-try-banner");
+          if (banner) banner.classList.add("visible");
+          bridge.playSound("pop");
         },
         step(delta) {
           if (!bridge.canStepNow()) return;
