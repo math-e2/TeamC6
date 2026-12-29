@@ -5,34 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Spark Math · Toán 6 – Toán Đố Phân Số (Xưởng Mộc Vay Tiền · UDSC 2)</title>
+  <title>Toán Đố Phân Số </title>
   <style>
     :root {
-      /* Theme nâng tông đậm hơn từ bộ màu tím – xanh phấn – kem ấm */
-      --brand-primary: #5B5CA8;          /* Tím đậm chủ đạo */
-      --brand-primary-dark: #46478E;     /* Tím rất đậm cho hover / viền nhấn */
-      --brand-primary-deep: #262754;     /* Chữ đậm tương phản cao */
+      --brand-primary: #5B5CA8;
+      --brand-primary-dark: #46478E;
+      --brand-primary-deep: #262754;
       --brand-gradient: linear-gradient(90deg, #5B5CA8 0%, #7C82C9 100%);
 
-      --accent-mid: #7C82C9;             /* Viền thẻ & chi tiết phụ */
-      --accent-soft: #A9B4E8;            /* Nền pill, câu chốt gợi mở, badge bước */
-      --accent-subtle: #E6E9F8;          /* Nền phụ dịu */
+      --accent-mid: #7C82C9;
+      --accent-soft: #A9B4E8;
+      --accent-subtle: #E6E9F8;
 
-      --bg-canvas: #F8E5CC;              /* Kem ấm đậm dịu mắt */
-      --surface: #FFFFFF;                /* Thẻ chính, header, modal */
-      --surface-soft: #FBF4E9;           /* Nền nút phụ */
+      --bg-canvas: #F8E5CC;
+      --surface: #FFFFFF;
+      --surface-soft: #FBF4E9;
       --border-subtle: #7C82C9;
 
-      /* Typography */
       --text-main: #181933;
       --text-secondary: #3E4066;
 
-      /* Color-Code toán học (dùng cho U & D; đề bài S để 1 màu trung tính) */
-      --math-a: #6D28D9;              /* Câu a) Số tiền đã vay (Tím đậm) */
+      --math-a: #6D28D9;
       --math-a-soft: #F5F3FF;
       --math-a-border: #A78BFA;
 
-      --math-b: #DC2626;              /* Câu b) Số tiền đã trả (Đỏ san hô) */
+      --math-b: #DC2626;
       --math-b-soft: #FEF2F2;
       --math-b-border: #F87171;
 
@@ -52,200 +49,56 @@
       --yellow-box-border: #EAB308;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      overscroll-behavior: none;
-      touch-action: manipulation;
+      width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+      overscroll-behavior: none; touch-action: manipulation;
       background-color: #1D1E38;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.45;
-      color: var(--text-main);
+      font-size: 16px; line-height: 1.45; color: var(--text-main);
     }
 
     #stage {
-      position: relative;
-      width: 1280px;
-      height: 720px;
-      transform-origin: center center;
-      background-color: var(--bg-canvas);
-      border-radius: 16px;
-      overflow: hidden;
+      position: relative; width: 1280px; height: 720px; transform-origin: center center;
+      background-color: var(--bg-canvas); border-radius: 16px; overflow: hidden;
       box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
 
     #stage.reduce-fx .bg-float,
-    #stage.reduce-fx .pulse-hint {
-      animation: none !important;
-    }
+    #stage.reduce-fx .pulse-hint { animation: none !important; }
 
     .app-shell {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      padding: 10px 18px 50px 0;
-      gap: 12px;
-      overflow: hidden;
+      display: flex; width: 100%; height: 100%;
+      padding: 10px 18px 50px 0; gap: 12px; overflow: hidden;
     }
 
-    /* Thanh điều hướng trái 4 Tab U-D-S-C */
     .nav-rail {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-top: 8px;
-      z-index: 45;
+      flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px; padding-top: 8px; z-index: 45;
     }
 
     .nav-btn {
-      width: 52px;
-      height: 54px;
-      border: 1.5px solid var(--accent-mid);
-      border-left: 0;
-      border-radius: 0 14px 14px 0;
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 52px; height: 54px;
+      border: 1.5px solid var(--accent-mid); border-left: 0; border-radius: 0 14px 14px 0;
+      background: var(--surface); color: var(--text-secondary);
+      font-family: inherit; font-size: 20px; font-weight: 800; cursor: pointer;
       box-shadow: 0 3px 10px rgba(38, 39, 84, 0.12);
       transition: transform 0.16s ease, background-color 0.16s ease, width 0.16s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
     }
+    .nav-btn:hover { background: var(--accent-subtle); color: var(--brand-primary-deep); transform: translateX(3px); }
+    .nav-btn.active { width: 62px; background: var(--brand-primary); color: #FFFFFF; border-color: var(--brand-primary-dark); box-shadow: 0 4px 12px rgba(91, 92, 168, 0.45); }
+    .nav-btn.done:not(.active) { background: var(--accent-soft); color: var(--brand-primary-deep); border-color: var(--accent-mid); }
 
-    .nav-btn:hover {
-      background: var(--accent-subtle);
-      color: var(--brand-primary-deep);
-      transform: translateX(3px);
-    }
-
-    .nav-btn.active {
-      width: 62px;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      border-color: var(--brand-primary-dark);
-      box-shadow: 0 4px 12px rgba(91, 92, 168, 0.45);
-    }
-
-    .nav-btn.done:not(.active) {
-      background: var(--accent-soft);
-      color: var(--brand-primary-deep);
-      border-color: var(--accent-mid);
-    }
-
-    .stage-container {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .top-header-bar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--surface);
-      border: 1.5px solid var(--accent-mid);
-      border-radius: 16px;
-      padding: 5px 18px;
-      box-shadow: 0 3px 12px rgba(38, 39, 84, 0.08);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .top-header-bar::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--brand-gradient);
-    }
-
-    .brand-box { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .brand-logo-img { height: 46px; width: auto; object-fit: contain; display: block; }
-    .brand-fallback-badge {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 12px;
-      background: var(--brand-gradient);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .brand-divider { width: 1.5px; height: 26px; background: var(--accent-mid); }
-    .problem-title-area { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
-    .problem-text { font-size: 19px; font-weight: 800; color: var(--text-main); }
-    .problem-tag {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 8px;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 800;
-      margin-right: 8px;
-    }
-
-    .stage-pill-info {
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent-mid);
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--brand-primary-deep);
-      white-space: nowrap;
-    }
-
+    .stage-container { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
     .panel { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 8px; }
     .panel.active { display: flex; }
 
-    /* Phân số đứng 100% chuẩn Toán 6 (không vẽ hộp nền che gạch ngang) */
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      font-weight: 800;
-      line-height: 1.08;
-    }
-    .frac .num {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0 6px 2px; border-bottom: 2.3px solid currentColor; min-width: 22px; text-align: center;
-    }
-    .frac .den {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 2px 6px 0; min-width: 22px; text-align: center;
-    }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-weight: 800; line-height: 1.08; }
+    .frac .num { display: inline-flex; align-items: center; justify-content: center; padding: 0 6px 2px; border-bottom: 2.3px solid currentColor; min-width: 22px; text-align: center; }
+    .frac .den { display: inline-flex; align-items: center; justify-content: center; padding: 2px 6px 0; min-width: 22px; text-align: center; }
     .frac.sm { font-size: 14.5px; }
     .frac.sm .num { padding: 0 4px 1px; border-bottom-width: 2px; min-width: 18px; }
     .frac.sm .den { padding: 1px 4px 0; min-width: 18px; }
@@ -254,7 +107,6 @@
     .frac.xs .den { padding: 1px 3px 0; min-width: 15px; }
 
     .math-var { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
-
     .cc-purple { color: var(--math-purple) !important; background: transparent !important; }
     .cc-blue { color: var(--math-blue) !important; background: transparent !important; }
     .cc-coral { color: var(--math-coral) !important; background: transparent !important; }
@@ -266,35 +118,6 @@
     .hl-phrase-coral { color: var(--math-coral); text-decoration: underline; text-decoration-thickness: 2.6px; text-underline-offset: 4px; }
     .hl-phrase-a { color: var(--math-a); text-decoration: underline; text-decoration-thickness: 2.6px; text-underline-offset: 4px; }
     .hl-phrase-b { color: var(--math-b); text-decoration: underline; text-decoration-thickness: 2.6px; text-underline-offset: 4px; }
-
-    /* Thanh câu hỏi dẫn dắt cố định chiều cao (Zero Layout Shift) */
-    .guide-strip {
-      flex: 0 0 68px; height: 68px;
-      background: var(--surface);
-      border: 1.5px solid var(--accent-mid);
-      border-radius: 16px;
-      padding: 5px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 3px 10px rgba(38, 39, 84, 0.06);
-      z-index: 15;
-    }
-    .guide-q-content { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
-    .guide-q-title { font-size: 16.5px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
-    .guide-q-ans {
-      visibility: hidden; opacity: 0; min-height: 24px;
-      font-size: 13.5px; font-weight: 700; color: var(--brand-primary-deep);
-      background: var(--accent-soft); border: 1px solid var(--accent-mid);
-      padding: 1px 11px; border-radius: 9px; align-self: flex-start;
-      display: inline-flex; align-items: center; gap: 5px; transition: opacity 0.2s ease;
-    }
-    .guide-q-ans.visible { visibility: visible; opacity: 1; }
-
-    .guide-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .step-badge {
-      padding: 4px 11px; border-radius: 999px;
-      background: var(--accent-soft); border: 1.5px solid var(--accent-mid);
-      color: var(--brand-primary-deep); font-size: 13.5px; font-weight: 800; white-space: nowrap;
-    }
 
     .ctrl-btn {
       min-width: 38px; height: 34px; padding: 0 12px; border-radius: 11px;
@@ -314,7 +137,7 @@
       position: relative; overflow: hidden; display: flex; flex-direction: column;
     }
     .scenic-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .stage-foreground { position: relative; z-index: 5; flex: 1; min-height: 0; padding: 10px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .stage-foreground { position: relative; z-index: 5; flex: 1; min-height: 0; padding: 12px 20px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 
     @keyframes floatSlow { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
     @keyframes pulseOutline { 0%, 100% { box-shadow: 0 0 0 0 rgba(91, 92, 168, 0.38); } 50% { box-shadow: 0 0 0 5px rgba(91, 92, 168, 0.2); } }
@@ -322,30 +145,62 @@
     .pulse-hint { animation: pulseOutline 1.6s ease-in-out infinite; }
 
     .pinned-word-problem {
-      flex: 0 0 auto; width: 100%; background: #FFFFFF; border: 1.5px solid var(--accent-mid);
-      border-radius: 13px; padding: 6px 16px; font-size: 15.5px; font-weight: 800; color: var(--text-main);
-      line-height: 1.38; text-align: center;
+      flex: 0 0 auto; width: 100%; background: transparent; border: none; border-radius: 0;
+      padding: 2px 10px; font-size: 17px; font-weight: 800; color: var(--text-main);
+      line-height: 1.4; text-align: center;
     }
 
-    /* === [MODULE U - CSS] COPY_START === */
+    /* === [MODULE U - CSS] MINIMALIST + LEFT POPUP + ORANGE BUTTON === */
+    #panel-U { cursor: pointer; }
+    .u-minimal-stage {
+      flex: 1; min-height: 0; border-radius: 26px; border: 2px solid var(--accent-mid);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FBF0DF 100%);
+      box-shadow: 0 8px 24px rgba(38, 39, 84, 0.1);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      padding: 20px 26px 18px; gap: 12px;
+    }
+    .u-minimal-foreground {
+      position: relative; z-index: 5; flex: 1; min-height: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+    }
     .u-problem-card {
-      width: 100%; background: #FFFFFF; border: 2px solid var(--accent-mid); border-radius: 16px;
-      padding: 10px 20px; font-size: 17.5px; font-weight: 800; color: var(--text-main); line-height: 1.46;
-      box-shadow: 0 4px 14px rgba(38, 39, 84, 0.08); text-align: left;
+      width: 100%; max-width: 1060px; background: #FFFFFF; border: 2px solid var(--accent-mid); border-radius: 22px;
+      padding: 16px 28px; font-size: 20.5px; font-weight: 800; color: var(--text-main); line-height: 1.5;
+      box-shadow: 0 6px 18px rgba(38, 39, 84, 0.08); text-align: center;
     }
     .u-visual-board {
-      flex: 1; min-height: 0; width: 100%; background: #FFFFFF; border: 1.5px solid var(--accent-mid);
-      border-radius: 18px; padding: 6px 14px; display: flex; align-items: center; justify-content: center; position: relative;
+      flex: 1; min-height: 0; width: 100%; background: transparent; border: none; padding: 0;
+      display: flex; align-items: center; justify-content: center; position: relative;
     }
-    .u-diagram-svg { width: 100%; max-width: 960px; height: 100%; max-height: 290px; display: block; }
+    .u-diagram-svg { width: 100%; max-width: 960px; height: 100%; max-height: 320px; display: block; }
     .u-anim-group { visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease; }
     .u-anim-group.shown { visibility: visible; opacity: 1; transform: translateY(0); }
 
-    .u-bottom-try-bar {
-      flex: 0 0 54px; height: 54px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px;
-      visibility: hidden; opacity: 0; transition: opacity 0.22s ease;
+    .u-click-pill {
+      position: absolute; left: 6px; top: 12px; z-index: 18; max-width: 260px;
+      display: inline-flex; align-items: center; text-align: left;
+      background: rgba(255, 255, 255, 0.96); border: 2px solid var(--accent-mid);
+      border-left: 5px solid var(--brand-primary); border-radius: 16px;
+      padding: 12px 16px; box-shadow: 0 8px 22px rgba(38, 39, 84, 0.14);
+      font-size: 16.5px; font-weight: 800; line-height: 1.4; color: var(--text-main);
+      user-select: none; animation: uPopupIn 0.25s ease-out;
     }
-    .u-bottom-try-bar.visible { visibility: visible; opacity: 1; }
+    @keyframes uPopupIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .u-corner-try-btn {
+      position: absolute; right: 22px; bottom: 20px; z-index: 20;
+      height: 44px; padding: 0 22px; border: none; border-radius: 999px;
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.36);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .u-corner-try-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(234, 88, 12, 0.46); }
+    .u-corner-try-btn.hidden { display: none; }
+
+    .u-bottom-area { flex: 0 0 auto; width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .u-bottom-try-bar { width: 100%; display: none; align-items: center; justify-content: center; gap: 14px; cursor: default; }
+    .u-bottom-try-bar.visible { display: flex; }
     .u-try-pill {
       padding: 5px 15px; border-radius: 999px; background: var(--accent-soft);
       border: 2px solid var(--brand-primary); color: var(--brand-primary-deep); font-size: 15px; font-weight: 800;
@@ -353,7 +208,7 @@
     .u-ds-card {
       position: relative; display: inline-flex; align-items: center; gap: 10px;
       padding: 5px 16px; border-radius: 14px; background: #FFFFFF; border: 2px solid var(--accent-mid);
-      font-size: 16px; font-weight: 800;
+      font-size: 16px; font-weight: 800; cursor: default;
     }
     .u-int-box-btn {
       min-width: 64px; height: 34px; padding: 0 8px;
@@ -368,30 +223,10 @@
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24); width: 264px;
     }
     .u-kp-popover.open { display: flex; }
-    /* === [MODULE U - CSS] COPY_END === */
 
-    /* ==================== Ô NHẬP & BÀN PHÍM NỔI KIỂU CASIO ==================== */
-    .int-box-btn {
-      min-width: 56px; height: 34px; padding: 0 10px;
-      border: 2.5px solid var(--yellow-box-border); border-radius: 9px; background: var(--yellow-box-bg);
-      color: var(--text-main); font-size: 16.5px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .slot-active { border-color: var(--brand-primary) !important; box-shadow: 0 0 0 3px rgba(91, 92, 168, 0.34); }
     .slot-valid { border-color: var(--success-green) !important; background: var(--success-soft) !important; color: var(--success-green-dark) !important; }
     .slot-invalid { border-color: var(--error-red) !important; background: var(--error-soft) !important; color: var(--error-red-dark) !important; }
 
-    .floating-keypad {
-      position: absolute; left: 500px; top: 190px; z-index: 330; display: none; flex-direction: column; gap: 6px;
-      padding: 10px; border-radius: 16px; background: #FFFFFF; border: 2.5px solid var(--brand-primary);
-      box-shadow: 0 14px 36px rgba(38, 39, 84, 0.3); width: 288px; user-select: none;
-    }
-    .floating-keypad.open { display: flex; }
-    .fk-drag-handle {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 4px 8px; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent-mid);
-      cursor: move; touch-action: none; font-size: 12.5px; font-weight: 800; color: var(--brand-primary-deep);
-    }
     .kp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
     .kp-key {
       height: 34px; border-radius: 8px; border: 1.5px solid var(--accent-mid); background: var(--surface-soft);
@@ -399,160 +234,176 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .kp-key:hover { background: var(--accent-soft); border-color: var(--brand-primary); }
-    .kp-frac-icon { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; font-size: 11px; font-weight: 900; }
-    .kp-frac-icon span:first-child { border-bottom: 1.8px solid currentColor; padding: 0 3px 1px; }
-    .kp-frac-icon span:last-child { padding: 1px 3px 0; }
 
-    /* ==================== SƠ ĐỒ THANH 7 PHẦN (D & S) ==================== */
-    .real-drag-bar {
-      width: 170px; height: 30px; border-radius: 8px; border: 2.5px solid var(--brand-primary-deep);
-      background: linear-gradient(180deg, #A9B4E8 0%, #7C82C9 100%);
-      color: var(--brand-primary-deep); font-size: 13.5px; font-weight: 900;
-      display: inline-flex; align-items: center; justify-content: center; cursor: grab; user-select: none;
+    .scratch-btn { height: 28px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--accent-mid); background: var(--surface-soft); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+    /* === SHARED BAR TEMPLATE (D & S) === */
+    .d-intro-draw-view { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .d-intro-draw-btn {
+      padding: 18px 46px; border-radius: 999px; border: 3px solid #FFFFFF;
+      background: linear-gradient(135deg, #7C82C9 0%, #5B5CA8 100%);
+      color: #FFFFFF; font-family: inherit; font-size: 32px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 12px 30px rgba(38, 39, 84, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .bar-track-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 2px 20px; }
-    .bar-top-label { min-height: 38px; width: 820px; position: relative; font-size: 13px; font-weight: 800; color: var(--brand-primary-deep); display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
-    .bar-drop-slot {
-      width: 820px; height: 44px; border-radius: 10px; border: 2.5px dashed var(--accent-mid);
-      background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; overflow: hidden;
+    .d-intro-draw-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 36px rgba(38, 39, 84, 0.36); }
+
+    .d-template-workspace { flex: 1; min-height: 0; display: none; flex-direction: column; justify-content: space-between; gap: 8px; padding: 2px 8px 4px; }
+    .d-template-workspace.active { display: flex; }
+
+    .d-tpl-top-row { display: flex; align-items: center; justify-content: center; gap: 22px; padding-top: 2px; }
+    .d-tpl-bar-col { display: flex; flex-direction: column; align-items: center; width: 790px; max-width: 78%; position: relative; }
+    .d-tpl-bracket-label { font-size: 19px; font-weight: 900; color: var(--math-a); line-height: 1.1; margin-bottom: 2px; cursor: pointer; }
+    .d-tpl-bracket-svg { width: 100%; height: 14px; display: block; }
+
+    .d-tpl-teal-bar {
+      width: 100%; height: 44px; border-radius: 8px; border: 3px solid #FFFFFF;
+      background: linear-gradient(180deg, #2DD4BF 0%, #14B8A6 100%);
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.28);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
-    .bar-drop-slot.placed { border: 2.5px solid var(--brand-primary-deep); background: #FFFFFF; }
-    .bar-bottom-label { height: 34px; width: 820px; position: relative; font-size: 13px; font-weight: 800; color: var(--math-coral); display: flex; align-items: flex-start; justify-content: flex-end; }
-    .bar-brace-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; line-height: 1.05; }
     .bar-seven-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(7, 1fr); }
-    .bar-cell {
-      height: 100%; border-right: 2px solid var(--brand-primary-deep); background: #FFFFFF;
-      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900;
-      color: var(--text-main); cursor: pointer; user-select: none; transition: background-color 0.16s ease;
+    .d-tpl-teal-bar .bar-cell {
+      height: 100%; background: rgba(255, 255, 255, 0.14); border-right: 2.5px solid #FFFFFF;
+      color: #FFFFFF; font-size: 15.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
+      transition: background-color 0.16s ease;
     }
-    .bar-cell:last-child { border-right: none; }
-    .bar-cell:hover { background: var(--accent-subtle); }
-    .bar-cell.shaded-debt { background: #DBEAFE; color: #1D4ED8; }
-    .bar-cell.shaded-paid { background: #FEE2E2; color: #991B1B; box-shadow: inset 0 0 0 2px #DC2626; }
+    .d-tpl-teal-bar .bar-cell:last-child { border-right: none; }
+    .d-tpl-teal-bar .bar-cell:hover { background: rgba(255, 255, 255, 0.28); }
+    .d-tpl-teal-bar .bar-cell.shaded-debt { background: #3B82F6; color: #FFFFFF; }
+    .d-tpl-teal-bar .bar-cell.shaded-paid { background: #EF4444; color: #FFFFFF; box-shadow: inset 0 0 0 2px #FEE2E2; }
 
-    /* ==================== TAB D: DISCOVER (13 NHỊP) ==================== */
-    .d-bar-card {
-      flex: 0 0 186px; height: 186px; width: 100%; background: #FFFFFF;
-      border: 1.5px solid var(--accent-mid); border-radius: 16px; padding: 6px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; position: relative;
-    }
-    .d-bar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
-    .d-action-cluster { display: flex; align-items: center; gap: 10px; }
-    .d-div-box {
-      display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 10px;
-      background: var(--accent-subtle); border: 1.5px solid var(--brand-primary);
-      font-size: 14px; font-weight: 800; color: var(--brand-primary-deep);
-    }
-    .d-mini-num-in {
-      width: 42px; height: 26px; border: 2px solid var(--brand-primary); border-radius: 7px;
-      background: #FFFFFF; font-family: inherit; font-size: 14.5px; font-weight: 800; text-align: center; outline: none;
-    }
-    .d-hint-popover {
-      position: absolute; top: 40px; right: 14px; width: 300px; background: #FFFBEB; border: 2px solid #F59E0B;
-      border-radius: 14px; padding: 8px 12px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-      z-index: 40; visibility: hidden; opacity: 0; transition: opacity 0.2s ease; font-size: 13px; font-weight: 700; color: #78350F;
-    }
-    .d-hint-popover.open { visibility: visible; opacity: 1; }
+    .d-tpl-bottom-labels { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; min-height: 36px; margin-top: 2px; font-size: 13px; font-weight: 800; }
 
-    .d-solutions-grid {
-      flex: 1; min-height: 0; width: 100%; display: grid;
-      grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 42px; gap: 8px 10px;
+    .d-tpl-cut-box { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
+    .d-tpl-cut-input-wrap {
+      width: 64px; height: 40px; border-radius: 12px; border: 3px solid var(--accent-mid);
+      background: #FFFFFF; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(38, 39, 84, 0.12);
     }
-    .d-sol-card {
-      visibility: hidden; opacity: 0; transform: translateY(8px);
-      background: #FFFFFF; border: 1.5px solid var(--accent-mid); border-left: 5px solid var(--brand-primary);
-      border-radius: 14px; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+    .d-tpl-cut-input { width: 100%; height: 100%; border: none; background: transparent; text-align: center; font-family: inherit; font-size: 19px; font-weight: 900; color: var(--brand-primary-deep); outline: none; }
+    .d-tpl-scissors-btn {
+      width: 52px; height: 42px; border-radius: 13px; border: 2px solid #FFFFFF;
+      background: linear-gradient(180deg, #93C5FD 0%, #60A5FA 100%);
+      color: #FFFFFF; font-size: 22px; display: flex; align-items: center; justify-content: center;
+      cursor: grab; user-select: none; touch-action: none;
+      box-shadow: 0 6px 14px rgba(59, 130, 246, 0.3); transition: transform 0.14s ease;
     }
-    .d-sol-card.card-a { border-left-color: var(--math-a); background: var(--math-a-soft); border-color: var(--math-a-border); }
-    .d-sol-card.card-b { border-left-color: var(--math-b); background: var(--math-b-soft); border-color: var(--math-b-border); }
-    .d-sol-card.shown { visibility: visible; opacity: 1; transform: translateY(0); }
-    .d-sol-sentence { font-size: 14.5px; font-weight: 800; color: var(--brand-primary-deep); }
-    .d-sol-card.card-a .d-sol-sentence { color: var(--math-a); }
-    .d-sol-card.card-b .d-sol-sentence { color: var(--math-b); }
-    .d-eq-row { display: flex; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 800; color: var(--text-main); flex-wrap: wrap; }
-    .d-final-ds-bar {
-      grid-column: 1 / -1; visibility: hidden; opacity: 0;
-      background: var(--success-soft); border: 1.5px solid #86EFAC; border-radius: 12px; padding: 0 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 16px; font-weight: 800; color: var(--success-green-dark); transition: opacity 0.25s ease;
-    }
-    .d-final-ds-bar.shown { visibility: visible; opacity: 1; }
+    .d-tpl-scissors-btn:hover { transform: scale(1.08); }
+    .d-tpl-scissors-btn:active { cursor: grabbing; }
 
-    .rule-note-card {
-      background: #FEFCE8; border: 2px solid #FDE047; border-left: 6px solid #EAB308;
-      border-radius: 14px; padding: 10px 16px; color: var(--text-main); display: flex; flex-direction: column; gap: 4px;
+    .d-cut-sweep-bar { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    .d-cut-blade {
+      position: absolute; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, #F97316, #DC2626);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.85); transform: translateX(-50%);
+      animation: dCutBladeSweep 0.65s ease-out forwards;
     }
-    .rule-note-title { font-size: 15.5px; font-weight: 800; color: #854D0E; }
-    .rule-note-body { font-size: 15.5px; font-weight: 700; color: var(--text-main); line-height: 1.45; }
+    @keyframes dCutBladeSweep { 0% { left: 0%; opacity: 1; } 90% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+    .d-cut-split-line {
+      position: absolute; top: 0; bottom: 0; width: 2.5px; background: #FFFFFF;
+      transform: scaleY(0); transform-origin: top center; animation: dCutLineGrow 0.22s ease-out forwards;
+    }
+    @keyframes dCutLineGrow { from { transform: scaleY(0); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+    .d-live-cutter { position: absolute; top: -6px; bottom: -6px; width: 3px; background: #EA580C; box-shadow: 0 0 8px rgba(234, 88, 12, 0.7); pointer-events: none; z-index: 15; }
 
-    /* === [MODULE S - CSS] COPY_START === */
-    .s-bar-zone {
-      flex: 0 0 156px; height: 156px; width: 100%; background: #FFFFFF;
-      border: 1.5px solid var(--accent-mid); border-radius: 16px; padding: 4px 14px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .s-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
-    .s-bottom-panel {
-      flex: 1; min-height: 0; width: 100%; background: #FFFFFF;
-      border: 1.5px solid var(--accent-mid); border-radius: 16px; padding: 8px 14px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-    }
-    .s-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 5px; border-bottom: 1.5px solid var(--accent-soft); }
-    .s-mode-tabs { display: inline-flex; gap: 8px; }
-    .s-mode-btn {
-      height: 29px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--accent-mid);
-      background: var(--accent-subtle); color: var(--brand-primary-deep); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-    }
-    .s-mode-btn.active { background: var(--brand-primary); border-color: var(--brand-primary-dark); color: #FFFFFF; }
+    .bar-brace-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; line-height: 1.05; }
 
-    .s-work-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 12px; align-items: stretch; }
-    .s-pool-pane {
-      background: var(--bg-canvas); border: 1.5px solid var(--accent-mid); border-radius: 12px;
-      padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+    /* Centered solution rows (Part D) */
+    .d-tpl-middle-row { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+    .d-tpl-eq-list { display: flex; flex-direction: column; gap: 9px; align-items: center; width: 100%; max-width: 820px; }
+    .d-tpl-eq-row-wrap {
+      display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%;
+      background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--accent-soft); border-radius: 14px; padding: 7px 18px;
     }
-    .s-pool-list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
-    .s-stmt-card {
-      padding: 5px 9px; border-radius: 9px; border: 2px solid var(--accent-mid); background: #FFFFFF;
-      color: var(--text-main); font-size: 13px; font-weight: 800; cursor: grab; user-select: none;
-    }
-    .s-stmt-card:hover { border-color: var(--brand-primary); }
-    .s-stmt-card.selected { border-color: var(--brand-primary); background: var(--accent-soft); }
-    .s-stmt-card.used { opacity: 0.35; pointer-events: none; }
+    .d-tpl-eq-row-wrap.row-a { border-left: 5px solid var(--math-a); background: var(--math-a-soft); }
+    .d-tpl-eq-row-wrap.row-b { border-left: 5px solid var(--math-b); background: var(--math-b-soft); }
+    .d-tpl-sol-label { flex: 0 0 280px; font-size: 16px; font-weight: 800; color: var(--brand-primary-deep); text-align: left; line-height: 1.3; }
+    .d-tpl-eq-row-wrap.row-a .d-tpl-sol-label { color: var(--math-a); }
+    .d-tpl-eq-row-wrap.row-b .d-tpl-sol-label { color: var(--math-b); }
+    .d-tpl-eq-line { display: flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 900; color: var(--brand-primary-deep); flex-wrap: nowrap; }
 
-    .s-lines-pane { display: flex; flex-direction: column; justify-content: center; gap: 7px; }
-    .s-sol-slot-box {
-      background: var(--accent-subtle); border: 1.5px dashed var(--accent-mid); border-radius: 11px;
-      padding: 6px 10px; display: flex; flex-direction: column; gap: 5px; cursor: pointer;
+    .d-tpl-in {
+      height: 36px; border-radius: 9px; border: 2.5px solid var(--accent-mid);
+      background: #FFFFFF; color: var(--text-main); font-family: inherit; font-size: 16.5px; font-weight: 900;
+      text-align: center; outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
-    .s-sol-slot-box.filled-ok { border-style: solid; border-color: var(--success-green); background: var(--success-soft); cursor: default; }
-    .s-sol-slot-head { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 800; }
-    .s-eq-input-row { display: flex; align-items: center; gap: 6px; }
-    .s-free-expr-in {
-      flex: 1; min-height: 36px; border: 2px solid var(--text-main); border-radius: 8px; background: #FFFFFF;
-      padding: 3px 8px; font-size: 15px; font-weight: 700; color: var(--text-main);
-      display: flex; align-items: center; flex-wrap: wrap; gap: 3px; cursor: text; outline: none;
+    .d-tpl-in:focus { border-color: var(--brand-primary-dark); box-shadow: 0 0 0 3px rgba(91, 92, 168, 0.28); }
+    .d-tpl-in.sm { width: 54px; }
+    .d-tpl-in.md { width: 82px; }
+    .d-tpl-in.lg { width: 118px; }
+    .d-tpl-in.ok { border-color: var(--success-green); background: var(--success-soft); color: var(--success-green-dark); }
+    .d-tpl-in.err { border-color: var(--error-red); background: var(--error-soft); color: var(--error-red-dark); }
+
+    .d-tpl-bottom-row { display: flex; align-items: center; justify-content: center; position: relative; padding: 2px 16px 4px; min-height: 54px; }
+    .d-tpl-ds-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 20px;
+      border-radius: 999px; border: 3px solid #FDBA74; background: #FFEDD5;
+      color: #9A3412; font-size: 18px; font-weight: 900;
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.16);
     }
-    .s-free-expr-in.active-box { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(91, 92, 168, 0.28); }
+    .d-tpl-actions-right { position: absolute; right: 10px; bottom: 2px; display: flex; align-items: center; gap: 10px; }
+    .d-tpl-check-btn {
+      width: 64px; height: 46px; border-radius: 15px; border: 3px solid #FFFFFF;
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      color: #FFFFFF; font-size: 24px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.34);
+      display: inline-flex; align-items: center; justify-content: center; transition: transform 0.14s ease;
+    }
+    .d-tpl-check-btn:hover { transform: translateY(-2px); }
+    .d-tpl-ext-btn {
+      display: none; height: 42px; padding: 0 16px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #7C82C9 0%, #5B5CA8 100%);
+      color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 14px rgba(91, 92, 168, 0.32);
+    }
+    .d-tpl-ext-btn.shown { display: inline-flex; align-items: center; gap: 6px; }
+    .d-tpl-feedback { position: absolute; left: 8px; bottom: 12px; max-width: 310px; font-size: 14px; font-weight: 800; min-height: 20px; text-align: left; }
+
+    /* === PART S: CHOOSE CÁCH 1 OR CÁCH 2 === */
+    .s-method-tabs { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .s-method-tab {
+      height: 33px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--accent-mid);
+      background: #FFFFFF; color: var(--brand-primary-deep); font-family: inherit; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .s-method-tab:hover { background: var(--accent-subtle); border-color: var(--brand-primary); }
+    .s-method-tab.active { background: var(--brand-primary); border-color: var(--brand-primary-dark); color: #FFFFFF; box-shadow: 0 4px 12px rgba(91, 92, 168, 0.35); }
+
+    #panel-S .d-tpl-middle-row {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: stretch; padding: 0 4px;
+    }
+    .s-method-card {
+      background: rgba(255, 255, 255, 0.86); border: 2px solid var(--accent-soft); border-radius: 18px;
+      padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+      cursor: pointer; transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .s-method-card.active { border-color: var(--brand-primary); box-shadow: 0 8px 22px rgba(91, 92, 168, 0.22); opacity: 1; }
+    .s-method-card:not(.active) { opacity: 0.55; }
+    .s-method-card:not(.active):hover { opacity: 0.82; }
+    .s-card-title-row { display: flex; align-items: center; justify-content: space-between; font-size: 15.5px; font-weight: 900; color: var(--brand-primary-deep); }
+    .s-selected-badge { font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--brand-primary); color: #FFFFFF; display: none; }
+    .s-method-card.active .s-selected-badge { display: inline-flex; }
+
+    #panel-S .d-tpl-eq-list { max-width: none; width: 100%; gap: 7px; }
+    #panel-S .d-tpl-eq-row-wrap { padding: 5px 12px; gap: 8px; }
+    #panel-S .d-tpl-sol-label { flex: 0 0 210px; font-size: 14px; }
+    #panel-S .d-tpl-eq-line { font-size: 15.5px; gap: 5px; }
+    #panel-S .d-tpl-in.sm { width: 46px; height: 32px; font-size: 15px; }
+    #panel-S .d-tpl-in.md { width: 68px; height: 32px; font-size: 15px; }
+    #panel-S .d-tpl-in.lg { width: 92px; height: 32px; font-size: 15px; }
+
+    .s-ext-box { background: var(--accent-subtle); border: 1.5px solid var(--accent-mid); border-radius: 12px; padding: 8px 12px; font-size: 14.5px; font-weight: 800; color: var(--text-main); }
+    .s-ext-eq-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 15.5px; font-weight: 800; color: var(--text-main); }
     .s-casio-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
-    .s-casio-part {
-      min-width: 24px; height: 18px; padding: 0 3px; border: 1.5px solid var(--accent-mid); border-radius: 4px;
-      background: #F8FAFC; font-size: 12px; font-weight: 800; text-align: center; line-height: 16px; cursor: pointer;
-    }
-    .s-casio-part.active-part { border-color: var(--brand-primary); background: var(--accent-soft); }
-    .s-casio-bar { width: 100%; height: 2px; background: var(--text-main); margin: 1px 0; }
-    .s-yellow-ans-wrap {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 76px; height: 36px;
-      border: 2.5px solid var(--yellow-box-border); border-radius: 8px; background: var(--yellow-box-bg);
-      padding: 0 6px; font-size: 16px; font-weight: 800; color: var(--text-main); cursor: pointer;
-    }
-    .s-yellow-ans-wrap.active-box { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(91, 92, 168, 0.28); }
-    .s-yellow-ans-wrap.valid { border-color: var(--success-green); background: var(--success-soft); color: var(--success-green-dark); }
-    .s-yellow-ans-wrap.invalid { border-color: var(--error-red); background: var(--error-soft); color: var(--error-red-dark); }
-    .s-footer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    /* === [MODULE S - CSS] COPY_END === */
+    .s-casio-bar { width: 100%; height: 2px; background: var(--text-main); margin: 3px 0; }
 
-    /* ==================== TAB C: CHECK ==================== */
+    .rule-note-card { background: #FEFCE8; border: 2px solid #FDE047; border-left: 6px solid #EAB308; border-radius: 14px; padding: 9px 14px; color: var(--text-main); display: flex; flex-direction: column; gap: 3px; }
+    .rule-note-title { font-size: 14.5px; font-weight: 800; color: #854D0E; }
+    .rule-note-body { font-size: 14.5px; font-weight: 700; color: var(--text-main); line-height: 1.42; }
+
+    /* === PANEL C: CHECK === */
     .c-checklist-stack { width: 100%; flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr auto auto auto; gap: 7px; }
     .c-check-item {
       visibility: hidden; opacity: 0; border: 1.5px solid var(--accent-mid); border-radius: 14px;
@@ -564,7 +415,7 @@
     .c-compare-grid { flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; align-items: center; }
     .c-mini-bar-card { background: var(--bg-canvas); border: 1.5px solid var(--accent-mid); border-radius: 12px; padding: 6px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
     .c-mini-bar-wrap { width: 100%; max-width: 460px; display: flex; flex-direction: column; align-items: flex-end; }
-    .c-mini-bar { width: 100%; height: 26px; border: 2px solid var(--brand-primary-deep); border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: repeat(7, 1fr); background: #FFFFFF; }
+    .c-mini-bar { width: 100%; height: 28px; border: 2px solid var(--brand-primary-deep); border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: repeat(7, 1fr); background: #FFFFFF; }
     .c-mini-cell { height: 100%; border-right: 1.5px solid var(--brand-primary-deep); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
     .c-mini-cell:last-child { border-right: none; }
     .c-mini-cell.hi-debt { background: #DBEAFE; color: #1D4ED8; }
@@ -594,17 +445,35 @@
     }
     .c-summary-banner.visible { visibility: visible; opacity: 1; }
 
+    /* === PANEL R: REVIEW METHOD (CLICK-TO-REVEAL, 2 METHODS SPREAD OUT) === */
+    #panel-R { cursor: pointer; }
+    .r-bar-banner {
+      background: #FFFFFF; border: 2px solid var(--accent-mid); border-radius: 18px;
+      padding: 10px 26px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      box-shadow: 0 6px 18px rgba(38, 39, 84, 0.08); width: 100%; max-width: 840px; align-self: center;
+    }
+    .r-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; padding: 2px 6px; }
+    .r-card {
+      background: #FFFFFF; border: 2px solid var(--accent-mid); border-radius: 20px;
+      padding: 16px 20px; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+      box-shadow: 0 6px 20px rgba(38, 39, 84, 0.08);
+    }
+    .r-card-title { font-size: 18.5px; font-weight: 900; color: var(--brand-primary-deep); display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 7px; }
+    .r-num-pill { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-primary); color: #FFFFFF; font-size: 15px; font-weight: 900; flex-shrink: 0; }
+    .r-step-list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .r-step-item { background: var(--accent-subtle); border: 1.5px solid var(--accent-soft); border-left: 5px solid var(--brand-primary); border-radius: 13px; padding: 9px 14px; font-size: 15.5px; font-weight: 700; color: var(--text-main); line-height: 1.48; }
+    .r-reveal { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity 0.28s ease, transform 0.28s ease; }
+    .r-reveal.shown { opacity: 1; transform: translateY(0); visibility: visible; }
+    .r-bottom-row { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; }
+    .r-click-hint { font-size: 14px; font-weight: 700; color: var(--text-secondary); opacity: 0.85; }
+
     /* Modals & Dock */
     .modal-overlay { position: absolute; inset: 0; background: rgba(24, 25, 51, 0.6); z-index: 150; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-overlay.open { display: flex; }
-    .scratch-btn { height: 28px; padding: 0 10px; border-radius: 8px; border: 1.5px solid var(--accent-mid); background: var(--surface-soft); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .pin-modal-card { width: 100%; max-width: 580px; background: #FFFFFF; border: 2px solid var(--accent-mid); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
-    .ext-step-box {
-      visibility: hidden; opacity: 0; transform: translateY(6px);
-      background: var(--accent-subtle); border: 1.5px solid var(--accent-mid); border-radius: 12px;
-      padding: 10px 14px; font-size: 17px; font-weight: 800; transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+    .ext-step-box { visibility: hidden; opacity: 0; transform: translateY(6px); background: var(--accent-subtle); border: 1.5px solid var(--accent-mid); border-radius: 12px; padding: 10px 14px; font-size: 17px; font-weight: 800; transition: opacity 0.25s ease, transform 0.25s ease; }
     .ext-step-box.shown { visibility: visible; opacity: 1; transform: translateY(0); }
+    .step-badge { padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); border: 1.5px solid var(--accent-mid); color: var(--brand-primary-deep); font-size: 13.5px; font-weight: 800; white-space: nowrap; }
     .pin-input { width: 100%; height: 44px; border: 1.5px solid var(--accent-mid); border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; }
 
     .bottom-dock { position: absolute; bottom: 7px; left: 0; right: 0; padding: 0 20px 0 74px; z-index: 60; pointer-events: none; }
@@ -635,40 +504,17 @@
         <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
         <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
         <button class="nav-btn" id="nav-C" onclick="switchTab('C')" title="Check (4)">C</button>
+        <button class="nav-btn" id="nav-R" onclick="switchTab('R')" title="Review (5)">R</button>
       </nav>
 
       <main class="stage-container">
-        <header class="top-header-bar">
-          <div class="brand-box">
-            <img src="[SPARK MATH] NEW LOGO.jpg" alt="Spark Math" class="brand-logo-img"
-                 onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';" />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
-          </div>
-          <div class="brand-divider"></div>
-          <div class="problem-title-area">
-            <div class="problem-text"><span class="problem-tag">TOÁN ĐỐ</span> Tìm một số biết giá trị phân số – Xưởng mộc vay tiền</div>
-            <div class="stage-pill-info" id="stage-subtitle">U · Đọc hiểu</div>
-          </div>
-        </header>
-
-        <!-- === [MODULE U - HTML] COPY_START === -->
+        <!-- === [TAB U: MINIMALIST + LEFT POPUP + ORANGE BUTTON] === -->
         <section id="panel-U" class="panel active" onclick="PartUModule.onStageClick(event)">
-          <div class="guide-strip">
-            <div class="guide-q-content">
-              <div class="guide-q-title" id="u-q-text">1. Đề bài cho gì?</div>
-              <div class="guide-q-ans" id="u-a-text">&nbsp;</div>
-            </div>
-            <div class="guide-controls interactive-zone">
-              <button class="ctrl-btn" onclick="PartUModule.reset()" title="Làm lại">↺</button>
-              <span class="step-badge" id="u-step-badge">1/5</span>
-              <button class="ctrl-btn" id="u-prev-btn" onclick="PartUModule.step(-1)" disabled title="Lùi">◀</button>
-              <button class="ctrl-btn cta-primary" id="u-next-btn" onclick="PartUModule.step(1)" title="Tiếp theo">▶</button>
-            </div>
-          </div>
-
-          <div class="scenic-stage">
+          <div class="u-minimal-stage">
             <div class="scenic-bg-svg" id="u-bg-svg"></div>
-            <div class="stage-foreground">
+            <button type="button" class="u-corner-try-btn interactive-zone" id="u-corner-try-btn" onclick="event.stopPropagation(); PartUModule.jumpToTry()">Hãy thử nhé</button>
+
+            <div class="u-minimal-foreground">
               <div class="u-problem-card">
                 Một chủ xưởng mộc đã vay một khoản tiền để mua nguyên vật liệu mà không bị tính lãi. Một tháng sau khi vay, chủ xưởng đã hoàn trả được một phần khoản vay nên
                 <span id="u-hl-90">số nợ sau tháng thứ nhất còn 90 triệu đồng</span>
@@ -680,10 +526,12 @@
                 </div>
               </div>
 
-              <!-- Chỉ dùng tranh minh họa trực quan (không vẽ sơ đồ thanh ở Phần U) -->
               <div class="u-visual-board">
+                <div class="u-click-pill" id="u-click-pill" style="display:none;">
+                  <span id="u-q-text"></span>
+                </div>
+
                 <svg class="u-diagram-svg" viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Nhịp 2: Khối tiền còn nợ 90 triệu (vẽ NHỎ hơn rõ rệt so với tổng vay) -->
                   <g id="u-vis-90" class="u-anim-group">
                     <rect x="68" y="102" width="166" height="122" rx="16" fill="#EEF0FA" stroke="#5B5CA8" stroke-width="2.5" />
                     <rect x="96" y="144" width="110" height="19" rx="5" fill="#5B5CA8" stroke="#262754" stroke-width="1.6" />
@@ -694,7 +542,6 @@
                     <text x="151" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#3E4066">(sau tháng 1)</text>
                   </g>
 
-                  <!-- Nhịp 3: Nhãn "3/7 của" + Túi tiền tổng số nợ ban đầu (LỚN hơn hẳn để rõ tỉ lệ) -->
                   <g id="u-vis-37" class="u-anim-group">
                     <path d="M 244 162 L 352 162" stroke="#1D4ED8" stroke-width="3.5" stroke-dasharray="7 5" />
                     <polygon points="352,154 368,162 352,170" fill="#1D4ED8" />
@@ -711,7 +558,6 @@
                     <text x="511" y="209" text-anchor="middle" font-size="16" font-weight="800" fill="#5B21B6">Số nợ ban đầu (Tổng đã vay)</text>
                   </g>
 
-                  <!-- Nhịp 4: Hai câu hỏi tách màu riêng biệt a) Tím #6D28D9 | b) Đỏ #DC2626 -->
                   <g id="u-vis-ask" class="u-anim-group">
                     <rect x="668" y="40" width="214" height="84" rx="14" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.5" />
                     <text x="775" y="72" text-anchor="middle" font-size="15.5" font-weight="800" fill="#6D28D9">a) Số tiền đã vay:</text>
@@ -724,181 +570,297 @@
                 </svg>
               </div>
 
-              <div class="u-bottom-try-bar interactive-zone" id="u-try-bar">
-                <span class="u-try-pill">✨ Hãy thử nhé!</span>
-                <div class="u-ds-card" onclick="event.stopPropagation()">
-                  <span class="cc-a">a)</span>
-                  <div id="u-slot-a" class="u-int-box-btn" onclick="PartUModule.openTryKp('a')">?</div>
-                  <span>triệu</span>
-                  <span class="cc-b" style="margin-left:8px;">b)</span>
-                  <div id="u-slot-b" class="u-int-box-btn" onclick="PartUModule.openTryKp('b')">?</div>
-                  <span>triệu</span>
-                  <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkTry()">Kiểm tra</button>
+              <div class="u-bottom-area">
+                <div class="u-bottom-try-bar interactive-zone" id="u-try-bar" onclick="event.stopPropagation()">
+                  <span class="u-try-pill">✨ Hãy thử nhé!</span>
+                  <div class="u-ds-card" onclick="event.stopPropagation()">
+                    <span class="cc-a">a)</span>
+                    <div id="u-slot-a" class="u-int-box-btn" onclick="PartUModule.openTryKp('a')">?</div>
+                    <span>triệu</span>
+                    <span class="cc-b" style="margin-left:8px;">b)</span>
+                    <div id="u-slot-b" class="u-int-box-btn" onclick="PartUModule.openTryKp('b')">?</div>
+                    <span>triệu</span>
+                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkTry()">Kiểm tra</button>
 
-                  <div class="u-kp-popover" id="u-kp-popover">
-                    <div style="display:flex;align-items:center;justify-content:space-between;">
-                      <span style="font-size:13px;font-weight:800;color:var(--brand-primary-deep);">Bàn phím số</span>
-                      <button type="button" class="scratch-btn" onclick="PartUModule.closeTryKp()">✕</button>
+                    <div class="u-kp-popover" id="u-kp-popover">
+                      <div style="display:flex;align-items:center;justify-content:space-between;">
+                        <span style="font-size:13px;font-weight:800;color:var(--brand-primary-deep);">Bàn phím số</span>
+                        <button type="button" class="scratch-btn" onclick="PartUModule.closeTryKp()">✕</button>
+                      </div>
+                      <div class="kp-grid" id="u-kp-grid"></div>
                     </div>
-                    <div class="kp-grid" id="u-kp-grid"></div>
                   </div>
+                  <span id="u-try-msg" style="font-size:14.5px;font-weight:800;min-width:140px;"></span>
                 </div>
-                <span id="u-try-msg" style="font-size:14.5px;font-weight:800;min-width:140px;"></span>
               </div>
             </div>
           </div>
         </section>
-        <!-- === [MODULE U - HTML] COPY_END === -->
 
-        <!-- ==================== TAB D: DISCOVER (13 NHỊP, BỎ NÚT MỞ RỘNG Ở ĐẦU BẢNG) ==================== -->
-        <section id="panel-D" class="panel" onclick="handleStageClick(event)">
-          <div class="guide-strip">
-            <div class="guide-q-content">
-              <div class="guide-q-title" id="d-q-text">1. Kéo thanh ngang biểu diễn số tiền đã vay ban đầu:</div>
-              <div class="guide-q-ans" id="d-a-text">&nbsp;</div>
-            </div>
-            <div class="guide-controls interactive-zone">
-              <span class="step-badge" id="d-step-badge">1/13</span>
-              <button class="ctrl-btn" id="d-prev-btn" onclick="stepD(-1)" disabled title="Lùi">◀</button>
-              <button class="ctrl-btn cta-primary" id="d-next-btn" onclick="stepD(1)" title="Tiếp theo">▶</button>
-            </div>
-          </div>
-
+        <!-- === [TAB D: VẼ SƠ ĐỒ TEMPLATE + Ô TRỐNG CĂN GIỮA] === -->
+        <section id="panel-D" class="panel">
           <div class="scenic-stage">
             <div class="scenic-bg-svg" id="d-bg-svg"></div>
-            <div class="stage-foreground" style="padding: 8px 16px; gap: 6px;">
+            <div class="stage-foreground">
               <div class="pinned-word-problem">
                 Số nợ còn lại: <span class="cc-purple">90 triệu đồng</span> và bằng <span class="frac sm"><span class="num cc-blue">3</span><span class="den cc-blue">7</span></span> <span class="cc-blue">số nợ ban đầu</span>.
                 &nbsp; <span class="cc-a">a) Số tiền đã vay?</span> &nbsp;&nbsp; <span class="cc-b">b) Số tiền đã trả?</span>
               </div>
 
-              <div class="d-bar-card interactive-zone">
-                <div class="d-bar-toolbar">
-                  <div class="d-action-cluster" id="d-bar-actions"></div>
-                  <button type="button" class="ctrl-btn" style="height:30px;width:32px;padding:0;border-radius:50%;border-color:#F59E0B;background:var(--warn-amber-soft);" onclick="toggleDHint()" title="Gợi ý">💡</button>
-                </div>
-
-                <div class="d-hint-popover" id="d-hint-popover" onclick="event.stopPropagation()">
-                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-weight:800;">
-                    <span>💡 Rút về đơn vị</span>
-                    <button type="button" class="scratch-btn" style="height:22px;padding:0 6px;" onclick="toggleDHint(false)">✕</button>
-                  </div>
-                  <div>① 3 phần = 90 triệu ⇒ 1 phần = 90 : 3 = 30</div>
-                  <div>② 7 phần (đã vay) = 30 · 7 = 210 triệu</div>
-                  <div>③ 4 phần (đã trả) = 210 − 90 = 120 triệu</div>
-                </div>
-
-                <div class="bar-track-stage">
-                  <div class="bar-top-label" id="d-bar-top-label"></div>
-                  <div class="bar-drop-slot" id="d-bar-slot" ondragover="event.preventDefault()" ondrop="onDropDBar(event)"></div>
-                  <div class="bar-bottom-label" id="d-bar-bottom-label"></div>
-                </div>
+              <div class="d-intro-draw-view" id="d-intro-draw-view">
+                <button type="button" class="d-intro-draw-btn pulse-hint" onclick="PartDModule.start()">Vẽ sơ đồ</button>
               </div>
 
-              <div class="d-solutions-grid interactive-zone">
-                <div class="d-sol-card" id="d-sol-1">
-                  <div class="d-sol-sentence">Một phần có giá trị là:</div>
-                  <div class="d-eq-row">
-                    <span>90 : 3 =</span>
-                    <div id="d1-int-slot" class="int-box-btn" onclick="openSharedKp('D1', event)">?</div>
-                    <span style="font-size:13.5px;color:var(--text-secondary);">(triệu)</span>
-                    <button type="button" class="ctrl-btn cta-primary" style="height:28px;padding:0 9px;" onclick="checkDStepAns(1)">✓</button>
-                    <span id="d1-msg" style="font-size:13px;font-weight:800;"></span>
+              <div class="d-template-workspace" id="d-template-workspace">
+                <div class="d-tpl-top-row">
+                  <div class="d-tpl-bar-col">
+                    <div class="d-tpl-bracket-label" id="d-tpl-top-label" onclick="PartDModule.toggleTopLabel()">Số tiền vay (? triệu đồng)</div>
+                    <svg class="d-tpl-bracket-svg" viewBox="0 0 600 18" preserveAspectRatio="none">
+                      <path d="M 3 16 L 3 9 Q 3 7 12 7 L 292 7 Q 300 7 300 2 Q 300 7 308 7 L 588 7 Q 597 7 597 9 L 597 16"
+                            fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                    <div class="d-tpl-teal-bar" id="d-tpl-teal-bar"></div>
+                    <div class="d-tpl-bottom-labels">
+                      <span style="width:42.85%;display:inline-flex;justify-content:center;" id="d-tpl-hint-left"></span>
+                      <span style="width:57.15%;display:inline-flex;justify-content:center;" id="d-tpl-hint-right"></span>
+                    </div>
+                  </div>
+
+                  <div class="d-tpl-cut-box">
+                    <div class="d-tpl-cut-input-wrap">
+                      <input type="text" id="d-tpl-cut-in" class="d-tpl-cut-input" maxlength="2"
+                             onkeydown="if(event.key==='Enter') PartDModule.applyCut()" />
+                    </div>
+                    <div class="d-tpl-scissors-btn"
+                         onpointerdown="PartDModule.startScissorsDrag(event)"
+                         onclick="PartDModule.applyCut()">✂</div>
                   </div>
                 </div>
 
-                <div class="d-sol-card card-a" id="d-sol-2">
-                  <div class="d-sol-sentence">a) Số tiền người này đã vay là:</div>
-                  <div class="d-eq-row">
-                    <span>30 · 7 =</span>
-                    <div id="d2-int-slot" class="int-box-btn" onclick="openSharedKp('D2', event)">?</div>
-                    <span style="font-size:13.5px;color:var(--text-secondary);">(triệu)</span>
-                    <button type="button" class="ctrl-btn cta-primary" style="height:28px;padding:0 9px;" onclick="checkDStepAns(2)">✓</button>
-                    <span id="d2-msg" style="font-size:13px;font-weight:800;"></span>
+                <div class="d-tpl-middle-row">
+                  <div class="d-tpl-eq-list">
+                    <div class="d-tpl-eq-row-wrap">
+                      <div class="d-tpl-sol-label">Số nợ còn lại ứng với:</div>
+                      <div class="d-tpl-eq-line">
+                        <input type="text" id="d-eq-p1" class="d-tpl-in sm" inputmode="numeric" aria-label="Số phần còn nợ" />
+                        <span>phần =</span>
+                        <input type="text" id="d-eq-v1" class="d-tpl-in md" inputmode="numeric" aria-label="Số tiền còn nợ" />
+                        <span style="font-size:15.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
+
+                    <div class="d-tpl-eq-row-wrap">
+                      <div class="d-tpl-sol-label">Một phần có giá trị là:</div>
+                      <div class="d-tpl-eq-line">
+                        <input type="text" id="d-eq-p2" class="d-tpl-in sm" inputmode="numeric" aria-label="1 phần" />
+                        <span>phần =</span>
+                        <input type="text" id="d-eq-e2" class="d-tpl-in lg" aria-label="Phép tính 1 phần" />
+                        <span>=</span>
+                        <input type="text" id="d-eq-r2" class="d-tpl-in md" inputmode="numeric" aria-label="Giá trị 1 phần" />
+                        <span style="font-size:15.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
+
+                    <div class="d-tpl-eq-row-wrap row-a">
+                      <div class="d-tpl-sol-label">a) Số tiền người này đã vay:</div>
+                      <div class="d-tpl-eq-line">
+                        <input type="text" id="d-eq-p3" class="d-tpl-in sm" inputmode="numeric" aria-label="Số phần đã vay" />
+                        <span>phần =</span>
+                        <input type="text" id="d-eq-e3" class="d-tpl-in lg" aria-label="Phép tính tiền đã vay" />
+                        <span>=</span>
+                        <input type="text" id="d-eq-r3" class="d-tpl-in md" inputmode="numeric" aria-label="Số tiền đã vay" />
+                        <span style="font-size:15.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
+
+                    <div class="d-tpl-eq-row-wrap row-b">
+                      <div class="d-tpl-sol-label">b) Số tiền người này đã trả:</div>
+                      <div class="d-tpl-eq-line">
+                        <input type="text" id="d-eq-p4" class="d-tpl-in sm" inputmode="numeric" aria-label="Số phần đã trả" />
+                        <span>phần =</span>
+                        <input type="text" id="d-eq-e4" class="d-tpl-in lg" aria-label="Phép tính tiền đã trả" />
+                        <span>=</span>
+                        <input type="text" id="d-eq-r4" class="d-tpl-in md" inputmode="numeric" aria-label="Số tiền đã trả" />
+                        <span style="font-size:15.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="d-sol-card card-b" id="d-sol-3">
-                  <div class="d-sol-sentence">b) Số tiền người này đã trả là:</div>
-                  <div class="d-eq-row">
-                    <span>210 − 90 =</span>
-                    <div id="d3-int-slot" class="int-box-btn" onclick="openSharedKp('D3', event)">?</div>
-                    <span style="font-size:13.5px;color:var(--text-secondary);">(triệu)</span>
-                    <button type="button" class="ctrl-btn cta-primary" style="height:28px;padding:0 9px;" onclick="checkDStepAns(3)">✓</button>
-                    <span id="d3-msg" style="font-size:13px;font-weight:800;"></span>
+                <div class="d-tpl-bottom-row">
+                  <div class="d-tpl-feedback" id="d-tpl-feedback"></div>
+                  <div class="d-tpl-ds-pill">
+                    <span>Đ/s:</span>
+                    <span class="cc-a">a)</span>
+                    <input type="text" id="d-eq-dsa" class="d-tpl-in md" inputmode="numeric" style="height:34px;border-color:#F59E0B;" />
+                    <span class="cc-b">b)</span>
+                    <input type="text" id="d-eq-dsb" class="d-tpl-in md" inputmode="numeric" style="height:34px;border-color:#F59E0B;" onkeydown="if(event.key==='Enter') PartDModule.checkAll()" />
+                    <span>triệu</span>
                   </div>
-                </div>
-
-                <div class="d-final-ds-bar" id="d-final-ds">
-                  <span>✓ Đáp số: <strong class="cc-a">a) 210 triệu đồng</strong> &nbsp;·&nbsp; <strong class="cc-b">b) 120 triệu đồng</strong></span>
-                  <button type="button" class="ctrl-btn cta-primary" style="height:28px;padding:0 12px;font-size:13px;" onclick="openDExtendModal()">✨ Mở rộng vấn đề</button>
+                  <div class="d-tpl-actions-right">
+                    <button type="button" class="d-tpl-ext-btn" id="d-tpl-ext-btn" onclick="openDExtendModal()">✨ Mở rộng vấn đề</button>
+                    <button type="button" class="d-tpl-check-btn" onclick="PartDModule.checkAll()" title="Kiểm tra đáp án">✓</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- === [MODULE S - HTML] COPY_START === -->
-        <section id="panel-S" class="panel" onclick="handleStageClick(event)">
+        <!-- === [TAB S: SƠ ĐỒ + CHỌN CÁCH 1 HOẶC CÁCH 2] === -->
+        <section id="panel-S" class="panel">
           <div class="scenic-stage">
             <div class="scenic-bg-svg" id="s-bg-svg"></div>
-            <div class="stage-foreground" style="padding: 8px 16px; gap: 6px;">
-              <!-- Đề bài 1 màu trung tính -->
+            <div class="stage-foreground" style="padding: 10px 18px 10px; gap: 6px;">
               <div class="pinned-word-problem">
-                <span class="problem-tag">ĐỀ BÀI</span>
                 Số nợ sau tháng thứ nhất còn 90 triệu đồng và bằng <span class="frac sm"><span class="num">3</span><span class="den">7</span></span> số nợ ban đầu. a) Tính số tiền người này đã vay. b) Tính số tiền người này đã trả.
               </div>
 
-              <!-- Khu 1: Sơ đồ thanh 7 phần (2 màu phân biệt 3/7 còn nợ & 4/7 đã trả) -->
-              <div class="s-bar-zone">
-                <div class="s-bar-head">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span style="font-size:13.5px;font-weight:800;color:var(--brand-primary-deep);">Sơ đồ:</span>
-                    <div id="s-bar-controls" style="display:flex;align-items:center;gap:8px;"></div>
+              <div class="d-template-workspace active" style="gap: 7px; padding: 2px 4px;">
+                <div class="d-tpl-top-row" style="padding-top: 0;">
+                  <div class="d-tpl-bar-col">
+                    <div class="d-tpl-bracket-label" id="s-tpl-top-label" onclick="PartSModule.toggleTopLabel()">Số tiền vay (? triệu đồng)</div>
+                    <svg class="d-tpl-bracket-svg" viewBox="0 0 600 18" preserveAspectRatio="none">
+                      <path d="M 3 16 L 3 9 Q 3 7 12 7 L 292 7 Q 300 7 300 2 Q 300 7 308 7 L 588 7 Q 597 7 597 9 L 597 16"
+                            fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                    <div class="d-tpl-teal-bar" id="s-tpl-teal-bar"></div>
+                    <div class="d-tpl-bottom-labels">
+                      <span style="width:42.85%;display:inline-flex;justify-content:center;" id="s-tpl-hint-left"></span>
+                      <span style="width:57.15%;display:inline-flex;justify-content:center;" id="s-tpl-hint-right"></span>
+                    </div>
                   </div>
-                  <button type="button" class="scratch-btn" onclick="PartSModule.resetBar()">↺</button>
-                </div>
-                <div class="bar-track-stage" style="padding:0 16px;">
-                  <div class="bar-top-label" id="s-bar-top-label" style="min-height:34px;font-size:12px;"></div>
-                  <div class="bar-drop-slot" id="s-bar-slot" style="height:34px;" ondragover="event.preventDefault()" ondrop="PartSModule.onDropBar(event)"></div>
-                  <div class="bar-bottom-label" id="s-bar-bottom-label" style="height:26px;font-size:12px;"></div>
-                </div>
-              </div>
 
-              <!-- Khu 2: Cách 1 / Cách 2 + Kho 5 thẻ lời giải tráo ngẫu nhiên -->
-              <div class="s-bottom-panel">
-                <div class="s-mode-bar">
-                  <div class="s-mode-tabs">
-                    <button type="button" class="s-mode-btn active" id="s-mode-1-btn" onclick="PartSModule.setMode(1)">Cách 1</button>
-                    <button type="button" class="s-mode-btn" id="s-mode-2-btn" onclick="PartSModule.setMode(2)">Cách 2</button>
+                  <div class="d-tpl-cut-box">
+                    <div class="d-tpl-cut-input-wrap">
+                      <input type="text" id="s-tpl-cut-in" class="d-tpl-cut-input" maxlength="2"
+                             onkeydown="if(event.key==='Enter') PartSModule.applyCut()" />
+                    </div>
+                    <div class="d-tpl-scissors-btn"
+                         onpointerdown="PartSModule.startScissorsDrag(event)"
+                         onclick="PartSModule.applyCut()">✂</div>
                   </div>
-                </div>
-
-                <div class="s-work-grid">
-                  <div class="s-pool-pane">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--text-secondary);">Kho lời giải:</div>
-                    <div class="s-pool-list" id="s-stmt-pool"></div>
-                  </div>
-                  <div class="s-lines-pane" id="s-lines-pane"></div>
                 </div>
 
-                <div class="s-footer-bar">
-                  <span id="s-grade-msg" style="font-size:13.5px;font-weight:800;"></span>
-                  <button type="button" class="ctrl-btn cta-primary" onclick="PartSModule.checkAll()">Kiểm tra</button>
+                <div class="s-method-tabs">
+                  <button type="button" class="s-method-tab active" id="s-tab-c1" onclick="PartSModule.selectMethod(1)">Cách 1</button>
+                  <button type="button" class="s-method-tab" id="s-tab-c2" onclick="PartSModule.selectMethod(2)">Cách 2</button>
+                </div>
+
+                <div class="d-tpl-middle-row">
+                  <!-- Cách 1 -->
+                  <div class="s-method-card active" id="s-card-c1" onclick="PartSModule.selectMethod(1)">
+                    <div class="s-card-title-row">
+                      <span>Cách 1</span>
+                      <span class="s-selected-badge">Đang chọn</span>
+                    </div>
+                    <div class="d-tpl-eq-list">
+                      <div class="d-tpl-eq-row-wrap">
+                        <div class="d-tpl-sol-label">Số nợ còn lại ứng với:</div>
+                        <div class="d-tpl-eq-line">
+                          <input type="text" id="s-eq-p1" class="d-tpl-in sm" inputmode="numeric" />
+                          <span>phần =</span>
+                          <input type="text" id="s-eq-v1" class="d-tpl-in md" inputmode="numeric" />
+                          <span style="font-size:13.5px;color:#3E4066;">(triệu)</span>
+                        </div>
+                      </div>
+                      <div class="d-tpl-eq-row-wrap">
+                        <div class="d-tpl-sol-label">Một phần có giá trị là:</div>
+                        <div class="d-tpl-eq-line">
+                          <input type="text" id="s-eq-p2" class="d-tpl-in sm" inputmode="numeric" />
+                          <span>phần =</span>
+                          <input type="text" id="s-eq-e2" class="d-tpl-in lg" />
+                          <span>=</span>
+                          <input type="text" id="s-eq-r2" class="d-tpl-in md" inputmode="numeric" />
+                        </div>
+                      </div>
+                      <div class="d-tpl-eq-row-wrap row-a">
+                        <div class="d-tpl-sol-label">a) Số tiền đã vay:</div>
+                        <div class="d-tpl-eq-line">
+                          <input type="text" id="s-eq-p3" class="d-tpl-in sm" inputmode="numeric" />
+                          <span>phần =</span>
+                          <input type="text" id="s-eq-e3" class="d-tpl-in lg" />
+                          <span>=</span>
+                          <input type="text" id="s-eq-r3" class="d-tpl-in md" inputmode="numeric" />
+                        </div>
+                      </div>
+                      <div class="d-tpl-eq-row-wrap row-b">
+                        <div class="d-tpl-sol-label">b) Số tiền đã trả:</div>
+                        <div class="d-tpl-eq-line">
+                          <input type="text" id="s-eq-p4" class="d-tpl-in sm" inputmode="numeric" />
+                          <span>phần =</span>
+                          <input type="text" id="s-eq-e4" class="d-tpl-in lg" />
+                          <span>=</span>
+                          <input type="text" id="s-eq-r4" class="d-tpl-in md" inputmode="numeric" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Cách 2 -->
+                  <div class="s-method-card" id="s-card-c2" onclick="PartSModule.selectMethod(2)">
+                    <div class="s-card-title-row">
+                      <span>Cách 2</span>
+                      <span class="s-selected-badge">Đang chọn</span>
+                    </div>
+                    <div class="s-ext-box">
+                      <div style="font-size:14px;color:var(--math-a);margin-bottom:6px;">a) Số tiền người này đã vay là:</div>
+                      <div class="s-ext-eq-line">
+                        <input type="text" id="s-c2-base" class="d-tpl-in md" style="width:68px;height:34px;" inputmode="numeric" />
+                        <span>:</span>
+                        <span class="s-casio-frac">
+                          <input type="text" id="s-c2-fnum" class="d-tpl-in sm" style="width:44px;height:28px;font-size:14.5px;" inputmode="numeric" />
+                          <span class="s-casio-bar"></span>
+                          <input type="text" id="s-c2-fden" class="d-tpl-in sm" style="width:44px;height:28px;font-size:14.5px;" inputmode="numeric" />
+                        </span>
+                        <span>=</span>
+                        <input type="text" id="s-c2-resa" class="d-tpl-in md" style="width:74px;height:34px;" inputmode="numeric" />
+                        <span style="font-size:13.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
+                    <div class="s-ext-box">
+                      <div style="font-size:14px;color:var(--math-b);margin-bottom:6px;">b) Số tiền người này đã trả là:</div>
+                      <div class="s-ext-eq-line">
+                        <input type="text" id="s-c2-e2" class="d-tpl-in lg" style="width:118px;height:34px;" />
+                        <span>=</span>
+                        <input type="text" id="s-c2-resb" class="d-tpl-in md" style="width:74px;height:34px;" inputmode="numeric" />
+                        <span style="font-size:13.5px;color:#3E4066;">(triệu)</span>
+                      </div>
+                    </div>
+                    <div class="rule-note-card">
+                      <div class="rule-note-title">Quy tắc tìm một số biết giá trị phân số</div>
+                      <div class="rule-note-body" style="font-size:13.5px;">
+                        Muốn tìm một số biết <span class="frac xs"><span class="num"><span class="math-var">m</span></span><span class="den"><span class="math-var">n</span></span></span> của nó bằng <span class="math-var">b</span>, ta tính <span class="math-var">b</span> : <span class="frac xs"><span class="num"><span class="math-var">m</span></span><span class="den"><span class="math-var">n</span></span></span> (<span class="math-var">m, n</span> ∈ ℕ*).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-tpl-bottom-row">
+                  <div class="d-tpl-feedback" id="s-tpl-feedback"></div>
+                  <div class="d-tpl-ds-pill">
+                    <span>Đ/s:</span>
+                    <span class="cc-a">a)</span>
+                    <input type="text" id="s-eq-dsa" class="d-tpl-in md" inputmode="numeric" style="height:34px;border-color:#F59E0B;" />
+                    <span class="cc-b">b)</span>
+                    <input type="text" id="s-eq-dsb" class="d-tpl-in md" inputmode="numeric" style="height:34px;border-color:#F59E0B;" onkeydown="if(event.key==='Enter') PartSModule.checkAll()" />
+                    <span>triệu</span>
+                  </div>
+                  <div class="d-tpl-actions-right">
+                    <button type="button" class="d-tpl-check-btn" onclick="PartSModule.checkAll()" title="Kiểm tra đáp án">✓</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-        <!-- === [MODULE S - HTML] COPY_END === -->
 
-        <!-- ==================== TAB C: CHECK ==================== -->
-        <section id="panel-C" class="panel" onclick="handleStageClick(event)">
+        <!-- === [TAB C: CHECK] === -->
+        <section id="panel-C" class="panel">
           <div class="scenic-stage">
             <div class="scenic-bg-svg" id="c-bg-svg"></div>
-            <div class="stage-foreground" style="padding: 8px 18px; gap: 6px;">
+            <div class="stage-foreground" style="padding: 10px 18px 8px; gap: 6px;">
               <div class="pinned-word-problem">
-                <span class="problem-tag">ĐỀ BÀI</span>
                 Số nợ còn lại: <span class="cc-purple">90 triệu đồng</span> = <span class="frac sm"><span class="num cc-blue">3</span><span class="den cc-blue">7</span></span> <span class="cc-blue">số nợ ban đầu</span>.
                 &nbsp; <span class="cc-a">a) Số tiền đã vay?</span> &nbsp;&nbsp; <span class="cc-b">b) Số tiền đã trả?</span>
               </div>
@@ -982,10 +944,89 @@
             </div>
           </div>
         </section>
+
+        <!-- === [TAB R: REVIEW METHOD - CLICK TO REVEAL] === -->
+        <section id="panel-R" class="panel" onclick="handleRStageClick(event)">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="r-bg-svg"></div>
+            <div class="stage-foreground" style="padding: 12px 22px 10px; gap: 10px;">
+              <div class="pinned-word-problem" style="font-size: 21px; font-weight: 900; color: var(--brand-primary-deep);">
+                Ôn tập phương pháp tìm một số biết giá trị phân số
+              </div>
+
+              <div class="r-bar-banner r-reveal shown" id="r-step-1">
+                <div style="font-size:15px;font-weight:900;color:var(--math-a);">a) Số tiền đã vay = 210 triệu đồng</div>
+                <svg viewBox="0 0 390 12" preserveAspectRatio="none" style="width:100%;height:10px;display:block;">
+                  <path d="M 4 11 Q 4 4 18 4 L 182 4 Q 195 4 195 1 Q 195 4 208 4 L 372 4 Q 386 4 386 11" fill="none" stroke="#6D28D9" stroke-width="2.4"/>
+                </svg>
+                <div class="c-mini-bar" style="height:36px;border-radius:8px;">
+                  <div class="c-mini-cell hi-debt" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-debt" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-debt" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-paid" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-paid" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-paid" style="font-size:13px;">30</div>
+                  <div class="c-mini-cell hi-paid" style="font-size:13px;">30</div>
+                </div>
+                <div style="width:100%;display:flex;justify-content:space-between;align-items:flex-start;margin-top:2px;">
+                  <div class="bar-brace-wrap" style="width:42.85%;">
+                    <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:10px;display:block;">
+                      <path d="M 4 1 Q 4 9 18 9 L 182 9 Q 195 9 195 13 Q 195 9 208 9 L 372 9 Q 386 9 386 1" fill="none" stroke="#1D4ED8" stroke-width="2.6"/>
+                    </svg>
+                    <div style="font-size:13px;font-weight:800;color:#1D4ED8;"><span class="frac xs"><span class="num">3</span><span class="den">7</span></span> (90 triệu đồng)</div>
+                  </div>
+                  <div class="bar-brace-wrap" style="width:57.15%;">
+                    <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:10px;display:block;">
+                      <path d="M 4 1 Q 4 9 18 9 L 182 9 Q 195 9 195 13 Q 195 9 208 9 L 372 9 Q 386 9 386 1" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+                    </svg>
+                    <div style="font-size:13px;font-weight:800;color:#DC2626;">b) Đã trả = 120 triệu đồng</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="r-grid">
+                <div class="r-card r-reveal" id="r-step-2">
+                  <div class="r-card-title">
+                    <span class="r-num-pill">1</span>
+                    <span>Cách 1: Dựa vào sơ đồ thanh (Rút về đơn vị)</span>
+                  </div>
+                  <div class="r-step-list">
+                    <div class="r-step-item">• Số nợ còn lại ứng với: <strong>3 phần = 90 triệu đồng</strong></div>
+                    <div class="r-step-item">• Giá trị 1 phần: <strong>90 : 3 = 30 (triệu đồng)</strong></div>
+                    <div class="r-step-item">• a) Số tiền đã vay (7 phần): <strong>30 · 7 = 210 (triệu đồng)</strong></div>
+                    <div class="r-step-item">• b) Số tiền đã trả (4 phần): <strong>210 − 90 = 120 (triệu đồng)</strong></div>
+                  </div>
+                </div>
+
+                <div class="r-card r-reveal" id="r-step-3">
+                  <div class="r-card-title">
+                    <span class="r-num-pill">2</span>
+                    <span>Cách 2: Tìm một số biết giá trị phân số</span>
+                  </div>
+                  <div class="r-step-list">
+                    <div class="r-step-item">• a) Số tiền đã vay: <strong>90 : <span class="frac xs"><span class="num">3</span><span class="den">7</span></span> = 210 (triệu đồng)</strong></div>
+                    <div class="r-step-item">• b) Số tiền đã trả: <strong>210 − 90 = 120 (triệu đồng)</strong></div>
+                    <div class="rule-note-card r-reveal" id="r-step-4" style="padding:10px 14px;">
+                      <div class="rule-note-title">Ghi nhớ nhanh</div>
+                      <div class="rule-note-body" style="font-size:15px;">
+                        Muốn tìm một số biết <span class="frac xs"><span class="num"><span class="math-var">m</span></span><span class="den"><span class="math-var">n</span></span></span> của số đó bằng <span class="math-var">b</span>, ta tính <span class="math-var">b</span> : <span class="frac xs"><span class="num"><span class="math-var">m</span></span><span class="den"><span class="math-var">n</span></span></span> (<span class="math-var">m, n</span> ∈ ℕ*).
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="r-bottom-row">
+                <span class="r-click-hint" id="r-click-hint">Nhấp chuột để hiện bước tiếp theo (1/4)</span>
+                <button type="button" class="ctrl-btn cta-primary r-reveal" id="r-done-btn" style="height:40px;padding:0 24px;font-size:15.5px;" onclick="event.stopPropagation(); markRReviewed()">✓ Đã ghi nhớ phương pháp</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
-    <!-- Modal Mở rộng vấn đề (chỉ mở sau khi giải xong Phần D) -->
+    <!-- Modal Mở rộng vấn đề -->
     <div class="modal-overlay" id="d-extend-modal" onclick="if(event.target===this) closeDExtendModal()">
       <div class="pin-modal-card">
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1018,16 +1059,7 @@
       </div>
     </div>
 
-    <!-- Bàn phím nổi kéo thả kiểu Casio -->
-    <div id="floating-keypad" class="floating-keypad" onclick="event.stopPropagation()">
-      <div class="fk-drag-handle" id="fk-drag-handle" title="Kéo để di chuyển bàn phím">
-        <span>⋮⋮ Bàn phím (Kéo thả)</span>
-        <button type="button" class="scratch-btn" style="height:22px;padding:0 6px;" onclick="closeSharedKp()">✕</button>
-      </div>
-      <div id="fk-body"></div>
-    </div>
-
-    <!-- === [MODULE S - POPUPS HTML] COPY_START === -->
+    <!-- Modal GV Đáp án mẫu -->
     <div class="modal-overlay" id="s-gv-ans-modal" onclick="if(event.target===this) PartSModule.closeGvAnswer()">
       <div class="pin-modal-card">
         <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1043,19 +1075,18 @@
           <div style="background:var(--bg-canvas);padding:10px 14px;border-radius:12px;">
             <div style="color:var(--brand-primary-deep);">Cách 1:</div>
             <div>Một phần có giá trị là: 90 : 3 = 30 (triệu đồng)</div>
-            <div>Số tiền người này đã vay là: 30 · 7 = 210 (triệu đồng)</div>
-            <div>Số tiền người này đã trả là: 210 − 90 = 120 (triệu đồng)</div>
+            <div>a) Số tiền người này đã vay là: 30 · 7 = 210 (triệu đồng)</div>
+            <div>b) Số tiền người này đã trả là: 210 − 90 = 120 (triệu đồng)</div>
           </div>
           <div style="background:var(--bg-canvas);padding:10px 14px;border-radius:12px;">
             <div style="color:var(--brand-primary-deep);">Cách 2:</div>
-            <div>Số tiền người này đã vay là: 90 : <span class="frac sm"><span class="num">3</span><span class="den">7</span></span> = 210 (triệu đồng)</div>
-            <div>Số tiền người này đã trả là: 210 − 90 = 120 (triệu đồng)</div>
+            <div>a) Số tiền người này đã vay là: 90 : <span class="frac sm"><span class="num">3</span><span class="den">7</span></span> = 210 (triệu đồng)</div>
+            <div>b) Số tiền người này đã trả là: 210 − 90 = 120 (triệu đồng)</div>
             <div style="color:var(--success-green-dark);margin-top:4px;">Đáp số: a) 210 triệu đồng · b) 120 triệu đồng</div>
           </div>
         </div>
       </div>
     </div>
-    <!-- === [MODULE S - POPUPS HTML] COPY_END === -->
 
     <div class="modal-overlay" id="teacher-pin-modal" onclick="if(event.target===this) closeTeacherLinkModal()">
       <div class="pin-modal-card" style="max-width:440px;">
@@ -1095,35 +1126,32 @@
   <script>
     const GV_PIN = "toan6";
     const DEFAULT_EXERCISE_URL = "";
-    const STORAGE_KEY_EX = "sparkmath_toan6_xuongmoc_udsc2_ex_url";
-
-    const TAB_ORDER = ["U", "D", "S", "C"];
-    const TAB_SUBTITLES = { U: "U · Đọc hiểu", D: "D · Khám phá", S: "S · Thực hành", C: "C · Kiểm tra" };
+    const STORAGE_KEY_EX = "sparkmath_toan6_xuongmoc_udscr_ex_url";
+    const TAB_ORDER = ["U", "D", "S", "C", "R"];
 
     function fracHtml(num, den, sizeClass = "") {
       return `<span class="frac ${sizeClass}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
     }
     function shuffleArr(arr) {
       const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
-    function buildTopCurlyBrace(widthPct, labelHtml, color = "#46478E", alignSelf = "flex-start") {
-      return `<div class="bar-brace-wrap" style="width:${widthPct}%; align-self:${alignSelf};">
-        <div style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:800;color:${color};">${labelHtml}</div>
-        <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:11px;display:block;">
-          <path d="M 4 13 Q 4 5 18 5 L 182 5 Q 195 5 195 1 Q 195 5 208 5 L 372 5 Q 386 5 386 13" fill="none" stroke="${color}" stroke-width="2.4"/>
-        </svg></div>`;
-    }
-    function buildBottomCurlyBrace(widthPct, labelHtml, color = "#DC2626") {
+    function buildBottomCurlyBrace(widthPct, labelHtml, color = "#1D4ED8") {
       return `<div class="bar-brace-wrap" style="width:${widthPct}%;">
-        <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:11px;display:block;">
-          <path d="M 4 1 Q 4 9 18 9 L 182 9 Q 195 9 195 13 Q 195 9 208 9 L 372 9 Q 386 9 386 1" fill="none" stroke="${color}" stroke-width="2.4"/>
+        <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:10px;display:block;">
+          <path d="M 4 1 Q 4 9 18 9 L 182 9 Q 195 9 195 13 Q 195 9 208 9 L 372 9 Q 386 9 386 1" fill="none" stroke="${color}" stroke-width="2.6"/>
         </svg>
-        <div style="font-size:13px;font-weight:800;color:${color};">${labelHtml}</div></div>`;
+        <div style="font-size:12.5px;font-weight:800;color:${color};">${labelHtml}</div></div>`;
+    }
+    function normalizeExprStr(s) {
+      return (s || "").toLowerCase().replace(/\s+/g, "").replace(/[x*×]/g, "·").replace(/\//g, ":").replace(/÷/g, ":").replace(/–|—|−/g, "-");
+    }
+    function setFieldStatus(id, ok) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("ok", "err");
+      el.classList.add(ok ? "ok" : "err");
     }
 
     function fitStageToWindow() {
@@ -1147,17 +1175,14 @@
     let lastStepTime = 0;
     function canStepNow() {
       const now = Date.now();
-      if (now - lastStepTime < 180) return false;
+      if (now - lastStepTime < 160) return false;
       lastStepTime = now;
       return true;
     }
 
     let audioCtx = null;
     function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
@@ -1195,105 +1220,81 @@
       </svg>`;
     }
 
-    /* ==================== BÀN PHÍM NỔI KÉO THẢ (CASIO FRACTION) ==================== */
-    const sharedKp = { targetType: null, slotKey: null, dData: { D1: "", D2: "", D3: "" }, userMoved: false };
-
-    function renderSharedSlot(ctx) {
-      const map = { D1: "d1-int-slot", D2: "d2-int-slot", D3: "d3-int-slot" };
-      const el = document.getElementById(map[ctx]);
-      if (!el) return;
-      el.textContent = sharedKp.dData[ctx] || "?";
-      el.classList.toggle("slot-active", sharedKp.targetType === ctx);
+    function buildMinimalUBg() {
+      return `<svg viewBox="0 0 1280 720" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+        <rect width="1280" height="720" fill="#FDF8EF" />
+        <circle class="bg-float" cx="1140" cy="120" r="120" fill="#A9B4E8" opacity="0.35" />
+        <circle class="bg-float" cx="110" cy="600" r="105" fill="#7C82C9" opacity="0.22" />
+        <path d="M0 570 Q340 500 720 570 T1280 520 L1280 720 L0 720 Z" fill="#E6E9F8" opacity="0.45" />
+      </svg>`;
     }
 
-    function openSharedKp(ctx, evt) {
-      if (evt) evt.stopPropagation();
-      sharedKp.targetType = ctx; sharedKp.slotKey = null;
-      const kp = document.getElementById("floating-keypad");
-      document.getElementById("fk-body").innerHTML = `<div class="kp-grid">
-        ${["1","2","3","4","5","−","6","7","8","9","0","⌫"].map(k =>
-          k === "⌫" ? `<button type="button" class="kp-key" onclick="backspaceSharedKp()">⌫</button>`
-                    : `<button type="button" class="kp-key" onclick="pressSharedKp('${k === "−" ? "-" : k}')">${k}</button>`
-        ).join("")}
-      </div>`;
-      if (!sharedKp.userMoved) { kp.style.left = "500px"; kp.style.top = "210px"; }
-      kp.classList.add("open");
-      ["D1","D2","D3"].forEach(renderSharedSlot);
+    /* ==================== SHARED CUT SWEEP HELPER ==================== */
+    function runCutSweep(barEl, onDone) {
+      if (!barEl) { onDone(); return; }
+      playSound("pop");
+      const splits = [1,2,3,4,5,6].map(i =>
+        `<div class="d-cut-split-line" style="left:${(i/7)*100}%; animation-delay:${(i*0.09).toFixed(2)}s;"></div>`
+      ).join("");
+      barEl.innerHTML = `<div class="d-cut-sweep-bar"><div class="d-cut-blade"></div>${splits}</div>`;
+      setTimeout(() => { playSound("success"); onDone(); }, 700);
     }
 
-    function openCasioKpForS(type, slotKey, evt) {
-      if (evt) evt.stopPropagation();
-      sharedKp.targetType = type; sharedKp.slotKey = slotKey;
-      const kp = document.getElementById("floating-keypad");
-      const fracBtn = `<button type="button" class="kp-key" onclick="insertCasioFraction()" title="Chèn phân số"><span class="kp-frac-icon"><span>□</span><span>□</span></span></button>`;
-      document.getElementById("fk-body").innerHTML = `
-        <div class="kp-grid" style="margin-bottom:5px;">
-          <button type="button" class="kp-key" onclick="pressSharedKp('+')">+</button>
-          <button type="button" class="kp-key" onclick="pressSharedKp('-')">−</button>
-          <button type="button" class="kp-key" onclick="pressSharedKp('·')">·</button>
-          <button type="button" class="kp-key" onclick="pressSharedKp(':')">:</button>
-          ${fracBtn}
-          <button type="button" class="kp-key" onclick="pressSharedKp('()')">( )</button>
-        </div>
-        <div class="kp-grid">
-          ${["1","2","3","4","5","−","6","7","8","9","0","⌫"].map(k =>
-            k === "⌫" ? `<button type="button" class="kp-key" onclick="backspaceSharedKp()">⌫</button>`
-                      : `<button type="button" class="kp-key" onclick="pressSharedKp('${k === "−" ? "-" : k}')">${k}</button>`
-          ).join("")}
-        </div>`;
-      if (!sharedKp.userMoved) { kp.style.left = "660px"; kp.style.top = "190px"; }
-      kp.classList.add("open");
-      PartSModule.highlightActiveBox(type, slotKey);
+    function runScissorsDrag(e, barEl, inpEl, onComplete, onCancel) {
+      const rect = barEl.getBoundingClientRect();
+      let moved = false, liveLine = null, minPct = 100;
+      const cutMarks = [6,5,4,3,2,1].map(i => (i/7)*100);
+      const drawn = new Set();
+
+      function onMove(ev) {
+        moved = true;
+        if (!liveLine) {
+          liveLine = document.createElement("div");
+          liveLine.className = "d-live-cutter";
+          barEl.appendChild(liveLine);
+        }
+        const pct = Math.max(0, Math.min(100, ((ev.clientX - rect.left) / rect.width) * 100));
+        minPct = Math.min(minPct, pct);
+        liveLine.style.left = pct + "%";
+        cutMarks.forEach(m => {
+          if (pct <= m && !drawn.has(m)) {
+            drawn.add(m);
+            const ln = document.createElement("div");
+            ln.className = "d-cut-split-line";
+            ln.style.left = m + "%";
+            barEl.appendChild(ln);
+            playSound("pop");
+          }
+        });
+      }
+      function onUp() {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        if (liveLine) liveLine.remove();
+        if (!moved) return;
+        if (minPct <= 22) {
+          if (inpEl && inpEl.value.trim() !== "" && inpEl.value.trim() !== "7") {
+            playSound("error"); onCancel(); return;
+          }
+          if (inpEl) inpEl.value = "7";
+          playSound("success");
+          onComplete();
+        } else {
+          onCancel();
+        }
+      }
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
     }
 
-    function insertCasioFraction() {
-      if (sharedKp.targetType === "S_EXPR" && sharedKp.slotKey) PartSModule.insertFractionToken(sharedKp.slotKey);
-      else if (sharedKp.targetType === "S_ANS" && sharedKp.slotKey) PartSModule.toggleAnsFractionMode(sharedKp.slotKey);
-    }
-    function closeSharedKp() {
-      document.getElementById("floating-keypad").classList.remove("open");
-      sharedKp.targetType = null; sharedKp.slotKey = null;
-      ["D1","D2","D3"].forEach(renderSharedSlot);
-      if (typeof PartSModule !== "undefined") PartSModule.clearActiveHighlight();
-    }
-    function pressSharedKp(ch) {
-      if (sharedKp.targetType === "S_EXPR" && sharedKp.slotKey) { PartSModule.appendExprChar(sharedKp.slotKey, ch); return; }
-      if (sharedKp.targetType === "S_ANS" && sharedKp.slotKey) { PartSModule.appendAnsChar(sharedKp.slotKey, ch); return; }
-      if (!sharedKp.targetType) return;
-      let cur = sharedKp.dData[sharedKp.targetType] || "";
-      if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
-      else if (cur.length < 5) cur += ch;
-      sharedKp.dData[sharedKp.targetType] = cur;
-      renderSharedSlot(sharedKp.targetType);
-    }
-    function backspaceSharedKp() {
-      if (sharedKp.targetType === "S_EXPR" && sharedKp.slotKey) { PartSModule.backspaceExpr(sharedKp.slotKey); return; }
-      if (sharedKp.targetType === "S_ANS" && sharedKp.slotKey) { PartSModule.backspaceAns(sharedKp.slotKey); return; }
-      if (!sharedKp.targetType) return;
-      sharedKp.dData[sharedKp.targetType] = (sharedKp.dData[sharedKp.targetType] || "").slice(0, -1);
-      renderSharedSlot(sharedKp.targetType);
-    }
-
-    (function initSharedKpDrag() {
-      const kp = document.getElementById("floating-keypad"), handle = document.getElementById("fk-drag-handle");
-      let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
-      handle.onpointerdown = (e) => {
-        if (e.target.closest("button")) return;
-        e.preventDefault(); handle.setPointerCapture(e.pointerId);
-        dragging = true; sharedKp.userMoved = true; sx = e.clientX; sy = e.clientY; ol = kp.offsetLeft; ot = kp.offsetTop;
-      };
-      handle.onpointermove = (e) => {
-        if (!dragging) return;
-        const sc = document.getElementById("stage").getBoundingClientRect().width / 1280;
-        kp.style.left = `${Math.max(10, Math.min(1280 - kp.offsetWidth - 10, ol + (e.clientX - sx) / sc))}px`;
-        kp.style.top = `${Math.max(10, Math.min(720 - kp.offsetHeight - 10, ot + (e.clientY - sy) / sc))}px`;
-      };
-      handle.onpointerup = (e) => { dragging = false; if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId); };
-    })();
-
-    // === [MODULE U - JS] COPY_START ===
+    /* ==================== PART U MODULE ==================== */
     const PartUModule = (() => {
       let bridge = null, uStep = 1, uSolved = false, kpTarget = "a", kpVals = { a: "", b: "" };
+      const QUESTIONS = [
+        "Đề bài cho biết số nợ sau tháng thứ nhất là bao nhiêu?",
+        "Số nợ còn lại bằng mấy phần của số nợ ban đầu?",
+        "Đề bài yêu cầu tính những gì?"
+      ];
 
       function initTryKpGrid() {
         const grid = document.getElementById("u-kp-grid");
@@ -1309,16 +1310,30 @@
       }
       function updateUI() {
         const s = uStep;
-        const qEl = document.getElementById("u-q-text"), aEl = document.getElementById("u-a-text");
-        document.getElementById("u-step-badge").textContent = `${s}/5`;
-        document.getElementById("u-prev-btn").disabled = s <= 1;
-        document.getElementById("u-next-btn").disabled = s >= 5;
+        const pillEl = document.getElementById("u-click-pill");
+        const tryBar = document.getElementById("u-try-bar");
+        const qEl = document.getElementById("u-q-text");
+        const cornerBtn = document.getElementById("u-corner-try-btn");
 
-        if (s === 1) { qEl.textContent = "1. Đề bài cho gì?"; aEl.classList.remove("visible"); }
-        else if (s === 2) { qEl.textContent = "1. Đề bài cho gì?"; aEl.innerHTML = "Số nợ còn lại: <strong>90 triệu đồng</strong>"; aEl.classList.add("visible"); }
-        else if (s === 3) { qEl.textContent = "1. Đề bài cho gì?"; aEl.innerHTML = `Còn nợ bằng ${bridge.fracHtml("3","7","sm")} số nợ ban đầu`; aEl.classList.add("visible"); }
-        else if (s === 4) { qEl.textContent = "2. Đề bài hỏi gì?"; aEl.innerHTML = `<span class="cc-a">a) Số tiền đã vay</span> &nbsp;|&nbsp; <span class="cc-b">b) Số tiền đã trả</span>`; aEl.classList.add("visible"); }
-        else { qEl.textContent = "Hãy thử nhập đáp số dự đoán vào ô bên dưới!"; aEl.classList.remove("visible"); }
+        if (s === 1) {
+          pillEl.style.display = "none";
+          tryBar.classList.remove("visible");
+          if (cornerBtn) cornerBtn.classList.remove("hidden");
+          this.closeTryKp();
+        } else if (s <= 4) {
+          qEl.textContent = QUESTIONS[s - 2];
+          pillEl.style.display = "inline-flex";
+          pillEl.style.animation = "none";
+          void pillEl.offsetWidth;
+          pillEl.style.animation = "uPopupIn 0.25s ease-out";
+          tryBar.classList.remove("visible");
+          if (cornerBtn) cornerBtn.classList.remove("hidden");
+          this.closeTryKp();
+        } else {
+          pillEl.style.display = "none";
+          tryBar.classList.add("visible");
+          if (cornerBtn) cornerBtn.classList.add("hidden");
+        }
 
         document.getElementById("u-hl-90").classList.toggle("hl-phrase-purple", s >= 2);
         document.getElementById("u-hl-37").classList.toggle("hl-phrase-blue", s >= 3);
@@ -1331,13 +1346,12 @@
         document.getElementById("u-vis-37").classList.toggle("shown", s >= 3);
         document.getElementById("u-vis-ask").classList.toggle("shown", s >= 4);
 
-        document.getElementById("u-try-bar").classList.toggle("visible", s >= 5);
-        if (s < 5) this.closeTryKp();
         bridge.onProgressChange();
       }
       return {
         mount(b) { bridge = b; initTryKpGrid(); renderSlots(); updateUI.call(this); },
-        step(d) { if (!bridge.canStepNow()) return; const n = uStep + d; if (n < 1 || n > 5) return; uStep = n; updateUI.call(this); },
+        step(d) { if (!bridge.canStepNow()) return; const n = uStep + d; if (n < 1 || n > 5) return; uStep = n; bridge.playSound("pop"); updateUI.call(this); },
+        jumpToTry() { uStep = 5; bridge.playSound("pop"); updateUI.call(this); },
         openTryKp(t) { kpTarget = t; document.getElementById("u-kp-popover").classList.add("open"); },
         closeTryKp() { document.getElementById("u-kp-popover")?.classList.remove("open"); },
         pressKp(ch) { let cur = kpVals[kpTarget] || ""; if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur; else if (cur.length < 4) cur += ch; kpVals[kpTarget] = cur; renderSlots(); },
@@ -1359,7 +1373,7 @@
           document.getElementById("u-slot-b").classList.remove("slot-valid", "slot-invalid");
           this.closeTryKp(); renderSlots(); updateUI.call(this);
         },
-        onStageClick(e) { if (e.target.closest("button, input, .interactive-zone")) return; if (uStep < 5) this.step(1); },
+        onStageClick(e) { if (e.target.closest("button, input, .interactive-zone, .u-bottom-try-bar, .u-kp-popover")) return; if (uStep < 5) this.step(1); },
         isDone() { return uStep >= 5 && uSolved; },
         onKeydown(e) {
           if (e.key === "Escape") this.closeTryKp();
@@ -1368,297 +1382,299 @@
         }
       };
     })();
-    // === [MODULE U - JS] COPY_END ===
 
-    /* ==================== TAB D: DISCOVER (13 NHỊP) ==================== */
-    const dState = {
-      step: 1, placedBar: false, div7Done: false,
-      debtCells: [false,false,false,false,false,false,false],
-      paidCells: [false,false,false,false,false,false,false],
-      sol1Ok: false, sol2Ok: false, sol3Ok: false,
-      hintOpen: false, extStep: 1, extShownAuto: false
-    };
-    const getDDebt = () => dState.debtCells.filter(Boolean).length;
-    const getDPaid = () => dState.paidCells.filter(Boolean).length;
+    /* ==================== PART D MODULE (TEMPLATE) ==================== */
+    const PartDModule = (() => {
+      const st = { started: false, showAnsLabel: false, cutDone: false, debt: Array(7).fill(false), paid: Array(7).fill(false), solved: false, extShownAuto: false };
 
-    function toggleDHint(f) { dState.hintOpen = typeof f === "boolean" ? f : !dState.hintOpen; document.getElementById("d-hint-popover").classList.toggle("open", dState.hintOpen); }
-    function openDExtendModal() { dState.extStep = 1; renderDExtendModal(); document.getElementById("d-extend-modal").classList.add("open"); }
-    function closeDExtendModal() { document.getElementById("d-extend-modal").classList.remove("open"); }
-    function stepDExtend(d) { const n = dState.extStep + d; if (n < 1 || n > 3) return; dState.extStep = n; renderDExtendModal(); }
-    function renderDExtendModal() {
-      const s = dState.extStep;
-      document.getElementById("ext-step-badge").textContent = `${s}/3`;
-      [1,2,3].forEach(i => document.getElementById(`ext-step-${i}`).classList.toggle("shown", s >= i));
-      document.getElementById("ext-prev-btn").disabled = s <= 1;
-      document.getElementById("ext-next-btn").style.display = s < 3 ? "inline-flex" : "none";
-      document.getElementById("ext-done-btn").style.display = s >= 3 ? "inline-flex" : "none";
-    }
-    function placeDBar() { dState.placedBar = true; playSound("pop"); if (dState.step === 1) dState.step = 2; renderDView(); }
-    function onDropDBar(e) { e.preventDefault(); if (e.dataTransfer.getData("text/plain") === "DBAR") placeDBar(); }
-    function applyDDiv7() {
-      const inp = document.getElementById("d-in-div7");
-      if (inp && inp.value.trim() === "7") { dState.div7Done = true; playSound("success"); if (dState.step === 2) dState.step = 3; renderDView(); }
-      else { playSound("error"); if (inp) inp.style.borderColor = "var(--error-red)"; }
-    }
-    function clickDCell(i) {
-      if (!dState.div7Done) return;
-      if (dState.step === 3) {
-        dState.debtCells[i] = !dState.debtCells[i];
-        playSound(getDDebt() === 3 ? "success" : "pop");
-        if (getDDebt() === 3) dState.step = 4;
-      } else if (dState.step === 4 && !dState.debtCells[i]) {
-        dState.paidCells[i] = !dState.paidCells[i];
-        playSound(getDPaid() === 4 ? "success" : "pop");
-        if (getDPaid() === 4) dState.step = 5;
-      }
-      renderDView();
-    }
-    function checkDStepAns(w) {
-      const cfg = { 1: { k: "D1", exp: 30, id: "d1", next: 8 }, 2: { k: "D2", exp: 210, id: "d2", next: 10 }, 3: { k: "D3", exp: 120, id: "d3", next: 12 } }[w];
-      const val = Number(sharedKp.dData[cfg.k]), el = document.getElementById(`${cfg.id}-int-slot`), msg = document.getElementById(`${cfg.id}-msg`);
-      el.classList.remove("slot-valid", "slot-invalid");
-      if (val === cfg.exp) {
-        el.classList.add("slot-valid"); msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Đúng!";
-        if (w === 1) dState.sol1Ok = true;
-        if (w === 2) dState.sol2Ok = true;
-        if (w === 3) dState.sol3Ok = true;
-        closeSharedKp(); playSound("success");
-        if (dState.step < cfg.next) dState.step = cfg.next;
-        renderDView(); checkTabCompletion();
-        if (w === 3 && !dState.extShownAuto) { dState.extShownAuto = true; setTimeout(() => openDExtendModal(), 650); }
-      } else { el.classList.add("slot-invalid"); msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Thử lại!"; playSound("error"); }
-    }
-    function stepD(d) {
-      if (!canStepNow()) return;
-      const n = dState.step + d; if (n < 1 || n > 13) return;
-      dState.step = n;
-      if (n >= 2) dState.placedBar = true;
-      if (n >= 3) dState.div7Done = true;
-      if (n >= 4 && getDDebt() !== 3) dState.debtCells = [true,true,true,false,false,false,false];
-      if (n >= 5 && getDPaid() !== 4) dState.paidCells = [false,false,false,true,true,true,true];
-      renderDView(); checkTabCompletion();
-      if (n === 13) openDExtendModal();
-    }
-    function renderDView() {
-      const s = dState.step, dCnt = getDDebt(), pCnt = getDPaid();
-      document.getElementById("d-step-badge").textContent = `${s}/13`;
-      document.getElementById("d-prev-btn").disabled = s <= 1;
-      document.getElementById("d-next-btn").disabled = s >= 13;
-      const qEl = document.getElementById("d-q-text"), aEl = document.getElementById("d-a-text"), act = document.getElementById("d-bar-actions");
-
-      const texts = {
-        1: ["1. Kéo thanh ngang biểu diễn số tiền đã vay ban đầu:", "", `<div class="real-drag-bar pulse-hint" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','DBAR')" onclick="placeDBar()">Số tiền vay</div>`],
-        2: ["2. Mẫu số là 7. Ta chia thanh thành mấy phần bằng nhau?", "", `<div class="d-div-box"><span>:</span><input type="text" id="d-in-div7" class="d-mini-num-in" maxlength="2" placeholder="?" onkeydown="if(event.key==='Enter') applyDDiv7()" /><button type="button" class="ctrl-btn cta-primary" style="height:26px;padding:0 9px;" onclick="applyDDiv7()">Chia</button></div>`],
-        3: [`3. Chạm tô ${fracHtml("3","7","sm")} số nợ ban đầu (phần còn nợ):`, "", `<span class="step-badge">Đã tô: ${dCnt}/3</span>`],
-        4: ["4. Chạm đánh dấu các phần còn lại (tiền đã trả):", "", `<span class="step-badge">Đã chọn: ${pCnt}/4</span>`],
-        5: ["5. Làm sao để tìm 1 phần?", "<strong>Lấy 90 : 3</strong>", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        6: ["6. Một phần có giá trị là bao nhiêu?", "", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        7: ["7. Tính giá trị 1 phần:", "90 : 3 = <strong>?</strong>", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        8: ["8. Số tiền đã vay ban đầu (7 phần) là bao nhiêu?", "", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        9: ["9. Tính số tiền người này đã vay:", "30 · 7 = <strong>?</strong>", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        10: ["10. Số tiền người này đã trả (4 phần) là bao nhiêu?", "", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        11: ["11. Tính số tiền người này đã trả:", "210 − 90 = <strong>?</strong>", `<span class="step-badge">✓ Xong sơ đồ</span>`],
-        12: ["12. Hoàn thành bài toán! Chốt đáp số:", "", `<span class="step-badge">✓ Hoàn tất</span>`],
-        13: ["13. Mở rộng vấn đề: Quy tắc tìm một số biết giá trị phân số của số đó", "", `<span class="step-badge">✨ Mở rộng</span>`]
-      };
-      const [qt, at, ah] = texts[s];
-      qEl.innerHTML = qt; act.innerHTML = ah;
-      if (at) { aEl.innerHTML = at; aEl.classList.add("visible"); } else aEl.classList.remove("visible");
-
-      const slot = document.getElementById("d-bar-slot"), topLbl = document.getElementById("d-bar-top-label"), botLbl = document.getElementById("d-bar-bottom-label");
-      const show30 = dState.sol1Ok || s >= 8;
-      if (!dState.placedBar) { slot.classList.remove("placed"); slot.innerHTML = ""; topLbl.innerHTML = ""; botLbl.innerHTML = ""; }
-      else {
-        slot.classList.add("placed");
-        if (!dState.div7Done) { slot.innerHTML = ""; topLbl.innerHTML = buildTopCurlyBrace(100, "a) Số tiền vay (? triệu đồng)", "#6D28D9", "center"); botLbl.innerHTML = ""; }
-        else {
-          slot.innerHTML = `<div class="bar-seven-grid">${[0,1,2,3,4,5,6].map(i =>
-            `<div class="bar-cell ${dState.debtCells[i] ? "shaded-debt" : ""} ${dState.paidCells[i] ? "shaded-paid" : ""}" onclick="clickDCell(${i})">${show30 ? "30" : ""}</div>`
-          ).join("")}</div>`;
-          topLbl.innerHTML = buildTopCurlyBrace(100, dState.sol2Ok || s >= 10 ? "a) Số tiền vay = 210 triệu đồng" : "a) Số tiền vay (? triệu đồng)", "#6D28D9", "center") +
-            (dCnt === 3 ? buildTopCurlyBrace(42.8, `${fracHtml("3","7","xs")} của (90 triệu đồng)`, "#1D4ED8", "flex-start") : "");
-          botLbl.innerHTML = pCnt === 4 ? buildBottomCurlyBrace(57.1, dState.sol3Ok || s >= 12 ? "b) Đã trả = 120 triệu đồng" : "b) ? triệu (đã trả)", "#DC2626") : "";
-        }
-      }
-      document.getElementById("d-sol-1").classList.toggle("shown", s >= 7);
-      document.getElementById("d-sol-2").classList.toggle("shown", s >= 9);
-      document.getElementById("d-sol-3").classList.toggle("shown", s >= 11);
-      document.getElementById("d-final-ds").classList.toggle("shown", s >= 12);
-      ["D1","D2","D3"].forEach(renderSharedSlot);
-    }
-
-    // === [MODULE S - JS] COPY_START ===
-    const PartSModule = (() => {
-      let bridge = null, sMode = 1, sSolved = false, sSelectedStmtId = null;
-      let sBar = { placed: false, div7: false, debt: [false,false,false,false,false,false,false], paid: [false,false,false,false,false,false,false] };
-
-      // 5 thẻ lời giải: 3 đúng + 2 nhiễu (tự động đảo ngẫu nhiên)
-      const STMTS = [
-        { id: "ok1", text: "Một phần có giá trị là:" },
-        { id: "ok2", text: "Số tiền người này đã vay là:" },
-        { id: "ok3", text: "Số tiền người này đã trả là:" },
-        { id: "no1", text: "Tổng số nợ ban đầu và tiền đã trả là:" },
-        { id: "no2", text: "Số tiền còn nợ sau khi trả thêm là:" }
-      ];
-      let poolOrder = [];
-      let slotFilled = { slot1: null, slot2: null, slot3: null };
-      let exprTokens = { slot1: [], slot2: [], slot3: [] };
-      let activeFracRef = null;
-      let ansState = {
-        slot1: { isFrac: false, val: "", num: "", den: "", part: "num" },
-        slot2: { isFrac: false, val: "", num: "", den: "", part: "num" },
-        slot3: { isFrac: false, val: "", num: "", den: "", part: "num" }
-      };
-
-      function shuffleStatementsInternal() { poolOrder = bridge.shuffleArr(STMTS); renderPoolAndLines(); }
-      function renderExprContent(k) {
-        return (exprTokens[k] || []).map((t, idx) => {
-          if (t.type === "frac") {
-            const na = activeFracRef && activeFracRef.slotKey === k && activeFracRef.tokenIdx === idx && activeFracRef.part === "num";
-            const da = activeFracRef && activeFracRef.slotKey === k && activeFracRef.tokenIdx === idx && activeFracRef.part === "den";
-            return `<span class="s-casio-frac" onclick="event.stopPropagation()">
-              <span class="s-casio-part ${na ? "active-part" : ""}" onclick="PartSModule.focusFracPart('${k}', ${idx}, 'num', event)">${t.num || " "}</span>
-              <span class="s-casio-bar"></span>
-              <span class="s-casio-part ${da ? "active-part" : ""}" onclick="PartSModule.focusFracPart('${k}', ${idx}, 'den', event)">${t.den || " "}</span>
-            </span>`;
-          }
-          return `<span>${t.val}</span>`;
-        }).join("");
-      }
-      function renderAnsContent(k) {
-        const a = ansState[k];
-        if (a.isFrac) return `<span class="s-casio-frac" onclick="event.stopPropagation()">
-          <span class="s-casio-part ${a.part === "num" ? "active-part" : ""}" onclick="PartSModule.focusAnsPart('${k}', 'num', event)">${a.num || " "}</span>
-          <span class="s-casio-bar"></span>
-          <span class="s-casio-part ${a.part === "den" ? "active-part" : ""}" onclick="PartSModule.focusAnsPart('${k}', 'den', event)">${a.den || " "}</span>
-        </span>`;
-        return `<span>${a.val || "?"}</span>`;
-      }
       function renderBar() {
-        const ctrl = document.getElementById("s-bar-controls"), slot = document.getElementById("s-bar-slot");
-        const topLbl = document.getElementById("s-bar-top-label"), botLbl = document.getElementById("s-bar-bottom-label");
-        const dCnt = sBar.debt.filter(Boolean).length, pCnt = sBar.paid.filter(Boolean).length;
-        if (!sBar.placed) {
-          ctrl.innerHTML = `<div class="real-drag-bar" style="width:128px;height:26px;" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','SBAR')" onclick="PartSModule.barStep('place')">Số tiền vay</div>`;
-          slot.classList.remove("placed"); slot.innerHTML = ""; topLbl.innerHTML = ""; botLbl.innerHTML = "";
-        } else if (!sBar.div7) {
-          ctrl.innerHTML = `<span style="font-size:13px;font-weight:800;">:</span><input type="text" id="s-in-div7" class="d-mini-num-in" style="height:24px;width:36px;" placeholder="?" onkeydown="if(event.key==='Enter') PartSModule.barStep('div7')" /><button type="button" class="scratch-btn" onclick="PartSModule.barStep('div7')">Chia</button>`;
-          slot.classList.add("placed"); slot.innerHTML = ""; topLbl.innerHTML = bridge.buildTopCurlyBrace(100, "Số tiền vay", "#6D28D9", "center"); botLbl.innerHTML = "";
+        const lbl = document.getElementById("d-tpl-top-label");
+        if (lbl) lbl.textContent = (st.solved || st.showAnsLabel) ? "a) Số tiền vay = 210 triệu đồng" : "a) Số tiền vay (? triệu đồng)";
+        const bar = document.getElementById("d-tpl-teal-bar"); if (!bar) return;
+        const hintL = document.getElementById("d-tpl-hint-left");
+        const hintR = document.getElementById("d-tpl-hint-right");
+        if (!st.cutDone) {
+          bar.innerHTML = "";
+          if (hintL) hintL.innerHTML = "";
+          if (hintR) hintR.innerHTML = "";
         } else {
-          ctrl.innerHTML = `<span class="step-badge" style="padding:1px 8px;font-size:12px;">Nợ: ${dCnt}/3 · Trả: ${pCnt}/4</span>`;
-          slot.classList.add("placed");
-          slot.innerHTML = `<div class="bar-seven-grid">${[0,1,2,3,4,5,6].map(i => `<div class="bar-cell ${sBar.debt[i] ? "shaded-debt" : ""} ${sBar.paid[i] ? "shaded-paid" : ""}" onclick="PartSModule.toggleCell(${i})"></div>`).join("")}</div>`;
-          topLbl.innerHTML = bridge.buildTopCurlyBrace(100, "Số tiền vay (? triệu)", "#6D28D9", "center") + (dCnt === 3 ? bridge.buildTopCurlyBrace(42.8, `${bridge.fracHtml("3","7","xs")} (90 triệu)`, "#1D4ED8", "flex-start") : "");
-          botLbl.innerHTML = pCnt === 4 ? bridge.buildBottomCurlyBrace(57.1, "b) ? triệu (đã trả)", "#DC2626") : "";
+          const dCnt = st.debt.filter(Boolean).length;
+          const pCnt = st.paid.filter(Boolean).length;
+          bar.innerHTML = `<div class="bar-seven-grid">${[0,1,2,3,4,5,6].map(i =>
+            `<div class="bar-cell ${st.debt[i] ? "shaded-debt" : ""} ${st.paid[i] ? "shaded-paid" : ""}" onclick="PartDModule.toggleCell(${i})">${st.solved ? "30" : ""}</div>`
+          ).join("")}</div>`;
+          if (hintL) hintL.innerHTML = (dCnt === 3 || st.solved) ? buildBottomCurlyBrace(100, `${fracHtml("3","7","xs")} (90 triệu)`, "#1D4ED8") : "";
+          if (hintR) hintR.innerHTML = (pCnt === 4 || st.solved) ? buildBottomCurlyBrace(100, st.solved ? "b) 120 triệu" : "b) ? triệu", "#DC2626") : "";
         }
       }
-      function renderPoolAndLines() {
-        const poolEl = document.getElementById("s-stmt-pool"), linesEl = document.getElementById("s-lines-pane");
-        if (!poolEl || !linesEl) return;
-        const usedIds = Object.values(slotFilled).filter(Boolean);
-        poolEl.innerHTML = poolOrder.map(st =>
-          `<div class="s-stmt-card ${sSelectedStmtId === st.id ? "selected" : ""} ${usedIds.includes(st.id) ? "used" : ""}" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','STMT:${st.id}')" onclick="PartSModule.selectStmt('${st.id}')">${st.text}</div>`
-        ).join("");
-        const slots = sMode === 1
-          ? [{ key: "slot1", expectedId: "ok1", label: "Lời giải 1" }, { key: "slot2", expectedId: "ok2", label: "Lời giải 2" }, { key: "slot3", expectedId: "ok3", label: "Lời giải 3" }]
-          : [{ key: "slot2", expectedId: "ok2", label: "Câu a)" }, { key: "slot3", expectedId: "ok3", label: "Câu b)" }];
-        linesEl.innerHTML = slots.map(sl => {
-          const fid = slotFilled[sl.key], isOk = fid === sl.expectedId, stObj = STMTS.find(x => x.id === fid);
-          return `<div class="s-sol-slot-box ${fid ? (isOk ? "filled-ok" : "") : ""}" ondragover="event.preventDefault()" ondrop="PartSModule.onDropStmt(event, '${sl.key}', '${sl.expectedId}')" onclick="PartSModule.onClickSlot('${sl.key}', '${sl.expectedId}')">
-            <div class="s-sol-slot-head"><span>${stObj ? stObj.text : `Kéo / chạm thẻ lời giải cho <strong>${sl.label}</strong>`}</span>${isOk ? `<span style="font-size:12px;">✓</span>` : ""}</div>
-            ${isOk ? `<div class="s-eq-input-row" onclick="event.stopPropagation()">
-              <div id="s-expr-${sl.key}" class="s-free-expr-in" tabindex="0" onclick="openCasioKpForS('S_EXPR', '${sl.key}', event)" onkeydown="PartSModule.onRealKeyExpr(event, '${sl.key}')">${renderExprContent(sl.key)}</div>
-              <span style="font-weight:900;font-size:18px;">=</span>
-              <div id="s-ans-${sl.key}" class="s-yellow-ans-wrap" tabindex="0" onclick="openCasioKpForS('S_ANS', '${sl.key}', event)" onkeydown="PartSModule.onRealKeyAns(event, '${sl.key}')">${renderAnsContent(sl.key)}</div>
-              <span style="font-weight:800;font-size:12.5px;">(triệu)</span>
-            </div>` : ""}
-          </div>`;
-        }).join("");
-      }
+
       return {
-        mount(b) { bridge = b; renderBar(); shuffleStatementsInternal(); },
-        highlightActiveBox(t, k) { document.querySelectorAll(".s-free-expr-in, .s-yellow-ans-wrap").forEach(e => e.classList.remove("active-box")); document.getElementById(t === "S_EXPR" ? `s-expr-${k}` : `s-ans-${k}`)?.classList.add("active-box"); },
-        clearActiveHighlight() { activeFracRef = null; document.querySelectorAll(".s-free-expr-in, .s-yellow-ans-wrap").forEach(e => e.classList.remove("active-box")); },
-        focusFracPart(k, i, p, e) { if (e) e.stopPropagation(); activeFracRef = { slotKey: k, tokenIdx: i, part: p }; openCasioKpForS("S_EXPR", k, e); renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k); },
-        focusAnsPart(k, p, e) { if (e) e.stopPropagation(); ansState[k].part = p; openCasioKpForS("S_ANS", k, e); renderPoolAndLines(); this.highlightActiveBox("S_ANS", k); },
-        insertFractionToken(k) { exprTokens[k].push({ type: "frac", num: "", den: "" }); activeFracRef = { slotKey: k, tokenIdx: exprTokens[k].length - 1, part: "num" }; renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k); },
-        toggleAnsFractionMode(k) { ansState[k].isFrac = !ansState[k].isFrac; if (ansState[k].isFrac) ansState[k].part = "num"; renderPoolAndLines(); this.highlightActiveBox("S_ANS", k); },
-        appendExprChar(k, ch) {
-          if (activeFracRef && activeFracRef.slotKey === k) {
-            const tok = exprTokens[k][activeFracRef.tokenIdx];
-            if (tok && tok.type === "frac") { tok[activeFracRef.part] += ch; renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k); return; }
-          }
-          exprTokens[k].push({ type: "text", val: ch }); renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k);
-        },
-        backspaceExpr(k) {
-          if (activeFracRef && activeFracRef.slotKey === k) {
-            const tok = exprTokens[k][activeFracRef.tokenIdx];
-            if (tok && tok.type === "frac" && tok[activeFracRef.part].length > 0) { tok[activeFracRef.part] = tok[activeFracRef.part].slice(0, -1); renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k); return; }
-          }
-          exprTokens[k].pop(); activeFracRef = null; renderPoolAndLines(); this.highlightActiveBox("S_EXPR", k);
-        },
-        appendAnsChar(k, ch) { const a = ansState[k]; if (a.isFrac) a[a.part] = (a[a.part] || "") + ch; else a.val = (a.val || "") + ch; renderPoolAndLines(); this.highlightActiveBox("S_ANS", k); },
-        backspaceAns(k) { const a = ansState[k]; if (a.isFrac) a[a.part] = (a[a.part] || "").slice(0, -1); else a.val = (a.val || "").slice(0, -1); renderPoolAndLines(); this.highlightActiveBox("S_ANS", k); },
-        onRealKeyExpr(e, k) { if (e.key === "Backspace") { e.preventDefault(); this.backspaceExpr(k); } else if (e.key === "/") { e.preventDefault(); this.insertFractionToken(k); } else if (e.key.length === 1 && /[0-9+\-*/:.() ]/.test(e.key)) { e.preventDefault(); this.appendExprChar(k, e.key === "*" ? "·" : e.key); } },
-        onRealKeyAns(e, k) { if (e.key === "Backspace") { e.preventDefault(); this.backspaceAns(k); } else if (e.key === "/") { e.preventDefault(); this.toggleAnsFractionMode(k); } else if (e.key.length === 1 && /[0-9\-]/.test(e.key)) { e.preventDefault(); this.appendAnsChar(k, e.key); } },
-        setMode(m) {
-          sMode = m; slotFilled = { slot1: null, slot2: null, slot3: null }; sSelectedStmtId = null; activeFracRef = null; closeSharedKp();
-          document.getElementById("s-mode-1-btn").classList.toggle("active", m === 1);
-          document.getElementById("s-mode-2-btn").classList.toggle("active", m === 2);
-          document.getElementById("s-grade-msg").textContent = ""; shuffleStatementsInternal();
-        },
-        selectStmt(id) { sSelectedStmtId = sSelectedStmtId === id ? null : id; renderPoolAndLines(); },
-        onDropStmt(e, k, exp) { e.preventDefault(); const d = e.dataTransfer.getData("text/plain"); if (d && d.startsWith("STMT:")) this.placeStmt(d.replace("STMT:", ""), k, exp); },
-        onClickSlot(k, exp) { if (sSelectedStmtId) this.placeStmt(sSelectedStmtId, k, exp); },
-        placeStmt(id, k, exp) {
-          if (id !== exp) { bridge.playSound("error"); document.getElementById("s-grade-msg").style.color = "var(--error-red-dark)"; document.getElementById("s-grade-msg").textContent = "✕ Lời giải chưa phù hợp, hãy chọn lại!"; return; }
-          slotFilled[k] = id; sSelectedStmtId = null; bridge.playSound("success"); document.getElementById("s-grade-msg").textContent = ""; renderPoolAndLines();
-        },
-        onDropBar(e) { e.preventDefault(); if (e.dataTransfer.getData("text/plain") === "SBAR") this.barStep("place"); },
-        barStep(a) {
-          if (a === "place") { sBar.placed = true; bridge.playSound("pop"); }
-          else if (a === "div7") { if ((document.getElementById("s-in-div7")?.value || "").trim() !== "7") { bridge.playSound("error"); return; } sBar.div7 = true; bridge.playSound("success"); }
+        start() {
+          st.started = true; playSound("pop");
+          document.getElementById("d-intro-draw-view").style.display = "none";
+          document.getElementById("d-template-workspace").classList.add("active");
           renderBar();
+        },
+        toggleTopLabel() { st.showAnsLabel = !st.showAnsLabel; renderBar(); },
+        applyCut() {
+          if (st.cutDone) return;
+          const inp = document.getElementById("d-tpl-cut-in");
+          if ((inp?.value || "").trim() !== "7") {
+            playSound("error"); if (inp) inp.style.borderColor = "#DC2626";
+            const fb = document.getElementById("d-tpl-feedback");
+            if (fb) { fb.style.color = "var(--error-red-dark)"; fb.textContent = "Hãy nhập số 7 (theo mẫu số 3/7) trước khi cắt!"; }
+            return;
+          }
+          document.getElementById("d-tpl-feedback").textContent = "";
+          runCutSweep(document.getElementById("d-tpl-teal-bar"), () => { st.cutDone = true; renderBar(); });
+        },
+        startScissorsDrag(e) {
+          if (st.cutDone) return;
+          runScissorsDrag(e, document.getElementById("d-tpl-teal-bar"), document.getElementById("d-tpl-cut-in"),
+            () => { st.cutDone = true; renderBar(); }, () => renderBar());
         },
         toggleCell(i) {
-          if (!sBar.div7) return;
-          if (sBar.debt.filter(Boolean).length < 3 && !sBar.paid[i]) { sBar.debt[i] = !sBar.debt[i]; bridge.playSound("pop"); }
-          else if (!sBar.debt[i]) { sBar.paid[i] = !sBar.paid[i]; bridge.playSound("pop"); }
-          else sBar.debt[i] = false;
-          renderBar();
+          if (!st.cutDone) return;
+          const dCnt = st.debt.filter(Boolean).length;
+          if (st.debt[i]) st.debt[i] = false;
+          else if (st.paid[i]) st.paid[i] = false;
+          else if (dCnt < 3) st.debt[i] = true;
+          else st.paid[i] = true;
+          playSound("pop"); renderBar();
         },
-        resetBar() { sBar = { placed: false, div7: false, debt: [false,false,false,false,false,false,false], paid: [false,false,false,false,false,false,false] }; renderBar(); },
-        getNum(k) { const a = ansState[k]; return a.isFrac ? (a.num !== "" && a.den !== "" && Number(a.den) !== 0 ? Number(a.num) / Number(a.den) : NaN) : (a.val !== "" ? Number(a.val) : NaN); },
         checkAll() {
-          const msg = document.getElementById("s-grade-msg");
-          const checks = sMode === 1 ? [["slot1","ok1",30],["slot2","ok2",210],["slot3","ok3",120]] : [["slot2","ok2",210],["slot3","ok3",120]];
-          for (const [k, expId] of checks) { if (slotFilled[k] !== expId) { msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Hãy kéo đủ các lời giải đúng trước!"; bridge.playSound("error"); return; } }
+          const p1 = (document.getElementById("d-eq-p1")?.value || "").trim();
+          const v1 = (document.getElementById("d-eq-v1")?.value || "").trim();
+          const p2 = (document.getElementById("d-eq-p2")?.value || "").trim();
+          const e2 = normalizeExprStr(document.getElementById("d-eq-e2")?.value);
+          const r2 = (document.getElementById("d-eq-r2")?.value || "").trim();
+          const p3 = (document.getElementById("d-eq-p3")?.value || "").trim();
+          const e3 = normalizeExprStr(document.getElementById("d-eq-e3")?.value);
+          const r3 = (document.getElementById("d-eq-r3")?.value || "").trim();
+          const p4 = (document.getElementById("d-eq-p4")?.value || "").trim();
+          const e4 = normalizeExprStr(document.getElementById("d-eq-e4")?.value);
+          const r4 = (document.getElementById("d-eq-r4")?.value || "").trim();
+          const dsa = (document.getElementById("d-eq-dsa")?.value || "").trim();
+          const dsb = (document.getElementById("d-eq-dsb")?.value || "").trim();
+
+          const checks = [
+            ["d-eq-p1", p1 === "3"], ["d-eq-v1", v1 === "90"],
+            ["d-eq-p2", p2 === "1"], ["d-eq-e2", e2 === "90:3"], ["d-eq-r2", r2 === "30"],
+            ["d-eq-p3", p3 === "7"], ["d-eq-e3", e3 === "30·7" || e3 === "7·30"], ["d-eq-r3", r3 === "210"],
+            ["d-eq-p4", p4 === "4"], ["d-eq-e4", e4 === "210-90" || e4 === "30·4" || e4 === "4·30"], ["d-eq-r4", r4 === "120"],
+            ["d-eq-dsa", dsa === "210"], ["d-eq-dsb", dsb === "120"]
+          ];
           let allOk = true;
-          checks.forEach(([k, , expVal]) => {
-            const el = document.getElementById(`s-ans-${k}`), ok = this.getNum(k) === expVal;
-            el.classList.remove("valid", "invalid"); el.classList.add(ok ? "valid" : "invalid"); if (!ok) allOk = false;
-          });
-          if (allOk) { sSolved = true; closeSharedKp(); msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Chính xác! a) 210 triệu · b) 120 triệu"; bridge.playSound("success"); bridge.onProgressChange(); }
-          else { msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Kiểm tra lại ô màu vàng nhé!"; bridge.playSound("error"); }
+          checks.forEach(([id, ok]) => { setFieldStatus(id, ok); if (!ok) allOk = false; });
+          const fb = document.getElementById("d-tpl-feedback");
+          if (allOk) {
+            st.solved = true;
+            if (!st.cutDone) { st.cutDone = true; st.debt = [true,true,true,false,false,false,false]; st.paid = [false,false,false,true,true,true,true]; }
+            renderBar();
+            fb.style.color = "var(--success-green-dark)"; fb.textContent = "✓ Tuyệt vời! Chính xác tất cả!";
+            document.getElementById("d-tpl-ext-btn")?.classList.add("shown");
+            playSound("success"); checkTabCompletion();
+            if (!st.extShownAuto) { st.extShownAuto = true; setTimeout(() => openDExtendModal(), 700); }
+          } else {
+            fb.style.color = "var(--error-red-dark)"; fb.textContent = "✕ Một vài ô chưa đúng, hãy kiểm tra lại nhé!";
+            playSound("error");
+          }
         },
         reset() {
-          sSolved = false; slotFilled = { slot1: null, slot2: null, slot3: null }; exprTokens = { slot1: [], slot2: [], slot3: [] };
-          ansState = { slot1: { isFrac: false, val: "", num: "", den: "", part: "num" }, slot2: { isFrac: false, val: "", num: "", den: "", part: "num" }, slot3: { isFrac: false, val: "", num: "", den: "", part: "num" } };
-          activeFracRef = null; sSelectedStmtId = null; closeSharedKp(); this.resetBar(); shuffleStatementsInternal(); document.getElementById("s-grade-msg").textContent = "";
+          st.started = false; st.showAnsLabel = false; st.cutDone = false;
+          st.debt = Array(7).fill(false); st.paid = Array(7).fill(false);
+          st.solved = false; st.extShownAuto = false;
+          document.getElementById("d-intro-draw-view").style.display = "flex";
+          document.getElementById("d-template-workspace").classList.remove("active");
+          const ci = document.getElementById("d-tpl-cut-in"); if (ci) { ci.value = ""; ci.style.borderColor = ""; }
+          ["d-eq-p1","d-eq-v1","d-eq-p2","d-eq-e2","d-eq-r2","d-eq-p3","d-eq-e3","d-eq-r3","d-eq-p4","d-eq-e4","d-eq-r4","d-eq-dsa","d-eq-dsb"].forEach(id => {
+            const el = document.getElementById(id); if (el) { el.value = ""; el.classList.remove("ok", "err"); }
+          });
+          document.getElementById("d-tpl-ext-btn")?.classList.remove("shown");
+          document.getElementById("d-tpl-feedback").textContent = "";
+          renderBar();
         },
-        openGvAnswer() { document.getElementById("s-gv-ans-pin-input").value = ""; document.getElementById("s-gv-ans-pin-msg").textContent = ""; document.getElementById("s-gv-ans-lock-box").style.display = "flex"; document.getElementById("s-gv-ans-content-box").style.display = "none"; document.getElementById("s-gv-ans-modal").classList.add("open"); },
+        isDone() { return st.solved; },
+        renderBar
+      };
+    })();
+
+    /* ==================== PART S MODULE (CHỌN CÁCH 1 / CÁCH 2) ==================== */
+    const PartSModule = (() => {
+      let bridge = null;
+      const st = { method: 1, showAnsLabel: false, cutDone: false, debt: Array(7).fill(false), paid: Array(7).fill(false), solved: false };
+
+      function renderMethodTabs() {
+        document.getElementById("s-tab-c1")?.classList.toggle("active", st.method === 1);
+        document.getElementById("s-tab-c2")?.classList.toggle("active", st.method === 2);
+        document.getElementById("s-card-c1")?.classList.toggle("active", st.method === 1);
+        document.getElementById("s-card-c2")?.classList.toggle("active", st.method === 2);
+      }
+      function renderBar() {
+        const lbl = document.getElementById("s-tpl-top-label");
+        if (lbl) lbl.textContent = (st.solved || st.showAnsLabel) ? "a) Số tiền vay = 210 triệu đồng" : "a) Số tiền vay (? triệu đồng)";
+        const bar = document.getElementById("s-tpl-teal-bar"); if (!bar) return;
+        const hintL = document.getElementById("s-tpl-hint-left");
+        const hintR = document.getElementById("s-tpl-hint-right");
+        if (!st.cutDone) {
+          bar.innerHTML = "";
+          if (hintL) hintL.innerHTML = "";
+          if (hintR) hintR.innerHTML = "";
+        } else {
+          const dCnt = st.debt.filter(Boolean).length;
+          const pCnt = st.paid.filter(Boolean).length;
+          bar.innerHTML = `<div class="bar-seven-grid">${[0,1,2,3,4,5,6].map(i =>
+            `<div class="bar-cell ${st.debt[i] ? "shaded-debt" : ""} ${st.paid[i] ? "shaded-paid" : ""}" onclick="PartSModule.toggleCell(${i})">${st.solved ? "30" : ""}</div>`
+          ).join("")}</div>`;
+          if (hintL) hintL.innerHTML = (dCnt === 3 || st.solved) ? buildBottomCurlyBrace(100, `${fracHtml("3","7","xs")} (90 triệu)`, "#1D4ED8") : "";
+          if (hintR) hintR.innerHTML = (pCnt === 4 || st.solved) ? buildBottomCurlyBrace(100, st.solved ? "b) 120 triệu" : "b) ? triệu", "#DC2626") : "";
+        }
+      }
+
+      return {
+        mount(b) { bridge = b; renderMethodTabs(); renderBar(); },
+        selectMethod(m) {
+          if (st.method === m) return;
+          st.method = m; bridge.playSound("pop");
+          document.getElementById("s-tpl-feedback").textContent = "";
+          renderMethodTabs();
+        },
+        toggleTopLabel() { st.showAnsLabel = !st.showAnsLabel; renderBar(); },
+        applyCut() {
+          if (st.cutDone) return;
+          const inp = document.getElementById("s-tpl-cut-in");
+          if ((inp?.value || "").trim() !== "7") {
+            bridge.playSound("error"); if (inp) inp.style.borderColor = "#DC2626";
+            const fb = document.getElementById("s-tpl-feedback");
+            fb.style.color = "var(--error-red-dark)"; fb.textContent = "Hãy nhập số 7 (theo mẫu số 3/7) trước khi cắt!";
+            return;
+          }
+          document.getElementById("s-tpl-feedback").textContent = "";
+          runCutSweep(document.getElementById("s-tpl-teal-bar"), () => { st.cutDone = true; renderBar(); });
+        },
+        startScissorsDrag(e) {
+          if (st.cutDone) return;
+          runScissorsDrag(e, document.getElementById("s-tpl-teal-bar"), document.getElementById("s-tpl-cut-in"),
+            () => { st.cutDone = true; renderBar(); }, () => renderBar());
+        },
+        toggleCell(i) {
+          if (!st.cutDone) return;
+          const dCnt = st.debt.filter(Boolean).length;
+          if (st.debt[i]) st.debt[i] = false;
+          else if (st.paid[i]) st.paid[i] = false;
+          else if (dCnt < 3) st.debt[i] = true;
+          else st.paid[i] = true;
+          bridge.playSound("pop"); renderBar();
+        },
+        checkAll() {
+          const dsa = (document.getElementById("s-eq-dsa")?.value || "").trim();
+          const dsb = (document.getElementById("s-eq-dsb")?.value || "").trim();
+          const okDsa = dsa === "210", okDsb = dsb === "120";
+          setFieldStatus("s-eq-dsa", okDsa); setFieldStatus("s-eq-dsb", okDsb);
+
+          let methodOk = true;
+          if (st.method === 1) {
+            const p1 = (document.getElementById("s-eq-p1")?.value || "").trim();
+            const v1 = (document.getElementById("s-eq-v1")?.value || "").trim();
+            const p2 = (document.getElementById("s-eq-p2")?.value || "").trim();
+            const e2 = normalizeExprStr(document.getElementById("s-eq-e2")?.value);
+            const r2 = (document.getElementById("s-eq-r2")?.value || "").trim();
+            const p3 = (document.getElementById("s-eq-p3")?.value || "").trim();
+            const e3 = normalizeExprStr(document.getElementById("s-eq-e3")?.value);
+            const r3 = (document.getElementById("s-eq-r3")?.value || "").trim();
+            const p4 = (document.getElementById("s-eq-p4")?.value || "").trim();
+            const e4 = normalizeExprStr(document.getElementById("s-eq-e4")?.value);
+            const r4 = (document.getElementById("s-eq-r4")?.value || "").trim();
+            [
+              ["s-eq-p1", p1 === "3"], ["s-eq-v1", v1 === "90"],
+              ["s-eq-p2", p2 === "1"], ["s-eq-e2", e2 === "90:3"], ["s-eq-r2", r2 === "30"],
+              ["s-eq-p3", p3 === "7"], ["s-eq-e3", e3 === "30·7" || e3 === "7·30"], ["s-eq-r3", r3 === "210"],
+              ["s-eq-p4", p4 === "4"], ["s-eq-e4", e4 === "210-90" || e4 === "30·4" || e4 === "4·30"], ["s-eq-r4", r4 === "120"]
+            ].forEach(([id, ok]) => { setFieldStatus(id, ok); if (!ok) methodOk = false; });
+          } else {
+            const base = (document.getElementById("s-c2-base")?.value || "").trim();
+            const fnum = (document.getElementById("s-c2-fnum")?.value || "").trim();
+            const fden = (document.getElementById("s-c2-fden")?.value || "").trim();
+            const resa = (document.getElementById("s-c2-resa")?.value || "").trim();
+            const e2 = normalizeExprStr(document.getElementById("s-c2-e2")?.value);
+            const resb = (document.getElementById("s-c2-resb")?.value || "").trim();
+            [
+              ["s-c2-base", base === "90"], ["s-c2-fnum", fnum === "3"], ["s-c2-fden", fden === "7"],
+              ["s-c2-resa", resa === "210"], ["s-c2-e2", e2 === "210-90"], ["s-c2-resb", resb === "120"]
+            ].forEach(([id, ok]) => { setFieldStatus(id, ok); if (!ok) methodOk = false; });
+          }
+
+          const allOk = methodOk && okDsa && okDsb;
+          const fb = document.getElementById("s-tpl-feedback");
+          if (allOk) {
+            st.solved = true;
+            if (!st.cutDone) { st.cutDone = true; st.debt = [true,true,true,false,false,false,false]; st.paid = [false,false,false,true,true,true,true]; }
+            renderBar();
+            fb.style.color = "var(--success-green-dark)"; fb.textContent = `✓ Tuyệt vời! Chính xác (Cách ${st.method})!`;
+            bridge.playSound("success"); bridge.onProgressChange();
+          } else {
+            fb.style.color = "var(--error-red-dark)"; fb.textContent = `✕ Kiểm tra lại các ô ở Cách ${st.method} và Đ/s nhé!`;
+            bridge.playSound("error");
+          }
+        },
+        reset() {
+          st.method = 1; st.showAnsLabel = false; st.cutDone = false;
+          st.debt = Array(7).fill(false); st.paid = Array(7).fill(false); st.solved = false;
+          const ci = document.getElementById("s-tpl-cut-in"); if (ci) { ci.value = ""; ci.style.borderColor = ""; }
+          [
+            "s-eq-p1","s-eq-v1","s-eq-p2","s-eq-e2","s-eq-r2","s-eq-p3","s-eq-e3","s-eq-r3","s-eq-p4","s-eq-e4","s-eq-r4",
+            "s-c2-base","s-c2-fnum","s-c2-fden","s-c2-resa","s-c2-e2","s-c2-resb","s-eq-dsa","s-eq-dsb"
+          ].forEach(id => { const el = document.getElementById(id); if (el) { el.value = ""; el.classList.remove("ok", "err"); } });
+          document.getElementById("s-tpl-feedback").textContent = "";
+          renderMethodTabs(); renderBar();
+        },
+        openGvAnswer() {
+          document.getElementById("s-gv-ans-pin-input").value = "";
+          document.getElementById("s-gv-ans-pin-msg").textContent = "";
+          document.getElementById("s-gv-ans-lock-box").style.display = "flex";
+          document.getElementById("s-gv-ans-content-box").style.display = "none";
+          document.getElementById("s-gv-ans-modal").classList.add("open");
+        },
         closeGvAnswer() { document.getElementById("s-gv-ans-modal").classList.remove("open"); },
-        unlockGvAnswer() { if (document.getElementById("s-gv-ans-pin-input").value.trim() !== bridge.gvPin) { document.getElementById("s-gv-ans-pin-msg").textContent = "Sai mã PIN!"; return; } document.getElementById("s-gv-ans-lock-box").style.display = "none"; document.getElementById("s-gv-ans-content-box").style.display = "flex"; },
-        isDone() { return sSolved; },
+        unlockGvAnswer() {
+          if (document.getElementById("s-gv-ans-pin-input").value.trim() !== bridge.gvPin) {
+            document.getElementById("s-gv-ans-pin-msg").textContent = "Sai mã PIN!"; return;
+          }
+          document.getElementById("s-gv-ans-lock-box").style.display = "none";
+          document.getElementById("s-gv-ans-content-box").style.display = "flex";
+        },
+        isDone() { return st.solved; },
         onKeydown(e) { if (e.key === "Escape") this.closeGvAnswer(); }
       };
     })();
-    // === [MODULE S - JS] COPY_END ===
 
-    const state = { activeTab: "U", cAllDone: false };
+    /* ==================== EXTEND MODAL (PART D) ==================== */
+    let extStep = 1;
+    function openDExtendModal() { extStep = 1; renderDExtendModal(); document.getElementById("d-extend-modal").classList.add("open"); }
+    function closeDExtendModal() { document.getElementById("d-extend-modal").classList.remove("open"); }
+    function stepDExtend(d) { const n = extStep + d; if (n < 1 || n > 3) return; extStep = n; renderDExtendModal(); }
+    function renderDExtendModal() {
+      document.getElementById("ext-step-badge").textContent = `${extStep}/3`;
+      [1,2,3].forEach(i => document.getElementById(`ext-step-${i}`).classList.toggle("shown", extStep >= i));
+      document.getElementById("ext-prev-btn").disabled = extStep <= 1;
+      document.getElementById("ext-next-btn").style.display = extStep < 3 ? "inline-flex" : "none";
+      document.getElementById("ext-done-btn").style.display = extStep >= 3 ? "inline-flex" : "none";
+    }
+
+    /* ==================== PART C & R ==================== */
+    const state = { activeTab: "U", cAllDone: false, rDone: false, rStep: 1 };
+
     function handleCCheck(step) {
-      if (step === 1) { const ok = document.getElementById("c-chk-1").checked; document.getElementById("c-item-1").classList.toggle("checked", ok); document.getElementById("c-item-2").classList.toggle("visible", ok); }
-      else { const ok = document.getElementById("c-chk-2").checked; document.getElementById("c-item-2").classList.toggle("checked", ok); document.getElementById("c-item-rule").classList.toggle("visible", ok); document.getElementById("c-item-3").classList.toggle("visible", ok); }
+      if (step === 1) {
+        const ok = document.getElementById("c-chk-1").checked;
+        document.getElementById("c-item-1").classList.toggle("checked", ok);
+        document.getElementById("c-item-2").classList.toggle("visible", ok);
+      } else {
+        const ok = document.getElementById("c-chk-2").checked;
+        document.getElementById("c-item-2").classList.toggle("checked", ok);
+        document.getElementById("c-item-rule").classList.toggle("visible", ok);
+        document.getElementById("c-item-3").classList.toggle("visible", ok);
+      }
     }
     function renderCCQOptions() {
       const grid = document.getElementById("c-ccq-grid"); if (!grid) return;
@@ -1675,53 +1691,82 @@
       if (isRight) {
         btn.classList.add("selected-ok"); msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Chính xác! Muốn tìm một số biết m/n của nó bằng b ta tính b : m/n.";
         document.getElementById("c-summary-banner").classList.add("visible");
-        document.getElementById("ex-pill-group").classList.add("unlocked"); document.getElementById("ex-lock-btn").style.display = "none";
+        document.getElementById("ex-pill-group").classList.add("unlocked");
+        document.getElementById("ex-lock-btn").style.display = "none";
         state.cAllDone = true; playSound("success"); checkTabCompletion();
-      } else { btn.classList.add("selected-err"); msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Chưa đúng! Xem lại quy tắc tìm một số biết giá trị phân số."; playSound("error"); }
+      } else {
+        btn.classList.add("selected-err"); msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Chưa đúng! Xem lại quy tắc tìm một số biết giá trị phân số.";
+        playSound("error");
+      }
     }
 
+    function renderRSteps() {
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`r-step-${i}`);
+        if (el) el.classList.toggle("shown", state.rStep >= i);
+      }
+      const doneBtn = document.getElementById("r-done-btn");
+      if (doneBtn) doneBtn.classList.toggle("shown", state.rStep >= 4);
+      const hint = document.getElementById("r-click-hint");
+      if (hint) {
+        if (state.rStep < 4) { hint.textContent = `Nhấp chuột để hiện bước tiếp theo (${state.rStep}/4)`; hint.style.display = "inline"; }
+        else { hint.style.display = "none"; }
+      }
+    }
+    function handleRStageClick(e) {
+      if (e.target.closest("button, a, input")) return;
+      if (state.rStep < 4) { state.rStep++; playSound("pop"); renderRSteps(); }
+    }
+    function markRReviewed() {
+      state.rDone = true;
+      const btn = document.getElementById("r-done-btn");
+      if (btn) btn.textContent = "✓ Đã ôn tập xong";
+      playSound("success"); checkTabCompletion();
+    }
+
+    /* ==================== NAVIGATION ==================== */
     function checkTabCompletion() {
       const t = state.activeTab;
       let done = false;
       if (t === "U") done = PartUModule.isDone();
-      if (t === "D") done = dState.step >= 12 || (dState.sol1Ok && dState.sol2Ok && dState.sol3Ok);
+      if (t === "D") done = PartDModule.isDone();
       if (t === "S") done = PartSModule.isDone();
       if (t === "C") done = state.cAllDone;
+      if (t === "R") done = state.rDone;
       document.getElementById(`nav-${t}`).classList.toggle("done", done);
       const nextBtn = document.getElementById("next-tab-cta-btn"), idx = TAB_ORDER.indexOf(t);
       if (done && idx < TAB_ORDER.length - 1) { nextBtn.textContent = `Bước ${TAB_ORDER[idx + 1]} →`; nextBtn.style.display = "inline-flex"; }
       else nextBtn.style.display = "none";
     }
     function switchTab(tab) {
-      closeSharedKp(); PartUModule.closeTryKp(); state.activeTab = tab;
-      TAB_ORDER.forEach(t => { document.getElementById(`panel-${t}`).classList.toggle("active", t === tab); document.getElementById(`nav-${t}`).classList.toggle("active", t === tab); });
-      document.getElementById("stage-subtitle").textContent = TAB_SUBTITLES[tab];
+      PartUModule.closeTryKp(); state.activeTab = tab;
+      TAB_ORDER.forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+      });
       document.getElementById("dock-prev-tab").disabled = TAB_ORDER.indexOf(tab) <= 0;
       document.getElementById("gv-s-ans-btn").style.display = tab === "S" ? "inline-flex" : "none";
-      if (tab === "D") renderDView(); checkTabCompletion();
+      if (tab === "R") renderRSteps();
+      checkTabCompletion();
     }
     function switchPrevTab() { const i = TAB_ORDER.indexOf(state.activeTab); if (i > 0) switchTab(TAB_ORDER[i - 1]); }
     function goNextTab() { const i = TAB_ORDER.indexOf(state.activeTab); if (i < TAB_ORDER.length - 1) switchTab(TAB_ORDER[i + 1]); }
     function resetActiveTab() {
-      const t = state.activeTab; document.getElementById(`nav-${t}`).classList.remove("done"); closeSharedKp();
+      const t = state.activeTab; document.getElementById(`nav-${t}`).classList.remove("done");
       if (t === "U") PartUModule.reset();
-      else if (t === "D") {
-        dState.step = 1; dState.placedBar = false; dState.div7Done = false; dState.debtCells = [false,false,false,false,false,false,false]; dState.paidCells = [false,false,false,false,false,false,false];
-        dState.sol1Ok = false; dState.sol2Ok = false; dState.sol3Ok = false; dState.extShownAuto = false; sharedKp.dData = { D1: "", D2: "", D3: "" };
-        ["d1","d2","d3"].forEach(id => { document.getElementById(`${id}-msg`).textContent = ""; document.getElementById(`${id}-int-slot`).classList.remove("slot-valid","slot-invalid"); });
-        renderDView();
-      } else if (t === "S") PartSModule.reset();
+      else if (t === "D") PartDModule.reset();
+      else if (t === "S") PartSModule.reset();
       else if (t === "C") {
         state.cAllDone = false; document.getElementById("c-chk-1").checked = false; document.getElementById("c-chk-2").checked = false;
         document.getElementById("c-item-1").classList.remove("checked"); document.getElementById("c-item-2").classList.remove("visible","checked");
         document.getElementById("c-item-rule").classList.remove("visible"); document.getElementById("c-item-3").classList.remove("visible");
         document.getElementById("c-summary-banner").classList.remove("visible"); document.getElementById("c-ccq-msg").textContent = ""; renderCCQOptions();
+      } else if (t === "R") {
+        state.rDone = false; state.rStep = 1;
+        const btn = document.getElementById("r-done-btn"); if (btn) btn.textContent = "✓ Đã ghi nhớ phương pháp";
+        renderRSteps();
       }
       checkTabCompletion();
-    }
-    function handleStageClick(e) {
-      if (e.target.closest("button, input, label, a, .interactive-zone, .c-opt-btn, .real-drag-bar, .bar-cell, #floating-keypad, .s-free-expr-in, .s-yellow-ans-wrap, .s-stmt-card, .s-sol-slot-box")) return;
-      if (state.activeTab === "D" && dState.step < 13) stepD(1);
     }
 
     function getExerciseUrl() { try { return (localStorage.getItem(STORAGE_KEY_EX) || DEFAULT_EXERCISE_URL || "").trim(); } catch (e) { return (DEFAULT_EXERCISE_URL || "").trim(); } }
@@ -1738,28 +1783,22 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.target.closest("input, textarea, select, .s-free-expr-in, .s-yellow-ans-wrap")) return;
-      if (e.key === "Escape") { closeTeacherLinkModal(); closeDExtendModal(); closeSharedKp(); PartUModule.onKeydown(e); PartSModule.onKeydown(e); return; }
+      if (e.target.closest("input, textarea, select")) return;
+      if (e.key === "Escape") { closeTeacherLinkModal(); closeDExtendModal(); PartUModule.onKeydown(e); PartSModule.onKeydown(e); return; }
       if (document.querySelector(".modal-overlay.open")) return;
-      if (["1","2","3","4"].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); return; }
+      if (["1","2","3","4","5"].includes(e.key)) { switchTab(TAB_ORDER[Number(e.key) - 1]); return; }
       if (state.activeTab === "U") PartUModule.onKeydown(e);
       if (state.activeTab === "S") PartSModule.onKeydown(e);
     });
 
+    document.getElementById("u-bg-svg").innerHTML = buildMinimalUBg();
     const bgSvg = buildDeepLavenderBg();
-    ["u-bg-svg","d-bg-svg","s-bg-svg","c-bg-svg"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = bgSvg; });
+    ["d-bg-svg","s-bg-svg","c-bg-svg","r-bg-svg"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = bgSvg; });
 
-    const sharedBridge = { gvPin: GV_PIN, fracHtml, shuffleArr, buildTopCurlyBrace, buildBottomCurlyBrace, playSound, canStepNow, onProgressChange: checkTabCompletion };
+    const sharedBridge = { gvPin: GV_PIN, fracHtml, shuffleArr, buildBottomCurlyBrace, playSound, canStepNow, onProgressChange: checkTabCompletion };
     renderCCQOptions();
     PartUModule.mount(sharedBridge);
     PartSModule.mount(sharedBridge);
   </script>
-  <!--
-    HƯỚNG DẪN TÁCH MODULE ĐỘC LẬP (v3.5):
-    1. Copy 3 khối CSS/HTML/JS có ranh giới [MODULE U - ...] COPY_START / COPY_END (hoặc [MODULE S - ...] + [MODULE S - POPUPS HTML]).
-    2. Đặt vào khung vỏ tối thiểu: #stage (1280×720), biến :root (#5B5CA8, #7C82C9, #A9B4E8, #F8E5CC), fitStageToWindow(), playSound(), canStepNow(), shuffleArr(), buildTopCurlyBrace(), buildBottomCurlyBrace() & floating-keypad.
-    3. Khởi tạo ở cuối script bằng PartUModule.mount(sharedBridge) hoặc PartSModule.mount(sharedBridge).
-    4. Mỗi module hoàn toàn độc lập, dùng tiền tố u- / s-, không phụ thuộc chéo vào tab D hay C.
-  -->
 </body>
 </html>
