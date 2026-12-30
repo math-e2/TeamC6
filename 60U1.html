@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Spark Math · Toán 6 – Bài 60: Hỗn Số Dương &amp; Chuyển Đổi (UDSC 1)</title>
+  <title> Bài 60: Hỗn Số Dương </title>
   <style>
     :root {
       /* THEME OVERRIDE LOCK: Earth Brown – Beige – Sage */
@@ -249,18 +249,108 @@
     .slot-invalid { border-color: var(--error-red) !important; background: var(--error-soft) !important; color: var(--error-red-dark) !important; }
 
     /* === [MODULE U - CSS] COPY_START === */
-    .u-q-banner {
-      min-height: 40px; padding: 5px 12px; border-radius: 11px;
-      background: var(--accent-subtle); border: 1.5px solid var(--accent-soft);
-      color: var(--brand-primary-deep); font-size: 16px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px;
+    .u-problem-hero {
+      flex: 0 0 auto; width: 100%;
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 2.5px solid #EA580C; border-radius: 18px;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+      font-size: 22px; font-weight: 900; color: #7C2D12;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.16);
+      text-align: center;
     }
-    .u-svg-box {
-      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
-      background: #FCF9F4; border: 1.5px solid var(--border-subtle); border-radius: 14px; padding: 6px;
+    .u-problem-hero .frac, .u-problem-hero .mixed { color: #9A3412; }
+    .u-problem-hero-sep { color: #EA580C; font-weight: 900; opacity: 0.7; }
+
+    .u-workspace-box {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px;
+      background: #FFFBF5; border: 1.5px solid var(--border-subtle); border-radius: 14px; padding: 10px;
     }
+    .u-mode-badge {
+      padding: 2px 10px; border-radius: 999px; background: #FFEDD5; border: 1.5px solid #F97316;
+      color: #9A3412; font-size: 12px; font-weight: 800; align-self: flex-end;
+    }
+
+    /* Câu a: 37 ô lẻ bên trái -> gom thành thanh 5 ô vừa khít bên phải */
+    .u-a-drag-grid {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 0.90fr 48px 1.30fr; gap: 6px; align-items: stretch;
+    }
+    .u-pool-card, .u-target-card {
+      background: #FFFFFF; border: 1.5px dashed #F97316; border-radius: 12px; padding: 8px;
+      display: flex; flex-direction: column; gap: 6px; min-height: 0; justify-content: center;
+    }
+    .u-target-card { border-style: solid; border-color: #D97706; background: #FFFDF8; }
+    .u-loose-tray {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr);
+      gap: 5px; align-content: center; justify-items: center; padding: 2px;
+    }
+    .u-sq {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      border: 1.5px solid #C2410C; box-shadow: 0 2px 3px rgba(154, 52, 18, 0.25);
+      cursor: grab; user-select: none; flex-shrink: 0;
+      transition: transform 0.1s ease;
+    }
+    .u-sq:hover { transform: scale(1.08); }
+    .u-sq:active { cursor: grabbing; }
+    .u-sq.in-bar { width: 100%; height: 100%; min-height: 0; border-radius: 5px; }
+    .u-sq.b-color {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      border-color: #047857; box-shadow: 0 2px 3px rgba(4, 120, 87, 0.25);
+    }
+
+    .u-mid-arrow {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: #EA580C; font-weight: 900; font-size: 22px;
+    }
+    .u-group-btn {
+      padding: 6px 5px; border-radius: 9px; border: 1.5px solid #1D4ED8;
+      background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 11px; font-weight: 800;
+      cursor: pointer; line-height: 1.2; text-align: center; width: 44px;
+    }
+    .u-group-btn:hover { background: #1D4ED8; }
+
+    /* Thanh 5 ô: grid-template-rows: repeat(5, 1fr) để LẤP ĐẦY 100% chiều cao, không dư khoảng trống */
+    .u-bars-row {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
+      align-items: stretch; padding: 2px;
+    }
+    .u-bar-col {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; min-height: 0;
+    }
+    .u-bar-num { font-size: 12px; font-weight: 900; color: #7C2D12; line-height: 1; flex: 0 0 auto; }
+    .u-bar-stack {
+      width: 100%; flex: 1; min-height: 0;
+      display: grid; grid-template-rows: repeat(5, 1fr); gap: 3px;
+      padding: 3px; border-radius: 8px;
+      border: 1.5px dashed #FDBA74; background: #FFF7ED; cursor: pointer;
+    }
+    .u-bar-stack.full { border-style: solid; border-color: #EA580C; background: #FFEDD5; }
+    .u-bar-slot {
+      width: 100%; height: 100%; border-radius: 4px;
+      border: 1px dashed #FDBA74; background: rgba(255,255,255,0.7);
+    }
+
+    /* Câu b: 5 thanh nguyên 4 ô + 3/4 thanh vừa khít chiều cao -> tách tối đa 4 ô/nhóm */
+    .u-b-drag-grid {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 48px 1fr; gap: 6px; align-items: stretch;
+    }
+    .u-b-bars-row {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px;
+      align-items: stretch; padding: 2px;
+    }
+    .u-bar-stack.b-stack {
+      grid-template-rows: repeat(4, 1fr);
+      border-color: #10B981; background: #ECFDF5;
+    }
+    .u-bar-stack.b-stack.full { border-style: solid; border-color: #059669; background: #D1FAE5; }
+    .u-b-loose-tray {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 5px; align-content: center; justify-items: center; padding: 2px;
+    }
+
     .u-fill-row {
-      min-height: 62px; padding: 6px 14px; border-radius: 13px;
+      min-height: 60px; padding: 6px 14px; border-radius: 13px;
       background: var(--accent-subtle); border: 1.5px solid var(--accent-soft);
       display: flex; align-items: center; justify-content: center; gap: 10px;
       font-size: 18px; font-weight: 800; position: relative;
@@ -272,16 +362,19 @@
       box-shadow: 0 12px 30px rgba(47, 42, 36, 0.25); width: 274px;
     }
     .u-kp-popover.open { display: flex; }
-    .u-try-cta {
-      height: 30px; padding: 0 12px; border-radius: 999px;
-      border: 1.5px solid var(--brand-primary-dark);
-      background: var(--brand-primary); color: #FFFFFF;
-      font-family: inherit; font-size: 13px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 4px;
-      transition: transform 0.14s ease, background-color 0.14s ease;
+    .u-mini-reset {
+      padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border-subtle);
+      background: #FFFFFF; color: var(--text-secondary); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .u-try-cta:hover { background: var(--brand-primary-dark); transform: translateY(-1px); }
+    .u-mini-reset:hover { border-color: var(--brand-primary); color: var(--text-main); }
+
+    /* Guiding popup inside D */
+    .d-guide-card {
+      background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 14px;
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 8px;
+      font-size: 16px; font-weight: 800; color: #78350F;
+    }
+    .d-guide-q { font-size: 17px; font-weight: 900; color: #92400E; }
     /* === [MODULE U - CSS] COPY_END === */
 
     /* ==================== TAB D: 2 CỘT + POPUP PHÂN TÍCH ==================== */
@@ -454,6 +547,222 @@
     .dock-btn.fx-off { background: var(--warn-amber-soft); border-color: #F59E0B; color: #92400E; }
     .next-tab-cta { height: 35px; padding: 0 16px; border-radius: 999px; border: none; background: var(--brand-primary); color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: none; align-items: center; gap: 5px; }
     .bottom-brand-line { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--brand-gradient); z-index: 70; }
+  
+    /* === [TAB D: KHỐI VUÔNG TƯƠNG TÁC + POPUP CÂU HỎI DẪN DẮT] === */
+    #panel-D .u-workspace-box { flex: 1; min-height: 0; padding: 8px; }
+    #panel-D .u-a-drag-grid { grid-template-columns: 0.88fr 46px 1.32fr; }
+    #panel-D .u-b-drag-grid { grid-template-columns: 1.15fr 46px 1fr; }
+    #panel-D .d-quick-steps {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      padding: 6px 12px; border-radius: 12px; background: var(--accent-subtle);
+      border: 1.5px solid var(--accent-soft); font-size: 16.5px; font-weight: 800; color: var(--brand-primary-deep);
+      min-height: 44px;
+    }
+    .d-guide-card {
+      background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 14px;
+      padding: 10px 14px; display: flex; flex-direction: column; gap: 4px;
+      font-size: 15px; font-weight: 800; color: #78350F; text-align: left;
+    }
+    .d-guide-q { font-size: 16px; font-weight: 900; color: #92400E; }
+    .d-formula-box {
+      padding: 8px 14px; border-radius: 12px; background: var(--accent-subtle);
+      border: 2px solid var(--brand-primary); font-size: 17px; font-weight: 900;
+      color: var(--brand-primary-deep); text-align: center;
+    }
+
+  
+    /* === [TAB D: 2 LAYER (LAYER A TRƯỚC -> NHẬP ĐÚNG MỞ LAYER B)] === */
+    #panel-D .d-layer-wrap {
+      display: none; flex: 1; min-height: 0; flex-direction: column; gap: 10px;
+    }
+    #panel-D .d-layer-wrap.active { display: flex; }
+    #panel-D .d-layer-grid {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; align-items: stretch;
+    }
+    #panel-D .d-qa-list {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; padding-right: 2px;
+    }
+    #panel-D .d-qa-card {
+      background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 13px;
+      padding: 9px 13px; display: flex; flex-direction: column; gap: 6px;
+      font-size: 14.5px; font-weight: 800; color: #78350F;
+    }
+    #panel-D .d-qa-q { font-size: 15px; font-weight: 900; color: #92400E; }
+    #panel-D .d-ans-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 15.5px; font-weight: 800; color: var(--text-main);
+    }
+    #panel-D .d-concl-box {
+      padding: 10px 14px; border-radius: 13px;
+      background: var(--success-soft); border: 2px solid var(--success-green);
+      color: var(--success-green-dark); font-size: 15.5px; font-weight: 800;
+      display: none; flex-direction: column; gap: 6px; text-align: center;
+    }
+    #panel-D .d-concl-box.shown { display: flex; }
+    #panel-D .d-layer-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px;
+      border-radius: 999px; background: #FFEDD5; border: 1.5px solid #EA580C;
+      color: #9A3412; font-size: 13px; font-weight: 800;
+    }
+    #panel-D .d-layer-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+  
+    /* === [TAB D LAYER A: 5 CÂU HỎI HIỆN DẦN KHI CLICK + POPUP CAM KẾT LUẬN] === */
+    #panel-D .da-step-card {
+      display: none;
+      background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 12px;
+      padding: 8px 12px; flex-direction: column; gap: 5px;
+      font-size: 14px; font-weight: 800; color: #78350F;
+      animation: dStepIn 0.22s ease-out;
+    }
+    #panel-D .da-step-card.shown { display: flex; }
+    @keyframes dStepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #panel-D .da-q-title { font-size: 14.5px; font-weight: 900; color: #92400E; }
+    #panel-D .da-in-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    #panel-D .da-text-in {
+      width: 118px; height: 32px; border: 2px solid var(--yellow-box-border); border-radius: 8px;
+      background: var(--yellow-box-bg); color: var(--text-main); font-family: inherit;
+      font-size: 13.5px; font-weight: 800; text-align: center; outline: none;
+    }
+    #panel-D .da-text-in.valid { border-color: var(--success-green); background: var(--success-soft); color: var(--success-green-dark); }
+    #panel-D .da-text-in.invalid { border-color: var(--error-red); background: var(--error-soft); color: var(--error-red-dark); }
+
+    #panel-D .da-click-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 6px; border-top: 1.5px dashed var(--border-subtle); flex: 0 0 auto;
+    }
+    #panel-D .da-click-hint {
+      font-size: 12.5px; font-weight: 800; color: #9A3412; cursor: pointer;
+    }
+
+    /* Popup màu cam kết luận cách tạo ra hỗn số */
+    .da-orange-popup {
+      position: absolute; inset: 0; background: rgba(40, 26, 14, 0.72); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .da-orange-popup.open { display: flex; }
+    .da-orange-card {
+      width: 100%; max-width: 580px;
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 3px solid #EA580C; border-radius: 22px;
+      padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 22px 54px rgba(124, 45, 18, 0.45);
+      color: #7C2D12; text-align: center;
+    }
+    .da-orange-title {
+      font-size: 19px; font-weight: 900; color: #9A3412; line-height: 1.4;
+    }
+    .da-orange-formula {
+      background: #FFFFFF; border: 2px solid #F97316; border-radius: 14px;
+      padding: 14px 18px; font-size: 22px; font-weight: 900; color: #7C2D12;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+  
+    /* === [TAB D LAYER A v6: BỎ TIÊU ĐỀ & CÂU 1, CLICK 2 NHỊP (CÂU HỎI -> Ô NHẬP), KÉO THẢ ĐỊNH NGHĨA] === */
+    #panel-D .da-input-area { display: none; margin-top: 2px; animation: dStepIn 0.2s ease-out; }
+    #panel-D .da-input-area.shown { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #panel-D .da-drop-word {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 122px; height: 34px; padding: 0 10px;
+      border: 2px dashed var(--yellow-box-border); border-radius: 9px;
+      background: var(--yellow-box-bg); color: var(--text-main);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    #panel-D .da-drop-word.filled-ok {
+      border-style: solid; border-color: var(--success-green);
+      background: var(--success-soft); color: var(--success-green-dark);
+    }
+    #panel-D .da-drop-word.filled-err {
+      border-style: solid; border-color: var(--error-red);
+      background: var(--error-soft); color: var(--error-red-dark);
+    }
+    #panel-D .da-word-tray {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px;
+    }
+    #panel-D .da-word-chip {
+      padding: 5px 14px; border-radius: 999px;
+      border: 2px solid var(--brand-primary); background: #FFFFFF;
+      color: var(--brand-primary-deep); font-size: 13.5px; font-weight: 800;
+      cursor: grab; user-select: none;
+    }
+    #panel-D .da-word-chip:hover { background: var(--accent-soft); }
+    #panel-D .da-word-chip.selected { background: var(--brand-primary); color: #FFFFFF; }
+    #panel-D .da-word-chip.used { opacity: 0.35; pointer-events: none; }
+
+  
+    /* === [TAB D v7: CÂU 4 GỌN KHÔNG SCROLL + POPUP CAM LAYER B + TAB R] === */
+    #panel-D .d-qa-list {
+      gap: 6px !important;
+      overflow-y: hidden !important;
+    }
+    #panel-D .da-step-card {
+      padding: 6px 10px !important;
+      gap: 3px !important;
+    }
+    #panel-D .da-q-title { font-size: 13.5px !important; }
+    #panel-D .da-drop-word {
+      min-width: 104px !important;
+      height: 28px !important;
+      font-size: 12.5px !important;
+      padding: 0 8px !important;
+    }
+    #panel-D .da-word-tray {
+      margin-top: 3px !important;
+      gap: 8px !important;
+    }
+    #panel-D .da-word-chip {
+      padding: 3px 11px !important;
+      font-size: 12.5px !important;
+    }
+
+    /* === [TAB R: REVIEW - CLICK TO REVEAL] === */
+    #panel-R { cursor: pointer; }
+    .r-grid {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; align-items: stretch; padding: 4px 2px;
+    }
+    .r-card {
+      background: #FFFFFF; border: 2px solid var(--border-subtle); border-radius: 20px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 6px 20px rgba(58, 52, 43, 0.08);
+    }
+    .r-card-title {
+      font-size: 18px; font-weight: 900; color: var(--brand-primary-deep);
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 2px solid var(--border-subtle); padding-bottom: 8px;
+    }
+    .r-num-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand-primary); color: #FFFFFF; font-size: 15px; font-weight: 900; flex-shrink: 0;
+    }
+    .r-step-list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .r-step-item {
+      background: #FFFBEB; border: 1.5px solid #F59E0B; border-left: 5px solid #EA580C;
+      border-radius: 14px; padding: 12px 16px; font-size: 16px; font-weight: 800;
+      color: var(--text-main); line-height: 1.5;
+    }
+    .r-formula-banner {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 2.5px solid #EA580C; border-radius: 16px; padding: 12px 18px;
+      font-size: 19px; font-weight: 900; color: #7C2D12;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .r-reveal {
+      opacity: 0; transform: translateY(10px); visibility: hidden;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .r-reveal.shown { opacity: 1; transform: translateY(0); visibility: visible; }
+    .r-bottom-row {
+      display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px;
+    }
+    .r-click-hint { font-size: 14px; font-weight: 800; color: #9A3412; }
+
   </style>
 </head>
 <body>
@@ -464,54 +773,47 @@
         <button class="nav-btn" id="nav-D" onclick="switchTab('D')" title="Discover (2)">D</button>
         <button class="nav-btn" id="nav-S" onclick="switchTab('S')" title="Solve (3)">S</button>
         <button class="nav-btn" id="nav-C" onclick="switchTab('C')" title="Check (4)">C</button>
+        <button class="nav-btn" id="nav-R" onclick="switchTab('R')" title="Review (5)">R</button>
       </nav>
 
       <main class="stage-container">
-        <header class="top-header-bar">
-          <div class="brand-box">
-            <img src="[SPARK MATH] NEW LOGO.jpg" alt="Spark Math" class="brand-logo-img"
-                 onerror="this.style.display='none'; document.getElementById('brand-fallback').style.display='inline-flex';" />
-            <span id="brand-fallback" class="brand-fallback-badge">SPARK MATH · TOÁN 6</span>
-          </div>
-          <div class="brand-divider"></div>
-          <div class="problem-title-area">
-            <div class="problem-text"><span class="problem-tag">BÀI 60</span> Hỗn số dương &amp; Luyện tập phân số</div>
-            <div class="stage-pill-info" id="stage-subtitle">U · Đọc hiểu</div>
-          </div>
-        </header>
+        
 
         <!-- === [MODULE U - HTML] COPY_START === -->
         <section id="panel-U" class="panel active">
           <div class="scenic-stage">
             <div class="scenic-bg-svg" id="u-bg-svg"></div>
-            <div class="stage-foreground">
-              <div class="pinned-problem-bar">
-                <span>Chuyển đổi: &nbsp; <strong>(a)</strong> <span class="frac"><span class="num">37</span><span class="den">5</span></span> ➔ Hỗn số &nbsp;&nbsp;|&nbsp;&nbsp; <strong>(b)</strong> <span class="mixed"><span class="mixed-whole">5</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> ➔ Phân số</span>
-                <button type="button" class="u-try-cta" onclick="PartUModule.jumpToTry()">Bắt đầu thử!</button>
+            <div class="stage-foreground" style="padding: 10px 16px; gap: 10px;">
+              <div class="u-problem-hero">
+                <span><strong>a)</strong> Đổi phân số <span class="frac"><span class="num">37</span><span class="den">5</span></span> về hỗn số</span>
+                <span class="u-problem-hero-sep">|</span>
+                <span><strong>b)</strong> Đổi hỗn số <span class="mixed"><span class="mixed-whole">5</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> về phân số</span>
               </div>
 
               <div class="split-two-col">
                 <!-- Cột Trái: Câu (a) -->
                 <div class="half-card">
                   <div class="half-card-head">
-                    <span class="card-tag-pill">a) Phân số ➔ Hỗn số</span>
-                    <span style="font-size:20px;font-weight:900;">
-                      <span class="frac"><span class="num">37</span><span class="den">5</span></span> = ?
-                    </span>
+                    <span class="card-tag-pill">a) Đổi phân số <span class="frac sm" style="color:#fff;"><span class="num">37</span><span class="den">5</span></span> về hỗn số</span>
+                    <button type="button" class="u-mini-reset" onclick="PartUModule.resetBlocks('a')">↺ Đặt lại ô</button>
                   </div>
 
-                  <div class="u-q-banner">
-                    <span class="frac sm"><span class="num">37</span><span class="den">5</span></span>
-                    <span>nên được biểu diễn như thế nào?</span>
+                  <div class="u-workspace-box">
+                    <div class="u-a-drag-grid">
+                      <div class="u-pool-card" ondragover="event.preventDefault()" ondrop="PartUModule.dropGroupA()">
+                        <div class="u-loose-tray" id="u-a-pool"></div>
+                      </div>
+                      <div class="u-mid-arrow">
+                        <span>➜</span>
+                        <button type="button" class="u-group-btn" onclick="PartUModule.moveGroupA()">Gom<br>5 ô</button>
+                      </div>
+                      <div class="u-target-card" ondragover="event.preventDefault()" ondrop="PartUModule.moveGroupA()">
+                        <div class="u-bars-row" id="u-a-bars"></div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div class="u-svg-box">
-                    <svg id="u-a-svg" viewBox="0 0 500 220" style="width:100%;height:100%;max-height:220px;font-family:'Segoe UI',Roboto,Arial,sans-serif;">
-                      <g id="u-a-groups" class="reveal-slot"></g>
-                    </svg>
-                  </div>
-
-                  <div class="u-fill-row reveal-slot" id="u-a-fill" onclick="event.stopPropagation()">
+                  <div class="u-fill-row" id="u-a-fill" onclick="event.stopPropagation()">
                     <span class="frac sm"><span class="num">37</span><span class="den">5</span></span>
                     <span>=</span>
                     <div id="u-slot-a-w" class="ans-slot-btn" onclick="PartUModule.openTryKp('aw', 'a')">?</div>
@@ -519,8 +821,8 @@
                       <span class="num" style="padding:0 0 3px;border-bottom:2.3px solid var(--text-main);"><div id="u-slot-a-n" class="ans-slot-btn sm" onclick="PartUModule.openTryKp('an', 'a')">?</div></span>
                       <span class="den" style="padding:3px 0 0;"><div id="u-slot-a-d" class="ans-slot-btn sm" onclick="PartUModule.openTryKp('ad', 'a')">?</div></span>
                     </span>
-                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkSide('a')">✓</button>
-                    <span id="u-a-msg" style="font-size:14px;font-weight:800;"></span>
+                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkSide('a')">✓ Kiểm tra</button>
+                    <span id="u-a-msg" style="font-size:15px;font-weight:900;"></span>
                     <div class="u-kp-popover" id="u-kp-popover-a">
                       <div style="display:flex;align-items:center;justify-content:space-between;">
                         <span style="font-size:13px;font-weight:800;color:var(--brand-primary-deep);">Bàn phím số</span>
@@ -529,59 +831,45 @@
                       <div class="kp-grid" id="u-kp-grid-a"></div>
                     </div>
                   </div>
-
-                  <div class="half-card-foot">
-                    <span class="step-badge" id="u-a-badge">1/3</span>
-                    <div style="display:flex;gap:6px;">
-                      <button type="button" class="ctrl-btn" id="u-a-prev" onclick="PartUModule.stepSide('a', -1)" disabled>◀</button>
-                      <button type="button" class="ctrl-btn cta-primary" id="u-a-next" onclick="PartUModule.stepSide('a', 1)">▶</button>
-                    </div>
-                  </div>
                 </div>
 
                 <!-- Cột Phải: Câu (b) -->
                 <div class="half-card">
                   <div class="half-card-head">
-                    <span class="card-tag-pill">b) Hỗn số ➔ Phân số</span>
-                    <span style="font-size:20px;font-weight:900;">
-                      <span class="mixed"><span class="mixed-whole">5</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> = ?
-                    </span>
+                    <span class="card-tag-pill">b) Đổi hỗn số <span class="mixed" style="color:#fff;"><span class="mixed-whole" style="font-size:1.2em;">5</span><span class="frac sm"><span class="num">3</span><span class="den">4</span></span></span> về phân số</span>
+                    <button type="button" class="u-mini-reset" onclick="PartUModule.resetBlocks('b')">↺ Đặt lại ô</button>
                   </div>
 
-                  <div class="u-q-banner">
-                    <span class="mixed"><span class="mixed-whole" style="font-size:1.25em;">5</span><span class="frac sm"><span class="num">3</span><span class="den">4</span></span></span>
-                    <span>nên được biểu diễn như thế nào?</span>
+                  <div class="u-workspace-box">
+                    <div class="u-b-drag-grid">
+                      <div class="u-target-card" style="border-color:#059669;background:#F0FDF4;">
+                        <div class="u-b-bars-row" id="u-b-bars"></div>
+                      </div>
+                      <div class="u-mid-arrow" style="color:#059669;">
+                        <span>➜</span>
+                        <button type="button" class="u-group-btn" style="background:#059669;border-color:#047857;" onclick="PartUModule.moveGroupB()">Tách<br>4 ô</button>
+                      </div>
+                      <div class="u-pool-card" style="border-color:#059669;" ondragover="event.preventDefault()" ondrop="PartUModule.moveGroupB()">
+                        <div class="u-b-loose-tray" id="u-b-pool"></div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div class="u-svg-box">
-                    <svg id="u-b-svg" viewBox="0 0 500 220" style="width:100%;height:100%;max-height:220px;font-family:'Segoe UI',Roboto,Arial,sans-serif;">
-                      <g id="u-b-groups" class="reveal-slot"></g>
-                    </svg>
-                  </div>
-
-                  <div class="u-fill-row reveal-slot" id="u-b-fill" onclick="event.stopPropagation()">
+                  <div class="u-fill-row" id="u-b-fill" onclick="event.stopPropagation()">
                     <span class="mixed"><span class="mixed-whole" style="font-size:1.25em;">5</span><span class="frac sm"><span class="num">3</span><span class="den">4</span></span></span>
                     <span>=</span>
                     <span class="frac sm" style="gap:3px;">
                       <span class="num" style="padding:0 0 3px;border-bottom:2.3px solid var(--text-main);"><div id="u-slot-b-n" class="ans-slot-btn sm" onclick="PartUModule.openTryKp('bn', 'b')">?</div></span>
                       <span class="den" style="padding:3px 0 0;"><div id="u-slot-b-d" class="ans-slot-btn sm" onclick="PartUModule.openTryKp('bd', 'b')">?</div></span>
                     </span>
-                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkSide('b')">✓</button>
-                    <span id="u-b-msg" style="font-size:14px;font-weight:800;"></span>
+                    <button type="button" class="ctrl-btn cta-primary" onclick="PartUModule.checkSide('b')">✓ Kiểm tra</button>
+                    <span id="u-b-msg" style="font-size:15px;font-weight:900;"></span>
                     <div class="u-kp-popover" id="u-kp-popover-b">
                       <div style="display:flex;align-items:center;justify-content:space-between;">
                         <span style="font-size:13px;font-weight:800;color:var(--brand-primary-deep);">Bàn phím số</span>
                         <button type="button" class="scratch-btn" onclick="PartUModule.closeTryKp()">✕</button>
                       </div>
                       <div class="kp-grid" id="u-kp-grid-b"></div>
-                    </div>
-                  </div>
-
-                  <div class="half-card-foot">
-                    <span class="step-badge" id="u-b-badge">1/3</span>
-                    <div style="display:flex;gap:6px;">
-                      <button type="button" class="ctrl-btn" id="u-b-prev" onclick="PartUModule.stepSide('b', -1)" disabled>◀</button>
-                      <button type="button" class="ctrl-btn cta-primary" id="u-b-next" onclick="PartUModule.stepSide('b', 1)">▶</button>
                     </div>
                   </div>
                 </div>
@@ -591,198 +879,250 @@
         </section>
         <!-- === [MODULE U - HTML] COPY_END === -->
 
-        <!-- ==================== TAB D: DISCOVER (2 CỘT + POPUP PHÂN TÍCH RIÊNG) ==================== -->
+        <!-- ==================== TAB D: DISCOVER (2 LAYER: CÂU A -> CÂU B) ==================== -->
         <section id="panel-D" class="panel">
           <div class="scenic-stage">
             <div class="scenic-bg-svg" id="d-bg-svg"></div>
-            <div class="stage-foreground">
-              <div class="pinned-problem-bar">
-                <span>Khám phá quy tắc chuyển đổi</span>
-                <div style="display:flex;gap:14px;font-size:13.5px;">
-                  <span>🟢 <span class="cc-whole">Thương / Nguyên</span></span>
-                  <span>🔵 <span class="cc-num">Dư / Tử</span></span>
-                  <span>🟠 <span class="cc-den">Số chia / Mẫu</span></span>
+            <div class="stage-foreground" style="padding: 10px 16px; gap: 10px;">
+              <!-- HeaderLayer -->
+              <div class="d-layer-nav">
+                <div class="u-problem-hero" style="padding:8px 18px;font-size:19px;">
+                  <span id="d-hero-text"><strong>a)</strong> Đổi phân số <span class="frac"><span class="num">37</span><span class="den">5</span></span> về hỗn số</span>
                 </div>
+                <span class="d-layer-badge" id="d-layer-badge">Layer 1 / 2 · Câu a</span>
               </div>
 
-              <div class="split-two-col">
-                <!-- Cột Trái: Câu (a) -->
-                <div class="half-card">
-                  <div class="half-card-head">
-                    <span class="card-tag-pill">a) Phân số ➔ Hỗn số</span>
-                    <button type="button" class="ctrl-btn cta-sage" onclick="openDPopup('a')">🔍 Phân tích</button>
-                  </div>
-
-                  <div class="d-steps-list">
-                    <div class="d-step-card reveal-slot shown" id="d-a-s1">
-                      <span class="frac lg"><span class="num cc-num">37</span><span class="den cc-den">5</span></span>
+              <!-- LAYER 1: CÂU A -->
+              <div class="d-layer-wrap active" id="d-layer-a">
+                <div class="d-layer-grid">
+                  <!-- Bên trái: Hình minh hoạ kéo thả khối vuông -->
+                  <div class="half-card">
+                    <div class="half-card-head">
+                      <span class="card-tag-pill">Hình minh hoạ · 37/5</span>
+                      <button type="button" class="u-mini-reset" onclick="PartDModule.resetBlocks('a')">↺ Đặt lại</button>
                     </div>
-                    <div class="d-step-card reveal-slot" id="d-a-s2">
-                      <span>37 : 5 = <span class="cc-whole">7</span> (dư <span class="cc-num">2</span>)</span>
-                    </div>
-                    <div class="d-step-card reveal-slot" id="d-a-s3">
-                      <span class="cc-whole">7</span> + <span class="frac"><span class="num cc-num">2</span><span class="den cc-den">5</span></span> =
-                      <span class="mixed"><span class="mixed-whole cc-whole">7</span><span class="frac"><span class="num cc-num">2</span><span class="den cc-den">5</span></span></span>
-                    </div>
-                    <div class="d-step-card formula-card reveal-slot" id="d-a-s4">
-                      <span class="frac sm"><span class="num">Tử</span><span class="den cc-den">Mẫu</span></span>
-                      <span>=</span>
-                      <span class="mixed"><span class="mixed-whole cc-whole" style="font-size:1.15em;">Thương</span><span class="frac sm"><span class="num cc-num">Dư</span><span class="den cc-den">Mẫu</span></span></span>
-                    </div>
-                  </div>
-
-                  <div class="half-card-foot">
-                    <span class="step-badge" id="d-a-badge">1/4</span>
-                    <div style="display:flex;gap:6px;">
-                      <button type="button" class="ctrl-btn" id="d-a-prev" onclick="stepD('a', -1)" disabled>◀</button>
-                      <button type="button" class="ctrl-btn cta-primary" id="d-a-next" onclick="stepD('a', 1)">▶</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Cột Phải: Câu (b) — KHÔNG để dấu ×/+ bên ngoài, dấu chỉ ở trong Popup Phân tích -->
-                <div class="half-card">
-                  <div class="half-card-head">
-                    <span class="card-tag-pill">b) Hỗn số ➔ Phân số</span>
-                    <button type="button" class="ctrl-btn cta-sage" onclick="openDPopup('b')">🔍 Phân tích</button>
-                  </div>
-
-                  <div class="d-steps-list">
-                    <div class="d-step-card reveal-slot shown" id="d-b-s1">
-                      <svg viewBox="0 0 180 90" style="width:165px;height:78px;font-family:'Segoe UI',Roboto,Arial,sans-serif;">
-                        <text x="68" y="56" text-anchor="middle" font-size="38" font-weight="900" fill="#2E6A45">5</text>
-                        <text x="114" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#1D4ED8">3</text>
-                        <line x1="94" y1="45" x2="134" y2="45" stroke="#2F2A24" stroke-width="3.5" stroke-linecap="round"/>
-                        <text x="114" y="76" text-anchor="middle" font-size="26" font-weight="900" fill="#B45309">4</text>
-                        <!-- Mũi tên dưới (đã bỏ dấu × ở ngoài) -->
-                        <path d="M 90 76 Q 58 84 56 64" fill="none" stroke="#B45309" stroke-width="2.5"/>
-                        <polygon points="51,66 56,56 61,66" fill="#B45309"/>
-                        <!-- Mũi tên trên (đã bỏ dấu + ở ngoài) -->
-                        <path d="M 56 26 Q 58 10 88 18" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
-                        <polygon points="85,12 96,20 84,23" fill="#1D4ED8"/>
-                      </svg>
-                    </div>
-                    <div class="d-step-card reveal-slot" id="d-b-s2">
-                      <span class="frac"><span class="num"><span class="cc-whole">5</span> × <span class="cc-den">4</span> + <span class="cc-num">3</span></span><span class="den cc-den">4</span></span>
-                    </div>
-                    <div class="d-step-card reveal-slot" id="d-b-s3">
-                      <span class="frac"><span class="num">20 + 3</span><span class="den cc-den">4</span></span> =
-                      <span class="frac lg"><span class="num cc-num">23</span><span class="den cc-den">4</span></span>
-                    </div>
-                    <!-- Công thức chuẩn SGK -->
-                    <div class="d-step-card formula-card reveal-slot" id="d-b-s4">
-                      <span class="mixed"><span class="mixed-whole cc-whole math-var" style="font-size:1.25em;">a</span><span class="frac sm"><span class="num cc-num math-var">b</span><span class="den cc-den math-var">c</span></span></span>
-                      <span>=</span>
-                      <span class="frac sm"><span class="num"><span class="cc-whole math-var">a</span> × <span class="cc-den math-var">c</span> + <span class="cc-num math-var">b</span></span><span class="den cc-den math-var">c</span></span>
-                    </div>
-                  </div>
-
-                  <div class="half-card-foot">
-                    <span class="step-badge" id="d-b-badge">1/4</span>
-                    <div style="display:flex;gap:6px;">
-                      <button type="button" class="ctrl-btn" id="d-b-prev" onclick="stepD('b', -1)" disabled>◀</button>
-                      <button type="button" class="ctrl-btn cta-primary" id="d-b-next" onclick="stepD('b', 1)">▶</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Popup phân tích câu (a): Đặt tính -> Hỏi & Điền khuyết -> Kết luận + Công thức -->
-            <div class="d-modal-overlay" id="d-popup-a" onclick="if(event.target===this) closeDPopup('a')">
-              <div class="d-modal-card">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <span class="card-tag-pill">🔍 Phân tích câu (a): Đặt tính chia 37 : 5</span>
-                  <button type="button" class="ctrl-btn" onclick="closeDPopup('a')">✕</button>
-                </div>
-
-                <div class="div-algo-wrap">
-                  <div class="div-algo-grid">
-                    <div style="grid-column:1;grid-row:1;color:var(--text-main);">37</div>
-                    <div class="div-vline"></div>
-                    <div style="grid-column:3;grid-row:1;color:var(--math-den);">5</div>
-                    <div class="div-hline"></div>
-                    <div style="grid-column:1;grid-row:3;display:flex;align-items:center;gap:4px;">
-                      <span style="font-size:22px;">−</span>
-                      <input type="text" id="da-in-prod" class="div-in" maxlength="2" placeholder="?" oninput="checkDPopupA()" />
-                    </div>
-                    <div style="grid-column:3;grid-row:3;">
-                      <input type="text" id="da-in-quot" class="div-in" maxlength="2" placeholder="?" oninput="checkDPopupA()" />
-                    </div>
-                    <div style="grid-column:1;grid-row:4;display:flex;flex-direction:column;align-items:center;">
-                      <div class="div-minus-line"></div>
-                      <input type="text" id="da-in-rem" class="div-in" maxlength="2" placeholder="?" style="margin-top:6px;" oninput="checkDPopupA()" />
-                    </div>
-                    <div style="grid-column:3;grid-row:4;font-size:13.5px;font-weight:800;color:var(--math-whole);">🟢 Thương</div>
-                  </div>
-
-                  <div style="display:flex;flex-direction:column;gap:12px;">
-                    <div id="da-step2-box" class="reveal-slot" style="padding:12px 16px;border-radius:14px;background:var(--accent-subtle);border:1.5px solid var(--accent-soft);display:flex;flex-direction:column;gap:10px;align-items:center;">
-                      <div style="font-size:15px;font-weight:800;color:var(--brand-primary-deep);text-align:center;">
-                        Làm sao từ thương và số dư viết lại hỗn số?
+                    <div class="u-workspace-box">
+                      <div class="u-a-drag-grid">
+                        <div class="u-pool-card" ondragover="event.preventDefault()" ondrop="PartDModule.returnGroupA()">
+                          <div class="u-loose-tray" id="d-a-pool"></div>
+                        </div>
+                        <div class="u-mid-arrow">
+                          <span>➜</span>
+                          <button type="button" class="u-group-btn" onclick="PartDModule.moveGroupA()">Gom<br>5 ô</button>
+                        </div>
+                        <div class="u-target-card" ondragover="event.preventDefault()" ondrop="PartDModule.moveGroupA()">
+                          <div class="u-bars-row" id="d-a-bars"></div>
+                        </div>
                       </div>
-                      <div style="display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;">
-                        <span class="frac sm"><span class="num">37</span><span class="den">5</span></span> =
-                        <input type="text" id="da-mix-w" class="div-in" style="width:50px;height:38px;font-size:19px;" maxlength="2" placeholder="?" oninput="checkDPopupAMix()" />
-                        <span class="frac sm" style="gap:3px;">
-                          <span class="num" style="padding:0 0 3px;border-bottom:2.3px solid var(--text-main);"><input type="text" id="da-mix-n" class="div-in" style="width:46px;height:32px;font-size:17px;" maxlength="2" placeholder="?" oninput="checkDPopupAMix()" /></span>
-                          <span class="den" style="padding:3px 0 0;"><input type="text" id="da-mix-d" class="div-in" style="width:46px;height:32px;font-size:17px;" maxlength="2" placeholder="?" oninput="checkDPopupAMix()" /></span>
-                        </span>
+                    </div>
+                  </div>
+
+                  <!-- Bên phải: 4 câu hỏi (đã bỏ tiêu đề & câu 1 cũ), click lần lượt: câu hỏi -> ô nhập -->
+                  <div class="half-card" id="da-right-card" onclick="PartDModule.onClickRightA(event)" style="cursor:pointer;">
+                    <div class="d-qa-list" id="da-qa-list">
+                      <!-- Câu 1 (từ câu 2 cũ đẩy lên) -->
+                      <div class="da-step-card" id="da-q-1" onclick="event.stopPropagation()">
+                        <div class="da-q-title">1. Viết phép chia tương ứng với thao tác gom nhóm trên:</div>
+                        <div class="da-input-area" id="da-in-1">
+                          <span>37 : 5 =</span>
+                          <input type="text" id="da-in-q2" class="div-in" style="width:46px;height:32px;font-size:16px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" />
+                          <span>(dư</span>
+                          <input type="text" id="da-in-r2" class="div-in" style="width:46px;height:32px;font-size:16px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" />
+                          <span>)</span>
+                        </div>
+                      </div>
+
+                      <!-- Câu 2 (từ câu 3 cũ đẩy lên) -->
+                      <div class="da-step-card" id="da-q-2" onclick="event.stopPropagation()">
+                        <div class="da-q-title">2. Hai ô dư chiếm mấy phần của một thanh nguyên?</div>
+                        <div class="da-input-area" id="da-in-2">
+                          <span>Chiếm</span>
+                          <span class="frac sm" style="gap:2px;">
+                            <span class="num" style="padding:0 0 2px;border-bottom:2px solid var(--text-main);"><input type="text" id="da-rem-n" class="div-in" style="width:40px;height:28px;font-size:15px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" /></span>
+                            <span class="den" style="padding:2px 0 0;"><input type="text" id="da-rem-d" class="div-in" style="width:40px;height:28px;font-size:15px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" /></span>
+                          </span>
+                          <span>thanh.</span>
+                        </div>
+                      </div>
+
+                      <!-- Câu 3 (từ câu 4 cũ đẩy lên) -->
+                      <div class="da-step-card" id="da-q-3" onclick="event.stopPropagation()">
+                        <div class="da-q-title">3. Viết gộp phần nguyên và phần phân số vừa tìm được:</div>
+                        <div class="da-input-area" id="da-in-3" style="justify-content:center;gap:8px;">
+                          <span class="frac sm"><span class="num">37</span><span class="den">5</span></span>
+                          <span>=</span>
+                          <input type="text" id="da-mix-w" class="div-in" style="width:46px;height:34px;font-size:17px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" />
+                          <span class="frac sm" style="gap:2px;">
+                            <span class="num" style="padding:0 0 2px;border-bottom:2px solid var(--text-main);"><input type="text" id="da-mix-n" class="div-in" style="width:40px;height:28px;font-size:15px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" /></span>
+                            <span class="den" style="padding:2px 0 0;"><input type="text" id="da-mix-d" class="div-in" style="width:40px;height:28px;font-size:15px;" maxlength="2" placeholder="?" oninput="PartDModule.checkAInputs()" /></span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Câu 4 (gọn lại không cần scroll) -->
+                      <div class="da-step-card" id="da-q-4" onclick="event.stopPropagation()">
+                        <div class="da-q-title">4. Vậy hỗn số là gì?</div>
+                        <div class="da-input-area" id="da-in-4" style="flex-direction:column;align-items:stretch;gap:4px;">
+                          <div class="d-ans-row" style="justify-content:center;gap:6px;font-size:13.5px;">
+                            <span>Gồm</span>
+                            <div id="da-def-drop-1" class="da-drop-word"
+                                 ondragover="event.preventDefault()" ondrop="PartDModule.dropDefWord(event, 1)" onclick="PartDModule.clickDefSlot(1)">?</div>
+                            <span>và</span>
+                            <div id="da-def-drop-2" class="da-drop-word"
+                                 ondragover="event.preventDefault()" ondrop="PartDModule.dropDefWord(event, 2)" onclick="PartDModule.clickDefSlot(2)">?</div>
+                            <span><em>(&lt; 1).</em></span>
+                          </div>
+                          <div class="da-word-tray" id="da-word-tray">
+                            <div class="da-word-chip" id="da-chip-1" draggable="true"
+                                 ondragstart="event.dataTransfer.setData('text/plain','DEF:phần nguyên')"
+                                 onclick="PartDModule.selectDefChip('phần nguyên', this)">phần nguyên</div>
+                            <div class="da-word-chip" id="da-chip-2" draggable="true"
+                                 ondragstart="event.dataTransfer.setData('text/plain','DEF:phần phân số')"
+                                 onclick="PartDModule.selectDefChip('phần phân số', this)">phần phân số</div>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    <div id="da-result-box" class="reveal-slot" style="padding:12px 16px;border-radius:14px;background:var(--success-soft);border:2px solid var(--success-green);text-align:center;">
-                      <div style="font-size:14.5px;font-weight:800;color:var(--success-green-dark);margin-bottom:4px;">✓ Chính xác!</div>
-                      <div style="font-size:18px;font-weight:900;color:var(--text-main);">
-                        <span class="frac sm"><span class="num">Tử</span><span class="den cc-den">Mẫu</span></span> =
-                        <span class="mixed"><span class="mixed-whole cc-whole" style="font-size:1.15em;">Thương</span><span class="frac sm"><span class="num cc-num">Dư</span><span class="den cc-den">Mẫu</span></span></span>
-                      </div>
+                    <div id="da-layer-msg" style="font-size:13px;font-weight:800;text-align:center;min-height:16px;"></div>
+
+                    <div class="da-click-footer" onclick="event.stopPropagation()">
+                      <span class="da-click-hint" id="da-click-hint" onclick="PartDModule.nextStepA()">Nhấp chuột để hiện câu hỏi 1 →</span>
+                      <button type="button" class="ctrl-btn cta-primary" id="da-check-btn" style="display:none;height:34px;padding:0 16px;" onclick="PartDModule.submitLayerA()">✓ Kiểm tra câu a</button>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Popup phân tích câu (b): 2 ô tròn trên mũi tên cong + 4 thẻ (+ − × :) -->
-            <div class="d-modal-overlay" id="d-popup-b" onclick="if(event.target===this) closeDPopup('b')">
-              <div class="d-modal-card" style="max-width:560px;align-items:center;">
-                <div style="width:100%;display:flex;align-items:center;justify-content:space-between;">
-                  <span class="card-tag-pill">🔍 Phân tích câu (b): Làm ngược lại</span>
-                  <button type="button" class="ctrl-btn" onclick="closeDPopup('b')">✕</button>
+              <!-- Popup màu cam kết luận cách tạo ra hỗn số (theo ảnh image_c03798.png) -->
+              <div class="da-orange-popup" id="da-orange-popup" onclick="if(event.target===this) PartDModule.closeOrangePopup()">
+                <div class="da-orange-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="step-badge" style="background:#EA580C;border-color:#9A3412;color:#FFFFFF;">Ghi nhớ</span>
+                    <button type="button" class="ctrl-btn" onclick="PartDModule.closeOrangePopup()">✕</button>
+                  </div>
+                  <div class="da-orange-title">
+                    Muốn biến một phân số lớn hơn 1 thành hỗn số, ta chỉ cần <strong>thực hiện phép chia tử cho mẫu</strong>:
+                  </div>
+                  <div class="da-orange-formula">
+                    <span>Hỗn số = Thương</span>
+                    <span class="frac lg"><span class="num" style="color:#EA580C;">Số dư</span><span class="den" style="color:#9A3412;">Mẫu số</span></span>
+                  </div>
+                  <div style="display:flex;justify-content:center;gap:10px;">
+                    <button type="button" class="ctrl-btn cta-primary" style="height:40px;padding:0 22px;background:#EA580C;border-color:#C2410C;font-size:15px;" onclick="PartDModule.goLayerBFromPopup()">Tiếp tục Layer 2: Câu b →</button>
+                  </div>
                 </div>
+              </div>
 
-                <div style="position:relative;width:240px;height:155px;margin:6px 0;">
-                  <svg viewBox="0 0 240 155" style="width:100%;height:100%;font-family:'Segoe UI',Roboto,Arial,sans-serif;">
-                    <text x="108" y="92" text-anchor="middle" font-size="52" font-weight="900" fill="#2E6A45">5</text>
-                    <text x="172" y="56" text-anchor="middle" font-size="36" font-weight="900" fill="#1D4ED8">3</text>
-                    <line x1="146" y1="74" x2="198" y2="74" stroke="#2F2A24" stroke-width="4" stroke-linecap="round"/>
-                    <text x="172" y="114" text-anchor="middle" font-size="36" font-weight="900" fill="#B45309">4</text>
-                    <path d="M 140 116 Q 92 126 90 100" fill="none" stroke="#B45309" stroke-width="3"/>
-                    <polygon points="84,102 90,90 96,102" fill="#B45309"/>
-                    <path d="M 90 48 Q 92 26 138 34" fill="none" stroke="#1D4ED8" stroke-width="3"/>
-                    <polygon points="134,27 148,36 133,40" fill="#1D4ED8"/>
-                  </svg>
-                  <div id="db-drop-top" class="op-circle-drop circle-top" style="position:absolute;left:28px;top:6px;"
-                       ondragover="event.preventDefault()" ondrop="onDropOp(event, 'db', 'top')" onclick="onClickOpCircle('db', 'top')"></div>
-                  <div id="db-drop-bot" class="op-circle-drop circle-bot" style="position:absolute;left:28px;bottom:4px;"
-                       ondragover="event.preventDefault()" ondrop="onDropOp(event, 'db', 'bot')" onclick="onClickOpCircle('db', 'bot')"></div>
-                </div>
+              <!-- LAYER 2: CÂU B (CHỈ MỞ SAU KHI HOÀN THÀNH CÂU A) -->
+              <div class="d-layer-wrap" id="d-layer-b">
+                <div class="d-layer-grid">
+                  <!-- Bên trái: Hình minh hoạ kéo thả khối vuông -->
+                  <div class="half-card">
+                    <div class="half-card-head">
+                      <span class="card-tag-pill">Hình minh hoạ · 5 3/4</span>
+                      <button type="button" class="u-mini-reset" onclick="PartDModule.resetBlocks('b')">↺ Đặt lại</button>
+                    </div>
+                    <div class="u-workspace-box">
+                      <div class="u-b-drag-grid">
+                        <div class="u-target-card" style="border-color:#059669;background:#F0FDF4;">
+                          <div class="u-b-bars-row" id="d-b-bars"></div>
+                        </div>
+                        <div class="u-mid-arrow" style="color:#059669;">
+                          <span>➜</span>
+                          <button type="button" class="u-group-btn" style="background:#059669;border-color:#047857;" onclick="PartDModule.moveGroupB()">Tách<br>4 ô</button>
+                        </div>
+                        <div class="u-pool-card" style="border-color:#059669;" ondragover="event.preventDefault()" ondrop="PartDModule.moveGroupB()">
+                          <div class="u-b-loose-tray" id="d-b-pool"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                <div class="op-cards-tray">
-                  <div class="op-drag-card" draggable="true" ondragstart="onDragOp(event, '+')" onclick="onSelectOpCard('+', this)">+</div>
-                  <div class="op-drag-card" draggable="true" ondragstart="onDragOp(event, '−')" onclick="onSelectOpCard('−', this)">−</div>
-                  <div class="op-drag-card" draggable="true" ondragstart="onDragOp(event, '×')" onclick="onSelectOpCard('×', this)">×</div>
-                  <div class="op-drag-card" draggable="true" ondragstart="onDragOp(event, ':')" onclick="onSelectOpCard(':', this)">:</div>
-                </div>
+                  <!-- Bên phải: Các câu hỏi dẫn dắt câu b -> kết luận công thức -->
+                  <div class="half-card">
+                    <div class="half-card-head">
+                      <span class="card-tag-pill">Câu hỏi dẫn dắt · Câu b</span>
+                      <button type="button" class="u-mini-reset" onclick="PartDModule.showLayerA()">← Xem lại câu a</button>
+                    </div>
 
-                <div id="db-result-box" class="reveal-slot" style="padding:10px 18px;border-radius:12px;background:var(--success-soft);border:2px solid var(--success-green);color:var(--success-green-dark);font-size:18px;font-weight:800;">
-                  ✓ <span class="mixed"><span class="mixed-whole cc-whole" style="font-size:1.2em;">5</span><span class="frac sm"><span class="num cc-num">3</span><span class="den cc-den">4</span></span></span> =
-                  <span class="frac sm"><span class="num"><span class="cc-whole">5</span> × <span class="cc-den">4</span> + <span class="cc-num">3</span></span><span class="den cc-den">4</span></span> =
-                  <span class="frac sm"><span class="num cc-num">23</span><span class="den cc-den">4</span></span>
+                    <div class="d-qa-list">
+                      <div class="d-qa-card" style="background:#ECFDF5;border-color:#10B981;color:#065F46;">
+                        <div class="d-qa-q" style="color:#047857;">1. Muốn đổi hỗn số <span class="mixed"><span class="mixed-whole" style="font-size:1.15em;">5</span><span class="frac sm"><span class="num">3</span><span class="den">4</span></span></span> sang phân số, ta kéo thả phép tính:</div>
+                        <div class="d-ans-row" style="justify-content:center;gap:14px;">
+                          <div style="position:relative;width:140px;height:96px;flex-shrink:0;">
+                            <svg viewBox="0 0 180 120" style="width:100%;height:100%;font-family:'Segoe UI',Roboto,Arial,sans-serif;">
+                              <text x="86" y="74" text-anchor="middle" font-size="40" font-weight="900" fill="#2E6A45">5</text>
+                              <text x="134" y="44" text-anchor="middle" font-size="28" font-weight="900" fill="#1D4ED8">3</text>
+                              <line x1="114" y1="58" x2="154" y2="58" stroke="#2F2A24" stroke-width="3.5" stroke-linecap="round"/>
+                              <text x="134" y="92" text-anchor="middle" font-size="28" font-weight="900" fill="#B45309">4</text>
+                              <path d="M 110 92 Q 72 100 70 80" fill="none" stroke="#B45309" stroke-width="2.5"/>
+                              <polygon points="65,82 70,72 75,82" fill="#B45309"/>
+                              <path d="M 70 38 Q 72 20 108 26" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+                              <polygon points="105,20 116,28 104,31" fill="#1D4ED8"/>
+                            </svg>
+                            <div id="db-drop-top" class="op-circle-drop circle-top" style="position:absolute;left:12px;top:2px;width:32px;height:32px;font-size:18px;"
+                                 ondragover="event.preventDefault()" ondrop="onDropOp(event, 'db', 'top')" onclick="onClickOpCircle('db', 'top')"></div>
+                            <div id="db-drop-bot" class="op-circle-drop circle-bot" style="position:absolute;left:12px;bottom:2px;width:32px;height:32px;font-size:18px;"
+                                 ondragover="event.preventDefault()" ondrop="onDropOp(event, 'db', 'bot')" onclick="onClickOpCircle('db', 'bot')"></div>
+                          </div>
+                          <div class="op-cards-tray" style="padding:6px 8px;gap:6px;">
+                            <div class="op-drag-card" style="width:36px;height:36px;font-size:20px;" draggable="true" ondragstart="onDragOp(event, '+')" onclick="onSelectOpCard('+', this)">+</div>
+                            <div class="op-drag-card" style="width:36px;height:36px;font-size:20px;" draggable="true" ondragstart="onDragOp(event, '−')" onclick="onSelectOpCard('−', this)">−</div>
+                            <div class="op-drag-card" style="width:36px;height:36px;font-size:20px;" draggable="true" ondragstart="onDragOp(event, '×')" onclick="onSelectOpCard('×', this)">×</div>
+                            <div class="op-drag-card" style="width:36px;height:36px;font-size:20px;" draggable="true" ondragstart="onDragOp(event, ':')" onclick="onSelectOpCard(':', this)">:</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="d-qa-card" style="background:#ECFDF5;border-color:#10B981;color:#065F46;">
+                        <div class="d-qa-q" style="color:#047857;">2. Tách 5 thanh nguyên + 3 ô lẻ được tất cả bao nhiêu ô? Viết phân số:</div>
+                        <div class="d-ans-row" style="justify-content:center;gap:10px;">
+                          <span class="mixed"><span class="mixed-whole" style="font-size:1.2em;">5</span><span class="frac sm"><span class="num">3</span><span class="den">4</span></span></span>
+                          <span>=</span>
+                          <span class="frac sm" style="gap:3px;">
+                            <span class="num" style="padding:0 0 3px;border-bottom:2.3px solid var(--text-main);"><input type="text" id="db-res-n" class="div-in" style="width:48px;height:34px;font-size:17px;" maxlength="3" placeholder="?" /></span>
+                            <span class="den" style="padding:3px 0 0;"><input type="text" id="db-res-d" class="div-in" style="width:48px;height:34px;font-size:17px;" maxlength="3" placeholder="?" /></span>
+                          </span>
+                          <button type="button" class="ctrl-btn cta-primary" onclick="PartDModule.submitLayerB()">✓ Kiểm tra câu b</button>
+                        </div>
+                        <div id="db-layer-msg" style="font-size:13.5px;font-weight:800;text-align:center;min-height:18px;"></div>
+                      </div>
+
+                      <div class="d-concl-box" id="db-result-box">
+                        <div>🎉 <strong>Kết luận quy tắc đổi hỗn số → phân số:</strong></div>
+                        <div style="color:var(--text-main);">
+                          <span class="mixed"><span class="mixed-whole cc-whole math-var" style="font-size:1.2em;">a</span><span class="frac sm"><span class="num cc-num math-var">b</span><span class="den cc-den math-var">c</span></span></span>
+                          = <span class="frac sm"><span class="num"><span class="cc-whole math-var">a</span> × <span class="cc-den math-var">c</span> + <span class="cc-num math-var">b</span></span><span class="den cc-den math-var">c</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        
+              <!-- Popup màu cam kết luận công thức đổi hỗn số -> phân số (Layer b) -->
+              <div class="da-orange-popup" id="db-orange-popup" onclick="if(event.target===this) PartDModule.closeOrangePopupB()">
+                <div class="da-orange-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="step-badge" style="background:#EA580C;border-color:#9A3412;color:#FFFFFF;">Ghi nhớ</span>
+                    <button type="button" class="ctrl-btn" onclick="PartDModule.closeOrangePopupB()">✕</button>
+                  </div>
+                  <div class="da-orange-title">
+                    Muốn đổi một hỗn số về phân số, ta lấy <strong>phần nguyên × mẫu số + tử số</strong> làm tử số mới, giữ nguyên <strong>mẫu số</strong>:
+                  </div>
+                  <div class="da-orange-formula">
+                    <span class="mixed"><span class="mixed-whole math-var" style="color:#9A3412;font-size:1.25em;">a</span><span class="frac lg"><span class="num math-var" style="color:#EA580C;">b</span><span class="den math-var" style="color:#9A3412;">c</span></span></span>
+                    <span>=</span>
+                    <span class="frac lg"><span class="num"><span class="math-var" style="color:#9A3412;">a</span> × <span class="math-var" style="color:#9A3412;">c</span> + <span class="math-var" style="color:#EA580C;">b</span></span><span class="den math-var" style="color:#9A3412;">c</span></span>
+                  </div>
+                  <div style="display:flex;justify-content:center;gap:10px;">
+                    <button type="button" class="ctrl-btn cta-primary" style="height:40px;padding:0 22px;background:#EA580C;border-color:#C2410C;font-size:15px;" onclick="PartDModule.closeOrangePopupB(); switchTab('S');">Chuyển sang Bước S →</button>
+                  </div>
+                </div>
+              </div>
         </section>
 
         <!-- === [MODULE S - HTML] COPY_START === -->
@@ -943,6 +1283,58 @@
             </div>
           </div>
         </section>
+        <!-- ==================== TAB R: REVIEW (ÔN TẬP HỖN SỐ - CLICK ĐỂ HIỆN) ==================== -->
+        <section id="panel-R" class="panel" onclick="handleRStageClick(event)">
+          <div class="scenic-stage">
+            <div class="scenic-bg-svg" id="r-bg-svg"></div>
+            <div class="stage-foreground" style="padding: 14px 22px; gap: 12px;">
+              <div class="u-problem-hero" style="padding:10px 22px;font-size:21px;">
+                <span>Ôn tập: Hỗn số dương &amp; Phương pháp chuyển đổi</span>
+              </div>
+
+              <div class="r-step-item r-reveal" id="r-step-1" style="text-align:center;font-size:18px;background:#FFF7ED;border-color:#F97316;">
+                <strong>Hỗn số là gì?</strong> Là số gồm một <strong>phần nguyên</strong> <em>(số tự nhiên)</em> ghép với một <strong>phần phân số</strong> <em>(nhỏ hơn 1).</em>
+              </div>
+
+              <div class="r-grid">
+                <div class="r-card r-reveal" id="r-step-2">
+                  <div class="r-card-title">
+                    <span class="r-num-pill">1</span>
+                    <span>Phân số (&gt; 1) ➔ Hỗn số</span>
+                  </div>
+                  <div class="r-step-list">
+                    <div class="r-step-item">Thực hiện phép chia <strong>tử cho mẫu</strong>: thương là phần nguyên, số dư là tử mới, giữ nguyên mẫu số.</div>
+                    <div class="r-formula-banner r-reveal" id="r-step-3">
+                      <span>Hỗn số = Thương</span>
+                      <span class="frac"><span class="num" style="color:#EA580C;">Số dư</span><span class="den" style="color:#9A3412;">Mẫu số</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="r-card r-reveal" id="r-step-4">
+                  <div class="r-card-title">
+                    <span class="r-num-pill">2</span>
+                    <span>Hỗn số ➔ Phân số</span>
+                  </div>
+                  <div class="r-step-list">
+                    <div class="r-step-item">Lấy <strong>phần nguyên × mẫu số + tử số</strong> làm tử số mới, giữ nguyên <strong>mẫu số</strong>.</div>
+                    <div class="r-formula-banner r-reveal" id="r-step-5">
+                      <span class="mixed"><span class="mixed-whole math-var" style="color:#9A3412;font-size:1.25em;">a</span><span class="frac"><span class="num math-var" style="color:#EA580C;">b</span><span class="den math-var" style="color:#9A3412;">c</span></span></span>
+                      <span>=</span>
+                      <span class="frac"><span class="num"><span class="math-var" style="color:#9A3412;">a</span> × <span class="math-var" style="color:#9A3412;">c</span> + <span class="math-var" style="color:#EA580C;">b</span></span><span class="den math-var" style="color:#9A3412;">c</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="r-bottom-row">
+                <span class="r-click-hint" id="r-click-hint">Nhấp chuột để bắt đầu ôn tập (0/5) →</span>
+                <button type="button" class="ctrl-btn cta-primary r-reveal" id="r-done-btn" style="height:38px;padding:0 22px;font-size:15px;" onclick="event.stopPropagation(); markRReviewed()">✓ Đã ghi nhớ phương pháp</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
 
@@ -993,8 +1385,8 @@
   <script>
     const GV_PIN = "toan6";
 
-    const TAB_ORDER = ["U", "D", "S", "C"];
-    const TAB_SUBTITLES = { U: "U · Đọc hiểu", D: "D · Khám phá", S: "S · Thực hành", C: "C · Kiểm tra" };
+    const TAB_ORDER = ["U", "D", "S", "C", "R"];
+    const TAB_SUBTITLES = { U: "U · Đọc hiểu", D: "D · Khám phá", S: "S · Thực hành", C: "C · Kiểm tra", R: "R · Ôn tập" };
 
     function fracHtml(num, den, sizeClass = "") {
       return `<span class="frac ${sizeClass}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
@@ -1201,45 +1593,76 @@
 
     // === [MODULE U - JS] COPY_START ===
     const PartUModule = (() => {
-      let bridge = null, stepA = 1, stepB = 1, aSolved = false, bSolved = false;
-      let kpTarget = "aw", activeSide = "a", vals = { aw: "", an: "", ad: "", bn: "", bd: "" };
+      let bridge = null, aSolved = false, bSolved = false;
+      let kpTarget = "aw", vals = { aw: "", an: "", ad: "", bn: "", bd: "" };
+      let aInBars = 0; // 0..37
+      let bBarsCounts = [4, 4, 4, 4, 4, 3];
+      let bLooseCount = 0; // 0..23
 
-      function drawDotsGroups() {
-        const ga = document.getElementById("u-a-groups");
-        let ha = "";
-        for (let g = 0; g < 8; g++) {
-          const x = 18 + (g % 4) * 120;
-          const y = g < 4 ? 14 : 112;
-          ha += `<rect x="${x}" y="${y}" width="104" height="82" rx="12" fill="#E8F3EC" stroke="#2E6A45" stroke-width="2"/>`;
-          for (let d = 0; d < 5; d++) {
-            const cx = x + 22 + (d % 3) * 30;
-            const cy = y + 26 + Math.floor(d / 3) * 30;
-            if (g === 7 && d >= 2) {
-              ha += `<circle cx="${cx}" cy="${cy}" r="9.5" fill="none" stroke="#2E6A45" stroke-width="2" stroke-dasharray="4 3"/>`;
+      function renderABlocks() {
+        const pool = document.getElementById("u-a-pool");
+        const bars = document.getElementById("u-a-bars");
+        if (!pool || !bars) return;
+        const looseCount = 37 - aInBars;
+        let pHtml = "";
+        for (let i = 0; i < looseCount; i++) {
+          pHtml += `<div class="u-sq" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','A_GRP')" onclick="PartUModule.moveGroupA()"></div>`;
+        }
+        pool.innerHTML = pHtml;
+
+        let bHtml = "";
+        for (let b = 0; b < 8; b++) {
+          const filled = Math.max(0, Math.min(5, aInBars - b * 5));
+          const isFull = filled === 5;
+          // Render top-to-bottom in CSS grid (5 rows) so filled blocks sit at the bottom
+          let slots = "";
+          for (let r = 4; r >= 0; r--) {
+            if (r < filled) {
+              slots += `<div class="u-sq in-bar" onclick="event.stopPropagation(); PartUModule.returnGroupA()"></div>`;
             } else {
-              ha += `<circle cx="${cx}" cy="${cy}" r="10" fill="#2E6A45"/>`;
+              slots += `<div class="u-bar-slot"></div>`;
             }
           }
+          bHtml += `<div class="u-bar-col">
+            <span class="u-bar-num">${b < 7 ? b + 1 : "dư"}</span>
+            <div class="u-bar-stack ${isFull ? 'full' : ''}" ondragover="event.preventDefault()" ondrop="PartUModule.moveGroupA()" onclick="PartUModule.moveGroupA()">
+              ${slots}
+            </div>
+          </div>`;
         }
-        ga.innerHTML = ha;
+        bars.innerHTML = bHtml;
+      }
 
-        const gb = document.getElementById("u-b-groups");
-        let hb = "";
-        for (let g = 0; g < 6; g++) {
-          const x = 22 + (g % 3) * 158;
-          const y = g < 3 ? 14 : 112;
-          hb += `<rect x="${x}" y="${y}" width="136" height="82" rx="12" fill="#E8F3EC" stroke="#2E6A45" stroke-width="2"/>`;
-          for (let d = 0; d < 4; d++) {
-            const cx = x + 46 + (d % 2) * 44;
-            const cy = y + 25 + Math.floor(d / 2) * 32;
-            if (g === 5 && d === 3) {
-              hb += `<circle cx="${cx}" cy="${cy}" r="10.5" fill="none" stroke="#2E6A45" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      function renderBBlocks() {
+        const bars = document.getElementById("u-b-bars");
+        const pool = document.getElementById("u-b-pool");
+        if (!bars || !pool) return;
+
+        let bHtml = "";
+        for (let b = 0; b < 6; b++) {
+          const cnt = bBarsCounts[b];
+          let slots = "";
+          for (let r = 3; r >= 0; r--) {
+            if (r < cnt) {
+              slots += `<div class="u-sq in-bar b-color" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','B_BAR_${b}')" onclick="event.stopPropagation(); PartUModule.splitBar(${b})"></div>`;
             } else {
-              hb += `<circle cx="${cx}" cy="${cy}" r="11" fill="#2E6A45"/>`;
+              slots += `<div class="u-bar-slot" style="border-color:#6EE7B7;"></div>`;
             }
           }
+          bHtml += `<div class="u-bar-col">
+            <span class="u-bar-num" style="color:#065F46;">${b < 5 ? b + 1 : "3/4"}</span>
+            <div class="u-bar-stack b-stack ${cnt === 4 ? 'full' : ''}" ondragover="event.preventDefault()" onclick="PartUModule.splitBar(${b})">
+              ${slots}
+            </div>
+          </div>`;
         }
-        gb.innerHTML = hb;
+        bars.innerHTML = bHtml;
+
+        let pHtml = "";
+        for (let i = 0; i < bLooseCount; i++) {
+          pHtml += `<div class="u-sq b-color" onclick="PartUModule.returnGroupB()"></div>`;
+        }
+        pool.innerHTML = pHtml;
       }
 
       function initTryKps() {
@@ -1259,38 +1682,56 @@
         document.getElementById("u-slot-b-d").textContent = vals.bd || "?";
       }
 
-      function updateUI() {
-        document.getElementById("u-a-badge").textContent = `${stepA}/3`;
-        document.getElementById("u-a-prev").disabled = stepA <= 1;
-        document.getElementById("u-a-next").disabled = stepA >= 3;
-        document.getElementById("u-a-groups").classList.toggle("shown", stepA >= 2);
-        document.getElementById("u-a-fill").classList.toggle("shown", stepA >= 3);
-
-        document.getElementById("u-b-badge").textContent = `${stepB}/3`;
-        document.getElementById("u-b-prev").disabled = stepB <= 1;
-        document.getElementById("u-b-next").disabled = stepB >= 3;
-        document.getElementById("u-b-groups").classList.toggle("shown", stepB >= 2);
-        document.getElementById("u-b-fill").classList.toggle("shown", stepB >= 3);
-
-        bridge.onProgressChange();
-      }
-
       return {
-        mount(b) { bridge = b; drawDotsGroups(); initTryKps(); renderSlots(); updateUI(); },
-        stepSide(side, d) {
-          if (!bridge.canStepNow()) return;
-          if (side === "a") { const n = stepA + d; if (n >= 1 && n <= 3) stepA = n; }
-          else { const n = stepB + d; if (n >= 1 && n <= 3) stepB = n; }
-          bridge.playSound("pop"); updateUI();
-        },
-        jumpToTry() {
-          stepA = 3; stepB = 3;
+        mount(b) { bridge = b; renderABlocks(); renderBBlocks(); initTryKps(); renderSlots(); },
+        moveGroupA() {
+          const remain = 37 - aInBars;
+          if (remain <= 0) return;
+          const add = Math.min(5, remain);
+          aInBars += add;
           bridge.playSound("pop");
-          updateUI();
+          renderABlocks();
+        },
+        returnGroupA() {
+          if (aInBars <= 0) return;
+          const rem = aInBars % 5;
+          const sub = rem > 0 ? rem : 5;
+          aInBars -= sub;
+          bridge.playSound("pop");
+          renderABlocks();
+        },
+        dropGroupA() { this.returnGroupA(); },
+        splitBar(idx) {
+          if (bBarsCounts[idx] > 0) {
+            bLooseCount += bBarsCounts[idx];
+            bBarsCounts[idx] = 0;
+            bridge.playSound("pop");
+            renderBBlocks();
+          }
+        },
+        moveGroupB() {
+          const idx = bBarsCounts.findIndex(c => c > 0);
+          if (idx !== -1) this.splitBar(idx);
+        },
+        returnGroupB() {
+          if (bLooseCount <= 0) return;
+          const idx = bBarsCounts.findIndex((c, i) => c < (i < 5 ? 4 : 3));
+          if (idx !== -1) {
+            const max = idx < 5 ? 4 : 3;
+            const put = Math.min(max - bBarsCounts[idx], bLooseCount);
+            bBarsCounts[idx] += put;
+            bLooseCount -= put;
+            bridge.playSound("pop");
+            renderBBlocks();
+          }
+        },
+        resetBlocks(side) {
+          if (side === "a") { aInBars = 0; renderABlocks(); }
+          else { bBarsCounts = [4, 4, 4, 4, 4, 3]; bLooseCount = 0; renderBBlocks(); }
         },
         openTryKp(t, side) {
           this.closeTryKp();
-          kpTarget = t; activeSide = side;
+          kpTarget = t;
           document.getElementById(`u-kp-popover-${side}`).classList.add("open");
         },
         closeTryKp() {
@@ -1321,69 +1762,310 @@
           }
         },
         reset() {
-          stepA = 1; stepB = 1; aSolved = false; bSolved = false; vals = { aw: "", an: "", ad: "", bn: "", bd: "" };
+          aSolved = false; bSolved = false; vals = { aw: "", an: "", ad: "", bn: "", bd: "" };
+          aInBars = 0; bBarsCounts = [4, 4, 4, 4, 4, 3]; bLooseCount = 0;
           document.getElementById("u-a-msg").textContent = "";
           document.getElementById("u-b-msg").textContent = "";
-          this.closeTryKp(); renderSlots(); updateUI();
+          this.closeTryKp(); renderABlocks(); renderBBlocks(); renderSlots();
         },
-        isDone() { return (aSolved && bSolved) || (stepA === 3 && stepB === 3); },
+        isDone() { return aSolved && bSolved; },
         onKeydown(e) { if (e.key === "Escape") this.closeTryKp(); }
       };
     })();
     // === [MODULE U - JS] COPY_END ===
 
-    /* ==================== TAB D: DISCOVER ==================== */
-    const dState = { a: 1, b: 1 };
+    /* ==================== TAB D: DISCOVER (2 LAYER: CÂU A -> MỞ LAYER B) ==================== */
+    const PartDModule = (() => {
+      let aInBars = 0;
+      let bBarsCounts = [4, 4, 4, 4, 4, 3];
+      let bLooseCount = 0;
+      let layerADone = false, layerBDone = false, stepA = 0; // 0=blank, 1=q1, 2=in1, 3=q2, 4=in2, 5=q3, 6=in3, 7=q4, 8=in4
+      let defSlots = { 1: "", 2: "" };
+      let selectedDefWord = null;
 
-    function stepD(side, d) {
-      if (!canStepNow()) return;
-      const n = dState[side] + d;
-      if (n < 1 || n > 4) return;
-      dState[side] = n;
-      playSound("pop");
-      document.getElementById(`d-${side}-badge`).textContent = `${n}/4`;
-      document.getElementById(`d-${side}-prev`).disabled = n <= 1;
-      document.getElementById(`d-${side}-next`).disabled = n >= 4;
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById(`d-${side}-s${i}`).classList.toggle("shown", i <= n);
+      function renderABlocks() {
+        const pool = document.getElementById("d-a-pool");
+        const bars = document.getElementById("d-a-bars");
+        if (!pool || !bars) return;
+        const looseCount = 37 - aInBars;
+        let pHtml = "";
+        for (let i = 0; i < looseCount; i++) {
+          pHtml += `<div class="u-sq" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','D_A_GRP')" onclick="PartDModule.moveGroupA()"></div>`;
+        }
+        pool.innerHTML = pHtml;
+
+        let bHtml = "";
+        for (let b = 0; b < 8; b++) {
+          const filled = Math.max(0, Math.min(5, aInBars - b * 5));
+          const isFull = filled === 5;
+          let slots = "";
+          for (let r = 4; r >= 0; r--) {
+            if (r < filled) {
+              slots += `<div class="u-sq in-bar" onclick="event.stopPropagation(); PartDModule.returnGroupA()"></div>`;
+            } else {
+              slots += `<div class="u-bar-slot"></div>`;
+            }
+          }
+          bHtml += `<div class="u-bar-col">
+            <span class="u-bar-num">${b < 7 ? b + 1 : "dư"}</span>
+            <div class="u-bar-stack ${isFull ? 'full' : ''}" ondragover="event.preventDefault()" ondrop="PartDModule.moveGroupA()" onclick="PartDModule.moveGroupA()">
+              ${slots}
+            </div>
+          </div>`;
+        }
+        bars.innerHTML = bHtml;
       }
-      checkTabCompletion();
-    }
 
-    function openDPopup(which) { document.getElementById(`d-popup-${which}`).classList.add("open"); }
-    function closeDPopup(which) { document.getElementById(`d-popup-${which}`).classList.remove("open"); }
+      function renderBBlocks() {
+        const bars = document.getElementById("d-b-bars");
+        const pool = document.getElementById("d-b-pool");
+        if (!bars || !pool) return;
+        let bHtml = "";
+        for (let b = 0; b < 6; b++) {
+          const cnt = bBarsCounts[b];
+          let slots = "";
+          for (let r = 3; r >= 0; r--) {
+            if (r < cnt) {
+              slots += `<div class="u-sq in-bar b-color" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','D_B_BAR_${b}')" onclick="event.stopPropagation(); PartDModule.splitBar(${b})"></div>`;
+            } else {
+              slots += `<div class="u-bar-slot" style="border-color:#6EE7B7;"></div>`;
+            }
+          }
+          bHtml += `<div class="u-bar-col">
+            <span class="u-bar-num" style="color:#065F46;">${b < 5 ? b + 1 : "3/4"}</span>
+            <div class="u-bar-stack b-stack ${cnt === 4 ? 'full' : ''}" ondragover="event.preventDefault()" onclick="PartDModule.splitBar(${b})">
+              ${slots}
+            </div>
+          </div>`;
+        }
+        bars.innerHTML = bHtml;
 
-    function checkDPopupA() {
-      const qEl = document.getElementById("da-in-quot");
-      const pEl = document.getElementById("da-in-prod");
-      const rEl = document.getElementById("da-in-rem");
-      const q = qEl.value.trim(), p = pEl.value.trim(), r = rEl.value.trim();
+        let pHtml = "";
+        for (let i = 0; i < bLooseCount; i++) {
+          pHtml += `<div class="u-sq b-color" onclick="PartDModule.returnGroupB()"></div>`;
+        }
+        pool.innerHTML = pHtml;
+      }
 
-      [qEl, pEl, rEl].forEach(el => el.classList.remove("valid", "invalid"));
-      if (q !== "") qEl.classList.add(q === "7" ? "valid" : "invalid");
-      if (p !== "") pEl.classList.add(p === "35" ? "valid" : "invalid");
-      if (r !== "") rEl.classList.add(r === "2" ? "valid" : "invalid");
+      function markEl(id, ok) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("valid", "invalid");
+        if ((el.value || "").trim() !== "") el.classList.add(ok ? "valid" : "invalid");
+      }
 
-      const ok = q === "7" && p === "35" && r === "2";
-      document.getElementById("da-step2-box").classList.toggle("shown", ok);
-      if (ok) playSound("success");
-    }
+      function normText(s) {
+        return (s || "").toLowerCase().trim().replace(/\s+/g, " ");
+      }
 
-    function checkDPopupAMix() {
-      const wEl = document.getElementById("da-mix-w");
-      const nEl = document.getElementById("da-mix-n");
-      const dEl = document.getElementById("da-mix-d");
-      const w = wEl.value.trim(), n = nEl.value.trim(), d = dEl.value.trim();
+      function updateStepAUI() {
+        for (let i = 1; i <= 4; i++) {
+          const card = document.getElementById(`da-q-${i}`);
+          const inp = document.getElementById(`da-in-${i}`);
+          if (card) card.classList.toggle("shown", stepA >= i * 2 - 1);
+          if (inp) inp.classList.toggle("shown", stepA >= i * 2);
+        }
+        const hint = document.getElementById("da-click-hint");
+        const btn = document.getElementById("da-check-btn");
+        if (stepA < 8) {
+          if (hint) {
+            hint.style.display = "inline";
+            hint.textContent = stepA === 0
+              ? "Nhấp chuột để hiện câu hỏi 1 →"
+              : (stepA % 2 === 1 ? "Nhấp chuột để hiện ô nhập →" : "Nhấp chuột để hiện câu hỏi tiếp →");
+          }
+          if (btn) btn.style.display = "none";
+        } else {
+          if (hint) hint.style.display = "none";
+          if (btn) btn.style.display = "inline-flex";
+        }
+      }
 
-      [wEl, nEl, dEl].forEach(el => el.classList.remove("valid", "invalid"));
-      if (w !== "") wEl.classList.add(w === "7" ? "valid" : "invalid");
-      if (n !== "") nEl.classList.add(n === "2" ? "valid" : "invalid");
-      if (d !== "") dEl.classList.add(d === "5" ? "valid" : "invalid");
+      function renderDefSlots() {
+        const s1 = document.getElementById("da-def-drop-1");
+        const s2 = document.getElementById("da-def-drop-2");
+        if (s1) {
+          s1.textContent = defSlots[1] || "?";
+          s1.classList.remove("filled-ok", "filled-err");
+          if (defSlots[1]) s1.classList.add(defSlots[1] === "phần nguyên" ? "filled-ok" : "filled-err");
+        }
+        if (s2) {
+          s2.textContent = defSlots[2] || "?";
+          s2.classList.remove("filled-ok", "filled-err");
+          if (defSlots[2]) s2.classList.add(defSlots[2] === "phần phân số" ? "filled-ok" : "filled-err");
+        }
+        const used = [defSlots[1], defSlots[2]].filter(Boolean);
+        document.getElementById("da-chip-1")?.classList.toggle("used", used.includes("phần nguyên"));
+        document.getElementById("da-chip-2")?.classList.toggle("used", used.includes("phần phân số"));
+      }
 
-      const ok = w === "7" && n === "2" && d === "5";
-      document.getElementById("da-result-box").classList.toggle("shown", ok);
-      if (ok) playSound("success");
-    }
+      return {
+        mount() { renderABlocks(); renderBBlocks(); updateStepAUI(); },
+        onClickRightA(e) {
+          if (e.target.closest("input, button, .da-step-card, .da-click-footer")) return;
+          this.nextStepA();
+        },
+        nextStepA() {
+          if (stepA < 8) { stepA++; playSound("pop"); updateStepAUI(); }
+        },
+        moveGroupA() {
+          const remain = 37 - aInBars; if (remain <= 0) return;
+          aInBars += Math.min(5, remain); playSound("pop"); renderABlocks();
+        },
+        returnGroupA() {
+          if (aInBars <= 0) return;
+          const rem = aInBars % 5; aInBars -= (rem > 0 ? rem : 5); playSound("pop"); renderABlocks();
+        },
+        splitBar(idx) {
+          if (bBarsCounts[idx] > 0) {
+            bLooseCount += bBarsCounts[idx]; bBarsCounts[idx] = 0; playSound("pop"); renderBBlocks();
+          }
+        },
+        moveGroupB() {
+          const idx = bBarsCounts.findIndex(c => c > 0);
+          if (idx !== -1) this.splitBar(idx);
+        },
+        returnGroupB() {
+          if (bLooseCount <= 0) return;
+          const idx = bBarsCounts.findIndex((c, i) => c < (i < 5 ? 4 : 3));
+          if (idx !== -1) {
+            const max = idx < 5 ? 4 : 3;
+            const put = Math.min(max - bBarsCounts[idx], bLooseCount);
+            bBarsCounts[idx] += put; bLooseCount -= put; playSound("pop"); renderBBlocks();
+          }
+        },
+        resetBlocks(side) {
+          if (side === "a") { aInBars = 0; renderABlocks(); }
+          else { bBarsCounts = [4, 4, 4, 4, 4, 3]; bLooseCount = 0; renderBBlocks(); }
+        },
+        selectDefChip(word, el) {
+          const already = el.classList.contains("selected");
+          document.querySelectorAll(".da-word-chip").forEach(c => c.classList.remove("selected"));
+          if (already) { selectedDefWord = null; }
+          else { selectedDefWord = word; el.classList.add("selected"); }
+        },
+        dropDefWord(e, slotIdx) {
+          e.preventDefault();
+          const data = e.dataTransfer.getData("text/plain");
+          if (data && data.startsWith("DEF:")) {
+            const word = data.replace("DEF:", "");
+            if (defSlots[1] === word) defSlots[1] = "";
+            if (defSlots[2] === word) defSlots[2] = "";
+            defSlots[slotIdx] = word;
+            playSound("pop");
+            renderDefSlots();
+          }
+        },
+        clickDefSlot(slotIdx) {
+          if (selectedDefWord) {
+            if (defSlots[1] === selectedDefWord) defSlots[1] = "";
+            if (defSlots[2] === selectedDefWord) defSlots[2] = "";
+            defSlots[slotIdx] = selectedDefWord;
+            selectedDefWord = null;
+            document.querySelectorAll(".da-word-chip").forEach(c => c.classList.remove("selected"));
+            playSound("pop");
+            renderDefSlots();
+          } else if (defSlots[slotIdx]) {
+            defSlots[slotIdx] = "";
+            renderDefSlots();
+          }
+        },
+        checkAInputs() {
+          markEl("da-in-q2", (document.getElementById("da-in-q2")?.value || "").trim() === "7");
+          markEl("da-in-r2", (document.getElementById("da-in-r2")?.value || "").trim() === "2");
+          markEl("da-rem-n", (document.getElementById("da-rem-n")?.value || "").trim() === "2");
+          markEl("da-rem-d", (document.getElementById("da-rem-d")?.value || "").trim() === "5");
+          markEl("da-mix-w", (document.getElementById("da-mix-w")?.value || "").trim() === "7");
+          markEl("da-mix-n", (document.getElementById("da-mix-n")?.value || "").trim() === "2");
+          markEl("da-mix-d", (document.getElementById("da-mix-d")?.value || "").trim() === "5");
+        },
+        submitLayerA() {
+          this.checkAInputs();
+          const msg = document.getElementById("da-layer-msg");
+          const ok = (document.getElementById("da-in-q2")?.value || "").trim() === "7"
+                  && (document.getElementById("da-in-r2")?.value || "").trim() === "2"
+                  && (document.getElementById("da-rem-n")?.value || "").trim() === "2"
+                  && (document.getElementById("da-rem-d")?.value || "").trim() === "5"
+                  && (document.getElementById("da-mix-w")?.value || "").trim() === "7"
+                  && (document.getElementById("da-mix-n")?.value || "").trim() === "2"
+                  && (document.getElementById("da-mix-d")?.value || "").trim() === "5"
+                  && defSlots[1] === "phần nguyên"
+                  && defSlots[2] === "phần phân số";
+          if (ok) {
+            layerADone = true;
+            document.getElementById("da-orange-popup").classList.add("open");
+            if (msg) { msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Chính xác! Đã mở ghi nhớ và Layer 2 (câu b)."; }
+            playSound("success");
+          } else {
+            if (msg) { msg.style.color = "var(--error-red-dark)"; msg.textContent = "✕ Kiểm tra lại các ô số và kéo đúng 2 thẻ ở câu 4 nhé."; }
+            playSound("error");
+          }
+        },
+        closeOrangePopup() {
+          document.getElementById("da-orange-popup")?.classList.remove("open");
+        },
+        closeOrangePopupB() {
+          document.getElementById("db-orange-popup")?.classList.remove("open");
+        },
+        goLayerBFromPopup() {
+          this.closeOrangePopup();
+          this.closeOrangePopupB();
+          this.showLayerB();
+        },
+        showLayerB() {
+          if (!layerADone) return;
+          document.getElementById("d-layer-a").classList.remove("active");
+          document.getElementById("d-layer-b").classList.add("active");
+          document.getElementById("d-layer-badge").textContent = "Layer 2 / 2 · Câu b";
+          document.getElementById("d-hero-text").innerHTML = '<strong>b)</strong> Đổi hỗn số <span class="mixed"><span class="mixed-whole">5</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span> về phân số';
+          playSound("pop");
+        },
+        showLayerA() {
+          document.getElementById("d-layer-b").classList.remove("active");
+          document.getElementById("d-layer-a").classList.add("active");
+          document.getElementById("d-layer-badge").textContent = "Layer 1 / 2 · Câu a";
+          document.getElementById("d-hero-text").innerHTML = '<strong>a)</strong> Đổi phân số <span class="frac"><span class="num">37</span><span class="den">5</span></span> về hỗn số';
+        },
+        submitLayerB() {
+          const nEl = document.getElementById("db-res-n"), dEl = document.getElementById("db-res-d");
+          const n = (nEl?.value || "").trim(), d = (dEl?.value || "").trim();
+          const msg = document.getElementById("db-layer-msg");
+          markEl("db-res-n", n === "23"); markEl("db-res-d", d === "4");
+          const okOps = opVals.db.bot === "×" && opVals.db.top === "+";
+          if (n === "23" && d === "4" && okOps) {
+            layerBDone = true;
+            document.getElementById("db-result-box").classList.add("shown");
+            document.getElementById("db-orange-popup")?.classList.add("open");
+            if (msg) { msg.style.color = "var(--success-green-dark)"; msg.textContent = "✓ Hoàn thành Layer 2! Đã mở khóa Bước S."; }
+            playSound("success"); checkTabCompletion();
+          } else {
+            if (msg) { msg.style.color = "var(--error-red-dark)"; msg.textContent = !okOps ? "✕ Hãy kéo đúng dấu × và + vào 2 ô tròn trước nhé." : "✕ Kiểm tra lại tử số (23) và mẫu số (4)."; }
+            playSound("error");
+          }
+        },
+        isDone() { return layerADone && layerBDone; },
+        reset() {
+          aInBars = 0; bBarsCounts = [4, 4, 4, 4, 4, 3]; bLooseCount = 0;
+          layerADone = false; layerBDone = false; stepA = 0; defSlots = { 1: "", 2: "" }; selectedDefWord = null; renderDefSlots(); opVals.db = { top: "", bot: "" };
+          ["da-in-quot","da-in-rem","da-in-q2","da-in-r2","da-rem-n","da-rem-d","da-mix-w","da-mix-n","da-mix-d","da-def-1","da-def-2","db-res-n","db-res-d"].forEach(id => {
+            const el = document.getElementById(id); if (el) { el.value = ""; el.classList.remove("valid","invalid"); }
+          });
+          ["db-drop-top","db-drop-bot"].forEach(id => {
+            const el = document.getElementById(id); if (el) { el.textContent = ""; el.classList.remove("filled-ok","filled-err"); }
+          });
+          this.closeOrangePopup();
+          this.closeOrangePopupB();
+          document.getElementById("db-result-box")?.classList.remove("shown");
+          const m1 = document.getElementById("da-layer-msg"); if (m1) m1.textContent = "";
+          const m2 = document.getElementById("db-layer-msg"); if (m2) m2.textContent = "";
+          this.showLayerA(); updateStepAUI(); renderABlocks(); renderBBlocks();
+        }
+      };
+    })();
+
+    const dState = { a: 4, b: 4 };
+    function openDPopup() {}
+    function closeDPopup() {}
 
     // === [MODULE S - JS] COPY_START ===
     const PartSModule = (() => {
@@ -1515,13 +2197,44 @@
     }
 
     /* ==================== ĐIỀU HƯỚNG ==================== */
+    
+    /* ==================== TAB R: REVIEW (CLICK TO REVEAL 0..5) ==================== */
+    let rStep = 0, rDone = false;
+    function renderRSteps() {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`r-step-${i}`)?.classList.toggle("shown", rStep >= i);
+      }
+      const btn = document.getElementById("r-done-btn");
+      if (btn) btn.classList.toggle("shown", rStep >= 5);
+      const hint = document.getElementById("r-click-hint");
+      if (hint) {
+        if (rStep < 5) {
+          hint.style.display = "inline";
+          hint.textContent = rStep === 0 ? "Nhấp chuột để bắt đầu ôn tập (0/5) →" : `Nhấp chuột để hiện nội dung tiếp (${rStep}/5) →`;
+        } else {
+          hint.style.display = "none";
+        }
+      }
+    }
+    function handleRStageClick(e) {
+      if (e.target.closest("button, a, input")) return;
+      if (rStep < 5) { rStep++; playSound("pop"); renderRSteps(); }
+    }
+    function markRReviewed() {
+      rDone = true;
+      const btn = document.getElementById("r-done-btn");
+      if (btn) btn.textContent = "✓ Đã ôn tập xong";
+      playSound("success"); checkTabCompletion();
+    }
+
     let activeTab = "U";
     function checkTabCompletion() {
       let done = false;
       if (activeTab === "U") done = PartUModule.isDone();
-      if (activeTab === "D") done = dState.a === 4 && dState.b === 4;
+      if (activeTab === "D") done = PartDModule.isDone();
       if (activeTab === "S") done = PartSModule.isDone();
       if (activeTab === "C") done = cAllDone;
+      if (activeTab === "R") done = rDone;
       document.getElementById(`nav-${activeTab}`).classList.toggle("done", done);
       const nextBtn = document.getElementById("next-tab-cta-btn"), idx = TAB_ORDER.indexOf(activeTab);
       if (done && idx < TAB_ORDER.length - 1) { nextBtn.textContent = `Bước ${TAB_ORDER[idx + 1]} →`; nextBtn.style.display = "inline-flex"; }
@@ -1530,8 +2243,9 @@
     function switchTab(tab) {
       closeSharedKp(); PartUModule.closeTryKp(); activeTab = tab;
       TAB_ORDER.forEach(t => { document.getElementById(`panel-${t}`).classList.toggle("active", t === tab); document.getElementById(`nav-${t}`).classList.toggle("active", t === tab); });
-      document.getElementById("stage-subtitle").textContent = TAB_SUBTITLES[tab];
+      const subEl = document.getElementById("stage-subtitle"); if (subEl) subEl.textContent = TAB_SUBTITLES[tab];
       document.getElementById("gv-s-ans-btn").style.display = tab === "S" ? "inline-flex" : "none";
+      if (tab === "R") renderRSteps();
       checkTabCompletion();
     }
     function goNextTab() { const i = TAB_ORDER.indexOf(activeTab); if (i < TAB_ORDER.length - 1) switchTab(TAB_ORDER[i + 1]); }
@@ -1539,13 +2253,8 @@
       document.getElementById(`nav-${activeTab}`).classList.remove("done"); closeSharedKp();
       if (activeTab === "U") PartUModule.reset();
       else if (activeTab === "D") {
-        dState.a = 1; dState.b = 1; opVals.db = { top: "", bot: "" };
-        ["a","b"].forEach(side => {
-          document.getElementById(`d-${side}-badge`).textContent = "1/4";
-          document.getElementById(`d-${side}-prev`).disabled = true;
-          document.getElementById(`d-${side}-next`).disabled = false;
-          for (let i = 2; i <= 4; i++) document.getElementById(`d-${side}-s${i}`).classList.remove("shown");
-        });
+        PartDModule.reset(); opVals.db = { top: "", bot: "" };
+
         ["da-in-quot","da-in-prod","da-in-rem","da-mix-w","da-mix-n","da-mix-d"].forEach(id => {
           const el = document.getElementById(id); el.value = ""; el.classList.remove("valid","invalid");
         });
@@ -1561,6 +2270,10 @@
         document.getElementById("c-item-1").classList.remove("checked"); document.getElementById("c-item-2").classList.remove("visible","checked");
         document.getElementById("c-item-3").classList.remove("visible"); document.getElementById("c-summary-banner").classList.remove("visible");
         document.getElementById("c-ccq-msg").textContent = ""; renderCCQOptions();
+      } else if (activeTab === "R") {
+        rStep = 0; rDone = false;
+        const btn = document.getElementById("r-done-btn"); if (btn) btn.textContent = "✓ Đã ghi nhớ phương pháp";
+        renderRSteps();
       }
       checkTabCompletion();
     }
@@ -1569,22 +2282,16 @@
       if (e.target.closest("input, textarea, select")) return;
       if (e.key === "Escape") { closeSharedKp(); closeDPopup("a"); closeDPopup("b"); PartUModule.onKeydown(e); PartSModule.onKeydown(e); return; }
       if (document.querySelector(".modal-overlay.open, .d-modal-overlay.open")) return;
-      if (["1","2","3","4"].includes(e.key)) switchTab(TAB_ORDER[Number(e.key) - 1]);
+      if (["1","2","3","4","5"].includes(e.key)) switchTab(TAB_ORDER[Number(e.key) - 1]);
     });
 
     const bgSvg = buildEarthBg();
-    ["u-bg-svg","d-bg-svg","s-bg-svg","c-bg-svg"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = bgSvg; });
+    ["u-bg-svg","d-bg-svg","s-bg-svg","c-bg-svg","r-bg-svg"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = bgSvg; });
     const sharedBridge = { gvPin: GV_PIN, fracHtml, shuffleArr, playSound, canStepNow, onProgressChange: checkTabCompletion };
     renderCCQOptions();
     PartUModule.mount(sharedBridge);
+    PartDModule.mount();
     PartSModule.mount(sharedBridge);
   </script>
-  <!--
-    HƯỚNG DẪN TÁCH MODULE ĐỘC LẬP (v3.7):
-    1. Copy 3 khối CSS/HTML/JS có ranh giới [MODULE U - ...] COPY_START / COPY_END (hoặc [MODULE S - ...] + [MODULE S - POPUPS HTML]).
-    2. Đặt vào khung vỏ tối thiểu: #stage (1280×720), biến :root Earth Brown – Beige – Sage (#675D50, #A9907E, #ABC4AA, #F3DEBA), fitStageToWindow(), playSound(), canStepNow(), shuffleArr() & floating-keypad.
-    3. Khởi tạo ở cuối script bằng PartUModule.mount(sharedBridge) hoặc PartSModule.mount(sharedBridge).
-    4. Mỗi module hoàn toàn độc lập, dùng tiền tố u- / s-, không phụ thuộc chéo vào tab D hay C.
-  -->
 </body>
 </html>
