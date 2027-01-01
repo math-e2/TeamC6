@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Spark Math · Olympic Kéo Co Trên Mây (3D)</title>
+  <style>
+    /* =====================================================================
+       THEME 59U2 (CREAM & LAVENDER) × OLYMPIC SKY GARDEN
+       ===================================================================== */
+    :root {
+      --brand-primary: #5B5CA8;
+      --brand-primary-dark: #46478E;
+      --brand-primary-deep: #262754;
+      --brand-gradient: linear-gradient(90deg, #5B5CA8 0%, #7C82C9 100%);
+      --accent-mid: #7C82C9;
+      --accent-soft: #A9B4E8;
+      --accent-subtle: #E6E9F8;
+      --bg-canvas: #F8E5CC;
+      --surface: #FFFFFF;
+      --surface-soft: #FBF4E9;
+      --text-main: #181933;
+      --text-secondary: #3E4066;
+
+      --team-a: #6D28D9;
+      --team-a-dark: #4C1D95;
+      --team-a-soft: #F5F3FF;
+      --team-a-border: #A78BFA;
+
+      --team-b: #DC2626;
+      --team-b-dark: #991B1B;
+      --team-b-soft: #FEF2F2;
+      --team-b-border: #F87171;
+
+      --gold: #EAB308;
+      --gold-dark: #B45309;
+      --gold-soft: #FEF9C3;
+
+      --ok: #16A34A;
+      --ok-dark: #166534;
+      --ok-soft: #ECFDF3;
+      --err: #DC2626;
+      --err-dark: #991B1B;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; min-height: 100dvh;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(124, 130, 201, 0.24) 1.2px, transparent 0) 0 0 / 26px 26px,
+        var(--bg-canvas);
+      color: var(--text-main);
+      touch-action: manipulation;
+    }
+
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: max(8px, env(safe-area-inset-top)) clamp(8px, 2vw, 18px) max(20px, env(safe-area-inset-bottom));
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; background: var(--surface); padding: 8px 14px;
+      border: 2px solid var(--accent-mid); border-bottom-width: 5px;
+      border-radius: var(--radius); margin-bottom: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo-wrap {
+      background: #FFFFFF; border: 1.5px solid var(--accent-soft);
+      border-radius: 10px; padding: 2px 7px; display: inline-flex; align-items: center;
+    }
+    .brand-logo-wrap img { height: 28px; width: auto; display: block; }
+    .brand-title { font-weight: 900; font-size: 1.04rem; color: var(--brand-primary-deep); line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-secondary); font-weight: 700; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.74rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; border: 2px solid var(--accent-soft);
+      background: var(--accent-subtle); color: var(--brand-primary-deep);
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: #86EFAC; background: var(--ok-soft); color: var(--ok-dark); }
+    .badge.warn { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-dark); }
+    .badge.a { border-color: var(--team-a-border); background: var(--team-a-soft); color: var(--team-a); }
+    .badge.b { border-color: var(--team-b-border); background: var(--team-b-soft); color: var(--team-b); }
+
+    .card {
+      background: var(--surface); border: 2px solid var(--accent-mid);
+      border-bottom-width: 6px; border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    .card h2 { font-size: 1.14rem; font-weight: 900; color: var(--brand-primary-deep); margin-bottom: 6px; }
+
+    .btn {
+      appearance: none; cursor: pointer; touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+      font-family: inherit; font-weight: 900; font-size: 0.9rem;
+      padding: 8px 14px; border-radius: 13px;
+      border: 2px solid var(--accent-mid); border-bottom: 5px solid var(--brand-primary-dark);
+      background: var(--surface); color: var(--brand-primary-deep);
+      transition: transform 0.06s ease, border-bottom-width 0.06s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn.primary { background: var(--brand-primary); border-color: var(--brand-primary-dark); border-bottom-color: var(--brand-primary-deep); color: #FFFFFF; }
+    .btn.ok { background: var(--ok); border-color: var(--ok-dark); border-bottom-color: var(--ok-dark); color: #FFFFFF; }
+    .btn.warn { background: var(--gold); border-color: var(--gold-dark); border-bottom-color: var(--gold-dark); color: #422006; }
+    .btn.err { background: var(--err); border-color: var(--err-dark); border-bottom-color: var(--err-dark); color: #FFFFFF; }
+    .btn.cheer { background: linear-gradient(135deg, #F59E0B 0%, #DC2626 100%); border-color: #991B1B; border-bottom-color: #7F1D1D; color: #FFFFFF; }
+    .btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 10px; border-bottom-width: 4px; }
+    .btn.fx-off { background: var(--gold-soft); border-color: var(--gold); border-bottom-color: var(--gold-dark); color: var(--gold-dark); }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    input[type="text"], select {
+      font-family: inherit; font-size: 16px; font-weight: 800;
+      padding: 8px 12px; border: 2px solid var(--accent-mid); border-radius: 12px;
+      outline: none; background: var(--surface); color: var(--text-main);
+    }
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       OLYMPIC SKY GARDEN 3D ARENA CONTAINER
+       ===================================================================== */
+    .stage-wrap {
+      position: relative;
+      border: 3px solid var(--brand-primary-dark);
+      border-bottom-width: 8px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #C7D2FE;
+      margin-bottom: 10px;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .stage-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 14px; background: var(--surface);
+      border-bottom: 2px solid var(--accent-soft);
+      gap: 8px; font-weight: 900; font-size: 0.88rem; flex-wrap: wrap;
+      position: relative; z-index: 8;
+    }
+    .hud-score-a { color: var(--team-a); }
+    .hud-score-b { color: var(--team-b); }
+    .hud-center {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem;
+      color: var(--brand-primary-deep); background: var(--gold-soft);
+      padding: 3px 12px; border-radius: 999px; border: 2px solid var(--gold);
+    }
+    .stage-meter { height: 11px; background: #E2E8F0; display: flex; position: relative; z-index: 8; }
+    .meter-fill-a { height: 100%; width: 50%; background: linear-gradient(90deg, #4C1D95, #8B5CF6); transition: width 0.25s ease-out; }
+    .meter-fill-b { height: 100%; width: 50%; background: linear-gradient(90deg, #F87171, #DC2626); transition: width 0.25s ease-out; }
+
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(330px, 54vh, 490px);
+      overflow: hidden;
+      background: linear-gradient(180deg, #A9B4E8 0%, #E6E9F8 55%, #F8E5CC 100%);
+    }
+    #three-canvas-host { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #three-canvas-host canvas { display: block; width: 100%; height: 100%; }
+
+    /* 3D-Projected Floating Name Tags & Referee Whistle Bubble */
+    .nametag-layer { position: absolute; inset: 0; z-index: 14; pointer-events: none; overflow: hidden; }
+    .chibi-nametag {
+      position: absolute; transform: translate(-50%, -100%);
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--brand-primary);
+      border-radius: 999px; padding: 2px 9px;
+      font-size: 0.72rem; font-weight: 900; white-space: nowrap;
+      will-change: transform, left, top;
+    }
+    .chibi-nametag.a { border-color: var(--team-a); color: var(--team-a-dark); }
+    .chibi-nametag.b { border-color: var(--team-b); color: var(--team-b-dark); }
+    .ref-bubble {
+      position: absolute; transform: translate(-50%, -100%);
+      background: #FEF9C3; border: 2.5px solid #B45309; color: #713F12;
+      border-radius: 14px; padding: 3px 10px;
+      font-size: 0.78rem; font-weight: 900; white-space: nowrap;
+      display: none; z-index: 17;
+    }
+    .ref-bubble.show { display: block; }
+
+    /* Live Floating Leaderboard */
+    .live-lb {
+      position: absolute; left: 10px; top: 10px; z-index: 16;
+      width: 192px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--brand-primary);
+      border-bottom-width: 4px; border-radius: 14px;
+      padding: 6px 8px; pointer-events: none; font-size: 0.74rem;
+    }
+    .live-lb-title {
+      font-weight: 900; color: var(--brand-primary-deep);
+      font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em;
+      margin-bottom: 4px; display: flex; justify-content: space-between;
+    }
+    .live-lb-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      padding: 2px 5px; border-radius: 7px; margin-bottom: 2px; font-weight: 800;
+    }
+    .live-lb-row.a { background: #F5F3FF; color: #4C1D95; }
+    .live-lb-row.b { background: #FEF2F2; color: #991B1B; }
+    .live-lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 110px; }
+
+    /* Right HUD */
+    .right-hud {
+      position: absolute; right: 10px; top: 10px; z-index: 16;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+      pointer-events: none;
+    }
+    .phase-hud {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--gold-dark); border-bottom-width: 4px;
+      border-radius: 999px; padding: 3px 11px;
+      font-size: 0.76rem; font-weight: 900; color: var(--brand-primary-deep);
+    }
+    .combo-hud {
+      background: rgba(38, 39, 84, 0.92);
+      border: 2px solid #FDE047; border-radius: 13px;
+      padding: 4px 11px; color: #FFFFFF; font-weight: 900;
+      display: none; align-items: baseline; gap: 5px;
+    }
+    .combo-hud.show { display: inline-flex; }
+    @keyframes comboPop { 0% { transform: scale(1.28); } 100% { transform: scale(1); } }
+    .combo-pop { animation: comboPop 0.18s ease-out; }
+    .combo-title { font-size: 0.68rem; color: #FDE047; }
+    .combo-num { font-size: 1.25rem; }
+
+    .my-mini-hud {
+      position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 16;
+      width: min(90%, 340px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--brand-primary); border-bottom-width: 4px;
+      border-radius: 999px; padding: 4px 12px;
+      display: flex; align-items: center; gap: 8px; pointer-events: none;
+      font-size: 0.78rem; font-weight: 900; color: var(--brand-primary-deep);
+    }
+    .my-mini-bar { flex: 1; height: 10px; background: var(--accent-subtle); border-radius: 999px; overflow: hidden; border: 1.5px solid var(--accent-mid); }
+    .my-mini-bar > div { height: 100%; width: 0%; background: var(--brand-gradient); transition: width 0.12s ease; }
+
+    /* RHYTHM TARGET LAYER */
+    .rhythm-layer { position: absolute; inset: 0; z-index: 22; pointer-events: none; }
+    .rhythm-node {
+      position: absolute; transform: translate(-50%, -50%);
+      border-radius: 50%; pointer-events: auto; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; font-weight: 900; color: #FFFFFF;
+      border: 3.5px solid #FFFFFF;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      will-change: transform;
+    }
+    .rhythm-node:active { transform: translate(-50%, -50%) scale(0.88); }
+    .rhythm-node.team-a { background: #7C3AED; }
+    .rhythm-node.team-b { background: #EF4444; }
+    .rhythm-node.gold { background: #FACC15; color: #713F12; }
+
+    .approach-ring {
+      position: absolute; inset: -5px; border-radius: 50%;
+      border: 4.5px solid #262754;
+      outline: 2px solid #FFFFFF;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .rhythm-node.team-a .approach-ring { border-color: #4C1D95; }
+    .rhythm-node.team-b .approach-ring { border-color: #991B1B; }
+    .rhythm-node.gold .approach-ring { border-color: #B45309; }
+    .approach-ring.in-perfect { border-color: #16A34A !important; outline-color: #FEF08A; }
+
+    @keyframes judgeFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      45% { opacity: 1; transform: translate(-50%, -95%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -120%) scale(1); }
+    }
+    .judge-text {
+      position: absolute; z-index: 26; pointer-events: none;
+      font-weight: 900; font-size: 1rem;
+      background: rgba(24, 25, 51, 0.86); padding: 2px 9px; border-radius: 999px;
+      animation: judgeFly 0.5s ease-out forwards; white-space: nowrap;
+    }
+    .judge-perfect { color: #FDE047; }
+    .judge-good { color: #86EFAC; }
+    .judge-miss { color: #FCA5A5; }
+
+    .cheer-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 15; }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-110px) scale(1.3); } }
+    .float-emoji { position: absolute; bottom: 26px; font-size: 1.45rem; font-weight: 900; animation: floatUp 0.85s ease-out forwards; }
+
+    /* TEAM LISTS */
+    .team-col { border: 2px solid var(--accent-mid); border-bottom-width: 5px; border-radius: 16px; padding: 10px; background: var(--surface-soft); }
+    .team-col.a { border-color: var(--team-a-border); border-bottom-color: var(--team-a-dark); background: var(--team-a-soft); }
+    .team-col.b { border-color: var(--team-b-border); border-bottom-color: var(--team-b-dark); background: var(--team-b-soft); }
+    .team-header { display: flex; justify-content: space-between; align-items: center; font-weight: 900; margin-bottom: 6px; font-size: 0.92rem; }
+    .student-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      background: var(--surface); border: 2px solid var(--accent-soft); border-radius: 11px;
+      padding: 6px 9px; margin-bottom: 6px; font-size: 0.84rem; font-weight: 700;
+    }
+    .student-item:last-child { margin-bottom: 0; }
+
+    .room-code-big {
+      font-size: clamp(1.4rem, 3.8vw, 1.95rem); font-weight: 900; letter-spacing: 0.12em;
+      color: var(--brand-primary-deep); background: var(--accent-subtle);
+      border: 2px dashed var(--brand-primary); border-radius: 13px; padding: 4px 14px; display: inline-block;
+    }
+
+    .countdown-overlay {
+      position: fixed; inset: 0; z-index: 250;
+      background: rgba(38, 39, 84, 0.78);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; text-align: center;
+    }
+    @keyframes cdPop { 0% { transform: scale(0.5); opacity: 0; } 55% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .countdown-num { font-size: clamp(4.5rem, 18vw, 9rem); font-weight: 900; animation: cdPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(24, 25, 51, 0.72);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-box {
+      width: min(100%, 580px); max-height: 92dvh; overflow-y: auto;
+      background: var(--surface); border: 3px solid var(--brand-primary-deep);
+      border-bottom-width: 8px; border-radius: 24px; padding: 18px;
+    }
+    .podium-box { text-align: center; }
+    .podium-winner { font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 900; margin: 6px 0; }
+    .award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    @media (max-width: 520px) { .award-grid { grid-template-columns: 1fr; } }
+    .award-card { background: var(--surface-soft); border: 2px solid var(--accent-mid); border-bottom-width: 4px; border-radius: 16px; padding: 12px; }
+    .award-title { font-size: 0.78rem; font-weight: 900; color: var(--text-secondary); text-transform: uppercase; }
+    .award-name { font-size: 1.08rem; font-weight: 900; color: var(--brand-primary-deep); margin-top: 4px; }
+
+    .brand-line { position: fixed; bottom: 0; left: 0; right: 0; height: 4px; background: var(--brand-gradient); z-index: 90; }
+
+    /* FRACTIONS (100% standing) */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.06; margin: 0 3px; font-weight: 900; }
+    .frac .num { border-bottom: 2.3px solid currentColor; padding: 0 5px 2px; font-size: 0.92em; min-width: 18px; text-align: center; }
+    .frac .den { padding: 2px 5px 0; font-size: 0.92em; min-width: 18px; text-align: center; }
+
+    /* ALERT BANNER */
+    .gv-alert {
+      background: #FEF2F2; border: 2px solid var(--err); border-bottom-width: 5px;
+      border-radius: 14px; padding: 9px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      color: var(--err-dark); font-weight: 800; font-size: 0.88rem;
+    }
+
+    /* 6-DOT STATUS IN TEACHER PANEL */
+    .dots-row { display: flex; gap: 4px; align-items: center; }
+    .q-dot { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; border: 1.5px solid #94A3B8; }
+    .q-dot.done { background: var(--ok); border-color: var(--ok-dark); }
+    .q-dot.err { background: var(--err); border-color: var(--err-dark); }
+    .q-dot.solving { background: var(--gold); border-color: var(--gold-dark); }
+
+    /* QUESTION MODAL + 59U2 INTERACTIVE BAR DIAGRAM */
+    @keyframes shakeX { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
+    .shake-x { animation: shakeX 0.36s ease; }
+
+    .q-prompt {
+      background: var(--surface-soft); border: 2px solid var(--accent-mid); border-radius: 16px;
+      padding: 12px 14px; font-size: clamp(1rem, 2.8vw, 1.2rem); font-weight: 900;
+      text-align: center; margin: 10px 0; line-height: 1.55;
+    }
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .mcq-opt {
+      padding: 12px 10px; font-size: 1.05rem; border-radius: 15px;
+      border: 2px solid var(--accent-mid); border-bottom: 5px solid var(--brand-primary);
+      background: var(--accent-subtle); cursor: pointer; font-weight: 900;
+      font-family: inherit; color: var(--brand-primary-deep);
+    }
+    .mcq-opt.selected { background: var(--brand-primary); border-color: var(--brand-primary-dark); border-bottom-color: var(--brand-primary-deep); color: #FFFFFF; }
+
+    /* 59U2 Interactive Bar Diagram */
+    .bar-tool-wrap {
+      background: #FFFDF8; border: 2px solid var(--accent-soft); border-radius: 16px;
+      padding: 10px 12px; margin: 10px 0;
+    }
+    .bar-tool-top { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+    .bar-top-label { font-size: 0.86rem; font-weight: 900; color: var(--team-a); margin-bottom: 1px; text-align: center; }
+    .bar-top-bracket { width: 100%; height: 12px; display: block; margin-bottom: 2px; }
+    .bar-bottom-labels { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; min-height: 32px; margin-top: 2px; }
+    .bar-brace-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; line-height: 1.05; }
+    .teal-bar {
+      width: 100%; height: 42px; border-radius: 9px; border: 3px solid #FFFFFF;
+      background: linear-gradient(180deg, #2DD4BF 0%, #14B8A6 100%);
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+    }
+    .bar-grid { width: 100%; height: 100%; display: grid; }
+    .bar-cell {
+      height: 100%; background: rgba(255, 255, 255, 0.14); border-right: 2px solid #FFFFFF;
+      color: #FFFFFF; font-size: 0.88rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
+    }
+    .bar-cell:last-child { border-right: none; }
+    .bar-cell.shaded-a { background: #3B82F6; }
+    .bar-cell.shaded-b { background: #EF4444; }
+    .cut-box { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .cut-in {
+      width: 52px; height: 34px; text-align: center; font-size: 1.05rem !important; font-weight: 900 !important;
+      padding: 2px !important; border: 2.5px solid var(--accent-mid) !important; border-radius: 10px !important;
+    }
+    .scissors-btn {
+      width: 46px; height: 36px; border-radius: 11px; border: 2px solid #FFFFFF;
+      background: linear-gradient(180deg, #93C5FD 0%, #3B82F6 100%);
+      color: #FFFFFF; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      cursor: grab; user-select: none; touch-action: none;
+    }
+    .cut-sweep-bar { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    .cut-blade {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #EA580C;
+      transform: translateX(-50%); animation: cutBladeSweep 0.6s ease-out forwards;
+    }
+    @keyframes cutBladeSweep { 0% { left: 0%; opacity: 1; } 90% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
+    .cut-split-line {
+      position: absolute; top: 0; bottom: 0; width: 2px; background: #FFFFFF;
+      transform: scaleY(0); transform-origin: top center; animation: cutLineGrow 0.2s ease-out forwards;
+    }
+    @keyframes cutLineGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .live-cutter { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #EA580C; pointer-events: none; z-index: 15; }
+
+    /* Step-by-step & Answer inputs */
+    .step-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+    .step-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--surface-soft); border: 1.5px solid var(--accent-soft); border-radius: 12px;
+      padding: 6px 10px; font-size: 0.88rem; font-weight: 800;
+    }
+    .math-in {
+      width: 78px; height: 34px; text-align: center; font-size: 1rem !important; font-weight: 900 !important;
+      padding: 4px 6px !important; border: 2.5px solid var(--brand-primary) !important; border-radius: 10px !important;
+      background: #FEF9C3 !important; color: var(--text-main) !important;
+    }
+    .math-in.lg { width: 108px; }
+    .math-in.ok { border-color: var(--ok) !important; background: var(--ok-soft) !important; color: var(--ok-dark) !important; }
+    .math-in.err { border-color: var(--err) !important; background: #FEF2F2 !important; color: var(--err-dark) !important; }
+    .math-in.active-slot { outline: 3px solid #F59E0B; }
+
+    .ans-only-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+
+    /* Draggable Virtual Keypad */
+    .vpad {
+      position: fixed; right: 14px; bottom: 14px; z-index: 220; width: 244px;
+      background: var(--surface); border: 3px solid var(--brand-primary-deep);
+      border-bottom-width: 7px; border-radius: 18px; overflow: hidden;
+      user-select: none; -webkit-user-select: none;
+    }
+    .vpad-handle {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; background: var(--brand-primary-deep); color: #FFFFFF;
+      font-size: 0.76rem; font-weight: 900; cursor: grab; touch-action: none;
+    }
+    .vpad-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 8px; }
+    .vpad-key {
+      appearance: none; font-family: inherit; font-weight: 900; font-size: 1rem;
+      padding: 9px 0; border-radius: 10px; border: 2px solid var(--accent-mid);
+      border-bottom: 4px solid var(--brand-primary); background: var(--surface-soft);
+      color: var(--text-main); cursor: pointer;
+    }
+    .vpad-key:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .vpad-key.act { background: var(--gold-soft); border-color: var(--gold); border-bottom-color: var(--gold-dark); color: var(--gold-dark); }
+    .vpad-key.ok { background: var(--ok); border-color: var(--ok-dark); border-bottom-color: var(--ok-dark); color: #FFFFFF; grid-column: span 2; }
+
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 300; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="countdown-overlay" class="countdown-overlay hidden">
+    <div id="countdown-num" class="countdown-num">3</div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png"
+               alt="Spark Math"
+               onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'SPARK MATH'}))" />
+        </div>
+        <div>
+          <div class="brand-title">Olympic Kéo Co Trên Mây · 3D</div>
+          <div class="brand-sub">Khu Vườn Trên Mây (59U2) · Trọng Tài · Khán Giả &amp; Biểu Cảm 3D</div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="btn-fx-toggle" class="btn sm">✨ Hiệu ứng</button>
+        <button id="btn-sound-toggle" class="btn sm">🔊 Âm thanh</button>
+        <span id="conn-badge" class="badge warn">Đang khởi tạo...</span>
+        <span id="device-badge" class="badge">DEV-...</span>
+        <button id="btn-role-teacher" class="btn sm primary">🏫 Giáo viên</button>
+      </div>
+    </header>
+
+    <!-- PORTAL -->
+    <section id="view-portal" class="card">
+      <h2>Cổng Tham Gia Olympic Kéo Co Trên Mây</h2>
+      <p style="color:var(--text-secondary); margin:0 0 10px; font-weight:700;">
+        Nhập mã phòng để vào vai <b>Học sinh</b>, hoặc bấm <b>🏫 Giáo viên</b> để tạo phòng mới.
+      </p>
+      <div class="row">
+        <input id="portal-room-input" type="text" placeholder="Mã phòng (VD: KC84A2)" maxlength="10" style="text-transform:uppercase; width:210px;" />
+        <button id="btn-portal-join" class="btn primary">Vào phòng HS</button>
+      </div>
+      <p id="portal-msg" style="color:var(--err-dark); font-size:0.86rem; font-weight:800; margin:6px 0 0;"></p>
+    </section>
+
+    <!-- STUDENT JOIN -->
+    <section id="view-student-join" class="card hidden">
+      <h2>Tham gia phòng <span id="join-room-code" class="badge">----</span></h2>
+      <p style="color:var(--text-secondary); margin:0 0 10px; font-weight:700;">Nhập tên của bạn để bước lên Khu Vườn Trên Mây!</p>
+      <div class="row">
+        <input id="student-name-input" type="text" placeholder="Tên của bạn (VD: Minh Anh)" maxlength="18" style="width:250px;" />
+        <button id="btn-student-join" class="btn ok">Vào Sảnh Chờ</button>
+      </div>
+      <p id="join-msg" style="color:var(--err-dark); font-size:0.86rem; font-weight:800; margin:6px 0 0;"></p>
+    </section>
+
+    <!-- SHARED SINGLE THREE.JS 3D ARENA -->
+    <div id="shared-arena-wrap" class="stage-wrap hidden">
+      <div class="stage-hud">
+        <span class="hud-score-a">🟣 ĐỘI TÍM (A) · <span id="hud-pa">0.0</span>%</span>
+        <span class="hud-center">🏅 <span id="hud-timer">00:00</span> · <span id="hud-offset">0.0</span></span>
+        <span class="hud-score-b"><span id="hud-pb">0.0</span>% · ĐỘI ĐỎ (B) 🔴</span>
+      </div>
+      <div class="stage-meter">
+        <div id="hud-fill-a" class="meter-fill-a" style="width:50%;"></div>
+        <div id="hud-fill-b" class="meter-fill-b" style="width:50%;"></div>
+      </div>
+
+      <div class="stage-viewport" id="stage-viewport">
+        <div id="three-canvas-host"></div>
+        <div class="nametag-layer" id="nametag-layer">
+          <div class="ref-bubble" id="ref-bubble">📣 BÍP! KÉO!</div>
+        </div>
+
+        <!-- Live Floating Leaderboard -->
+        <div class="live-lb">
+          <div class="live-lb-title"><span>🏆 Bảng Xếp Hạng</span><span id="lb-total">0 HS</span></div>
+          <div id="live-lb-list"><div style="color:var(--text-secondary);font-size:0.72rem;">Chờ HS tham gia...</div></div>
+        </div>
+
+        <!-- Right HUD -->
+        <div class="right-hud">
+          <div class="phase-hud" id="phase-hud">🏅 Khởi động</div>
+          <div class="combo-hud" id="combo-hud">
+            <span class="combo-title">LIÊN HOÀN</span>
+            <span class="combo-num" id="combo-num">x0</span>
+          </div>
+        </div>
+
+        <!-- Student Mini Progress HUD -->
+        <div class="my-mini-hud hidden" id="my-mini-hud">
+          <span>Tiến độ:</span>
+          <div class="my-mini-bar"><div id="my-mini-fill"></div></div>
+          <span id="my-mini-clicks">0/100</span>
+        </div>
+
+        <div class="cheer-layer" id="cheer-layer"></div>
+        <div class="rhythm-layer" id="rhythm-layer"></div>
+      </div>
+    </div>
+
+    <!-- TEACHER CONTROLS -->
+    <section id="view-teacher" class="hidden">
+      <div id="gv-alert-banner" class="gv-alert hidden">
+        <span id="gv-alert-text">⚠️ Có học sinh vừa trả lời sai!</span>
+        <button id="btn-gv-dismiss-alert" class="btn sm err">Đã xem</button>
+      </div>
+      <div class="card" style="padding:10px 14px;">
+        <div class="row" style="justify-content:space-between; align-items:center; gap:10px;">
+          <div class="row">
+            <div id="gv-room-code" class="room-code-big">------</div>
+            <button id="btn-gv-create" class="btn primary sm">+ Tạo phòng</button>
+            <button id="btn-gv-copy-link" class="btn sm" disabled>📋 Copy link HS</button>
+            <span id="gv-copy-msg" style="font-size:0.78rem; color:var(--ok-dark); font-weight:900;"></span>
+          </div>
+          <div class="row">
+            <span id="gv-status-badge" class="badge warn">WAITING</span>
+            <select id="gv-team-mode" style="padding:5px 9px; font-size:0.82rem;">
+              <option value="AUTO">Chia đội: Tự động</option>
+              <option value="MANUAL">Chia đội: GV tự đổi</option>
+            </select>
+            <button id="btn-gv-start" class="btn ok sm" disabled>▶ Bắt đầu Kéo Co</button>
+            <button id="btn-gv-end" class="btn err sm hidden">⏹ Kết thúc</button>
+            <button id="btn-gv-rematch" class="btn warn sm hidden">↺ Chơi ván mới</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="team-col a">
+          <div class="team-header"><span style="color:var(--team-a);">🟣 ĐỘI TÍM (A)</span><span id="gv-count-a" class="badge a">0 HS</span></div>
+          <div id="gv-list-a"></div>
+        </div>
+        <div class="team-col b">
+          <div class="team-header"><span style="color:var(--team-b);">🔴 ĐỘI ĐỎ (B)</span><span id="gv-count-b" class="badge b">0 HS</span></div>
+          <div id="gv-list-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT STATUS BAR -->
+    <section id="view-student" class="hidden">
+      <div class="card" style="padding:10px 14px;">
+        <div id="st-waiting-box" style="text-align:center; padding:6px 0; color:var(--text-secondary); font-weight:800;">
+          ⏳ Xin chào <b id="st-name">-</b> (<span id="st-team-text">-</span>) · Đang chờ Trọng tài thổi còi bắt đầu...
+        </div>
+        <div id="st-racing-box" class="hidden" style="text-align:center;">
+          <div class="row" style="justify-content:center; gap:10px;">
+            <span class="badge">🎯 Chạm nhanh khi vòng co chuyển XANH LÁ sát viền nút!</span>
+            <span class="badge warn">Kỷ lục liên hoàn: <b id="st-max-combo">0</b></span>
+            <button id="btn-st-cheer" class="btn cheer sm hidden">⚡ TIẾP SỨC ĐỒNG ĐỘI! (<span id="st-cheer-num">0</span>)</button>
+          </div>
+        </div>
+        <div id="st-ended-box" class="hidden" style="text-align:center; padding:8px 0;">
+          <h2 id="st-winner-text" style="margin:0;">Trận đấu đã kết thúc!</h2>
+          <p id="st-summary-text" style="color:var(--text-secondary); font-weight:800; margin:4px 0 8px;"></p>
+          <button id="btn-st-view-podium" class="btn warn sm">🏆 Xem Bục Vinh Danh</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- MODAL CÂU HỎI (6 MỐC: 15, 27, 39, 55, 70, 89) -->
+  <div id="q-modal" class="modal-overlay hidden" style="z-index:180;">
+    <div id="q-modal-box" class="modal-box" style="max-width:650px;">
+      <div class="row" style="justify-content:space-between;">
+        <span id="q-badge" class="badge warn">🔒 Mốc 15 · Câu 1/6</span>
+        <button id="btn-open-vpad" class="btn sm primary hidden">⌨️ Bàn phím số</button>
+      </div>
+      <div id="q-prompt" class="q-prompt">...</div>
+
+      <!-- INTERACTIVE BAR DIAGRAM (59U2 style, shown on Q4, Q5, Q6) -->
+      <div id="q-bar-wrap" class="bar-tool-wrap hidden">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--brand-primary-deep); margin-bottom:6px; text-align:center;">
+          ✂ Vẽ sơ đồ hỗ trợ: Nhập số phần rồi bấm/kéo chiếc kéo ✂ cắt thanh, chạm từng ô để tô màu!
+        </div>
+        <div class="bar-tool-top">
+          <div class="bar-col">
+            <div id="q-bar-top-label" class="bar-top-label"></div>
+            <svg class="bar-top-bracket" viewBox="0 0 600 18" preserveAspectRatio="none">
+              <path d="M 3 16 L 3 9 Q 3 7 12 7 L 292 7 Q 300 7 300 2 Q 300 7 308 7 L 588 7 Q 597 7 597 9 L 597 16"
+                    fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <div id="q-teal-bar" class="teal-bar"></div>
+            <div class="bar-bottom-labels">
+              <span id="q-bar-hint-left" style="display:inline-flex;justify-content:center;"></span>
+              <span id="q-bar-hint-right" style="display:inline-flex;justify-content:center;"></span>
+            </div>
+          </div>
+          <div class="cut-box">
+            <input id="q-cut-in" class="cut-in" type="text" maxlength="2" autocomplete="off" />
+            <div id="q-scissors-btn" class="scissors-btn" title="Bấm hoặc kéo sang trái để cắt">✂</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MCQ OPTIONS -->
+      <div id="q-mcq-grid" class="mcq-grid hidden"></div>
+
+      <!-- STEP-BY-STEP + ANSWER (Q55) -->
+      <div id="q-steps-wrap" class="step-list hidden"></div>
+
+      <!-- ANSWER ONLY (Q27, Q70, Q89) -->
+      <div id="q-ans-only-wrap" class="ans-only-box hidden">
+        <span style="font-weight:900; color:var(--brand-primary-deep);">Đáp số:</span>
+        <input id="q-ans-only-in" class="math-in lg" type="text" autocomplete="off" />
+        <span id="q-ans-unit" style="font-weight:800; color:var(--text-secondary);"></span>
+      </div>
+
+      <div id="q-feedback" style="text-align:center; font-weight:900; min-height:22px; margin:8px 0;"></div>
+
+      <div class="row" style="justify-content:center;">
+        <button id="btn-q-submit" class="btn ok" style="min-width:190px;">✓ Xác nhận đáp án</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAGGABLE VIRTUAL KEYPAD -->
+  <div id="draggable-vpad" class="vpad hidden">
+    <div id="vpad-handle" class="vpad-handle">
+      <span>:: Bàn phím (Kéo thả)</span>
+      <button id="btn-vpad-close" style="background:none;border:none;color:#fff;font-size:1rem;font-weight:900;cursor:pointer;">×</button>
+    </div>
+    <div class="vpad-grid">
+      <button class="vpad-key" data-k="7">7</button>
+      <button class="vpad-key" data-k="8">8</button>
+      <button class="vpad-key" data-k="9">9</button>
+      <button class="vpad-key act" data-k="BS">⌫</button>
+      <button class="vpad-key" data-k="4">4</button>
+      <button class="vpad-key" data-k="5">5</button>
+      <button class="vpad-key" data-k="6">6</button>
+      <button class="vpad-key" data-k=":">:</button>
+      <button class="vpad-key" data-k="1">1</button>
+      <button class="vpad-key" data-k="2">2</button>
+      <button class="vpad-key" data-k="3">3</button>
+      <button class="vpad-key" data-k="·">×</button>
+      <button class="vpad-key" data-k="-">−</button>
+      <button class="vpad-key" data-k="0">0</button>
+      <button class="vpad-key ok" data-k="OK">Xác nhận</button>
+    </div>
+  </div>
+
+  <!-- MODAL BỤC VINH DANH -->
+  <div id="podium-modal" class="modal-overlay hidden">
+    <div class="modal-box podium-box">
+      <div style="font-size:3rem;">🏆</div>
+      <div id="podium-winner-title" class="podium-winner">ĐỘI CHIẾN THẮNG!</div>
+      <p id="podium-reason" style="color:var(--text-secondary); font-weight:800; margin:4px 0 12px;"></p>
+      <div class="award-grid">
+        <div class="award-card">
+          <div class="award-title">⚡ Tay kéo siêu tốc</div>
+          <div id="award-speed-name" class="award-name">Chưa có</div>
+        </div>
+        <div class="award-card">
+          <div class="award-title">🔥 Vua Liên Hoàn</div>
+          <div id="award-combo-name" class="award-name">Chưa có</div>
+        </div>
+      </div>
+      <div class="row" style="justify-content:center; margin-top:12px;">
+        <button id="btn-podium-close" class="btn primary">Đóng</button>
+        <button id="btn-podium-rematch" class="btn warn hidden">↺ Chơi ván mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-line"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBr5EuUIWRmwLYAHsKpvFbFkSNUeHvqxMk",
+        authDomain: "gamec6-1ca83.firebaseapp.com",
+        databaseURL: "https://gamec6-1ca83-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "gamec6-1ca83",
+        storageBucket: "gamec6-1ca83.firebasestorage.app",
+        messagingSenderId: "730994948854",
+        appId: "1:730994948854:web:0635a6dc9a9e44b1408ad7",
+        measurementId: "G-1Y8TDV7R2L"
+      };
+
+      const SYNC_THROTTLE_MS = 380;
+
+      // ============================================================
+      // 1. WEB AUDIO (Including Realistic Referee Whistle!)
+      // ============================================================
+      let fxEnabled = true;
+      document.getElementById("btn-fx-toggle").addEventListener("click", (e) => {
+        fxEnabled = !fxEnabled;
+        e.target.classList.toggle("fx-off", !fxEnabled);
+        e.target.textContent = fxEnabled ? "✨ Hiệu ứng" : "✨ Tắt hiệu ứng";
+      });
+
+      const SFX = {
+        enabled: true, ctx: null,
+        _ensure() {
+          if (!this.enabled) return null;
+          try {
+            if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
+            if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+            return this.ctx;
+          } catch (e) { return null; }
+        },
+        tone(freq, dur = 0.07, type = "sine", vol = 0.13, delay = 0) {
+          const ctx = this._ensure(); if (!ctx) return;
+          const now = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.01);
+        },
+        whistle() {
+          const ctx = this._ensure(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          const gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.setValueAtTime(2650, now);
+          lfo.frequency.setValueAtTime(36, now); lfoGain.gain.setValueAtTime(140, now);
+          lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); lfo.start(now);
+          osc.stop(now + 0.58); lfo.stop(now + 0.58);
+        },
+        perfect() { this.tone(680, 0.06, "triangle", 0.14, 0); this.tone(1020, 0.1, "sine", 0.13, 0.04); },
+        good() { this.tone(520, 0.06, "triangle", 0.11); },
+        miss() { this.tone(160, 0.14, "sawtooth", 0.09); },
+        beep() { this.tone(440, 0.11, "square", 0.07); },
+        fanfare() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, i === 3 ? 0.42 : 0.13, "triangle", 0.14, i * 0.11)); }
+      };
+      document.getElementById("btn-sound-toggle").addEventListener("click", (e) => {
+        SFX.enabled = !SFX.enabled;
+        e.target.textContent = SFX.enabled ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+      });
+
+      function escapeHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+      function formatTime(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+      function getDeviceId() {
+        try {
+          let id = localStorage.getItem("keoco_device_id");
+          if (!id) { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = ""; for (let i=0;i<6;i++) r += c[Math.floor(Math.random()*c.length)]; id = "DEV-"+r; localStorage.setItem("keoco_device_id", id); }
+          return id;
+        } catch (e) { return "DEV-TEMP" + Math.floor(Math.random()*999); }
+      }
+      function generateRoomCode() { const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = "KC"; for (let i=0;i<4;i++) r += c[Math.floor(Math.random()*c.length)]; return r; }
+
+      function fireConfetti(duration = 1200) {
+        if (!fxEnabled) return;
+        const cv = document.getElementById("confetti-canvas"), ctx = cv.getContext("2d");
+        cv.width = window.innerWidth; cv.height = window.innerHeight;
+        const colors = ["#5B5CA8", "#6D28D9", "#DC2626", "#EAB308", "#F472B6"];
+        const pieces = Array.from({ length: 55 }, () => ({
+          x: cv.width / 2, y: cv.height * 0.4,
+          vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 1) * 12 - 3,
+          s: 6 + Math.random() * 6, c: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        const start = performance.now();
+        function frame(now) {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          pieces.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.4; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); });
+          if (now - start < duration) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, cv.width, cv.height);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const DEVICE_ID = getDeviceId();
+      document.getElementById("device-badge").textContent = DEVICE_ID;
+
+      // ============================================================
+      // 2. THREE.JS 3D OLYMPIC SKY GARDEN + SPECTATORS + REFEREE
+      // ============================================================
+      const Arena3D = (() => {
+        let scene, camera, renderer, ropeGroup, ready = false;
+        let refereeObj = null, refereeWhistleTimer = 0;
+        let spectators = []; // { group, leftArm, rightArm, phase }
+        let avatarEntries = []; // { mesh, labelEl, team, baseX, idx, face }
+        let targetOffsetX = 0, currentOffsetX = 0, currentRopeOffsetVal = 0;
+        let effortPulseA = 0, effortPulseB = 0;
+
+        const HAIR_PALETTE = [0x5C3A21, 0x1E293B, 0x9D174D, 0x0F766E, 0xB45309];
+        const HAIR_TEAM_A = [0x5C3A21, 0x0F766E, 0x1E3A8A, 0x334155];
+        const HAIR_TEAM_B = [0xD97706, 0x181933, 0x9A3412, 0x78350F];
+        const SPEC_SHIRTS = [0x5B5CA8, 0x7C82C9, 0xF59E0B, 0xEC4899, 0x10B981, 0x3B82F6];
+
+        function init() {
+          if (ready || !window.THREE) return;
+          const host = document.getElementById("three-canvas-host");
+          const w = host.clientWidth || 960, h = host.clientHeight || 420;
+
+          scene = new THREE.Scene();
+          // Soft Balanced UDSC Lavender-Cream Sky
+          scene.background = new THREE.Color(0xC7D2FE);
+          scene.fog = new THREE.Fog(0xE6E9F8, 18, 44);
+
+          camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+          camera.position.set(0, 4.9, 13.0);
+          camera.lookAt(0, 1.35, 0);
+
+          renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setSize(w, h);
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          host.innerHTML = "";
+          host.appendChild(renderer.domElement);
+
+          // Soft Non-Glare Olympic Daylight
+          const hemi = new THREE.HemisphereLight(0xFFFDF8, 0x5B5CA8, 0.72);
+          scene.add(hemi);
+          const dir = new THREE.DirectionalLight(0xFFF3DC, 0.75);
+          dir.position.set(7, 15, 9);
+          dir.castShadow = true;
+          dir.shadow.mapSize.width = 1024;
+          dir.shadow.mapSize.height = 1024;
+          dir.shadow.camera.left = -13; dir.shadow.camera.right = 13;
+          dir.shadow.camera.top = 9; dir.shadow.camera.bottom = -9;
+          scene.add(dir);
+
+          // --- FLOATING SKY GARDEN ISLAND (Soft Sage Grass — No Glare) ---
+          const islandTop = new THREE.Mesh(
+            new THREE.CylinderGeometry(11.5, 10.6, 0.9, 36),
+            new THREE.MeshStandardMaterial({ color: 0x4E9F72, roughness: 0.95 })
+          );
+          islandTop.position.set(0, -0.45, -0.5);
+          islandTop.receiveShadow = true;
+          scene.add(islandTop);
+
+          // Warm Cream Marble Olympic Trim around the Sky Garden
+          const marbleRim = new THREE.Mesh(
+            new THREE.TorusGeometry(11.2, 0.28, 12, 48),
+            new THREE.MeshStandardMaterial({ color: 0xE6D3B8, roughness: 0.7 })
+          );
+          marbleRim.rotation.x = Math.PI / 2;
+          marbleRim.position.set(0, -0.02, -0.5);
+          scene.add(marbleRim);
+
+          // Island Floating Stone Base
+          const islandBase = new THREE.Mesh(
+            new THREE.ConeGeometry(9.6, 4.2, 16),
+            new THREE.MeshStandardMaterial({ color: 0x8F9AD6, roughness: 0.92 })
+          );
+          islandBase.rotation.x = Math.PI;
+          islandBase.position.set(0, -3.0, -0.5);
+          scene.add(islandBase);
+
+          // Olympic Clay-Sand Track Mat (Warm Terracotta-Sand, easy on eyes, zero glare)
+          const trackMat = new THREE.Mesh(
+            new THREE.BoxGeometry(16.5, 0.08, 4.7),
+            new THREE.MeshStandardMaterial({ color: 0xD8A47F, roughness: 0.92 })
+          );
+          trackMat.position.set(0, 0.04, 0);
+          trackMat.receiveShadow = true;
+          scene.add(trackMat);
+
+          // Track Outer Border Lines
+          [-2.25, 2.25].forEach((tz) => {
+            const border = new THREE.Mesh(
+              new THREE.BoxGeometry(16.5, 0.09, 0.1),
+              new THREE.MeshBasicMaterial({ color: 0xF8E5CC })
+            );
+            border.position.set(0, 0.045, tz);
+            scene.add(border);
+          });
+
+          // Center Line & Golden Olympic Ring
+          const centerLine = new THREE.Mesh(
+            new THREE.BoxGeometry(0.18, 0.08, 4.6),
+            new THREE.MeshBasicMaterial({ color: 0x5B5CA8 })
+          );
+          centerLine.position.set(0, 0.04, 0);
+          scene.add(centerLine);
+
+          const centerRing = new THREE.Mesh(
+            new THREE.RingGeometry(1.05, 1.25, 32),
+            new THREE.MeshBasicMaterial({ color: 0xEAB308, side: THREE.DoubleSide })
+          );
+          centerRing.rotation.x = -Math.PI / 2;
+          centerRing.position.set(0, 0.07, 0);
+          scene.add(centerRing);
+
+          // --- OLYMPIC ARCH & TORCHES IN BACKGROUND ---
+          const archPillarGeo = new THREE.CylinderGeometry(0.28, 0.34, 4.2, 12);
+          const archMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.45 });
+          const goldMat = new THREE.MeshStandardMaterial({ color: 0xEAB308, roughness: 0.3, metalness: 0.35 });
+          [-4.8, 4.8].forEach((px) => {
+            const p = new THREE.Mesh(archPillarGeo, archMat);
+            p.position.set(px, 2.1, -5.2); p.castShadow = true; scene.add(p);
+            const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.32, 0.35, 12), goldMat);
+            cap.position.set(px, 4.25, -5.2); scene.add(cap);
+            // Olympic Flame Bowl
+            const flame = new THREE.Mesh(
+              new THREE.ConeGeometry(0.32, 0.75, 10),
+              new THREE.MeshBasicMaterial({ color: 0xF97316 })
+            );
+            flame.position.set(px, 4.75, -5.2); scene.add(flame);
+          });
+          // Olympic Arch Beam + 5 Colorful Rings
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.42, 0.45), new THREE.MeshStandardMaterial({ color: 0x5B5CA8, roughness: 0.4 }));
+          beam.position.set(0, 4.1, -5.2); scene.add(beam);
+
+          const ringCols = [0x3B82F6, 0x181933, 0xDC2626, 0xEAB308, 0x16A34A];
+          [[-1.1, 4.55], [0, 4.55], [1.1, 4.55], [-0.55, 4.18], [0.55, 4.18]].forEach(([rx, ry], idx) => {
+            const r = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 8, 24), new THREE.MeshBasicMaterial({ color: ringCols[idx] }));
+            r.position.set(rx, ry, -4.92); scene.add(r);
+          });
+
+          // --- SKY GARDEN TREES & FLOATING CLOUDS ---
+          function addGardenTree(x, z, s = 1) {
+            const g = new THREE.Group();
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.25 * s, 1.8 * s, 8), new THREE.MeshStandardMaterial({ color: 0x92400E }));
+            trunk.position.y = 0.9 * s; g.add(trunk);
+            const cols = [0xF472B6, 0xF9A8D4, 0xFBCFE8];
+            [[0, 2.2, 0, 1.0], [-0.65, 1.85, 0.2, 0.72], [0.65, 1.9, -0.2, 0.76]].forEach(([fx, fy, fz, fr], i) => {
+              const b = new THREE.Mesh(new THREE.SphereGeometry(fr * s, 10, 10), new THREE.MeshStandardMaterial({ color: cols[i % 3], roughness: 0.7 }));
+              b.position.set(fx * s, fy * s, fz * s); g.add(b);
+            });
+            g.position.set(x, 0, z); scene.add(g);
+          }
+          addGardenTree(-8.6, -3.5, 1.15);
+          addGardenTree(8.6, -3.5, 1.15);
+
+          function addCloud(x, y, z, s = 1) {
+            const c = new THREE.Group();
+            const m = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.95 });
+            [[0,0,0,1.0],[-0.85,-0.1,0.1,0.72],[0.85,-0.12,-0.1,0.78],[0.15,0.3,0,0.68]].forEach(([cx,cy,cz,cr]) => {
+              const b = new THREE.Mesh(new THREE.SphereGeometry(cr * s, 10, 10), m);
+              b.position.set(cx * s, cy * s, cz * s); c.add(b);
+            });
+            c.position.set(x, y, z); scene.add(c);
+          }
+          // Clouds floating BELOW and AROUND the Sky Garden!
+          addCloud(-9.5, -1.6, 2.5, 1.3);
+          addCloud(9.5, -1.4, 2.2, 1.35);
+          addCloud(-4.5, -2.1, 4.2, 1.2);
+          addCloud(4.8, -2.0, 4.0, 1.25);
+          addCloud(-7.8, 6.0, -9, 1.1);
+          addCloud(7.2, 6.4, -10, 1.15);
+
+          // --- SPECTATORS (Khán giả phụ họa trên khu vườn) ---
+          function createSpectator(x, z, idx) {
+            const g = new THREE.Group();
+            const shirt = SPEC_SHIRTS[idx % SPEC_SHIRTS.length];
+            const hairC = HAIR_PALETTE[idx % HAIR_PALETTE.length];
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.72, 10), new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.6 }));
+            body.position.y = 0.75; g.add(body);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 12), new THREE.MeshStandardMaterial({ color: 0xFFF0E3, roughness: 0.65 }));
+            head.position.y = 1.45; g.add(head);
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.44, 12, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({ color: hairC }));
+            hair.position.y = 1.49; g.add(hair);
+            // Eyes
+            const em = new THREE.MeshBasicMaterial({ color: 0x181933 });
+            [-0.14, 0.14].forEach((ex) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), em); e.position.set(ex, 1.45, 0.38); g.add(e); });
+            // Cheering Arms
+            const armMat = new THREE.MeshStandardMaterial({ color: shirt });
+            const lArm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.45, 8), armMat);
+            lArm.position.set(-0.36, 0.95, 0); lArm.rotation.z = 0.6; g.add(lArm);
+            const rArm = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.45, 8), armMat);
+            rArm.position.set(0.36, 0.95, 0); rArm.rotation.z = -0.6; g.add(rArm);
+            g.position.set(x, 0, z);
+            scene.add(g);
+            spectators.push({ group: g, lArm, rArm, phase: idx * 1.1 });
+          }
+          [[-6.8, -3.8], [-5.2, -4.1], [-3.2, -4.3], [3.2, -4.3], [5.2, -4.1], [6.8, -3.8]].forEach(([sx, sz], i) => createSpectator(sx, sz, i));
+
+          // --- REFEREE (Trọng tài thổi còi trung tâm) ---
+          const refG = new THREE.Group();
+          const refBody = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.82, 12), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.6 }));
+          refBody.position.y = 0.82; refBody.castShadow = true; refG.add(refBody);
+          // White referee stripes
+          [-0.12, 0, 0.12].forEach((sx) => {
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.72), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+            stripe.position.set(sx, 0.82, 0); refG.add(stripe);
+          });
+          const refHead = new THREE.Mesh(new THREE.SphereGeometry(0.48, 14, 14), new THREE.MeshStandardMaterial({ color: 0xFFF0E3, roughness: 0.65 }));
+          refHead.position.y = 1.62; refG.add(refHead);
+          const refCap = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 14, 0, Math.PI * 2, 0, Math.PI * 0.45), new THREE.MeshStandardMaterial({ color: 0x181933 }));
+          refCap.position.y = 1.72; refG.add(refCap);
+          // Golden Whistle in front of mouth
+          const whistle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.22, 8), goldMat);
+          whistle.rotation.x = Math.PI / 2; whistle.position.set(0, 1.48, 0.5); refG.add(whistle);
+          // Referee Flag Arm
+          const refArm = new THREE.Group();
+          refArm.position.set(0.42, 1.05, 0);
+          const armCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.55, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+          armCyl.position.y = 0.22; refArm.add(armCyl);
+          const flag = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.04), new THREE.MeshBasicMaterial({ color: 0xEAB308 }));
+          flag.position.set(0.22, 0.55, 0); refArm.add(flag);
+          refG.add(refArm);
+          refG.position.set(0, 0, -2.7);
+          scene.add(refG);
+          refereeObj = { group: refG, arm: refArm };
+
+          // --- DYNAMIC ROPE GROUP ---
+          ropeGroup = new THREE.Group();
+          const ropeMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.11, 0.11, 14.5, 12),
+            new THREE.MeshStandardMaterial({ color: 0xD97706, roughness: 0.85 })
+          );
+          ropeMesh.rotation.z = Math.PI / 2;
+          ropeMesh.position.y = 1.12;
+          ropeMesh.castShadow = true;
+          ropeGroup.add(ropeMesh);
+
+          const knot = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 14), goldMat);
+          knot.position.set(0, 1.12, 0);
+          ropeGroup.add(knot);
+          scene.add(ropeGroup);
+
+          ready = true;
+          window.addEventListener("resize", handleResize);
+          animate();
+        }
+
+        function createChibiMesh(team, slotIdx) {
+          const isA = team === "A", dir = isA ? 1 : -1;
+          const uniformColor = isA ? 0x6D28D9 : 0xDC2626;
+          const trimColor = isA ? 0xDDD6FE : 0xFEE2E2;
+          const accentStripe = isA ? 0xFACC15 : 0xFFFFFF;
+          const capColor = isA ? 0x8B5CF6 : 0xF87171;
+          const hairColor = isA ? HAIR_TEAM_A[slotIdx % HAIR_TEAM_A.length] : HAIR_TEAM_B[slotIdx % HAIR_TEAM_B.length];
+          const g = new THREE.Group();
+
+          // Shorts + Legs + Detailed Sneakers
+          const shortsMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.85 });
+          const legMat = new THREE.MeshStandardMaterial({ color: 0xFFF0E3, roughness: 0.7 });
+          const shoeMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.5 });
+          const soleMat = new THREE.MeshStandardMaterial({ color: uniformColor, roughness: 0.6 });
+
+          const shorts = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.28, 14), shortsMat);
+          shorts.position.y = 0.58; shorts.castShadow = true; g.add(shorts);
+
+          [-0.22, 0.22].forEach((lz) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.095, 0.48, 10), legMat);
+            leg.position.set(-0.08 * dir, 0.30, lz); leg.rotation.z = 0.22 * dir; leg.castShadow = true; g.add(leg);
+            const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.155, 10, 10), shoeMat);
+            shoe.scale.set(1.35, 0.65, 0.9); shoe.position.set(-0.01 * dir, 0.11, lz); g.add(shoe);
+            const sole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.05, 10), soleMat);
+            sole.scale.set(1.35, 1, 0.9); sole.position.set(-0.01 * dir, 0.05, lz); g.add(sole);
+          });
+
+          // Detailed 3D Sport Hoodie Torso (with Collar, Pocket, Hem & Olympic Chest Stripe)
+          const bodyMat = new THREE.MeshStandardMaterial({ color: uniformColor, roughness: 0.6 });
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.43, 0.78, 16), bodyMat);
+          body.position.y = 1.06; body.castShadow = true; g.add(body);
+
+          // Hoodie Collar Rim
+          const collar = new THREE.Mesh(
+            new THREE.TorusGeometry(0.34, 0.075, 10, 20),
+            new THREE.MeshStandardMaterial({ color: trimColor, roughness: 0.5 })
+          );
+          collar.rotation.x = Math.PI / 2; collar.position.y = 1.43; g.add(collar);
+
+          // Sporty Chest Stripe & Front Kangaroo Pocket
+          const chestBand = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.385, 0.405, 0.13, 16),
+            new THREE.MeshStandardMaterial({ color: accentStripe, roughness: 0.5 })
+          );
+          chestBand.position.y = 1.12; g.add(chestBand);
+
+          const pocket = new THREE.Mesh(
+            new THREE.BoxGeometry(0.34, 0.2, 0.12),
+            new THREE.MeshStandardMaterial({ color: isA ? 0x5B21B6 : 0xB91C1C, roughness: 0.65 })
+          );
+          pocket.position.set(0, 0.84, 0.38); g.add(pocket);
+
+          // Hoodie Waist Hem
+          const hem = new THREE.Mesh(
+            new THREE.TorusGeometry(0.42, 0.05, 8, 20),
+            new THREE.MeshStandardMaterial({ color: trimColor, roughness: 0.55 })
+          );
+          hem.rotation.x = Math.PI / 2; hem.position.y = 0.70; g.add(hem);
+
+          // Head
+          const head = new THREE.Mesh(
+            new THREE.SphereGeometry(0.56, 18, 18),
+            new THREE.MeshStandardMaterial({ color: 0xFFF0E3, roughness: 0.65 })
+          );
+          head.position.y = 1.88; head.castShadow = true; g.add(head);
+
+          // Hair + Olympic Cap
+          const hair = new THREE.Mesh(
+            new THREE.SphereGeometry(0.59, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.56),
+            new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.7 })
+          );
+          hair.position.y = 1.92; g.add(hair);
+          const cap = new THREE.Mesh(
+            new THREE.SphereGeometry(0.54, 14, 14, 0, Math.PI * 2, 0, Math.PI * 0.42),
+            new THREE.MeshStandardMaterial({ color: capColor, roughness: 0.5 })
+          );
+          cap.position.y = 2.02; g.add(cap);
+          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), new THREE.MeshStandardMaterial({ color: 0xFACC15 }));
+          pom.position.y = 2.57; g.add(pom);
+
+          // === DYNAMIC FACIAL EXPRESSIONS (Happy / Worried / Effort) ===
+          const eyeMat = new THREE.MeshBasicMaterial({ color: 0x181933 });
+          const blushMat = new THREE.MeshBasicMaterial({ color: 0xFB7185 });
+          const normalEyes = new THREE.Group();
+          const effortEyes = new THREE.Group();
+          const browsWorried = new THREE.Group();
+
+          [-0.18, 0.18].forEach((ex) => {
+            // Normal glossy eye
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), eyeMat);
+            eye.position.set(ex + 0.08 * dir, 1.88, 0.49);
+            normalEyes.add(eye);
+            // Effort squinted eye bar
+            const sq = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), eyeMat);
+            sq.position.set(ex + 0.08 * dir, 1.88, 0.52);
+            effortEyes.add(sq);
+            // Worried tilted brow
+            const br = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.035, 0.04), eyeMat);
+            br.position.set(ex + 0.08 * dir, 2.02, 0.5);
+            br.rotation.z = ex < 0 ? 0.35 : -0.35;
+            browsWorried.add(br);
+            // Rosy cheek
+            const blush = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), blushMat);
+            blush.scale.set(1.2, 0.65, 0.4);
+            blush.position.set(ex * 1.45 + 0.06 * dir, 1.74, 0.48);
+            g.add(blush);
+          });
+          effortEyes.visible = false;
+          browsWorried.visible = false;
+          g.add(normalEyes); g.add(effortEyes); g.add(browsWorried);
+
+          // Happy Smile vs Worried O-Mouth
+          const smileMouth = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 8, 16, Math.PI), eyeMat);
+          smileMouth.rotation.z = Math.PI;
+          smileMouth.position.set(0.08 * dir, 1.73, 0.51);
+          g.add(smileMouth);
+
+          const worriedMouth = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), new THREE.MeshBasicMaterial({ color: 0x991B1B }));
+          worriedMouth.scale.set(0.85, 1.2, 0.5);
+          worriedMouth.position.set(0.08 * dir, 1.69, 0.51);
+          worriedMouth.visible = false;
+          g.add(worriedMouth);
+
+          // 3D Blue Sweat Drop (shown when losing!)
+          const sweatDrop = new THREE.Mesh(
+            new THREE.ConeGeometry(0.07, 0.18, 8),
+            new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
+          );
+          sweatDrop.position.set(-0.46 * dir, 2.08, 0.25);
+          sweatDrop.visible = false;
+          g.add(sweatDrop);
+
+          // Sleeved Arms + White Sport Gloves gripping rope
+          const armMat = new THREE.MeshStandardMaterial({ color: uniformColor, roughness: 0.6 });
+          const gloveMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.45 });
+          [-0.24, 0.24].forEach((az) => {
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.095, 0.62, 10), armMat);
+            arm.rotation.z = Math.PI / 2;
+            arm.position.set(0.40 * dir, 1.12, az * 0.45);
+            g.add(arm);
+            const glove = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 10), gloveMat);
+            glove.position.set(0.72 * dir, 1.12, az * 0.42);
+            g.add(glove);
+          });
+
+          return {
+            mesh: g,
+            face: { normalEyes, effortEyes, browsWorried, smileMouth, worriedMouth, sweatDrop }
+          };
+        }
+
+        function syncRoster(studentsObj) {
+          if (!ready) return;
+          avatarEntries.forEach((e) => { ropeGroup.remove(e.mesh); e.labelEl.remove(); });
+          avatarEntries = [];
+
+          const list = Object.values(studentsObj || {});
+          const teamA = list.filter((s) => s.team === "A").sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
+          const teamB = list.filter((s) => s.team === "B").sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
+          const sortedAll = [...list].sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
+          const topId = sortedAll[0] && (sortedAll[0].clicks || 0) > 0 ? sortedAll[0].student_id : null;
+
+          const displayA = teamA.length ? teamA.slice(0, 4) : [{ student_id: "botA", name: "Đội Tím", clicks: 0 }];
+          const displayB = teamB.length ? teamB.slice(0, 4) : [{ student_id: "botB", name: "Đội Đỏ", clicks: 0 }];
+          const tagLayer = document.getElementById("nametag-layer");
+
+          function addTeam(arr, team) {
+            const isA = team === "A";
+            arr.forEach((st, idx) => {
+              const built = createChibiMesh(team, idx);
+              const bx = isA ? (-2.1 - idx * 1.45) : (2.1 + idx * 1.45);
+              built.mesh.position.set(bx, 0, (idx % 2 === 0 ? 0.15 : -0.15));
+              ropeGroup.add(built.mesh);
+
+              const tag = document.createElement("div");
+              tag.className = `chibi-nametag ${isA ? "a" : "b"}`;
+              tag.textContent = `${st.student_id === topId ? "👑 " : ""}${st.name} · ${st.clicks || 0}%`;
+              tagLayer.appendChild(tag);
+
+              avatarEntries.push({ mesh: built.mesh, face: built.face, labelEl: tag, team, baseX: bx, idx });
+            });
+          }
+          addTeam(displayA, "A");
+          addTeam(displayB, "B");
+        }
+
+        function setRopeOffset(ropeOffset, pulseTeam = null) {
+          currentRopeOffsetVal = ropeOffset;
+          targetOffsetX = Math.max(-2.6, Math.min(2.6, (ropeOffset / 100) * 2.6));
+          if (pulseTeam === "A") effortPulseA = 1.0;
+          if (pulseTeam === "B") effortPulseB = 1.0;
+        }
+
+        function blowRefereeWhistle() {
+          refereeWhistleTimer = 1.8;
+          SFX.whistle();
+          const b = document.getElementById("ref-bubble");
+          if (b) { b.classList.add("show"); setTimeout(() => b.classList.remove("show"), 1600); }
+        }
+
+        function handleResize() {
+          if (!ready) return;
+          const host = document.getElementById("three-canvas-host");
+          const w = host.clientWidth, h = host.clientHeight;
+          if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          }
+        }
+
+        const projVec = new THREE.Vector3();
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!ready) return;
+          const t = performance.now() * 0.0045;
+
+          currentOffsetX += (targetOffsetX - currentOffsetX) * 0.12;
+          ropeGroup.position.x = currentOffsetX;
+
+          effortPulseA = Math.max(0, effortPulseA - 0.055);
+          effortPulseB = Math.max(0, effortPulseB - 0.055);
+
+          const host = document.getElementById("three-canvas-host");
+          const w = host.clientWidth, h = host.clientHeight;
+
+          // Animate Spectators cheering
+          if (fxEnabled) {
+            spectators.forEach((sp) => {
+              const jump = Math.max(0, Math.sin(t * 1.4 + sp.phase)) * 0.22;
+              sp.group.position.y = jump;
+              sp.lArm.rotation.z = 0.5 + Math.sin(t * 2.2 + sp.phase) * 0.45;
+              sp.rArm.rotation.z = -0.5 - Math.sin(t * 2.2 + sp.phase) * 0.45;
+            });
+          }
+
+          // Animate Referee blowing whistle & raising flag
+          if (refereeObj) {
+            if (refereeWhistleTimer > 0) {
+              refereeWhistleTimer = Math.max(0, refereeWhistleTimer - 0.025);
+              refereeObj.arm.rotation.z = -0.2 + Math.sin(t * 5) * 0.35;
+              refereeObj.group.position.y = Math.abs(Math.sin(t * 3)) * 0.15;
+            } else {
+              refereeObj.arm.rotation.z = -0.85;
+              refereeObj.group.position.y = 0;
+            }
+            if (w > 0 && h > 0) {
+              projVec.set(0, 2.55, -2.7);
+              projVec.project(camera);
+              const rb = document.getElementById("ref-bubble");
+              if (rb) {
+                rb.style.left = `${((projVec.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+                rb.style.top = `${((-projVec.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+              }
+            }
+          }
+
+          // Animate Tuggers + Dynamic Facial Expressions (Leading vs Losing vs Effort)
+          avatarEntries.forEach((e) => {
+            const isA = e.team === "A";
+            const pulse = isA ? effortPulseA : effortPulseB;
+            const isLosing = isA ? (currentRopeOffsetVal > 2) : (currentRopeOffsetVal < -2);
+
+            const bob = fxEnabled ? Math.sin(t + e.idx * 0.9) * 0.05 : 0;
+            e.mesh.position.y = Math.max(0, bob);
+            e.mesh.rotation.z = isA ? (0.1 + pulse * 0.28) : (-0.1 - pulse * 0.28);
+
+            // Toggle 3D Facial Expression
+            const f = e.face;
+            f.effortEyes.visible = pulse > 0.25;
+            f.normalEyes.visible = pulse <= 0.25;
+            f.browsWorried.visible = isLosing;
+            f.worriedMouth.visible = isLosing;
+            f.smileMouth.visible = !isLosing;
+            f.sweatDrop.visible = isLosing;
+
+            if (w > 0 && h > 0) {
+              projVec.set(e.baseX + currentOffsetX, 2.85 + e.mesh.position.y, e.mesh.position.z);
+              projVec.project(camera);
+              e.labelEl.style.left = `${((projVec.x * 0.5 + 0.5) * w).toFixed(1)}px`;
+              e.labelEl.style.top = `${((-projVec.y * 0.5 + 0.5) * h).toFixed(1)}px`;
+            }
+          });
+
+          renderer.render(scene, camera);
+        }
+
+        return { init, syncRoster, setRopeOffset, blowRefereeWhistle, handleResize };
+      })();
+
+      function updateArenaHUD(studentsObj, pA, pB, ropeOffset, pulseTeam = null) {
+        document.getElementById("hud-pa").textContent = pA.toFixed(1);
+        document.getElementById("hud-pb").textContent = pB.toFixed(1);
+        document.getElementById("hud-offset").textContent = (ropeOffset >= 0 ? "+" : "") + ropeOffset.toFixed(1);
+        const total = pA + pB;
+        const pctA = total > 0 ? Math.max(10, Math.min(90, 50 - (ropeOffset / 100) * 40)) : 50;
+        document.getElementById("hud-fill-a").style.width = `${pctA}%`;
+        document.getElementById("hud-fill-b").style.width = `${100 - pctA}%`;
+
+        const list = Object.values(studentsObj || {});
+        const sortedAll = [...list].sort((a, b) => (b.clicks || 0) - (a.clicks || 0));
+        document.getElementById("lb-total").textContent = `${list.length} HS`;
+        document.getElementById("live-lb-list").innerHTML = !sortedAll.length
+          ? `<div style="color:var(--text-secondary);font-size:0.72rem;">Chờ HS tham gia...</div>`
+          : sortedAll.slice(0, 4).map((s, i) => `
+              <div class="live-lb-row ${s.team === "A" ? "a" : "b"}">
+                <span class="live-lb-name">${i === 0 ? "👑" : `${i + 1}.`} ${escapeHtml(s.name)}</span>
+                <span>${s.clicks || 0}%</span>
+              </div>
+            `).join("");
+
+        Arena3D.syncRoster(studentsObj);
+        Arena3D.setRopeOffset(ropeOffset, pulseTeam);
+      }
+
+      function computeRopePhysics(studentsObj) {
+        const list = Object.values(studentsObj || {});
+        const teamA = list.filter((s) => s.team === "A");
+        const teamB = list.filter((s) => s.team === "B");
+        const pA = teamA.length ? teamA.reduce((a, s) => a + (Number(s.clicks) || 0), 0) / teamA.length : 0;
+        const pB = teamB.length ? teamB.reduce((a, s) => a + (Number(s.clicks) || 0), 0) / teamB.length : 0;
+        return { teamA, teamB, pA, pB, ropeOffset: pB - pA };
+      }
+
+      function spawnCheerEmoji(emoji = "⚡") {
+        if (!fxEnabled) return;
+        const layer = document.getElementById("cheer-layer"); if (!layer) return;
+        const el = document.createElement("span"); el.className = "float-emoji"; el.textContent = emoji;
+        el.style.left = `${15 + Math.random() * 70}%`; layer.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+      }
+
+      // ============================================================
+      // 3. DATA BRIDGE (Firebase Live + Local Fallback)
+      // ============================================================
+      const LocalStoreBridge = {
+        bc: typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("keoco_olympic_bus") : null,
+        _listeners: [],
+        _key(r) { return "keoco_room_" + r; },
+        _read(r) { try { const s = localStorage.getItem(this._key(r)); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+        _write(r, d) { try { localStorage.setItem(this._key(r), JSON.stringify(d)); } catch (e) {} if (this.bc) this.bc.postMessage({ r, d }); this._emit(r, d); },
+        _emit(r, d) { this._listeners.forEach((l) => { if (l.r === r) l.cb(d); }); },
+        async init() {
+          if (this.bc) this.bc.onmessage = (ev) => { if (ev.data) this._emit(ev.data.r, ev.data.d); };
+          window.addEventListener("storage", (ev) => { if (ev.key && ev.key.startsWith("keoco_room_")) this._emit(ev.key.replace("keoco_room_", ""), this._read(ev.key.replace("keoco_room_", ""))); });
+        },
+        async createRoom(r, teamMode = "AUTO") {
+          const d = { meta: { room_id: r, status: "WAITING", team_mode: teamMode, winner: null, win_reason: null, created_at: Date.now(), started_at: null, ended_at: null }, students: {} };
+          this._write(r, d); return d;
+        },
+        async loadRoom(r) { return this._read(r); },
+        async updateMeta(r, patch) { const d = this._read(r); if (!d) return; d.meta = { ...d.meta, ...patch }; this._write(r, d); },
+        async upsertStudent(r, obj) {
+          const d = this._read(r); if (!d) return;
+          d.students = d.students || {};
+          d.students[obj.student_id] = { ...(d.students[obj.student_id] || {}), ...obj, last_active: Date.now() };
+          this._write(r, d);
+        },
+        async appendAnswer(r, sid, ans) {
+          const d = this._read(r); if (!d) return;
+          d.answers = d.answers || {}; d.answers[sid] = d.answers[sid] || []; d.answers[sid].push(ans);
+          this._write(r, d);
+        },
+        async resetForRematch(r) {
+          const d = this._read(r); if (!d) return;
+          Object.values(d.students || {}).forEach((s) => { s.clicks = 0; s.max_combo = 0; s.finished = false; s.finished_at = null; s.cheer_count = 0; });
+          d.meta = { ...d.meta, status: "WAITING", winner: null, win_reason: null, started_at: null, ended_at: null };
+          this._write(r, d);
+        },
+        watchRoom(r, cb) { const e = { r, cb }; this._listeners.push(e); cb(this._read(r)); return () => { this._listeners = this._listeners.filter((l) => l !== e); }; }
+      };
+
+      const FirebaseRealBridge = {
+        db: null,
+        async init() { if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG); await firebase.auth().signInAnonymously(); this.db = firebase.database(); },
+        async createRoom(r, teamMode = "AUTO") {
+          const d = { meta: { room_id: r, status: "WAITING", team_mode: teamMode, winner: null, win_reason: null, created_at: Date.now(), started_at: null, ended_at: null }, students: {} };
+          await this.db.ref(`rooms/${r}`).set(d); return d;
+        },
+        async loadRoom(r) { return (await this.db.ref(`rooms/${r}`).once("value")).val(); },
+        async updateMeta(r, patch) { await this.db.ref(`rooms/${r}/meta`).update(patch); },
+        async upsertStudent(r, obj) { await this.db.ref(`rooms/${r}/students/${obj.student_id}`).update({ ...obj, last_active: Date.now() }); },
+        async appendAnswer(r, sid, ans) { await this.db.ref(`rooms/${r}/answers/${sid}`).push(ans); },
+        async resetForRematch(r) {
+          const st = (await this.db.ref(`rooms/${r}/students`).once("value")).val() || {};
+          const u = {};
+          Object.keys(st).forEach((sid) => {
+            u[`rooms/${r}/students/${sid}/clicks`] = 0; u[`rooms/${r}/students/${sid}/max_combo`] = 0;
+            u[`rooms/${r}/students/${sid}/finished`] = false; u[`rooms/${r}/students/${sid}/finished_at`] = null;
+            u[`rooms/${r}/students/${sid}/cheer_count`] = 0;
+          });
+          u[`rooms/${r}/meta/status`] = "WAITING"; u[`rooms/${r}/meta/winner`] = null; u[`rooms/${r}/meta/win_reason`] = null;
+          u[`rooms/${r}/meta/started_at`] = null; u[`rooms/${r}/meta/ended_at`] = null;
+          await this.db.ref().update(u);
+        },
+        watchRoom(r, cb) { const ref = this.db.ref(`rooms/${r}`); const h = (s) => cb(s.val()); ref.on("value", h); return () => ref.off("value", h); }
+      };
+
+      let Bridge = LocalStoreBridge;
+      async function bootBridge() {
+        const badge = document.getElementById("conn-badge");
+        if (FIREBASE_CONFIG.apiKey) {
+          try { await FirebaseRealBridge.init(); Bridge = FirebaseRealBridge; badge.textContent = "🟢 Firebase Live"; badge.className = "badge ok"; return; } catch (e) {}
+        }
+        await LocalStoreBridge.init(); Bridge = LocalStoreBridge; badge.textContent = "🟡 Local Multi-Tab"; badge.className = "badge warn";
+      }
+
+      // ============================================================
+      // 4. RHYTHM ENGINE (4 Phases, Siêu tốc = 2 nodes @ 650ms)
+      // ============================================================
+      let rhythmActive = false, activeNodes = [], spawnTimer = null, rafId = null;
+
+      function getPhaseConfig(clicks) {
+        if (clicks <= 20) return { name: "🏅 Khởi động", approachMs: 1350, maxNodes: 1, goldChance: 0.1, spawnGap: 260, size: 60 };
+        if (clicks <= 45) return { name: "⚡ Tăng tốc", approachMs: 1000, maxNodes: 2, goldChance: 0.15, spawnGap: 210, size: 54 };
+        if (clicks <= 70) return { name: "🔥 Giằng co", approachMs: 800, maxNodes: 2, goldChance: 0.2, spawnGap: 180, size: 50 };
+        return { name: "👑 Siêu tốc", approachMs: 650, maxNodes: 2, goldChance: 0.25, spawnGap: 165, size: 46 };
+      }
+
+      function updateComboUI() {
+        const hud = document.getElementById("combo-hud"), num = document.getElementById("combo-num");
+        if (localCombo >= 2) {
+          hud.classList.add("show"); num.textContent = `x${localCombo}`;
+          hud.classList.remove("combo-pop"); void hud.offsetWidth; hud.classList.add("combo-pop");
+        } else { hud.classList.remove("show"); }
+        document.getElementById("st-max-combo").textContent = localMaxCombo;
+      }
+
+      function showJudgePopup(xPct, yPct, text, cls) {
+        const layer = document.getElementById("rhythm-layer");
+        const el = document.createElement("div"); el.className = `judge-text ${cls}`;
+        el.textContent = text; el.style.left = `${xPct}%`; el.style.top = `${yPct}%`;
+        layer.appendChild(el); setTimeout(() => el.remove(), 520);
+      }
+
+      function stopRhythmLoop() {
+        rhythmActive = false;
+        if (spawnTimer) { clearTimeout(spawnTimer); spawnTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        document.getElementById("rhythm-layer").innerHTML = "";
+        activeNodes = [];
+      }
+
+      function startRhythmLoop() {
+        if (rhythmActive || isCountdownRunning || isSolving) return;
+        rhythmActive = true; tickRhythmNodes(); scheduleNextSpawn(120);
+      }
+
+      function scheduleNextSpawn(delay = 220) {
+        if (!rhythmActive) return;
+        if (spawnTimer) clearTimeout(spawnTimer);
+        spawnTimer = setTimeout(() => {
+          if (!rhythmActive || localClicks >= 100) return;
+          const cfg = getPhaseConfig(localClicks);
+          document.getElementById("phase-hud").textContent = cfg.name;
+          if (activeNodes.length < cfg.maxNodes) spawnRhythmNode(cfg);
+          scheduleNextSpawn(cfg.spawnGap);
+        }, delay);
+      }
+
+      function spawnRhythmNode(cfg) {
+        const layer = document.getElementById("rhythm-layer");
+        const isGold = Math.random() < cfg.goldChance;
+        const xPct = 24 + Math.random() * 58;
+        const yPct = 26 + Math.random() * 48;
+        const arrow = localTeam === "A" ? "◀" : "▶";
+
+        const el = document.createElement("div");
+        el.className = `rhythm-node ${isGold ? "gold" : (localTeam === "A" ? "team-a" : "team-b")}`;
+        el.style.left = `${xPct}%`; el.style.top = `${yPct}%`;
+        el.style.width = `${cfg.size}px`; el.style.height = `${cfg.size}px`;
+        el.innerHTML = `<div class="approach-ring"></div><span>${isGold ? "⚡" : arrow}</span>`;
+
+        const ring = el.querySelector(".approach-ring");
+        const nodeObj = { el, ring, xPct, yPct, isGold, bornAt: performance.now(), duration: cfg.approachMs, hit: false };
+
+        el.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+          if (nodeObj.hit || !rhythmActive) return;
+          nodeObj.hit = true;
+          const p = (performance.now() - nodeObj.bornAt) / nodeObj.duration;
+          const isPerfect = p >= 0.56 && p <= 1.06;
+          el.remove(); activeNodes = activeNodes.filter((n) => n !== nodeObj);
+          localCombo++; if (localCombo > localMaxCombo) localMaxCombo = localCombo;
+          const gain = (isGold && isPerfect) ? 2 : 1;
+          if (isPerfect) { SFX.perfect(); showJudgePopup(xPct, yPct, isGold ? "HOÀN HẢO +2!" : "HOÀN HẢO!", "judge-perfect"); }
+          else { SFX.good(); showJudgePopup(xPct, yPct, "TỐT +1", "judge-good"); }
+          addPullProgress(gain); updateComboUI();
+        });
+
+        layer.appendChild(el); activeNodes.push(nodeObj);
+      }
+
+      function tickRhythmNodes() {
+        if (!rhythmActive) return;
+        const now = performance.now();
+        for (let i = activeNodes.length - 1; i >= 0; i--) {
+          const n = activeNodes[i], p = (now - n.bornAt) / n.duration;
+          if (p >= 1.1) {
+            n.el.remove(); activeNodes.splice(i, 1);
+            localCombo = 0; SFX.miss(); showJudgePopup(n.xPct, n.yPct, "HỤT RỒI!", "judge-miss"); updateComboUI();
+          } else {
+            const scale = Math.max(0.95, 2.0 - p * 1.05);
+            n.ring.style.transform = `scale(${scale.toFixed(2)})`;
+            n.ring.style.opacity = Math.min(1, 0.55 + p * 0.45).toFixed(2);
+            n.ring.classList.toggle("in-perfect", p >= 0.56 && p <= 1.06);
+          }
+        }
+        rafId = requestAnimationFrame(tickRhythmNodes);
+      }
+
+
+      // ============================================================
+      // 6 CHECKPOINTS QUESTION BANK (15, 27, 39, 55, 70, 89)
+      // ============================================================
+      const CHECKPOINTS = [15, 27, 39, 55, 70, 89];
+      const WRONG_COOLDOWN_MS = 2000;
+      const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+      function normExpr(s) {
+        return String(s || "").toLowerCase().replace(/\s+/g, "").replace(/[x*×]/g, "·").replace(/÷|\//g, ":").replace(/–|—|−/g, "-");
+      }
+
+      const QUESTIONS = [
+        {
+          checkpoint: 15,
+          mode: "mcq",
+          useBar: false,
+          promptHtml: `Muốn tìm một số biết ${frac("<i>m</i>", "<i>n</i>")} của nó bằng <b><i>b</i></b> (<i>m, n</i> ∈ ℕ*), ta tính:`,
+          options: [
+            { value: "b*m/n", html: `<i>b</i> · ${frac("<i>m</i>", "<i>n</i>")}` },
+            { value: "b:m/n", html: `<i>b</i> : ${frac("<i>m</i>", "<i>n</i>")}` },
+            { value: "m/n:b", html: `${frac("<i>m</i>", "<i>n</i>")} : <i>b</i>` },
+            { value: "b+m/n", html: `<i>b</i> + ${frac("<i>m</i>", "<i>n</i>")}` }
+          ],
+          answer: "b:m/n"
+        },
+        {
+          checkpoint: 27,
+          mode: "answer_only",
+          useBar: false,
+          promptHtml: `Tìm một số biết ${frac(2, 5)} của số đó bằng <strong>18</strong>.`,
+          unit: "",
+          answer: "45"
+        },
+        {
+          checkpoint: 39,
+          mode: "mcq",
+          useBar: false,
+          promptHtml: `Tìm số <b><i>x</i></b> biết ${frac(3, 5)} của <b><i>x</i></b> bằng <strong>−${frac(9, 10)}</strong>.`,
+          options: [
+            { value: "3/2", html: `${frac(3, 2)}` },
+            { value: "-27/50", html: `−${frac(27, 50)}` },
+            { value: "-3/2", html: `−${frac(3, 2)}` },
+            { value: "-2/3", html: `−${frac(2, 3)}` }
+          ],
+          answer: "-3/2"
+        },
+        {
+          checkpoint: 55,
+          mode: "steps",
+          useBar: true,
+          barParts: 7,
+          barCfg: {
+            topLabel: "a) Lượng dầu ban đầu (? lít)",
+            leftCount: 4,
+            rightCount: 3,
+            leftLabel: `${frac(4, 7)} (72 lít còn lại)`,
+            rightLabel: "b) ? lít đã bán"
+          },
+          promptHtml: `Một thùng dầu sau khi bán một phần thì còn lại <strong>72 lít</strong>, bằng ${frac(4, 7)} lượng dầu ban đầu.<br><b>a)</b> Tính lượng dầu ban đầu. &nbsp;&nbsp; <b>b)</b> Tính lượng dầu đã bán.`,
+          steps: [
+            { id: "st1-e", label: "Giá trị 1 phần:", check: (v) => normExpr(v) === "72:4", resId: "st1-r", resCheck: (v) => v === "18", unit: "(lít)" },
+            { id: "st2-e", label: "a) Lượng dầu ban đầu (7 phần):", check: (v) => ["18·7","7·18","72:4·7"].includes(normExpr(v)), resId: "st2-r", resCheck: (v) => v === "126", unit: "(lít)" },
+            { id: "st3-e", label: "b) Lượng dầu đã bán (3 phần):", check: (v) => ["126-72","18·3","3·18"].includes(normExpr(v)), resId: "st3-r", resCheck: (v) => v === "54", unit: "(lít)" }
+          ],
+          ansA: "126",
+          ansB: "54"
+        },
+        {
+          checkpoint: 70,
+          mode: "answer_only",
+          useBar: true,
+          barParts: 5,
+          barCfg: {
+            topLabel: "Tổng số cam ban đầu (? kg)",
+            leftCount: 2,
+            rightCount: 3,
+            leftLabel: `${frac(2, 5)} (đã bán)`,
+            rightLabel: "66 kg (còn lại)"
+          },
+          promptHtml: `Một người bán cam. Buổi sáng bán được ${frac(2, 5)} tổng số cam thì còn lại <strong>66 kg</strong>. Hỏi ban đầu người đó có bao nhiêu kg cam?`,
+          unit: "kg",
+          answer: "110"
+        },
+        {
+          checkpoint: 89,
+          mode: "answer_only",
+          useBar: true,
+          barParts: 9,
+          barCfg: {
+            topLabel: "Lượng nước ban đầu (? lít)",
+            leftCount: 2,
+            rightCount: 7,
+            leftLabel: `${frac(2, 9)} (đã dùng)`,
+            rightLabel: "Còn lại (hơn 75 lít)"
+          },
+          promptHtml: `★ Nâng cao: Sau khi dùng hết ${frac(2, 9)} lượng nước trong bể thì lượng nước còn lại <b>nhiều hơn</b> lượng nước đã dùng là <strong>75 lít</strong>. Hỏi ban đầu bể có bao nhiêu lít nước?`,
+          unit: "lít",
+          answer: "135"
+        }
+      ];
+
+      // Smart device detection for Virtual Keypad
+      const isDesktopFine = window.matchMedia && window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+      let activeInputEl = null;
+      function bindSmartInput(inp) {
+        if (!inp) return;
+        if (!isDesktopFine) { inp.setAttribute("readonly", "readonly"); inp.setAttribute("inputmode", "none"); }
+        else { inp.removeAttribute("readonly"); }
+        inp.addEventListener("focus", () => {
+          document.querySelectorAll(".math-in.active-slot, .cut-in.active-slot").forEach((x) => x.classList.remove("active-slot"));
+          activeInputEl = inp; inp.classList.add("active-slot");
+          document.getElementById("draggable-vpad").classList.remove("hidden");
+        });
+        inp.addEventListener("click", () => {
+          document.querySelectorAll(".math-in.active-slot, .cut-in.active-slot").forEach((x) => x.classList.remove("active-slot"));
+          activeInputEl = inp; inp.classList.add("active-slot");
+          document.getElementById("draggable-vpad").classList.remove("hidden");
+        });
+      }
+
+      // Draggable Vpad Logic
+      const vpad = document.getElementById("draggable-vpad"), vpadHandle = document.getElementById("vpad-handle");
+      let dragV = false, vox = 0, voy = 0;
+      vpadHandle.addEventListener("pointerdown", (e) => { dragV = true; const r = vpad.getBoundingClientRect(); vox = e.clientX - r.left; voy = e.clientY - r.top; vpadHandle.setPointerCapture(e.pointerId); });
+      vpadHandle.addEventListener("pointermove", (e) => {
+        if (!dragV) return;
+        vpad.style.left = `${Math.max(4, Math.min(window.innerWidth - vpad.offsetWidth - 4, e.clientX - vox))}px`;
+        vpad.style.top = `${Math.max(4, Math.min(window.innerHeight - vpad.offsetHeight - 4, e.clientY - voy))}px`;
+        vpad.style.right = "auto"; vpad.style.bottom = "auto";
+      });
+      vpadHandle.addEventListener("pointerup", () => { dragV = false; });
+      document.getElementById("btn-vpad-close").addEventListener("click", () => vpad.classList.add("hidden"));
+      document.getElementById("btn-open-vpad").addEventListener("click", () => vpad.classList.remove("hidden"));
+      vpad.querySelectorAll(".vpad-key").forEach((b) => {
+        b.addEventListener("click", () => {
+          const k = b.getAttribute("data-k");
+          if (k === "OK") { submitCurrentQuestion(); return; }
+          if (!activeInputEl) return;
+          if (k === "BS") activeInputEl.value = activeInputEl.value.slice(0, -1);
+          else activeInputEl.value += k;
+        });
+      });
+
+      // 59U2 Interactive Bar Diagram Helper (runCutSweep + runScissorsDrag + Curly Brace Labels)
+      function buildCurlyBraceHtml(labelHtml, color = "#1D4ED8") {
+        return `<div class="bar-brace-wrap" style="width:100%;">
+          <svg viewBox="0 0 390 14" preserveAspectRatio="none" style="width:100%;height:10px;display:block;">
+            <path d="M 4 1 Q 4 9 18 9 L 182 9 Q 195 9 195 13 Q 195 9 208 9 L 372 9 Q 386 9 386 1" fill="none" stroke="${color}" stroke-width="2.6"/>
+          </svg>
+          <div style="font-size:0.76rem;font-weight:900;color:${color};margin-top:1px;">${labelHtml}</div>
+        </div>`;
+      }
+
+      let barCutDone = false, barCellsState = [];
+      function renderQBar(parts) {
+        const bar = document.getElementById("q-teal-bar");
+        const hintL = document.getElementById("q-bar-hint-left");
+        const hintR = document.getElementById("q-bar-hint-right");
+        const q = activeQIndex !== null ? QUESTIONS[activeQIndex] : null;
+        const cfg = q && q.barCfg;
+
+        if (!barCutDone || !cfg) {
+          bar.innerHTML = "";
+          if (hintL) hintL.innerHTML = "";
+          if (hintR) hintR.innerHTML = "";
+          return;
+        }
+
+        const leftPct = (cfg.leftCount / parts) * 100;
+        const rightPct = (cfg.rightCount / parts) * 100;
+        if (hintL) hintL.style.width = `${leftPct.toFixed(2)}%`;
+        if (hintR) hintR.style.width = `${rightPct.toFixed(2)}%`;
+
+        bar.innerHTML = `<div class="bar-grid" style="grid-template-columns:repeat(${parts}, 1fr);">${
+          barCellsState.map((st, i) => `<div class="bar-cell ${st === 1 ? "shaded-a" : (st === 2 ? "shaded-b" : "")}" data-cidx="${i}"></div>`).join("")
+        }</div>`;
+
+        const cntA = barCellsState.filter((x) => x === 1).length;
+        const cntB = barCellsState.filter((x) => x === 2).length;
+
+        if (hintL) hintL.innerHTML = cntA === cfg.leftCount ? buildCurlyBraceHtml(cfg.leftLabel, "#1D4ED8") : "";
+        if (hintR) hintR.innerHTML = cntB === cfg.rightCount ? buildCurlyBraceHtml(cfg.rightLabel, "#DC2626") : "";
+
+        bar.querySelectorAll("[data-cidx]").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            const idx = Number(cell.getAttribute("data-cidx"));
+            const curA = barCellsState.filter((x) => x === 1).length;
+            // Smart 59U2 toggle: fill blue up to leftCount first, then red!
+            if (barCellsState[idx] === 1) barCellsState[idx] = 0;
+            else if (barCellsState[idx] === 2) barCellsState[idx] = 0;
+            else if (curA < cfg.leftCount) barCellsState[idx] = 1;
+            else barCellsState[idx] = 2;
+            SFX.good(); renderQBar(parts);
+          });
+        });
+      }
+      function runBarCutSweep(parts) {
+        const bar = document.getElementById("q-teal-bar");
+        SFX.good();
+        const splits = Array.from({ length: parts - 1 }, (_, i) =>
+          `<div class="cut-split-line" style="left:${((i + 1) / parts) * 100}%; animation-delay:${((i + 1) * 0.06).toFixed(2)}s;"></div>`
+        ).join("");
+        bar.innerHTML = `<div class="cut-sweep-bar"><div class="cut-blade"></div>${splits}</div>`;
+        setTimeout(() => {
+          barCutDone = true;
+          barCellsState = Array(parts).fill(0);
+          SFX.perfect();
+          renderQBar(parts);
+        }, 620);
+      }
+      document.getElementById("q-scissors-btn").addEventListener("click", () => {
+        if (barCutDone || activeQIndex === null) return;
+        const q = QUESTIONS[activeQIndex], target = q.barParts || 5;
+        const val = (document.getElementById("q-cut-in").value || "").trim();
+        if (Number(val) !== target) {
+          SFX.miss();
+          document.getElementById("q-feedback").style.color = "var(--err-dark)";
+          document.getElementById("q-feedback").textContent = `Gợi ý: Hãy nhập đúng mẫu số (${target}) rồi cắt thanh nhé!`;
+          return;
+        }
+        document.getElementById("q-feedback").textContent = "";
+        runBarCutSweep(target);
+      });
+      document.getElementById("q-scissors-btn").addEventListener("pointerdown", (e) => {
+        if (barCutDone || activeQIndex === null) return;
+        const q = QUESTIONS[activeQIndex], target = q.barParts || 5;
+        const bar = document.getElementById("q-teal-bar"), rect = bar.getBoundingClientRect();
+        let moved = false, liveLine = null, minPct = 100;
+        function onMove(ev) {
+          moved = true;
+          if (!liveLine) { liveLine = document.createElement("div"); liveLine.className = "live-cutter"; bar.appendChild(liveLine); }
+          const pct = Math.max(0, Math.min(100, ((ev.clientX - rect.left) / rect.width) * 100));
+          minPct = Math.min(minPct, pct); liveLine.style.left = pct + "%";
+        }
+        function onUp() {
+          document.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerup", onUp);
+          if (liveLine) liveLine.remove();
+          if (moved && minPct <= 25) {
+            document.getElementById("q-cut-in").value = String(target);
+            runBarCutSweep(target);
+          }
+        }
+        document.addEventListener("pointermove", onMove);
+        document.addEventListener("pointerup", onUp);
+      });
+
+      let localUnlockedStage = 0, localSolved = 0, localWrong = 0;
+      let isSolving = false, isCountdownRunning = false, activeQIndex = null, selectedMcqVal = null, wrongCooldown = false;
+      let gvLastSeenWrongTs = 0;
+
+      function openQuestionModal(qIdx) {
+        stopRhythmLoop();
+        activeQIndex = qIdx; isSolving = true; selectedMcqVal = null; wrongCooldown = false;
+        barCutDone = false; barCellsState = []; activeInputEl = null;
+
+        const q = QUESTIONS[qIdx];
+        document.getElementById("q-badge").textContent = `🔒 Mốc ${q.checkpoint} · Câu ${qIdx + 1}/6`;
+        document.getElementById("q-prompt").innerHTML = q.promptHtml;
+        document.getElementById("q-feedback").textContent = "";
+        document.getElementById("btn-q-submit").disabled = false;
+
+        // Bar diagram visibility
+        document.getElementById("q-bar-wrap").classList.toggle("hidden", !q.useBar);
+        const cutIn = document.getElementById("q-cut-in");
+        cutIn.value = "";
+        document.getElementById("q-teal-bar").innerHTML = "";
+        document.getElementById("q-bar-top-label").textContent = (q.barCfg && q.barCfg.topLabel) || "";
+        document.getElementById("q-bar-hint-left").innerHTML = "";
+        document.getElementById("q-bar-hint-right").innerHTML = "";
+        if (q.useBar) bindSmartInput(cutIn);
+
+        const mcqGrid = document.getElementById("q-mcq-grid");
+        const stepsWrap = document.getElementById("q-steps-wrap");
+        const ansWrap = document.getElementById("q-ans-only-wrap");
+        const vpadBtn = document.getElementById("btn-open-vpad");
+
+        mcqGrid.classList.add("hidden"); stepsWrap.classList.add("hidden"); ansWrap.classList.add("hidden");
+        vpad.classList.add("hidden"); vpadBtn.classList.add("hidden");
+
+        if (q.mode === "mcq") {
+          mcqGrid.classList.remove("hidden");
+          mcqGrid.innerHTML = q.options.map((o) => `<button type="button" class="mcq-opt" data-val="${escapeHtml(o.value)}">${o.html}</button>`).join("");
+          mcqGrid.querySelectorAll(".mcq-opt").forEach((b) => b.addEventListener("click", () => {
+            mcqGrid.querySelectorAll(".mcq-opt").forEach((x) => x.classList.remove("selected"));
+            b.classList.add("selected"); selectedMcqVal = b.getAttribute("data-val");
+          }));
+        } else if (q.mode === "steps") {
+          stepsWrap.classList.remove("hidden"); vpadBtn.classList.remove("hidden");
+          stepsWrap.innerHTML = q.steps.map((s) => `
+            <div class="step-row">
+              <span>${s.label}</span>
+              <div class="row" style="gap:5px;">
+                <input id="${s.id}" class="math-in lg" type="text" autocomplete="off" />
+                <span>=</span>
+                <input id="${s.resId}" class="math-in" type="text" autocomplete="off" />
+                <span style="font-size:0.8rem;color:var(--text-secondary);">${s.unit}</span>
+              </div>
+            </div>
+          `).join("") + `
+            <div class="step-row" style="background:#FFFBEB;border-color:#F59E0B;justify-content:center;">
+              <span>Đáp số: &nbsp;a)</span>
+              <input id="q55-dsa" class="math-in" type="text" autocomplete="off" />
+              <span>lít &nbsp;·&nbsp; b)</span>
+              <input id="q55-dsb" class="math-in" type="text" autocomplete="off" />
+              <span>lít</span>
+            </div>
+          `;
+          stepsWrap.querySelectorAll("input").forEach(bindSmartInput);
+        } else {
+          ansWrap.classList.remove("hidden"); vpadBtn.classList.remove("hidden");
+          const inp = document.getElementById("q-ans-only-in");
+          inp.value = ""; inp.classList.remove("ok", "err");
+          document.getElementById("q-ans-unit").textContent = q.unit || "";
+          bindSmartInput(inp);
+          activeInputEl = inp;
+          vpad.classList.remove("hidden");
+        }
+
+        document.getElementById("q-modal").classList.remove("hidden");
+        pushStudentState(true);
+      }
+
+      async function submitCurrentQuestion() {
+        if (activeQIndex === null || wrongCooldown) return;
+        const q = QUESTIONS[activeQIndex], fb = document.getElementById("q-feedback");
+        let isCorrect = false, summaryInput = "";
+
+        if (q.mode === "mcq") {
+          if (!selectedMcqVal) { fb.style.color = "var(--gold-dark)"; fb.textContent = "Bạn hãy chọn 1 đáp án nhé!"; return; }
+          summaryInput = selectedMcqVal;
+          isCorrect = selectedMcqVal === q.answer;
+        } else if (q.mode === "steps") {
+          let allOk = true;
+          q.steps.forEach((s) => {
+            const eEl = document.getElementById(s.id), rEl = document.getElementById(s.resId);
+            const okE = s.check(eEl.value), okR = s.resCheck(rEl.value.trim());
+            eEl.classList.remove("ok", "err"); eEl.classList.add(okE ? "ok" : "err");
+            rEl.classList.remove("ok", "err"); rEl.classList.add(okR ? "ok" : "err");
+            if (!okE || !okR) allOk = false;
+          });
+          const da = document.getElementById("q55-dsa"), db = document.getElementById("q55-dsb");
+          const okA = da.value.trim() === q.ansA, okB = db.value.trim() === q.ansB;
+          da.classList.remove("ok", "err"); da.classList.add(okA ? "ok" : "err");
+          db.classList.remove("ok", "err"); db.classList.add(okB ? "ok" : "err");
+          if (!okA || !okB) allOk = false;
+          isCorrect = allOk;
+          summaryInput = `a=${da.value.trim()}, b=${db.value.trim()}`;
+        } else {
+          const inp = document.getElementById("q-ans-only-in");
+          const val = inp.value.trim().replace(/−/g, "-");
+          if (!val) { fb.style.color = "var(--gold-dark)"; fb.textContent = "Bạn hãy nhập đáp số nhé!"; return; }
+          summaryInput = val;
+          isCorrect = val === q.answer;
+          inp.classList.remove("ok", "err"); inp.classList.add(isCorrect ? "ok" : "err");
+        }
+
+        if (Bridge.appendAnswer) {
+          await Bridge.appendAnswer(currentRoomId, DEVICE_ID, {
+            checkpoint: q.checkpoint, q_index: activeQIndex, is_correct: isCorrect, input_data: summaryInput, answered_at: Date.now()
+          });
+        }
+
+        if (isCorrect) {
+          SFX.perfect(); localSolved++; localUnlockedStage = activeQIndex + 1;
+          const shouldResume = Boolean(currentRoomData && currentRoomData.meta.status === "RACING" && localClicks < 100);
+          if (shouldResume) {
+            isCountdownRunning = true;
+            stopRhythmLoop();
+          }
+          isSolving = false; activeQIndex = null;
+          document.getElementById("q-modal").classList.add("hidden"); vpad.classList.add("hidden");
+          fireConfetti(700);
+          pushStudentState(true);
+          if (shouldResume) {
+            runCountdownOverlay(() => {
+              if (currentRoomData && currentRoomData.meta.status === "RACING" && localClicks < 100 && !isSolving) {
+                startRhythmLoop();
+              }
+            });
+          }
+        } else {
+          SFX.miss(); localWrong++; wrongCooldown = true;
+          const box = document.getElementById("q-modal-box"); box.classList.remove("shake-x"); void box.offsetWidth; box.classList.add("shake-x");
+          fb.style.color = "var(--err-dark)"; fb.textContent = "❌ Chưa đúng! Kiểm tra các ô màu đỏ và chờ 2 giây để thử lại...";
+          const btn = document.getElementById("btn-q-submit"); btn.disabled = true; pushStudentState(true);
+          setTimeout(() => { wrongCooldown = false; btn.disabled = false; fb.textContent = "Hãy sửa lại rồi bấm Xác nhận nhé!"; }, WRONG_COOLDOWN_MS);
+        }
+      }
+      document.getElementById("btn-q-submit").addEventListener("click", submitCurrentQuestion);
+      document.getElementById("btn-gv-dismiss-alert").addEventListener("click", () => document.getElementById("gv-alert-banner").classList.add("hidden"));
+
+      // ============================================================
+      // 5. STATE & FLOW
+      // ============================================================
+      const urlRoom = (new URLSearchParams(location.search).get("room") || "").trim().toUpperCase();
+      let isTeacherRole = false, currentRoomId = null, currentRoomData = null, unwatchRoom = null;
+      let localClicks = 0, localCombo = 0, localMaxCombo = 0, localCheer = 0, localTeam = "A";
+      let syncTimer = null, timerInterval = null, lastPA = 0, lastPB = 0, lastStatusSeen = "WAITING";
+
+      function showView(id) {
+        ["view-portal", "view-student-join", "view-teacher", "view-student"].forEach((v) => document.getElementById(v).classList.toggle("hidden", v !== id));
+        const showArena = (id === "view-teacher" || id === "view-student");
+        document.getElementById("shared-arena-wrap").classList.toggle("hidden", !showArena);
+        document.getElementById("my-mini-hud").classList.toggle("hidden", id !== "view-student");
+        if (showArena) { Arena3D.init(); setTimeout(() => Arena3D.handleResize(), 40); }
+      }
+
+      function syncTimerDisplay(meta) {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        const upd = () => {
+          const s = meta && meta.started_at, e = meta && meta.ended_at;
+          const sec = s ? (((meta.status === "ENDED" && e) ? e : Date.now()) - s) / 1000 : 0;
+          document.getElementById("hud-timer").textContent = formatTime(sec);
+        };
+        upd();
+        if (meta && meta.status === "RACING" && meta.started_at) timerInterval = setInterval(upd, 1000);
+      }
+
+      function runCountdownOverlay(onDone) {
+        isCountdownRunning = true;
+        stopRhythmLoop();
+        const ov = document.getElementById("countdown-overlay"), num = document.getElementById("countdown-num");
+        const steps = ["3", "2", "1"];
+        let i = 0; ov.classList.remove("hidden");
+        function next() {
+          num.textContent = steps[i]; num.style.animation = "none"; void num.offsetWidth; num.style.animation = "";
+          SFX.beep();
+          i++;
+          if (i < steps.length) setTimeout(next, 650);
+          else {
+            setTimeout(() => {
+              ov.classList.add("hidden");
+              isCountdownRunning = false;
+              Arena3D.blowRefereeWhistle(); // Referee blows whistle right after 3-2-1!
+              if (onDone) onDone();
+              else if (!isTeacherRole && currentRoomData && currentRoomData.meta.status === "RACING" && localClicks < 100 && !isSolving) {
+                startRhythmLoop();
+              }
+            }, 600);
+          }
+        }
+        next();
+      }
+
+      function openPodiumModal(data) {
+        const meta = data.meta || {}, titleEl = document.getElementById("podium-winner-title"), reasonEl = document.getElementById("podium-reason");
+        if (meta.winner === "A") { titleEl.textContent = "🟣 ĐỘI TÍM (A) CHIẾN THẮNG!"; titleEl.style.color = "var(--team-a)"; }
+        else if (meta.winner === "B") { titleEl.textContent = "🔴 ĐỘI ĐỎ (B) CHIẾN THẮNG!"; titleEl.style.color = "var(--team-b)"; }
+        else { titleEl.textContent = "🤝 HAI ĐỘI HÒA NHAU!"; titleEl.style.color = "var(--brand-primary-deep)"; }
+        reasonEl.textContent = meta.win_reason === "ALL_FINISHED" ? "Thắng tuyệt đối: Toàn bộ thành viên đã hoàn thành 100/100 trước!" : "Giáo viên đã chốt kết quả trận đấu.";
+
+        const list = Object.values(data.students || {});
+        const fastest = list.filter((s) => s.finished && s.finished_at).sort((a, b) => a.finished_at - b.finished_at)[0];
+        const comboKing = list.filter((s) => (s.max_combo || 0) > 0).sort((a, b) => (b.max_combo || 0) - (a.max_combo || 0))[0];
+        document.getElementById("award-speed-name").textContent = fastest ? `${fastest.name} (Đội ${fastest.team})` : "Chưa có";
+        document.getElementById("award-combo-name").textContent = comboKing ? `${comboKing.name} (x${comboKing.max_combo})` : "Chưa có";
+        document.getElementById("btn-podium-rematch").classList.toggle("hidden", !isTeacherRole);
+        document.getElementById("podium-modal").classList.remove("hidden");
+        fireConfetti(1600); SFX.fanfare();
+      }
+      document.getElementById("btn-podium-close").addEventListener("click", () => document.getElementById("podium-modal").classList.add("hidden"));
+      document.getElementById("btn-podium-rematch").addEventListener("click", async () => { document.getElementById("podium-modal").classList.add("hidden"); if (currentRoomId) await Bridge.resetForRematch(currentRoomId); });
+
+      function renderTeacherTeamList(cid, list) {
+        const box = document.getElementById(cid); if (!box) return;
+        if (!list.length) { box.innerHTML = `<div style="font-size:0.8rem;color:var(--text-secondary);padding:4px;">Chưa có thành viên.</div>`; return; }
+        box.innerHTML = list.map((s) => `
+          <div class="student-item">
+            <span><b>${escapeHtml(s.name)}</b> ${s.finished ? "✅" : ""}</span>
+            <div class="row" style="gap:6px;">
+              <span class="badge ${s.team === "A" ? "a" : "b"}">${s.clicks || 0}%</span>
+              <button class="btn sm" data-swap="${escapeHtml(s.student_id)}" data-to="${s.team === "A" ? "B" : "A"}" style="padding:2px 7px;font-size:0.72rem;">⇄ Đổi đội</button>
+            </div>
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-swap]").forEach((b) => b.addEventListener("click", () => Bridge.upsertStudent(currentRoomId, { student_id: b.getAttribute("data-swap"), team: b.getAttribute("data-to") })));
+      }
+
+      // TEACHER
+      document.getElementById("btn-role-teacher").addEventListener("click", () => { isTeacherRole = true; showView("view-teacher"); updateArenaHUD({}, 0, 0, 0); });
+      document.getElementById("btn-gv-create").addEventListener("click", async () => {
+        if (unwatchRoom) unwatchRoom();
+        const code = generateRoomCode(); currentRoomId = code; lastStatusSeen = "WAITING";
+        await Bridge.createRoom(code, document.getElementById("gv-team-mode").value);
+        document.getElementById("gv-room-code").textContent = code;
+        document.getElementById("btn-gv-copy-link").disabled = false;
+        document.getElementById("btn-gv-start").disabled = false;
+        unwatchRoom = Bridge.watchRoom(code, onTeacherSnapshot);
+      });
+      document.getElementById("btn-gv-copy-link").addEventListener("click", async () => {
+        const link = `${location.origin}${location.pathname}?room=${currentRoomId}`;
+        try { await navigator.clipboard.writeText(link); document.getElementById("gv-copy-msg").textContent = "Đã copy!"; } catch (e) { prompt("Copy link:", link); }
+        setTimeout(() => document.getElementById("gv-copy-msg").textContent = "", 2000);
+      });
+      document.getElementById("gv-team-mode").addEventListener("change", (e) => currentRoomId && Bridge.updateMeta(currentRoomId, { team_mode: e.target.value }));
+      document.getElementById("btn-gv-start").addEventListener("click", async () => {
+        if (!currentRoomId) return;
+        await Bridge.updateMeta(currentRoomId, { status: "COUNTDOWN" });
+        runCountdownOverlay(async () => { await Bridge.updateMeta(currentRoomId, { status: "RACING", started_at: Date.now(), ended_at: null, winner: null, win_reason: null }); });
+      });
+      document.getElementById("btn-gv-end").addEventListener("click", async () => {
+        if (!currentRoomId || !currentRoomData) return;
+        const phy = computeRopePhysics(currentRoomData.students);
+        const winner = phy.ropeOffset < -0.1 ? "A" : (phy.ropeOffset > 0.1 ? "B" : "DRAW");
+        await Bridge.updateMeta(currentRoomId, { status: "ENDED", ended_at: Date.now(), winner, win_reason: "TEACHER_FINISH" });
+      });
+      document.getElementById("btn-gv-rematch").addEventListener("click", async () => { if (currentRoomId) await Bridge.resetForRematch(currentRoomId); });
+
+      function onTeacherSnapshot(data) {
+        if (!data) return;
+        currentRoomData = data;
+        const meta = data.meta || {}, st = meta.status || "WAITING";
+        document.getElementById("gv-status-badge").textContent = st;
+        document.getElementById("btn-gv-start").classList.toggle("hidden", st !== "WAITING");
+        document.getElementById("btn-gv-end").classList.toggle("hidden", st !== "RACING");
+        document.getElementById("btn-gv-rematch").classList.toggle("hidden", st !== "ENDED");
+        syncTimerDisplay(meta);
+
+        const phy = computeRopePhysics(data.students);
+        let pulse = null; if (phy.pA > lastPA) pulse = "A"; else if (phy.pB > lastPB) pulse = "B";
+        lastPA = phy.pA; lastPB = phy.pB;
+        updateArenaHUD(data.students, phy.pA, phy.pB, phy.ropeOffset, pulse);
+        document.getElementById("gv-count-a").textContent = `${phy.teamA.length} HS`;
+        document.getElementById("gv-count-b").textContent = `${phy.teamB.length} HS`;
+        renderTeacherTeamList("gv-list-a", phy.teamA);
+        renderTeacherTeamList("gv-list-b", phy.teamB);
+
+        if (st === "RACING") {
+          const allA = phy.teamA.length >= 1 && phy.teamA.every((s) => s.finished);
+          const allB = phy.teamB.length >= 1 && phy.teamB.every((s) => s.finished);
+          if (allA || allB) {
+            const winTeam = allA && !allB ? "A" : (allB && !allA ? "B" : (phy.ropeOffset <= 0 ? "A" : "B"));
+            Bridge.updateMeta(currentRoomId, { status: "ENDED", ended_at: Date.now(), winner: winTeam, win_reason: "ALL_FINISHED" });
+          }
+        }
+        if (st === "ENDED" && lastStatusSeen !== "ENDED") openPodiumModal(data);
+        lastStatusSeen = st;
+
+        // Live wrong answer alert
+        const ansObj = data.answers || {}; let newestWrong = null;
+        Object.entries(ansObj).forEach(([sid, lo]) => {
+          const arr = Array.isArray(lo) ? lo : Object.values(lo || {});
+          arr.forEach((a) => {
+            if (a && !a.is_correct && a.answered_at > gvLastSeenWrongTs && (!newestWrong || a.answered_at > newestWrong.answered_at)) {
+              const info = data.students && data.students[sid];
+              newestWrong = { ...a, studentName: info ? info.name : sid, team: info ? info.team : "?" };
+            }
+          });
+        });
+        if (newestWrong) {
+          gvLastSeenWrongTs = newestWrong.answered_at;
+          document.getElementById("gv-alert-text").textContent = `⚠️ ${newestWrong.studentName} (Đội ${newestWrong.team}) vừa sai Câu ${newestWrong.q_index + 1} (mốc ${newestWrong.checkpoint}) - Nhập: "${newestWrong.input_data}"`;
+          document.getElementById("gv-alert-banner").classList.remove("hidden");
+        }
+      }
+
+      // STUDENT
+      async function prepareStudentEntry(roomId) {
+        currentRoomId = roomId.toUpperCase();
+        const data = await Bridge.loadRoom(currentRoomId);
+        if (!data) { document.getElementById("portal-msg").textContent = `Không tìm thấy phòng "${currentRoomId}".`; showView("view-portal"); return; }
+        const existing = data.students && data.students[DEVICE_ID];
+        if (existing) { enterStudentRoom(currentRoomId, existing); return; }
+        document.getElementById("join-room-code").textContent = currentRoomId;
+        showView("view-student-join");
+      }
+      document.getElementById("btn-portal-join").addEventListener("click", () => { const c = document.getElementById("portal-room-input").value.trim().toUpperCase(); if (c) prepareStudentEntry(c); });
+      document.getElementById("btn-student-join").addEventListener("click", async () => {
+        const name = document.getElementById("student-name-input").value.trim();
+        if (!name) { document.getElementById("join-msg").textContent = "Vui lòng nhập tên!"; return; }
+        const data = await Bridge.loadRoom(currentRoomId); if (!data) return;
+        const list = Object.values(data.students || {});
+        const team = list.filter((s) => s.team === "A").length <= list.filter((s) => s.team === "B").length ? "A" : "B";
+        const obj = { student_id: DEVICE_ID, name, team, clicks: 0, max_combo: 0, finished: false, finished_at: null, cheer_count: 0 };
+        await Bridge.upsertStudent(currentRoomId, obj);
+        enterStudentRoom(currentRoomId, obj);
+      });
+
+      function enterStudentRoom(roomId, obj) {
+        isTeacherRole = false; currentRoomId = roomId; lastStatusSeen = "WAITING";
+        localClicks = Number(obj.clicks) || 0; localMaxCombo = Number(obj.max_combo) || 0;
+        localCheer = Number(obj.cheer_count) || 0; localTeam = obj.team || "A";
+        document.getElementById("btn-role-teacher").classList.add("hidden");
+        document.getElementById("st-name").textContent = obj.name;
+        showView("view-student");
+        if (unwatchRoom) unwatchRoom();
+        unwatchRoom = Bridge.watchRoom(roomId, onStudentSnapshot);
+      }
+
+      document.getElementById("btn-st-view-podium").addEventListener("click", () => currentRoomData && openPodiumModal(currentRoomData));
+      document.getElementById("btn-st-cheer").addEventListener("click", () => {
+        if (localClicks < 100) return;
+        localCheer++; SFX.good();
+        document.getElementById("st-cheer-num").textContent = localCheer;
+        spawnCheerEmoji(Math.random() > 0.5 ? "⚡" : "❤️");
+        pushStudentState(false);
+      });
+
+      function updateStudentMiniHud() {
+        document.getElementById("my-mini-fill").style.width = `${Math.min(100, localClicks)}%`;
+        document.getElementById("my-mini-clicks").textContent = `${localClicks}/100`;
+      }
+
+      function onStudentSnapshot(data) {
+        if (!data) return;
+        currentRoomData = data;
+        const meta = data.meta || {}, st = meta.status || "WAITING";
+        syncTimerDisplay(meta);
+        if (st === "COUNTDOWN" && lastStatusSeen !== "COUNTDOWN") runCountdownOverlay();
+        if (st === "ENDED" && lastStatusSeen !== "ENDED") { stopRhythmLoop(); openPodiumModal(data); }
+        lastStatusSeen = st;
+
+        const me = (data.students || {})[DEVICE_ID];
+        if (me) {
+          localTeam = me.team;
+          document.getElementById("st-team-text").textContent = me.team === "A" ? "🟣 Đội Tím (A)" : "🔴 Đội Đỏ (B)";
+          if ((me.clicks || 0) === 0 && localClicks > 0 && st === "WAITING") {
+            localClicks = 0; localCombo = 0; localMaxCombo = 0; localCheer = 0; localUnlockedStage = 0; localSolved = 0; localWrong = 0; isSolving = false; activeQIndex = null; document.getElementById("q-modal").classList.add("hidden"); vpad.classList.add("hidden");
+            stopRhythmLoop(); updateComboUI();
+            document.getElementById("podium-modal").classList.add("hidden");
+            document.getElementById("btn-st-cheer").classList.add("hidden");
+          }
+        }
+        updateStudentMiniHud();
+
+        const phy = computeRopePhysics(data.students);
+        updateArenaHUD(data.students, phy.pA, phy.pB, phy.ropeOffset);
+
+        document.getElementById("st-waiting-box").classList.toggle("hidden", st !== "WAITING" && st !== "COUNTDOWN");
+        document.getElementById("st-racing-box").classList.toggle("hidden", st !== "RACING");
+        document.getElementById("st-ended-box").classList.toggle("hidden", st !== "ENDED");
+
+        if (st === "RACING" && localClicks < 100 && !isSolving && !isCountdownRunning) startRhythmLoop();
+        else stopRhythmLoop();
+
+        if (st === "ENDED") {
+          document.getElementById("st-winner-text").textContent = meta.winner === "DRAW" ? "🤝 Hai đội HÒA nhau!" : (meta.winner === "A" ? "🏆 Đội TÍM (A) chiến thắng!" : "🏆 Đội ĐỎ (B) chiến thắng!");
+          document.getElementById("st-summary-text").textContent = `Bạn đạt ${localClicks}/100 · Kỷ lục liên hoàn x${localMaxCombo} · Cổ vũ ${localCheer} lần`;
+        }
+      }
+
+      async function pushStudentState(immediate = false) {
+        const send = async () => {
+          const fin = localClicks >= 100 && localUnlockedStage >= 6;
+          await Bridge.upsertStudent(currentRoomId, {
+            student_id: DEVICE_ID, clicks: localClicks, max_combo: localMaxCombo,
+            unlocked_stage: localUnlockedStage, is_solving: isSolving,
+            solved_count: localSolved, wrong_count: localWrong,
+            finished: fin, finished_at: fin ? Date.now() : null, cheer_count: localCheer
+          });
+        };
+        if (immediate) { if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; } await send(); return; }
+        if (!syncTimer) { syncTimer = setTimeout(async () => { syncTimer = null; await send(); }, SYNC_THROTTLE_MS); }
+      }
+
+      function addPullProgress(gain) {
+        if (localClicks >= 100 || isSolving) return;
+        const nextCp = CHECKPOINTS[localUnlockedStage];
+        const target = Math.min(100, localClicks + gain);
+        if (nextCp && target >= nextCp) {
+          localClicks = nextCp;
+          updateStudentMiniHud();
+          const phy = computeRopePhysics(currentRoomData && currentRoomData.students);
+          updateArenaHUD(currentRoomData && currentRoomData.students, phy.pA, phy.pB, phy.ropeOffset, localTeam);
+          openQuestionModal(localUnlockedStage);
+          return;
+        }
+        localClicks = target;
+        updateStudentMiniHud();
+        const phy = computeRopePhysics(currentRoomData && currentRoomData.students);
+        updateArenaHUD(currentRoomData && currentRoomData.students, phy.pA, phy.pB, phy.ropeOffset, localTeam);
+        if (localClicks >= 100 && localUnlockedStage >= 6) {
+          stopRhythmLoop(); fireConfetti(1000); SFX.fanfare();
+          document.getElementById("btn-st-cheer").classList.remove("hidden");
+          pushStudentState(true); return;
+        }
+        pushStudentState(false);
+      }
+
+      (async function init() {
+        await bootBridge();
+        if (urlRoom) { document.getElementById("btn-role-teacher").classList.add("hidden"); prepareStudentEntry(urlRoom); }
+        else showView("view-portal");
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Spark Math — Luyện tập 59U3: Toán Đố Phân Số</title>
+  <style>
+    :root {
+      --brand-primary: #4A4E91;
+      --brand-primary-dark: #373B75;
+      --brand-primary-deep: #1E204A;
+      --brand-gradient: linear-gradient(90deg, #4A4E91 0%, #7B80B8 100%);
+
+      --accent-mid: #7B80B8;
+      --accent-soft: #C8CCF0;
+      --accent-subtle: #ECEEFA;
+
+      --bg-canvas: #FAF0E4;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F1E9;
+      --border-subtle: #C9CBE2;
+
+      --text-main: #181933;
+      --text-secondary: #3E4066;
+
+      --math-g: #6D28D9;
+      --math-g-soft: #F5F3FF;
+      --math-g-border: #A78BFA;
+
+      --math-a: #4A4E91;
+      --math-a-soft: #ECEEFA;
+      --math-a-border: #7B80B8;
+
+      --math-rem: #1D4ED8;
+      --math-rem-soft: #EFF6FF;
+      --math-rem-border: #93C5FD;
+
+      --math-b: #DC2626;
+      --math-b-soft: #FEF2F2;
+      --math-b-border: #F87171;
+
+      --success-green: #16A34A;
+      --success-green-dark: #166534;
+      --success-soft: #ECFDF3;
+      --error-red: #DC2626;
+      --error-red-dark: #991B1B;
+      --error-soft: #FEF2F2;
+      --warn-amber-soft: #FEF3C7;
+      --yellow-box-bg: #FEF9C3;
+      --yellow-box-border: #EAB308;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+
+    body.reduce-fx *, body.reduce-fx *::before, body.reduce-fx *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .app-wrap {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--accent-soft);
+      padding: 8px 16px;
+      padding-top: calc(8px + env(safe-area-inset-top));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-soft);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .logo-box img { height: 32px; width: auto; display: block; }
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: var(--brand-primary-deep);
+    }
+
+    .lesson-title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .lesson-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--brand-primary-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lesson-sub { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+
+    .header-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .meta-pill {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-mid);
+      background: var(--accent-subtle);
+      color: var(--brand-primary-deep);
+      font-size: 14.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .meta-pill.score-pill {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+      color: var(--success-green-dark);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent-mid);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { background: var(--accent-subtle); border-color: var(--brand-primary); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.compact { min-height: 40px; padding: 0 13px; font-size: 14px; border-radius: 10px; }
+    .btn.primary {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary-dark);
+      color: #FFFFFF;
+    }
+    .btn.primary:hover:not(:disabled) { background: var(--brand-primary-dark); }
+    .btn.fx-off {
+      background: var(--warn-amber-soft);
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    .btn.next-highlight {
+      background: var(--brand-gradient);
+      border-color: var(--brand-primary-dark);
+      color: #FFFFFF;
+      animation: nextPulse 1.3s ease-in-out infinite;
+    }
+
+    /* Question Nav Bar */
+    .q-nav-bar {
+      max-width: 1360px;
+      width: 100%;
+      margin: 10px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .q-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .q-tab {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 2px solid var(--accent-mid);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-tab:hover:not(:disabled) { background: var(--accent-subtle); color: var(--brand-primary-deep); }
+    .q-tab.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary-dark);
+      color: #FFFFFF;
+    }
+    .q-tab.done:not(.active) {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+      color: var(--success-green-dark);
+    }
+    .q-tab:disabled { opacity: 0.48; cursor: not-allowed; background: var(--surface-soft); }
+    .q-actions-top { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Celebration Banner */
+    .celebration-banner {
+      max-width: 1360px;
+      width: calc(100% - 28px);
+      margin: 10px auto 0;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--success-soft);
+      border: 2px solid var(--success-green);
+      color: var(--success-green-dark);
+      font-size: 16px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .celebration-banner.show { display: flex; }
+
+    /* Main Workspace */
+    .main-shell {
+      max-width: 1360px;
+      width: 100%;
+      margin: 10px auto 0;
+      padding: 0 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s-single-shell {
+      background: var(--surface);
+      border: 2px solid var(--brand-primary);
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .problem-statement {
+      padding: 11px 16px;
+      border: 1.5px solid #E7D8C3;
+      border-radius: 14px;
+      background: #FFF9F0;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .problem-asks {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      color: var(--brand-primary-deep);
+      font-weight: 800;
+    }
+
+    /* Fractions — 100% vertical bar */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    .frac .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px 2px;
+      border-bottom: 2.2px solid currentColor;
+      min-width: 20px;
+      text-align: center;
+    }
+    .frac .den {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px 0;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* 2-Column Split: Left = Step 1 (Diagram 1 + Solve 1) | Right = Remaining (Diagram 2 + Solve 2 / Final Answer) */
+    .work-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .stage-col {
+      min-width: 0;
+      border: 2px solid #D7DCE8;
+      border-radius: 18px;
+      background: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .stage-col.col-step1 {
+      border-color: var(--math-g-border);
+      background: #FCF9FF;
+    }
+    .stage-col.col-step2 {
+      border-color: var(--accent-mid);
+      background: #F9FAFE;
+    }
+    .stage-col.col-locked {
+      border-style: dashed;
+      border-color: var(--border-subtle);
+      background: #F8F7F5;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 360px;
+    }
+
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #E7EAF1;
+      flex-wrap: wrap;
+    }
+    .col-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--brand-primary-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .col-step1 .col-title { color: var(--math-g); }
+
+    .stage-num-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .col-step1 .stage-num-dot { background: var(--math-g); }
+
+    .step-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-mid);
+      color: var(--brand-primary-deep);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .step-badge.done-badge {
+      background: var(--success-soft);
+      border-color: var(--success-green);
+      color: var(--success-green-dark);
+    }
+
+    /* Locked Right Column Placeholder */
+    .locked-card {
+      max-width: 340px;
+      padding: 24px 20px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .locked-icon { font-size: 34px; line-height: 1; }
+    .locked-title { font-size: 16px; font-weight: 900; color: var(--brand-primary-deep); }
+    .locked-sub { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
+
+    /* Diagram Card inside Column */
+    .diag-card {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .diag-card.matched {
+      border-color: var(--success-green);
+      background: #F9FEFA;
+    }
+    .diag-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diag-card-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--brand-primary-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .diag-badge-ok {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-green);
+      color: var(--success-green-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .diag-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+    .diag-split-box {
+      min-width: 56px;
+      height: 40px;
+      border: 2px solid #D6A34A;
+      border-radius: 10px;
+      background: #FFF9E8;
+      color: var(--text-main);
+      font-size: 17px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+    .diag-split-box.active-box {
+      border-color: var(--brand-primary);
+      outline: 3px solid rgba(74, 78, 145, 0.25);
+    }
+    .diag-msg { min-height: 16px; font-size: 13px; font-weight: 800; color: var(--error-red-dark); }
+
+    /* Clean Pill Rows (Matching Screenshot) */
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #C6CBE8;
+    }
+    .pill-row.accent-purple {
+      border-left: 6px solid var(--math-g);
+      background: #FBF9FF;
+    }
+    .pill-row.accent-indigo {
+      border-left: 6px solid var(--brand-primary);
+      background: #F5F6FD;
+    }
+    .pill-row.accent-red {
+      border-left: 6px solid var(--math-b);
+      background: #FFF6F6;
+    }
+
+    .pill-label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 170px;
+      flex: 1 1 170px;
+    }
+    .pill-row.accent-purple .pill-label { color: var(--math-g); }
+    .pill-row.accent-indigo .pill-label { color: var(--brand-primary-deep); }
+    .pill-row.accent-red .pill-label { color: var(--math-b); }
+
+    .pill-inputs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .eq-sign { font-size: 18px; font-weight: 900; color: var(--text-main); }
+    .unit-text { font-size: 14px; font-weight: 800; color: var(--text-secondary); min-width: 42px; }
+
+    .expr-box {
+      min-width: 122px;
+      min-height: 44px;
+      border: 2px solid var(--accent-mid);
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      cursor: pointer;
+      outline: none;
+    }
+    .expr-box.active-box {
+      border-color: var(--brand-primary);
+      outline: 3px solid rgba(74, 78, 145, 0.28);
+    }
+
+    .ans-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      min-height: 44px;
+      border: 2px solid var(--accent-mid);
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      vertical-align: middle;
+    }
+    .ans-box.active-box {
+      border-color: var(--brand-primary);
+      outline: 3px solid rgba(74, 78, 145, 0.28);
+    }
+    .ans-box.valid {
+      border-color: var(--success-green) !important;
+      background: var(--success-soft) !important;
+      color: var(--success-green-dark) !important;
+    }
+    .ans-box.invalid {
+      border-color: var(--error-red) !important;
+      background: var(--error-soft) !important;
+      color: var(--error-red-dark) !important;
+    }
+
+    /* Anti-squashed Fraction Box for Answer Slots */
+    .ans-frac-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      gap: 4px;
+    }
+    .ans-frac-part {
+      min-width: 68px;
+      height: 42px;
+      padding: 0 8px;
+      border: 2px dashed var(--accent-mid);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ans-frac-part.active-part {
+      border-style: solid;
+      border-color: var(--brand-primary);
+      background: var(--accent-subtle);
+    }
+    .ans-frac-bar {
+      width: 100%;
+      min-width: 72px;
+      height: 3.5px;
+      background: var(--text-main);
+      border-radius: 2px;
+    }
+
+    /* Inline Fraction inside Expression Box */
+    .expr-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      gap: 2px;
+    }
+    .expr-frac-part {
+      min-width: 34px;
+      height: 24px;
+      padding: 0 4px;
+      border: 1.5px dashed var(--accent-mid);
+      border-radius: 5px;
+      background: #F8FAFC;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .expr-frac-part.active-part {
+      border-style: solid;
+      border-color: var(--brand-primary);
+      background: var(--accent-soft);
+    }
+    .expr-frac-bar { width: 100%; height: 2.5px; background: var(--text-main); }
+
+    /* Column Footer */
+    .col-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1.5px solid #E7EAF1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-msg { min-height: 20px; font-size: 14px; font-weight: 800; }
+    .footer-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Reveal Animation */
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim { animation: revealIn 0.25s ease-out; }
+
+    /* Draggable Floating Keypad (Hidden by default) */
+    .floating-keypad {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 300;
+      width: 332px;
+      max-width: calc(100vw - 16px);
+      background: #FFFFFF;
+      border: 2.5px solid var(--brand-primary);
+      border-radius: 18px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      user-select: none;
+      box-shadow: 0 12px 32px rgba(24, 25, 51, 0.26);
+    }
+    .floating-keypad.open { display: flex; }
+
+    .fk-drag-handle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-mid);
+      cursor: move;
+      touch-action: none;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--brand-primary-deep);
+    }
+    .fk-close-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--brand-primary);
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .kp-mode-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .kp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .kp-key {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent-mid);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .kp-key:active { transform: scale(0.94); }
+    .kp-key:hover { background: var(--accent-soft); border-color: var(--brand-primary); }
+    .kp-key.op-key { background: var(--accent-subtle); color: var(--brand-primary-deep); }
+    .kp-key.mode-key {
+      min-height: 38px;
+      background: #FFF9E8;
+      border-color: #D6A34A;
+      color: #78350F;
+      font-size: 13px;
+      padding: 0 10px;
+    }
+
+    .bottom-brand-line {
+      height: 5px;
+      background: var(--brand-gradient);
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1020px) {
+      .work-layout { grid-template-columns: 1fr; }
+      .stage-col.col-locked { min-height: 180px; }
+    }
+    @media (max-width: 600px) {
+      .top-header { padding: 8px 10px; }
+      .lesson-title { font-size: 15.5px; }
+      .main-shell, .q-nav-bar { padding: 0 8px; }
+      .s-single-shell { padding: 10px; border-radius: 16px; }
+      .pill-label { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap" id="app-root">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="logo-box">
+          <img src="https://raw.githubusercontent.com/math-e2/TeamC6/refs/heads/main/sparkmath_logo.png"
+               alt="Spark Math"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span class="logo-fallback" style="display:none;">SPARK MATH</span>
+        </div>
+        <div class="lesson-title-wrap">
+          <div class="lesson-title">Luyện tập 59U3 · Toán Đố Phân Số</div>
+          <div class="lesson-sub">Phương pháp sơ đồ đoạn thẳng</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="meta-pill" id="timer-pill">⏱ 00:00</div>
+        <div class="meta-pill score-pill" id="score-pill">⭐ 0 / 10 điểm</div>
+        <button type="button" class="btn compact" id="fx-toggle-btn" onclick="toggleFx()">✨ Hiệu ứng</button>
+      </div>
+    </header>
+
+    <div class="q-nav-bar">
+      <div class="q-tabs" id="q-tabs"></div>
+      <div class="q-actions-top">
+        <button type="button" class="btn compact" onclick="resetCurrentQuestion()">↺ Làm lại câu này</button>
+        <button type="button" class="btn compact" onclick="resetAll()">⟳ Làm lại toàn bộ</button>
+      </div>
+    </div>
+
+    <div class="celebration-banner" id="celebration-banner">
+      <span>🎉 Xuất sắc! Bạn đã hoàn thành trọn vẹn 10/10 điểm bài luyện tập 59U3!</span>
+      <span id="final-time-badge"></span>
+    </div>
+
+    <main class="main-shell">
+      <section class="s-single-shell">
+        <div class="problem-statement" id="problem-statement"></div>
+        <div class="work-layout" id="work-layout"></div>
+      </section>
+    </main>
+
+    <div class="bottom-brand-line"></div>
+  </div>
+
+  <!-- DRAGGABLE FLOATING KEYPAD (HIDDEN BY DEFAULT) -->
+  <div class="floating-keypad" id="floating-keypad" onclick="event.stopPropagation()">
+    <div class="fk-drag-handle" id="fk-drag-handle" title="Kéo để di chuyển bàn phím">
+      <span>⋮⋮ Bàn phím (Kéo thả)</span>
+      <button type="button" class="fk-close-btn" onclick="closeKeypad()">✓ Xong</button>
+    </div>
+    <div class="kp-mode-row" id="kp-mode-row"></div>
+    <div class="kp-grid" id="kp-grid"></div>
+  </div>
+
+  <script>
+    function F(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+
+    let lastActionTs = 0;
+    function canAct() {
+      const now = Date.now();
+      if (now - lastActionTs < 180) return false;
+      lastActionTs = now;
+      return true;
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        if (type === "ok") {
+          [523.25, 659.25, 783.99].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(f, now + i * 0.055);
+            g.gain.setValueAtTime(0.11, now + i * 0.055);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.2);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.22);
+          });
+        } else if (type === "err") {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(210, now);
+          o.frequency.linearRampToValueAtTime(160, now + 0.14);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.17);
+        } else if (type === "pop") {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(480, now);
+          o.frequency.exponentialRampToValueAtTime(700, now + 0.07);
+          g.gain.setValueAtTime(0.09, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        label: "Câu 1",
+        points: 2,
+        mode: "guided_split",
+        problemHtml: `<strong>Câu 1 (2 điểm):</strong> Một thư viện có ${F(2,5)} số sách thiếu nhi là <strong>48</strong> quyển. Số sách thiếu nhi bằng ${F(3,7)} tổng số sách của thư viện.<div class="problem-asks"><span>a) Tìm tổng số sách của thư viện.</span><span>b) Tìm số sách còn lại của thư viện.</span></div>`,
+        step1: {
+          title: "Bước 1 · Tìm số sách thiếu nhi",
+          diagIdx: 0,
+          rows: [
+            { key: "q1_1", label: "Một phần của số sách thiếu nhi là:", unit: "quyển", ans: 24, rowClass: "" },
+            { key: "q1_2", label: "Số sách thiếu nhi của thư viện là:", unit: "quyển", ans: 120, rowClass: "accent-purple" }
+          ]
+        },
+        step2: {
+          title: "Bước 2 · Tìm tổng số sách & số sách còn lại",
+          diagIdx: 1,
+          rows: [
+            { key: "q1_3", label: "Một phần của tổng số sách là:", unit: "quyển", ans: 40, rowClass: "" },
+            { key: "q1_4", label: "a) Tổng số sách của thư viện là:", unit: "quyển", ans: 280, rowClass: "accent-indigo" },
+            { key: "q1_5", label: "b) Số sách còn lại của thư viện là:", unit: "quyển", ans: 160, rowClass: "accent-red" }
+          ]
+        },
+        diagrams: [
+          {
+            title: "Sơ đồ 1 · Sách thiếu nhi",
+            fill: "#8B5CF6", stroke: "#6D28D9",
+            expectedParts: 5,
+            validCounts: [2],
+            topLabel: "5 phần (Số sách thiếu nhi)",
+            bracketsByCount: {
+              2: { sel: "2 phần = 48 quyển", rest: "3 phần còn lại" }
+            }
+          },
+          {
+            title: "Sơ đồ 2 · Tổng số sách thư viện",
+            fill: "#34C981", stroke: "#168653",
+            expectedParts: 7,
+            validCounts: [3],
+            topLabel: "7 phần (Tổng số sách thư viện)",
+            bracketsByCount: {
+              3: { sel: "3 phần (Sách thiếu nhi)", rest: "4 phần (Sách còn lại)" }
+            }
+          }
+        ]
+      },
+      {
+        id: 2,
+        label: "Câu 2",
+        points: 2,
+        mode: "guided_split",
+        problemHtml: `<strong>Câu 2 (2 điểm):</strong> Một trang trại có <strong>360</strong> con gà. Người ta đã bán ${F(1,4)} số gà đó. Trong số gà còn lại, số gà mái chiếm ${F(5,9)}, còn lại là gà trống.<div class="problem-asks"><span>a) Tìm số gà còn lại sau khi bán.</span><span>b) Tìm số gà trống của trang trại.</span></div>`,
+        step1: {
+          title: "Bước 1 · Tìm số gà còn lại sau khi bán",
+          diagIdx: 0,
+          rows: [
+            { key: "q2_1", label: "Số gà đã bán là:", unit: "con", ans: 90, rowClass: "" },
+            { key: "q2_2", label: "a) Số gà còn lại sau khi bán là:", unit: "con", ans: 270, rowClass: "accent-purple" }
+          ]
+        },
+        step2: {
+          title: "Bước 2 · Tìm số gà trống của trang trại",
+          diagIdx: 1,
+          rows: [
+            { key: "q2_3", label: "Một phần của số gà còn lại là:", unit: "con", ans: 30, rowClass: "" },
+            { key: "q2_4", label: "b) Số gà trống của trang trại là:", unit: "con", ans: 120, rowClass: "accent-red" }
+          ]
+        },
+        diagrams: [
+          {
+            title: "Sơ đồ 1 · Tổng số gà",
+            fill: "#8B5CF6", stroke: "#6D28D9",
+            expectedParts: 4,
+            validCounts: [1, 3],
+            topLabel: "4 phần = 360 con gà",
+            bracketsByCount: {
+              1: { sel: "1 phần (Đã bán)", rest: "3 phần (Còn lại)" },
+              3: { sel: "3 phần (Còn lại)", rest: "1 phần (Đã bán)" }
+            }
+          },
+          {
+            title: "Sơ đồ 2 · Số gà còn lại",
+            fill: "#F5AE35", stroke: "#A16207",
+            expectedParts: 9,
+            validCounts: [5, 4],
+            topLabel: "9 phần (Số gà còn lại)",
+            bracketsByCount: {
+              5: { sel: "5 phần (Gà mái)", rest: "4 phần (Gà trống)" },
+              4: { sel: "4 phần (Gà trống)", rest: "5 phần (Gà mái)" }
+            }
+          }
+        ]
+      },
+      {
+        id: 3,
+        label: "Câu 3",
+        points: 3,
+        mode: "answer_only",
+        problemHtml: `<strong>Câu 3 (3 điểm):</strong> Một cửa hàng nhập về một số thùng sữa. Biết ${F(3,4)} số thùng sữa tươi là <strong>54</strong> thùng, và số thùng sữa tươi bằng ${F(2,5)} tổng số thùng sữa nhập về. Trong số thùng sữa còn lại, sữa chua chiếm ${F(4,9)}, phần còn lại là sữa hạt.<div class="problem-asks"><span>a) Tìm tổng số thùng sữa cửa hàng đã nhập.</span><span>b) Tìm số thùng sữa hạt.</span></div>`,
+        leftDiagIndices: [0, 1],
+        rightDiagIndices: [2],
+        finalAnswers: [
+          { key: "q3a", label: "a) Tổng số thùng sữa cửa hàng đã nhập:", unit: "thùng", ans: 180, rowClass: "accent-indigo" },
+          { key: "q3b", label: "b) Số thùng sữa hạt:", unit: "thùng", ans: 60, rowClass: "accent-red" }
+        ],
+        diagrams: [
+          {
+            title: "Sơ đồ 1 · Sữa tươi",
+            fill: "#8B5CF6", stroke: "#6D28D9",
+            expectedParts: 4,
+            validCounts: [3],
+            topLabel: "4 phần (Số thùng sữa tươi)",
+            bracketsByCount: {
+              3: { sel: "3 phần = 54 thùng", rest: "1 phần" }
+            }
+          },
+          {
+            title: "Sơ đồ 2 · Tổng số thùng sữa",
+            fill: "#34C981", stroke: "#168653",
+            expectedParts: 5,
+            validCounts: [2, 3],
+            topLabel: "5 phần (Tổng số thùng sữa)",
+            bracketsByCount: {
+              2: { sel: "2 phần (Sữa tươi)", rest: "3 phần (Còn lại)" },
+              3: { sel: "3 phần (Còn lại)", rest: "2 phần (Sữa tươi)" }
+            }
+          },
+          {
+            title: "Sơ đồ 3 · Phần còn lại",
+            fill: "#F5AE35", stroke: "#A16207",
+            expectedParts: 9,
+            validCounts: [4, 5],
+            topLabel: "9 phần (Số thùng còn lại)",
+            bracketsByCount: {
+              4: { sel: "4 phần (Sữa chua)", rest: "5 phần (Sữa hạt)" },
+              5: { sel: "5 phần (Sữa hạt)", rest: "4 phần (Sữa chua)" }
+            }
+          }
+        ]
+      },
+      {
+        id: 4,
+        label: "Câu 4 ★",
+        points: 3,
+        mode: "answer_only",
+        problemHtml: `<strong>Câu 4 ★ (3 điểm — Nâng cao):</strong> Một đội công nhân sửa một đoạn đường trong 3 ngày. Ngày thứ nhất sửa được ${F(1,3)} cả đoạn đường. Ngày thứ hai sửa được ${F(3,5)} đoạn đường còn lại. Ngày thứ ba sửa nốt <strong>48 m</strong> thì xong.<div class="problem-asks"><span>a) Tìm độ dài đoạn đường còn lại sau ngày thứ nhất.</span><span>b) Tìm tổng chiều dài cả đoạn đường.</span></div>`,
+        leftDiagIndices: [0],
+        rightDiagIndices: [1],
+        finalAnswers: [
+          { key: "q4a", label: "a) Đoạn đường còn lại sau ngày thứ nhất:", unit: "m", ans: 120, rowClass: "accent-indigo" },
+          { key: "q4b", label: "b) Tổng chiều dài cả đoạn đường:", unit: "m", ans: 180, rowClass: "accent-red" }
+        ],
+        diagrams: [
+          {
+            title: "Sơ đồ 1 · Đoạn đường sau ngày thứ nhất",
+            fill: "#F5AE35", stroke: "#A16207",
+            expectedParts: 5,
+            validCounts: [3, 2],
+            topLabel: "5 phần (Còn lại sau ngày 1)",
+            bracketsByCount: {
+              3: { sel: "3 phần (Ngày 2)", rest: "2 phần = 48 m (Ngày 3)" },
+              2: { sel: "2 phần = 48 m (Ngày 3)", rest: "3 phần (Ngày 2)" }
+            }
+          },
+          {
+            title: "Sơ đồ 2 · Cả đoạn đường",
+            fill: "#34C981", stroke: "#168653",
+            expectedParts: 3,
+            validCounts: [1, 2],
+            topLabel: "3 phần (Cả đoạn đường)",
+            bracketsByCount: {
+              1: { sel: "1 phần (Ngày 1)", rest: "2 phần (Còn lại)" },
+              2: { sel: "2 phần (Còn lại)", rest: "1 phần (Ngày 1)" }
+            }
+          }
+        ]
+      }
+    ];
+
+    function createEmptyAns() {
+      return { isFrac: false, val: "", num: "", den: "", part: "num", status: "" };
+    }
+
+    function createQuestionState(q) {
+      const st = {
+        solved: false,
+        step1Done: q.mode !== "guided_split",
+        exprTokens: {},
+        ansState: {},
+        msg1: "",
+        msg1Type: "",
+        msg2: "",
+        msg2Type: "",
+        diagrams: q.diagrams.map(() => ({
+          splitInput: "",
+          parts: 0,
+          selected: [],
+          restColored: false,
+          msg: ""
+        }))
+      };
+      if (q.mode === "guided_split") {
+        [...q.step1.rows, ...q.step2.rows].forEach(r => {
+          st.exprTokens[r.key] = [];
+          st.ansState[r.key] = createEmptyAns();
+        });
+      } else {
+        q.finalAnswers.forEach(fa => {
+          st.ansState[fa.key] = createEmptyAns();
+        });
+      }
+      return st;
+    }
+
+    const app = {
+      qIndex: 0,
+      unlockedUpTo: 0,
+      qStates: QUESTIONS.map(createQuestionState),
+      seconds: 0,
+      timerId: null,
+      fxEnabled: true,
+      kp: {
+        open: false,
+        type: null, // 'EXPR', 'ANS', 'DIAG_SPLIT'
+        key: null,
+        diagIdx: 0,
+        activeFracIdx: null,
+        activeFracPart: "num",
+        userMoved: false
+      }
+    };
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (app.timerId) clearInterval(app.timerId);
+      app.timerId = setInterval(() => {
+        app.seconds++;
+        const el = document.getElementById("timer-pill");
+        if (el) el.textContent = `⏱ ${formatTime(app.seconds)}`;
+      }, 1000);
+    }
+
+    function toggleFx() {
+      app.fxEnabled = !app.fxEnabled;
+      document.body.classList.toggle("reduce-fx", !app.fxEnabled);
+      const btn = document.getElementById("fx-toggle-btn");
+      btn.classList.toggle("fx-off", !app.fxEnabled);
+      btn.textContent = app.fxEnabled ? "✨ Hiệu ứng" : "✨ Tắt hiệu ứng";
+    }
+
+    function getTotalScore() {
+      return QUESTIONS.reduce((sum, q, i) => sum + (app.qStates[i].solved ? q.points : 0), 0);
+    }
+
+    function updateHeaderAndNav() {
+      const score = getTotalScore();
+      document.getElementById("score-pill").textContent = `⭐ ${score} / 10 điểm`;
+
+      const tabsEl = document.getElementById("q-tabs");
+      tabsEl.innerHTML = QUESTIONS.map((q, idx) => {
+        const locked = idx > app.unlockedUpTo;
+        const done = app.qStates[idx].solved;
+        const active = idx === app.qIndex;
+        const icon = done ? "✓" : locked ? "🔒" : "";
+        return `<button type="button" class="q-tab ${active ? "active" : ""} ${done ? "done" : ""}" ${locked ? "disabled" : ""} onclick="selectQuestion(${idx})">${q.label} (${q.points}đ) ${icon}</button>`;
+      }).join("");
+
+      const banner = document.getElementById("celebration-banner");
+      if (score === 10) {
+        banner.classList.add("show");
+        document.getElementById("final-time-badge").textContent = `⏱ ${formatTime(app.seconds)}`;
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function selectQuestion(idx) {
+      if (idx > app.unlockedUpTo || idx < 0 || idx >= QUESTIONS.length) return;
+      closeKeypad();
+      app.qIndex = idx;
+      playTone("pop");
+      renderAll();
+    }
+
+    function goNextQuestion() {
+      if (app.qIndex < QUESTIONS.length - 1 && app.qStates[app.qIndex].solved) {
+        selectQuestion(app.qIndex + 1);
+      }
+    }
+
+    function resetCurrentQuestion() {
+      if (!canAct()) return;
+      closeKeypad();
+      app.qStates[app.qIndex] = createQuestionState(QUESTIONS[app.qIndex]);
+      playTone("pop");
+      renderAll();
+    }
+
+    function resetAll() {
+      if (!canAct()) return;
+      closeKeypad();
+      app.qIndex = 0;
+      app.unlockedUpTo = 0;
+      app.qStates = QUESTIONS.map(createQuestionState);
+      app.seconds = 0;
+      document.getElementById("timer-pill").textContent = "⏱ 00:00";
+      playTone("pop");
+      renderAll();
+    }
+
+    /* ==================== RENDER HELPERS ==================== */
+    function renderExprTokens(qSt, key) {
+      const tokens = qSt.exprTokens[key] || [];
+      return tokens.map((t, idx) => {
+        if (t.type === "frac") {
+          const isNumAct = app.kp.open && app.kp.type === "EXPR" && app.kp.key === key && app.kp.activeFracIdx === idx && app.kp.activeFracPart === "num";
+          const isDenAct = app.kp.open && app.kp.type === "EXPR" && app.kp.key === key && app.kp.activeFracIdx === idx && app.kp.activeFracPart === "den";
+          return `<span class="expr-frac" onclick="event.stopPropagation()">
+            <span class="expr-frac-part ${isNumAct ? "active-part" : ""}" onclick="focusExprFrac('${key}', ${idx}, 'num', event)">${t.num}</span>
+            <span class="expr-frac-bar"></span>
+            <span class="expr-frac-part ${isDenAct ? "active-part" : ""}" onclick="focusExprFrac('${key}', ${idx}, 'den', event)">${t.den}</span>
+          </span>`;
+        }
+        return `<span>${t.val}</span>`;
+      }).join("");
+    }
+
+    function renderAnsBoxInner(qSt, key) {
+      const a = qSt.ansState[key];
+      if (!a) return "";
+      if (a.isFrac) {
+        const isBoxAct = app.kp.open && app.kp.type === "ANS" && app.kp.key === key;
+        return `<span class="ans-frac-wrap" onclick="event.stopPropagation()">
+          <span class="ans-frac-part ${isBoxAct && a.part === "num" ? "active-part" : ""}" onclick="focusAnsPart('${key}', 'num', event)">${a.num}</span>
+          <span class="ans-frac-bar"></span>
+          <span class="ans-frac-part ${isBoxAct && a.part === "den" ? "active-part" : ""}" onclick="focusAnsPart('${key}', 'den', event)">${a.den}</span>
+        </span>`;
+      }
+      return `<span>${a.val}</span>`;
+    }
+
+    function isDiagramMatched(diag, dCfg) {
+      if (diag.parts !== dCfg.expectedParts) return false;
+      const selCount = diag.selected.filter(Boolean).length;
+      return dCfg.validCounts.includes(selCount);
+    }
+
+    function renderDiagramSvg(diag, dCfg, diagIdx) {
+      const count = diag.parts;
+      const stroke = dCfg.stroke;
+      const fillCol = dCfg.fill;
+      const restFill = "#FCA5A5"; // màu thứ 2 cho phần còn lại
+      const restStroke = "#DC2626";
+      const x0 = 20, y = 30, totalW = 688, h = 42;
+
+      if (!count) {
+        return `<svg viewBox="0 0 728 106" style="width:100%;height:106px;display:block;font-family:'Segoe UI',Arial,sans-serif;">
+          <rect x="${x0}" y="${y}" width="${totalW}" height="${h}" rx="4" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.2"/>
+        </svg>`;
+      }
+
+      const cellW = totalW / count;
+      const selCount = diag.selected.filter(Boolean).length;
+      const matched = isDiagramMatched(diag, dCfg);
+      const restColored = matched && !!diag.restColored;
+
+      let cells = "";
+      for (let i = 0; i < count; i++) {
+        const isSel = matched ? (i < selCount) : !!diag.selected[i];
+        const isRestColored = restColored && i >= selCount;
+        const cellFill = isSel ? fillCol : (isRestColored ? restFill : "#FFFFFF");
+        const cellStroke = isRestColored ? restStroke : stroke;
+        cells += `<rect x="${x0 + i * cellW}" y="${y}" width="${cellW}" height="${h}" rx="2"
+          fill="${cellFill}" stroke="${cellStroke}" stroke-width="2"
+          style="cursor:pointer;" onclick="toggleDiagCell(${diagIdx}, ${i})"/>`;
+      }
+
+      let topBracket = "";
+      let bottomBracket = "";
+
+      if (matched) {
+        const info = dCfg.bracketsByCount[selCount];
+        const selW = cellW * selCount;
+        const restW = totalW - selW;
+
+        topBracket = `
+          <path d="M${x0} ${y - 6} V${y - 14} H${x0 + totalW} V${y - 6}" fill="none" stroke="${stroke}" stroke-width="2.2"/>
+          <text x="${x0 + totalW / 2}" y="${y - 17}" text-anchor="middle" font-size="13" font-weight="900" fill="${stroke}">${dCfg.topLabel}</text>
+        `;
+        // Nhịp 1: chỉ chú thích phần được tô
+        bottomBracket = `
+          <path d="M${x0} ${y + h + 6} V${y + h + 15} H${x0 + selW} V${y + h + 6}" fill="none" stroke="${stroke}" stroke-width="2.2"/>
+          <text x="${x0 + selW / 2}" y="${y + h + 30}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${stroke}">${info.sel}</text>
+        `;
+        // Nhịp 2: chỉ chú thích phần còn lại khi HS chạm tô phần còn lại (màu đỏ nhạt)
+        if (restColored && restW > 2 && info.rest) {
+          bottomBracket += `
+            <path d="M${x0 + selW} ${y + h + 6} V${y + h + 15} H${x0 + totalW} V${y + h + 6}" fill="none" stroke="${restStroke}" stroke-width="2"/>
+            <text x="${x0 + selW + restW / 2}" y="${y + h + 30}" text-anchor="middle" font-size="12" font-weight="900" fill="#B91C1C">${info.rest}</text>
+          `;
+        }
+      } else {
+        topBracket = `
+          <text x="${x0 + totalW / 2}" y="${y - 10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#64748B">${count} phần bằng nhau${selCount > 0 ? ` · đã chọn ${selCount} phần` : ""}</text>
+        `;
+      }
+
+      return `<svg viewBox="0 0 728 112" style="width:100%;height:112px;display:block;font-family:'Segoe UI',Arial,sans-serif;">
+        ${topBracket}
+        ${cells}
+        ${bottomBracket}
+      </svg>`;
+    }
+
+    function renderDiagramCardHtml(q, qSt, diagIdx) {
+      const dCfg = q.diagrams[diagIdx];
+      const diag = qSt.diagrams[diagIdx];
+      const matched = isDiagramMatched(diag, dCfg);
+      const splitAct = app.kp.open && app.kp.type === "DIAG_SPLIT" && app.kp.diagIdx === diagIdx;
+
+      return `<div class="diag-card ${matched ? "matched" : ""}">
+        <div class="diag-card-head">
+          <div class="diag-card-title">
+            <span>${dCfg.title}</span>
+            ${matched ? `<span class="diag-badge-ok">✓ Đã chú thích</span>` : ""}
+          </div>
+          <button type="button" class="btn compact" style="min-height:34px;padding:0 10px;font-size:12.5px;" onclick="clearDiag(${diagIdx})">↺ Vẽ lại</button>
+        </div>
+        ${renderDiagramSvg(diag, dCfg, diagIdx)}
+        <div class="diag-controls">
+          <span>Chia thành</span>
+          <div id="diag-split-${diagIdx}" class="diag-split-box ${splitAct ? "active-box" : ""}" tabindex="0"
+               onclick="openKeypad('DIAG_SPLIT', 'diag_${diagIdx}', event, ${diagIdx})">${diag.splitInput}</div>
+          <span>phần bằng nhau</span>
+          <button type="button" class="btn primary compact" onclick="applyDiagSplit(${diagIdx})">Chia thanh</button>
+        </div>
+        ${diag.msg ? `<div class="diag-msg">${diag.msg}</div>` : ""}
+      </div>`;
+    }
+
+    function renderGuidedRowHtml(qSt, r) {
+      const ansObj = qSt.ansState[r.key];
+      const exprAct = app.kp.open && app.kp.type === "EXPR" && app.kp.key === r.key;
+      const ansAct = app.kp.open && app.kp.type === "ANS" && app.kp.key === r.key;
+      const statusCls = ansObj.status === "ok" ? "valid" : ansObj.status === "err" ? "invalid" : "";
+      return `<div class="pill-row ${r.rowClass}">
+        <div class="pill-label">${r.label}</div>
+        <div class="pill-inputs">
+          <div id="expr-${r.key}" class="expr-box ${exprAct ? "active-box" : ""}" tabindex="0"
+               onclick="openKeypad('EXPR', '${r.key}', event)">${renderExprTokens(qSt, r.key)}</div>
+          <span class="eq-sign">=</span>
+          <div id="ans-${r.key}" class="ans-box ${ansAct ? "active-box" : ""} ${statusCls}" tabindex="0"
+               onclick="openKeypad('ANS', '${r.key}', event)">${renderAnsBoxInner(qSt, r.key)}</div>
+          <span class="unit-text">(${r.unit})</span>
+        </div>
+      </div>`;
+    }
+
+    function renderWorkspace() {
+      const q = QUESTIONS[app.qIndex];
+      const qSt = app.qStates[app.qIndex];
+      const layoutEl = document.getElementById("work-layout");
+      const canNextQ = app.qIndex < QUESTIONS.length - 1 && qSt.solved;
+      const nextQBtnHtml = app.qIndex < QUESTIONS.length - 1
+        ? `<button type="button" class="btn ${canNextQ ? "next-highlight" : ""}" ${canNextQ ? "" : "disabled"} onclick="goNextQuestion()">Câu sau →</button>`
+        : "";
+
+      if (q.mode === "guided_split") {
+        // LEFT COLUMN: Diagram 1 + Step 1 Solution
+        const leftHtml = `
+          <div class="stage-col col-step1">
+            <div class="col-head">
+              <div class="col-title"><span class="stage-num-dot">1</span><span>${q.step1.title}</span></div>
+              <span class="step-badge ${qSt.step1Done ? "done-badge" : ""}">${qSt.step1Done ? "✓ Đã hoàn thành" : "Đang làm"}</span>
+            </div>
+            ${renderDiagramCardHtml(q, qSt, q.step1.diagIdx)}
+            <div class="rows-stack">
+              ${q.step1.rows.map(r => renderGuidedRowHtml(qSt, r)).join("")}
+            </div>
+            <div class="col-footer">
+              <div class="feedback-msg" style="color:${qSt.msg1Type === "ok" ? "var(--success-green-dark)" : qSt.msg1Type === "err" ? "var(--error-red-dark)" : "var(--text-secondary)"};">${qSt.msg1}</div>
+              <div class="footer-btn-row">
+                <button type="button" class="btn primary" onclick="checkStep1()">✓ Kiểm tra Bước 1</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // RIGHT COLUMN: Locked until Step 1 answer is correct; then reveals Diagram 2 + Step 2 Solution + Final Check
+        let rightHtml = "";
+        if (!qSt.step1Done) {
+          rightHtml = `
+            <div class="stage-col col-locked">
+              <div class="locked-card">
+                <div class="locked-icon">🔒</div>
+                <div class="locked-title">${q.step2.title}</div>
+                <div class="locked-sub">Hoàn thành đúng đáp án Bước 1 bên trái để mở khóa phần còn lại và đáp số.</div>
+              </div>
+            </div>
+          `;
+        } else {
+          rightHtml = `
+            <div class="stage-col col-step2">
+              <div class="col-head">
+                <div class="col-title"><span class="stage-num-dot">2</span><span>${q.step2.title}</span></div>
+                <span class="step-badge ${qSt.solved ? "done-badge" : ""}">${qSt.solved ? "✓ Hoàn thành" : `${q.points} điểm`}</span>
+              </div>
+              ${renderDiagramCardHtml(q, qSt, q.step2.diagIdx)}
+              <div class="rows-stack">
+                ${q.step2.rows.map(r => renderGuidedRowHtml(qSt, r)).join("")}
+              </div>
+              <div class="col-footer">
+                <div class="feedback-msg" style="color:${qSt.msg2Type === "ok" ? "var(--success-green-dark)" : qSt.msg2Type === "err" ? "var(--error-red-dark)" : "var(--text-secondary)"};">${qSt.msg2}</div>
+                <div class="footer-btn-row">
+                  <button type="button" class="btn primary" onclick="checkCurrent()">✓ Kiểm tra &amp; Chấm điểm</button>
+                  ${nextQBtnHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        layoutEl.innerHTML = leftHtml + rightHtml;
+      } else {
+        // Q3 & Q4: Left = First diagram(s) | Right = Remaining diagram + Final Answer Box
+        const leftDiags = q.leftDiagIndices.map(i => renderDiagramCardHtml(q, qSt, i)).join("");
+        const rightDiags = q.rightDiagIndices.map(i => renderDiagramCardHtml(q, qSt, i)).join("");
+        const ansRowsHtml = q.finalAnswers.map(fa => {
+          const ansObj = qSt.ansState[fa.key];
+          const ansAct = app.kp.open && app.kp.type === "ANS" && app.kp.key === fa.key;
+          const statusCls = ansObj.status === "ok" ? "valid" : ansObj.status === "err" ? "invalid" : "";
+          return `<div class="pill-row ${fa.rowClass}">
+            <div class="pill-label">${fa.label}</div>
+            <div class="pill-inputs">
+              <div id="ans-${fa.key}" class="ans-box ${ansAct ? "active-box" : ""} ${statusCls}" tabindex="0"
+                   onclick="openKeypad('ANS', '${fa.key}', event)">${renderAnsBoxInner(qSt, fa.key)}</div>
+              <span class="unit-text">(${fa.unit})</span>
+            </div>
+          </div>`;
+        }).join("");
+
+        layoutEl.innerHTML = `
+          <div class="stage-col col-step1">
+            <div class="col-head">
+              <div class="col-title"><span class="stage-num-dot">1</span><span>Sơ đồ phân tích ban đầu</span></div>
+              <span class="step-badge">Chia phần &amp; chạm chọn ô</span>
+            </div>
+            ${leftDiags}
+          </div>
+          <div class="stage-col col-step2">
+            <div class="col-head">
+              <div class="col-title"><span class="stage-num-dot">2</span><span>Sơ đồ phần còn lại &amp; Đáp số</span></div>
+              <span class="step-badge ${qSt.solved ? "done-badge" : ""}">${qSt.solved ? "✓ Hoàn thành" : `${q.points} điểm`}</span>
+            </div>
+            ${rightDiags}
+            <div class="rows-stack">${ansRowsHtml}</div>
+            <div class="col-footer">
+              <div class="feedback-msg" style="color:${qSt.msg2Type === "ok" ? "var(--success-green-dark)" : qSt.msg2Type === "err" ? "var(--error-red-dark)" : "var(--text-secondary)"};">${qSt.msg2}</div>
+              <div class="footer-btn-row">
+                <button type="button" class="btn primary" onclick="checkCurrent()">✓ Kiểm tra &amp; Chấm điểm</button>
+                ${nextQBtnHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderAll() {
+      const q = QUESTIONS[app.qIndex];
+      document.getElementById("problem-statement").innerHTML = q.problemHtml;
+      updateHeaderAndNav();
+      renderWorkspace();
+      if (app.kp.open) renderKeypadContent();
+    }
+
+    /* ==================== DIAGRAM INTERACTIONS ==================== */
+    function applyDiagSplit(idx) {
+      const qSt = app.qStates[app.qIndex];
+      const diag = qSt.diagrams[idx];
+      const n = Number(diag.splitInput);
+      if (!Number.isInteger(n) || n < 1 || n > 20) {
+        diag.msg = "Nhập số tự nhiên từ 1 đến 20.";
+        playTone("err");
+        renderWorkspace();
+        return;
+      }
+      diag.parts = n;
+      diag.selected = Array(n).fill(false);
+      diag.restColored = false;
+      diag.msg = "";
+      closeKeypad();
+      playTone("pop");
+      renderWorkspace();
+    }
+
+    function toggleDiagCell(idx, cellIdx) {
+      const q = QUESTIONS[app.qIndex];
+      const dCfg = q.diagrams[idx];
+      const diag = app.qStates[app.qIndex].diagrams[idx];
+      if (!diag || cellIdx < 0 || cellIdx >= diag.parts) return;
+
+      const wasMatched = isDiagramMatched(diag, dCfg);
+      if (wasMatched) {
+        const cnt = diag.selected.filter(Boolean).length;
+        // Nhịp 2: nếu đã khớp phần 1 và HS chạm vào ô còn lại -> bật/tắt tô màu phần còn lại + hiện nhãn
+        if (cellIdx >= cnt) {
+          diag.restColored = !diag.restColored;
+          playTone(diag.restColored ? "ok" : "pop");
+          renderWorkspace();
+          return;
+        }
+        // Nếu HS chạm lại vào ô đã tô ở nhịp 1 -> tắt nhịp 2 và bỏ chọn ô đó
+        diag.selected = diag.selected.map((_, i) => i < cnt);
+        diag.restColored = false;
+      }
+      diag.selected[cellIdx] = !diag.selected[cellIdx];
+
+      const nowMatched = isDiagramMatched(diag, dCfg);
+      if (!nowMatched) diag.restColored = false;
+      playTone(nowMatched ? "ok" : "pop");
+      renderWorkspace();
+    }
+
+    function clearDiag(idx) {
+      const diag = app.qStates[app.qIndex].diagrams[idx];
+      diag.splitInput = "";
+      diag.parts = 0;
+      diag.selected = [];
+      diag.restColored = false;
+      diag.msg = "";
+      playTone("pop");
+      renderWorkspace();
+    }
+
+    /* ==================== GRADING ==================== */
+    function getAnsNumeric(ansObj) {
+      if (!ansObj) return NaN;
+      if (ansObj.isFrac) {
+        if (ansObj.num === "" || ansObj.den === "") return NaN;
+        const n = Number(ansObj.num), d = Number(ansObj.den);
+        if (!Number.isFinite(n) || !Number.isFinite(d) || d === 0) return NaN;
+        return n / d;
+      }
+      if (ansObj.val === "" || ansObj.val === "-") return NaN;
+      return Number(ansObj.val);
+    }
+
+    function checkStep1() {
+      if (!canAct()) return;
+      closeKeypad();
+      const q = QUESTIONS[app.qIndex];
+      const qSt = app.qStates[app.qIndex];
+      if (q.mode !== "guided_split") return;
+
+      let ok1 = true;
+      q.step1.rows.forEach(r => {
+        const val = getAnsNumeric(qSt.ansState[r.key]);
+        const ok = Math.abs(val - r.ans) < 1e-9;
+        qSt.ansState[r.key].status = ok ? "ok" : "err";
+        if (!ok) ok1 = false;
+      });
+
+      if (ok1) {
+        qSt.step1Done = true;
+        qSt.msg1 = "✓ Chính xác Bước 1! Tiếp tục làm Bước 2 bên phải nhé.";
+        qSt.msg1Type = "ok";
+        playTone("ok");
+      } else {
+        qSt.msg1 = "✕ Chưa đúng, kiểm tra lại các ô màu đỏ ở Bước 1 nhé.";
+        qSt.msg1Type = "err";
+        playTone("err");
+      }
+      renderAll();
+    }
+
+    function checkCurrent() {
+      if (!canAct()) return;
+      closeKeypad();
+      const q = QUESTIONS[app.qIndex];
+      const qSt = app.qStates[app.qIndex];
+      let allOk = true;
+
+      if (q.mode === "guided_split") {
+        q.step1.rows.forEach(r => {
+          const val = getAnsNumeric(qSt.ansState[r.key]);
+          const ok = Math.abs(val - r.ans) < 1e-9;
+          qSt.ansState[r.key].status = ok ? "ok" : "err";
+          if (!ok) allOk = false;
+        });
+        q.step2.rows.forEach(r => {
+          const val = getAnsNumeric(qSt.ansState[r.key]);
+          const ok = Math.abs(val - r.ans) < 1e-9;
+          qSt.ansState[r.key].status = ok ? "ok" : "err";
+          if (!ok) allOk = false;
+        });
+      } else {
+        q.finalAnswers.forEach(fa => {
+          const val = getAnsNumeric(qSt.ansState[fa.key]);
+          const ok = Math.abs(val - fa.ans) < 1e-9;
+          qSt.ansState[fa.key].status = ok ? "ok" : "err";
+          if (!ok) allOk = false;
+        });
+      }
+
+      if (allOk) {
+        qSt.solved = true;
+        if (app.unlockedUpTo < app.qIndex + 1 && app.qIndex < QUESTIONS.length - 1) {
+          app.unlockedUpTo = app.qIndex + 1;
+        }
+        playTone("ok");
+        qSt.msg2 = app.qIndex < QUESTIONS.length - 1
+          ? "✓ Chính xác! Hãy thử câu tiếp theo nhé!"
+          : "✓ Tuyệt vời! Bạn đã hoàn thành tất cả 4 câu!";
+        qSt.msg2Type = "ok";
+      } else {
+        playTone("err");
+        qSt.msg2 = "✕ Chưa đúng, hãy kiểm tra lại các ô màu đỏ nhé.";
+        qSt.msg2Type = "err";
+      }
+      renderAll();
+    }
+
+    /* ==================== DRAGGABLE FLOATING KEYPAD ==================== */
+    function positionKeypadSmart(evt) {
+      const kp = document.getElementById("floating-keypad");
+      if (app.kp.userMoved) return;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const kw = Math.min(332, vw - 16);
+      const kh = 270;
+      let left = Math.round((vw - kw) / 2);
+      let top = Math.max(12, vh - kh - 18);
+      if (evt && evt.clientX && vw > 720) {
+        left = Math.min(vw - kw - 12, Math.max(12, evt.clientX - kw / 2));
+        top = evt.clientY + 34 + kh < vh ? evt.clientY + 34 : Math.max(64, evt.clientY - kh - 24);
+      }
+      kp.style.left = `${left}px`;
+      kp.style.top = `${top}px`;
+    }
+
+    function openKeypad(type, key, evt, diagIdx = 0) {
+      if (evt) evt.stopPropagation();
+      app.kp.open = true;
+      app.kp.type = type;
+      app.kp.key = key;
+      app.kp.diagIdx = diagIdx;
+      if (type !== "EXPR") app.kp.activeFracIdx = null;
+      const kp = document.getElementById("floating-keypad");
+      kp.classList.add("open");
+      positionKeypadSmart(evt);
+      renderKeypadContent();
+      renderWorkspace();
+    }
+
+    function closeKeypad() {
+      if (!app.kp.open) return;
+      app.kp.open = false;
+      app.kp.type = null;
+      app.kp.key = null;
+      app.kp.activeFracIdx = null;
+      document.getElementById("floating-keypad").classList.remove("open");
+      renderWorkspace();
+    }
+
+    function focusExprFrac(key, tokIdx, part, evt) {
+      if (evt) evt.stopPropagation();
+      app.kp.activeFracIdx = tokIdx;
+      app.kp.activeFracPart = part;
+      openKeypad("EXPR", key, evt);
+    }
+
+    function focusAnsPart(key, part, evt) {
+      if (evt) evt.stopPropagation();
+      const ans = app.qStates[app.qIndex].ansState[key];
+      if (ans) ans.part = part;
+      openKeypad("ANS", key, evt);
+    }
+
+    function renderKeypadContent() {
+      const modeEl = document.getElementById("kp-mode-row");
+      const gridEl = document.getElementById("kp-grid");
+      const t = app.kp.type;
+
+      if (t === "ANS") {
+        const ans = app.qStates[app.qIndex].ansState[app.kp.key];
+        modeEl.innerHTML = `
+          <button type="button" class="kp-key mode-key" onclick="kpToggleFrac()">${ans && ans.isFrac ? "Số nguyên" : "Phân số"}</button>
+          ${ans && ans.isFrac ? `<button type="button" class="kp-key mode-key" onclick="kpSwitchPart()">Tử ↔ Mẫu</button>` : ""}
+          <button type="button" class="kp-key mode-key" onclick="kpClearBox()">Xóa ô</button>
+        `;
+        const keys = ["1","2","3","4","5","−","6","7","8","9","0","⌫"];
+        gridEl.innerHTML = keys.map(k =>
+          k === "⌫"
+            ? `<button type="button" class="kp-key op-key" onclick="kpBackspace()">⌫</button>`
+            : `<button type="button" class="kp-key ${k === "−" ? "op-key" : ""}" onclick="kpPress('${k === "−" ? "-" : k}')">${k}</button>`
+        ).join("");
+      } else if (t === "EXPR") {
+        modeEl.innerHTML = `
+          <button type="button" class="kp-key mode-key" onclick="kpInsertExprFrac()">+ Phân số</button>
+          <button type="button" class="kp-key mode-key" onclick="kpClearBox()">Xóa ô</button>
+        `;
+        const keys = ["+","−","·",":","(",")","1","2","3","4","5","⌫","6","7","8","9","0","→"];
+        gridEl.innerHTML = keys.map(k => {
+          if (k === "⌫") return `<button type="button" class="kp-key op-key" onclick="kpBackspace()">⌫</button>`;
+          if (k === "→") return `<button type="button" class="kp-key op-key" onclick="kpExitFrac()">→</button>`;
+          const isOp = ["+","−","·",":","(",")"].includes(k);
+          return `<button type="button" class="kp-key ${isOp ? "op-key" : ""}" onclick="kpPress('${k === "−" ? "-" : k}')">${k}</button>`;
+        }).join("");
+      } else if (t === "DIAG_SPLIT") {
+        modeEl.innerHTML = `<button type="button" class="kp-key mode-key" onclick="kpClearBox()">Xóa ô</button>`;
+        const keys = ["1","2","3","4","5","6","7","8","9","0","⌫"];
+        gridEl.innerHTML = keys.map(k =>
+          k === "⌫"
+            ? `<button type="button" class="kp-key op-key" onclick="kpBackspace()">⌫</button>`
+            : `<button type="button" class="kp-key" onclick="kpPress('${k}')">${k}</button>`
+        ).join("");
+      }
+    }
+
+    function kpToggleFrac() {
+      if (app.kp.type !== "ANS") return;
+      const ans = app.qStates[app.qIndex].ansState[app.kp.key];
+      if (!ans) return;
+      ans.isFrac = !ans.isFrac;
+      ans.part = "num";
+      ans.status = "";
+      renderKeypadContent();
+      renderWorkspace();
+    }
+
+    function kpSwitchPart() {
+      if (app.kp.type !== "ANS") return;
+      const ans = app.qStates[app.qIndex].ansState[app.kp.key];
+      if (!ans || !ans.isFrac) return;
+      ans.part = ans.part === "num" ? "den" : "num";
+      renderWorkspace();
+    }
+
+    function kpInsertExprFrac() {
+      if (app.kp.type !== "EXPR") return;
+      const qSt = app.qStates[app.qIndex];
+      const arr = qSt.exprTokens[app.kp.key];
+      arr.push({ type: "frac", num: "", den: "" });
+      app.kp.activeFracIdx = arr.length - 1;
+      app.kp.activeFracPart = "num";
+      renderWorkspace();
+    }
+
+    function kpExitFrac() {
+      app.kp.activeFracIdx = null;
+      renderWorkspace();
+    }
+
+    function kpClearBox() {
+      const qSt = app.qStates[app.qIndex];
+      if (app.kp.type === "ANS") {
+        const ans = qSt.ansState[app.kp.key];
+        if (ans) { ans.val = ""; ans.num = ""; ans.den = ""; ans.status = ""; }
+      } else if (app.kp.type === "EXPR") {
+        qSt.exprTokens[app.kp.key] = [];
+        app.kp.activeFracIdx = null;
+      } else if (app.kp.type === "DIAG_SPLIT") {
+        qSt.diagrams[app.kp.diagIdx].splitInput = "";
+      }
+      renderWorkspace();
+    }
+
+    function updateActiveDomOnly() {
+      const qSt = app.qStates[app.qIndex];
+      if (!app.kp.open) return;
+      if (app.kp.type === "ANS") {
+        const el = document.getElementById(`ans-${app.kp.key}`);
+        if (el) {
+          el.innerHTML = renderAnsBoxInner(qSt, app.kp.key);
+          el.classList.remove("valid", "invalid");
+        }
+      } else if (app.kp.type === "EXPR") {
+        const el = document.getElementById(`expr-${app.kp.key}`);
+        if (el) el.innerHTML = renderExprTokens(qSt, app.kp.key);
+      } else if (app.kp.type === "DIAG_SPLIT") {
+        const el = document.getElementById(`diag-split-${app.kp.diagIdx}`);
+        if (el) el.textContent = qSt.diagrams[app.kp.diagIdx].splitInput;
+      }
+    }
+
+    function kpPress(ch) {
+      const qSt = app.qStates[app.qIndex];
+      if (app.kp.type === "ANS") {
+        const ans = qSt.ansState[app.kp.key];
+        if (!ans) return;
+        ans.status = "";
+        if (ans.isFrac) {
+          let cur = ans[ans.part] || "";
+          if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+          else if (cur.length < 5) cur += ch;
+          ans[ans.part] = cur;
+        } else {
+          let cur = ans.val || "";
+          if (ch === "-") cur = cur.startsWith("-") ? cur.slice(1) : "-" + cur;
+          else if (cur.length < 6) cur += ch;
+          ans.val = cur;
+        }
+      } else if (app.kp.type === "EXPR") {
+        const arr = qSt.exprTokens[app.kp.key];
+        if (app.kp.activeFracIdx !== null && arr[app.kp.activeFracIdx] && arr[app.kp.activeFracIdx].type === "frac") {
+          arr[app.kp.activeFracIdx][app.kp.activeFracPart] += ch;
+        } else {
+          arr.push({ type: "text", val: ch });
+        }
+      } else if (app.kp.type === "DIAG_SPLIT") {
+        const diag = qSt.diagrams[app.kp.diagIdx];
+        if (/[0-9]/.test(ch) && diag.splitInput.length < 2) {
+          diag.splitInput += ch;
+        }
+      }
+      updateActiveDomOnly();
+    }
+
+    function kpBackspace() {
+      const qSt = app.qStates[app.qIndex];
+      if (app.kp.type === "ANS") {
+        const ans = qSt.ansState[app.kp.key];
+        if (!ans) return;
+        ans.status = "";
+        if (ans.isFrac) ans[ans.part] = (ans[ans.part] || "").slice(0, -1);
+        else ans.val = (ans.val || "").slice(0, -1);
+      } else if (app.kp.type === "EXPR") {
+        const arr = qSt.exprTokens[app.kp.key];
+        if (app.kp.activeFracIdx !== null && arr[app.kp.activeFracIdx] && arr[app.kp.activeFracIdx].type === "frac") {
+          const cur = arr[app.kp.activeFracIdx][app.kp.activeFracPart];
+          if (cur.length > 0) {
+            arr[app.kp.activeFracIdx][app.kp.activeFracPart] = cur.slice(0, -1);
+            updateActiveDomOnly();
+            return;
+          }
+        }
+        arr.pop();
+        app.kp.activeFracIdx = null;
+      } else if (app.kp.type === "DIAG_SPLIT") {
+        const diag = qSt.diagrams[app.kp.diagIdx];
+        diag.splitInput = diag.splitInput.slice(0, -1);
+      }
+      updateActiveDomOnly();
+    }
+
+    /* Draggable Keypad */
+    (function initKeypadDrag() {
+      const kp = document.getElementById("floating-keypad");
+      const handle = document.getElementById("fk-drag-handle");
+      let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+
+      handle.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+        dragging = true;
+        app.kp.userMoved = true;
+        sx = e.clientX;
+        sy = e.clientY;
+        const rect = kp.getBoundingClientRect();
+        ol = rect.left;
+        ot = rect.top;
+      });
+
+      handle.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const nx = Math.max(8, Math.min(window.innerWidth - kp.offsetWidth - 8, ol + (e.clientX - sx)));
+        const ny = Math.max(8, Math.min(window.innerHeight - kp.offsetHeight - 8, ot + (e.clientY - sy)));
+        kp.style.left = `${nx}px`;
+        kp.style.top = `${ny}px`;
+      });
+
+      handle.addEventListener("pointerup", (e) => {
+        dragging = false;
+        if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      });
+    })();
+
+    /* Click-outside & Physical keyboard support */
+    document.addEventListener("click", (e) => {
+      if (!app.kp.open) return;
+      if (e.target.closest("#floating-keypad, .ans-box, .expr-box, .diag-split-box")) return;
+      closeKeypad();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!app.kp.open) return;
+      if (e.key === "Escape") { e.preventDefault(); closeKeypad(); return; }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (app.kp.type === "DIAG_SPLIT") applyDiagSplit(app.kp.diagIdx);
+        else closeKeypad();
+        return;
+      }
+      if (e.key === "Backspace") { e.preventDefault(); kpBackspace(); return; }
+      if (e.key === "/") {
+        e.preventDefault();
+        if (app.kp.type === "ANS") kpToggleFrac();
+        else if (app.kp.type === "EXPR") kpInsertExprFrac();
+        return;
+      }
+      if (e.key === "Tab" && app.kp.type === "ANS") {
+        const ans = app.qStates[app.qIndex].ansState[app.kp.key];
+        if (ans && ans.isFrac) { e.preventDefault(); kpSwitchPart(); return; }
+      }
+      if (app.kp.type === "EXPR" && e.key.length === 1 && /[0-9+\-*/:.() ]/.test(e.key)) {
+        e.preventDefault();
+        kpPress(e.key === "*" ? "·" : e.key);
+      } else if (app.kp.type === "ANS" && e.key.length === 1 && /[0-9\-]/.test(e.key)) {
+        e.preventDefault();
+        kpPress(e.key);
+      } else if (app.kp.type === "DIAG_SPLIT" && e.key.length === 1 && /[0-9]/.test(e.key)) {
+        e.preventDefault();
+        kpPress(e.key);
+      }
+    });
+
+    /* Init */
+    renderAll();
+    startTimer();
+  </script>
+</body>
+</html>
